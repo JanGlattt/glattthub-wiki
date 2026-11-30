@@ -1,0 +1,85 @@
+# Gratis-Sitzung als Zugabe-Aktion
+
+Stand: 27.11.2026 · erste Aktion: **Weihnachtssitzung**, Unterschrift 01.12.–31.12.2026
+
+## Für Endanwender
+
+Wer im Aktionszeitraum ein Paket unterschreibt, bekommt je Körperzone **eine zusätzliche Sitzung
+gratis**. Der Hub bucht sie nach dem Vertragsabschluss selbst in Phorest (als eigenes Abo
+„Weihnachtssitzung …“) und verwendet sie beim ersten Termin **vor** den Paket-Sitzungen. Die Kundin
+hat damit insgesamt eine Sitzung mehr; verpasst sie später einen Termin, ist das der „Joker“.
+
+- Gilt für jeden neuen Paket-Vertrag in allen Instituten, auch bei Einmalzahlung.
+- Gilt **nicht** für Upselling und Vertragsänderungen.
+- Kombinierbar mit Gutschein-Aktion und Freunde werben.
+- Die erste Rate vor Ort fällt weiterhin beim ersten Termin an.
+
+Eine Klickanleitung folgt, sobald die Hinweise in Vertragsformular und Terminansicht stehen.
+
+## Für Entwickler
+
+### Warum eigene Leistungen
+
+Der Hub kennt keine Sitzungszahl (sie steckt im Phorest-Abo) und schickt beim Buchen und Beenden nur
+Leistung, Person und Zeit — von welchem Abo abgebucht wird, entscheidet Phorest. Bei zwei offenen Abos
+auf **derselben Leistung** ist die Reihenfolge nicht verlässlich (Prod, 27.11.2026: 8-mal das ältere,
+6-mal das neuere zuerst). Deshalb hat jedes Gratis-Abo eine **eigene Leistung**, und der Hub bucht
+diese gezielt.
+
+### Datenmodell
+
+| Tabelle | Inhalt |
+|---|---|
+| `bonus_session_campaigns` | Aktion: `name`, `signed_from`, `signed_until`, `is_active`, `full_body_course_id`, `contract_clause` |
+| `bonus_session_campaign_courses` | Gratis-Abo je Körperzone (`body_zone_id`, `phorest_course_id`) |
+| `contracts` | `bonus_session_campaign_id` (Anspruch), `bonus_session_purchased_at`, `bonus_session_error` |
+
+### Ablauf (`App\Services\Promotions\BonusSessionService`)
+
+1. **Anspruch** — `assign()` läuft in `ContractCreationService::createFromSubmission()` und
+   `createFromInstituteCapture()` direkt nach der Anlage. Maßgeblich ist `signed_at` (ersatzweise das
+   Anlagedatum), nie der Kauftag: Bei Ratenzahlung läuft der Phorest-Kauf oft erst nach der
+   SEPA-Unterschrift. Kein Anspruch bei `upsell_mode`, `upsell_replaces_contract_id`, Altimport;
+   Vertragsänderungen im Fernabsatz laufen nicht über diese Wege.
+2. **Gutschrift** — `grant()` wird von `PhorestContractPurchaseService::createFromContract()` nach dem
+   erfolgreichen Vertragskauf gerufen: eigener 0-€-Kauf der Gratis-Abos, Belegnummer
+   `<Vertragsnummer>-Z`. Wirft nie; ein Fehler steht in `bonus_session_error` und blockiert den Vertrag
+   nicht. Fehlt für eine Zone das Gratis-Abo, wird nichts gebucht.
+3. **Reihenfolge** — `replacedServiceIds()` in `BookingCalendarService::resolveClientServiceIds()` und
+   `resolveClientServiceOptions()`: Solange ein Gratis-Abo offen ist, entfällt die Leistung des
+   zugehörigen Paket-Abos (`body_zones.phorest_course_id` bzw. Ganzkörper-Abo). Das gilt für alle
+   Buchungswege (Seitenblatt, Folgetermin, Direkt behandeln, Buchungs- und Verlege-Links, App).
+
+### Nachbuchen
+
+```bash
+php artisan promo:grant-bonus-sessions --dry-run
+php artisan promo:grant-bonus-sessions [--contract=ID]
+```
+
+Erfasst Verträge mit Anspruch ohne Buchung, deren Paket in Phorest steht (Kauf `success` oder
+`skipped`). Wiederholbar.
+
+### Anlage in Phorest und im Admin
+
+- Je Körperzone eine Leistung „Weihnachtssitzung <ZONE>“ zu **0 €** mit der Dauer der Paket-Leistung
+  und ein Abo mit 1 Einheit darauf; Ganzkörper ein eigenes Abo.
+- Namen nicht mit „Abo“, „Auffrischung“, „Flex“, „Kostenlos“, „Erste.Sitz“ oder „Freund“ beginnen.
+- Admin → Verkauf → **Gratis-Sitzung (Aktionen)** (Recht `manage_body_zones`): Zeitraum, Gratis-Abo je
+  Zone und für Ganzkörper.
+
+### Fallstricke
+
+- Eine Leistung mit Preis schließt der Hub nicht per 0-€-Kauf ab, die Kasse müsste rabattieren.
+- Termine, die direkt in Phorest gebucht werden, umgehen die Reihenfolge; das Gratis-Abo bleibt offen
+  und wird beim nächsten Hub-Termin gebucht.
+- Gratis-Abos sind kein Paket: Die Zufriedenheitsbefragung nimmt sie aus; „Aktive Körperzonen“ rechnet
+  die Gratis-Sitzung dem Paket derselben Zone zu (Kauf ± 31 Tage); Bewertungen zählen sie als Sitzung 1.
+- Widerruf: Die Maske „Pakete auf 0 setzen“ wählt das offene Gratis-Abo mit vor. Kein Wertersatz für
+  eine genutzte Gratis-Sitzung.
+
+### Dateien
+
+`app/Services/Promotions/BonusSessionService.php`, `app/Models/BonusSessionCampaign*.php`,
+`app/Console/Commands/GrantBonusSessions.php`, `app/Filament/Resources/BonusSessionCampaigns/`,
+`tests/Feature/Promotions/BonusSessionTest.php`
