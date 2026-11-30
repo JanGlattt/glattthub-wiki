@@ -50,6 +50,24 @@ diese gezielt.
    zugehörigen Paket-Abos (`body_zones.phorest_course_id` bzw. Ganzkörper-Abo). Das gilt für alle
    Buchungswege (Seitenblatt, Folgetermin, Direkt behandeln, Buchungs- und Verlege-Links, App).
 
+### Einlösung
+
+Der Hub beendet Termine per 0-€-Kauf (`PhorestController::markAppointmentRowsPaid()`). Phorest setzt
+den Termin dabei auf PAID, bucht aber **keine Abo-Einheit ab** — auch nicht mit `clientCourseItemId`
+am Kauf-Posten; `remainingUnits` lässt sich über die API nicht schreiben (am echten System verprobt,
+30.11.2026). Nur die Phorest-Kasse bucht ab. Ohne Gegenmaßnahme bliebe das Gratis-Abo offen und der
+Hub würde die Gratis-Leistung bei jedem Termin erneut buchen. Deshalb:
+
+- `BonusSessionService::redeem($clientId, $serviceIds)` läuft beim „Termin beenden“ und **archiviert**
+  das Gratis-Abo, dessen Leistung gerade behandelt wurde (voller Stand zurück, nur `archived = true`,
+  Ablaufdatum unberührt). Wirft nie.
+- Rückhalt in `replacedServiceIds($openCourses, $clientId)`: Steht in `stats_historic_appointments`
+  ein bezahlter Termin der Kundin mit der Gratis-Leistung, gilt sie als eingelöst — die
+  Paket-Leistung wird wieder gebucht, die Gratis-Leistung nicht mehr angeboten.
+
+Ein eingelöstes Gratis-Abo steht in Phorest also als „archiviert, Rest 1“ (Hub-Abschluss) oder mit
+Rest 0 (Kasse hat ausgecheckt).
+
 ### Nachbuchen
 
 ```bash
@@ -62,8 +80,14 @@ Erfasst Verträge mit Anspruch ohne Buchung, deren Paket in Phorest steht (Kauf 
 
 ### Anlage in Phorest und im Admin
 
-- Je Körperzone eine Leistung „Weihnachtssitzung <ZONE>“ zu **0 €** mit der Dauer der Paket-Leistung
-  und ein Abo mit 1 Einheit darauf; Ganzkörper ein eigenes Abo.
+- Je Körperzone eine Leistung „<Zone> [Weihnachtssitzung 2026]“ (Name der Paket-Leistung plus
+  Zusatz, z. B. „Arm - Links [Weihnachtssitzung 2026]“) zu **0 €** mit der Dauer der Paket-Leistung,
+  Kategorie „2026 - glattt-Pakete“, **nicht online buchbar** (neue Leistungen sind es standardmäßig),
+  und ein gleichnamiges Abo mit 1 Sitzung, in jeder Filiale einlösbar; Ganzkörper ein eigenes Abo.
+  Seit 30.11.2026 in Magdeburg angelegt und über die Filial-Bibliothek allen sechs Standorten
+  zugewiesen; die Abo-IDs gelten unternehmensweit.
+- Die Zuordnung zur Aktion „Weihnachtssitzung 2026“ kommt aus der Migration
+  `2026_11_30_120000_assign_christmas_bonus_session_courses` (über das Paket-Abo der Zone).
 - Namen nicht mit „Abo“, „Auffrischung“, „Flex“, „Kostenlos“, „Erste.Sitz“ oder „Freund“ beginnen.
 - Admin → Verkauf → **Gratis-Sitzung (Aktionen)** (Recht `manage_body_zones`): Zeitraum, Gratis-Abo je
   Zone und für Ganzkörper.
