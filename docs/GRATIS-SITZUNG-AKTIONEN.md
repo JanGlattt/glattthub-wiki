@@ -61,9 +61,12 @@ Hub würde die Gratis-Leistung bei jedem Termin erneut buchen. Deshalb:
 - `BonusSessionService::redeem($clientId, $serviceIds)` läuft beim „Termin beenden“ und **archiviert**
   das Gratis-Abo, dessen Leistung gerade behandelt wurde (voller Stand zurück, nur `archived = true`,
   Ablaufdatum unberührt). Wirft nie.
-- Rückhalt in `replacedServiceIds($openCourses, $clientId)`: Steht in `stats_historic_appointments`
-  ein bezahlter Termin der Kundin mit der Gratis-Leistung, gilt sie als eingelöst — die
-  Paket-Leistung wird wieder gebucht, die Gratis-Leistung nicht mehr angeboten.
+- Schon **vor** dem Beenden gilt `replacedServiceIds($openCourses, $clientId)`: Der Folgetermin wird
+  im Hub gebucht, bevor der laufende Termin beendet ist. Steht die Gratis-Leistung in einem nicht
+  stornierten Termin der Kundin (Terminhistorie aus Phorest über `getClientServiceHistory`, kennt auch
+  künftige Termine; dazu der Spiegel der bezahlten Termine), bekommt der nächste Termin die
+  Paket-Leistung und die Gratis-Leistung wird nicht mehr angeboten. Nach einer Absage steht sie
+  wieder an erster Stelle. Der Abruf läuft nur für Kundinnen mit offenem Gratis-Abo.
 
 Ein eingelöstes Gratis-Abo steht in Phorest also als „archiviert, Rest 1“ (Hub-Abschluss) oder mit
 Rest 0 (Kasse hat ausgecheckt).
