@@ -10,8 +10,8 @@
   "subtitle": "Klickanleitung für die Bonus-Verwaltung im glatttHub — vom Assistenten über die Minimalziele bis zur Sichtbarkeit",
   "eyebrow": "Bonus-Board · Verwaltung",
   "footerArea": "Bonus-Board",
-  "stand": "27.11.2026",
-  "version": "1.2",
+  "stand": "30.11.2026",
+  "version": "1.3",
   "notes": [
     "**Das Bonussystem ist eine Einstellung, kein Programm** — jede Regel wird hier angelegt, nichts davon steht im Code.",
     "Eine Regel wirkt **rückwirkend auf den laufenden Monat**: Wer heute etwas ändert, ändert die Zahlen von heute Nacht.",
@@ -259,6 +259,35 @@
       "hint": {
         "kind": "info",
         "text": "**Wer zählt:** nur die Nutzerinnen, die in Schritt 2 als Empfängerinnen angekreuzt sind — wer die Prämie bekommt, zählt auch. Gezählt werden nur Papier-Nachträge **mit Werten** (Joule oder Millisekunden). Auf dem Board sieht jede den gemeinsamen Stand und ihren **eigenen Beitrag**; neue Einträge erscheinen nach bis zu fünf Minuten. Die Challenge erscheint erst im Board ihres Monats — Einträge aus den Tagen davor stehen dann schon im Stand."
+      }
+    },
+    {
+      "id": "gutschein-challenge",
+      "h1": "Challenge: Gutscheinverkäufe je Institut",
+      "sub": "Jedes Institut bekommt sein eigenes Gutschein-Ziel — online und an der Kasse zählt beides.",
+      "card": {
+        "title": "Gutscheinverkäufe",
+        "text": "Zählzeitraum, Ziel je Institut, anteiliges Minimalziel"
+      },
+      "left": {
+        "shot": "r11-gutschein-challenge"
+      },
+      "leftCaption": "Schritt 3 der Challenge — Kennzahl „Gutscheinverkäufe (Gutscheinwert, online + Kasse)“ mit Bezug „Je Institut“.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Zählzeitraum",
+          "text": "Kennzahl **Gutscheinverkäufe (Gutscheinwert, online + Kasse)**, Bezug **Je Institut**, dann Start- und Enddatum. Das Ende liegt im Challenge-Monat, der **Start darf davor liegen** (frühestens im Vormonat) — etwa gezählt vom 25.11. bis 24.12."
+        },
+        {
+          "n": 2,
+          "title": "Ziel je Institut",
+          "text": "Bedingung **Fester Schwellenwert**. Unter „Eigenes Ziel je Institut“ trägt jedes Institut seinen Betrag in Euro — zum Beispiel Bielefeld 2.000, Hannover 1.500. Der Schwellenwert für alle Institute bleibt dann leer. Es erscheinen die Institute, die in Schritt 2 angekreuzt sind."
+        }
+      ],
+      "hint": {
+        "kind": "info",
+        "text": "**Was zählt:** der **Gutscheinwert** inklusive Aktions-Guthaben. Online-Käufe zählen sofort für das beim Kauf gewählte Institut, Verkäufe an der Phorest-Kasse erscheinen **am nächsten Morgen**; erstattete Käufe zählen nicht. Mit dem Haken **anteiliges KPZ-Minimalziel** gibt es die Prämie nur, wenn das Institut bis zum Enddatum auch seinen Tagesanteil am KPZ-Minimalziel verkauft hat (bei Ende am 24.12.: 24/31 des Monatsziels). Die Challenge erscheint erst im Board ihres Monats — Verkäufe aus den Tagen davor stehen dann schon im Stand."
       }
     },
     {

@@ -246,6 +246,20 @@ Sichtbarkeit.
   Standard ist bei **Challenges das normale Standortziel**, bei regulären
   Regeln das Leitungs-Minimalziel; beides lässt sich je Regel fest
   erzwingen. Ohne eigenes Leitungs-Minimalziel gilt immer das Standortziel.
+- **Gutscheinverkäufe (Gutscheinwert, online + Kasse)** — Kennzahl für Instituts-Challenges
+  (Challenge „Cozy Christmas“ Dezember 2026, Jan 30.11.2026). Gezählt wird der **Gutscheinwert**
+  in Euro inklusive Aktions-Guthaben, nicht der Kaufpreis: Online-Käufe über den Hub-Shop zählen
+  sofort für das beim Kauf gewählte Institut, Verkäufe an der Phorest-Kasse kommen aus dem
+  nächtlichen Verkaufsspiegel (**Stand Vortag**). Erstattete Online-Käufe zählen nicht, Rückgaben
+  an der Kasse mindern. Mit Zählzeitraum wie bei den nachgetragenen KPZ (Ende im Challenge-Monat,
+  Start ab Vormonat). Das Ziel ist ein **Schwellenwert je Institut** (z. B. Bielefeld 2.000 €,
+  Hannover 1.500 €); ohne eigenen Wert gilt der allgemeine Schwellenwert.
+- **Zusatzbedingung „anteiliges KPZ-Minimalziel“** (Challenges mit Bezug „Je Institut“): Die
+  Prämie gibt es nur, wenn das Institut bis zum Ende des Zählzeitraums den Tagesanteil seines
+  KPZ-Minimalziels verkauft hat — Monatsziel × Tag des Enddatums ÷ Tage des Monats, kaufmännisch
+  gerundet (Ende 24.12., Ziel 160 → 124 KPZ). Gezählt werden die Verträge des Challenge-Monats bis
+  einschließlich Enddatum, ohne geparkte KPZ und ohne Springertage. Institute ohne Minimalziel
+  haben die Bedingung nicht.
 - **Nachgetragene KPZ (Papierzettel)** — Kennzahl für Challenges, bei denen ein Team alte
   Behandlungseinstellungen in den Hub überträgt (Büro-Challenge Dezember 2026, Jan 27.11.2026).
   Eine nachgetragene Zone in einer Sitzung zählt als 1 KPZ (5 Zonen in 9 Sitzungen = 45 KPZ).
@@ -756,8 +770,24 @@ Endpunkte, Sperre bei finalem Freeze),
   bei Scope `branch` und unabhängig von `withParked` (Jan: Challenges zählen sie mit, den
   Gesamtwert nicht). Das Regelergebnis trägt `springer` (Saldo), die Instituts-Zeile
   `kpz_springer_in/out(_days)`. Wert-Korrekturen behalten die Felder (`applyOverride`).
-- **Kennzahlen mit eigenem Zählzeitraum** (`'period' => true` in `internalMetrics()`, bisher
-  nur `backfill_kpz`): `resolve()` nimmt dafür `$options` (`from`, `until`, `user_ids`), die
+- **Gutscheinverkäufe** (`voucher_sales_value`, Scopes `branch`/`company`, Zählzeitraum):
+  `computeVoucherSalesValue()` summiert `voucher_orders.voucher_value_cents` (Status aus
+  `VoucherOrder::PAID_STATUSES`, `paid_at` im Zeitraum, `branch_id`) und die Gutschein-Zeilen des
+  Verkaufsspiegels (`phorest_transaction_items`, `item_type = VOUCHER`, `void = 0`,
+  `purchased_date`). Kassenwert = `raw.original_price` × Menge, mindestens der kassierte Betrag;
+  `REFUND`-Zeilen mindern. Seriennummern, die zu einer Online-Bestellung gehören, zählen nur
+  dort. Das Regelergebnis trägt `parts` (`online`, `offline`) und `unit`. Der Spiegel läuft
+  nachts (`mirror-phorest-transactions`, 03:20) — fällt er aus, fehlen die Kassen-Verkäufe.
+- **Schwellenwert je Institut:** `condition_config.branch_values` (Branch-ID → Wert),
+  aufgelöst in `BonusRule::thresholdFor()`; `targetFor()` liefert ihn als `target`, alle
+  Schwellen-Prüfungen (`wouldAchieve`, `progressPct`, `goalFor`) rechnen mit `target`. Der
+  Controller speichert die Werte nur bei Bedingung `threshold` mit Scope `branch`.
+- **Anteiliges Minimalziel:** `condition_config.requires_prorata_target`, berechnet in
+  `prorataTarget()` mit `BonusMetricResolver::kpzSoldUntil()`; das Regelergebnis trägt `prorata`
+  (`value`, `target`, `month_target`, `until`, `reached`, `due`). Bis zum Stichtag gilt das
+  Zwischenziel in der Hochrechnung als machbar, danach ist ein verfehltes endgültig.
+- **Kennzahlen mit eigenem Zählzeitraum** (`'period' => true` in `internalMetrics()`:
+  `backfill_kpz`, `voucher_sales_value`): `resolve()` nimmt dafür `$options` (`from`, `until`, `user_ids`), die
   `BonusCalculationService::metricOptions()` aus der Regel baut — Zeitraum aus
   `condition_config.period_from/period_until` (`BonusRule::metricPeriod()`), Zählende = die
   Empfängerinnen der Regel (`ruleRecipientIds`, in `applyRule()` gesetzt). Der Scope `company`
