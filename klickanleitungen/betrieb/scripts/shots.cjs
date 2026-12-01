@@ -180,6 +180,32 @@ const PLAN = [
     { id: 'tresor', kind: 'badge', n: 1, ...L.byText('.cash-modal .form-glattt-label, .cash-modal label, .cash-modal h4', 'Tresor'), at: 'l' },
     { id: 'bewegungen', kind: 'badge', n: 2, ...L.byText('.cash-modal h4, .cash-modal .cash-section-title', 'Bewegungen'), at: 'l' },
   ] },
+  // ── Betrieb 6: Inventar (seit 01.12.2026 — lokal mit Beispieldaten des Kellers aufgenommen)
+  { name: 'inventar-web-ueberblick-light', url: '/hub/inventory', steps: [['loaded'], ['wait', 1500]], marks: [
+    { id: 'reiter', kind: 'frame', color: 'gold', sel: '.inventory-tabs' },
+    { id: 'suche', kind: 'badge', n: 1, sel: '.inventory-page .search-glattt', at: 'l' },
+    { id: 'erledigen', kind: 'badge', n: 2, ...L.byText('.inventory-page .card-glattt-title', 'Zu erledigen'), at: 'l' },
+    { id: 'gebucht', kind: 'badge', n: 3, ...L.byText('.inventory-page .card-glattt-title', 'Zuletzt gebucht'), at: 'l' },
+  ] },
+  { name: 'inventar-web-plaetze-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('locations'); const b = d.flatLocations.find((l) => l.code === 'K-R03-F2'); if (b) await d.selectLocation(b.id); });
+    await L.wait(page, 1200);
+  }]], marks: [
+    { id: 'baum', kind: 'frame', color: 'gold', sel: '.inventory-tree' },
+    { id: 'buchen', kind: 'badge', n: 1, ...L.byText('.inventory-split button', 'Buchen'), at: 'l' },
+    { id: 'etikett', kind: 'badge', n: 2, ...L.byText('.inventory-split button', 'Etikett auf die Druckliste'), at: 'l' },
+  ] },
+  { name: 'inventar-web-buchen-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('items'); const i = d.items.find((x) => x.name === 'Wasserfilter Vectus'); const b = d.flatLocations.find((l) => l.code === 'K-R03-F2'); d.openBooking(i, b); d.booking.quantity = '2'; });
+    await L.wait(page, 1200);
+  }]] },
+  { name: 'inventar-web-etiketten-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => { await Alpine.$data(document.querySelector('.inventory-page')).setView('labels'); });
+    await L.wait(page, 1200);
+  }]], marks: [
+    { id: 'bogen', kind: 'badge', n: 1, ...L.byText('.inventory-page a', 'Bogen als PDF'), at: 'l' },
+    { id: 'format', kind: 'badge', n: 2, ...L.byText('.inventory-page .card-glattt-title', 'Etikettenformate'), at: 'l' },
+  ] },
 ];
 
 P.run(PLAN, L, { nur: process.argv.slice(2) });

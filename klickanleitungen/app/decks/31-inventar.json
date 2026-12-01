@@ -1,0 +1,244 @@
+{
+ "out": "../pdf/App-31-Inventar",
+ "meta": "../meta.json",
+ "shots": "../shots",
+ "series": "App",
+ "nr": 31,
+ "of": 31,
+ "audience": "buero",
+ "title": [
+  "Inventar",
+  "in der App"
+ ],
+ "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: scannen, entnehmen und hinzufügen, Ersatzteile verwalten, Etiketten drucken",
+ "eyebrow": "App · Inventar",
+ "footerArea": "App",
+ "stand": "01.12.2026",
+ "version": "1.0",
+ "notes": [
+  "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
+  "Ein **Platz-Etikett** öffnet das Verbrauchsmaterial an diesem Platz, ein **Teil-Etikett** die Akte des Ersatzteils.",
+  "Bei jeder **Entnahme** wird gewählt, wofür das Material ist.",
+  "Gedruckt wird über **WLAN** am Etikettendrucker. Die Verwaltung im Web beschreibt „Betrieb 6“."
+ ],
+ "pages": [
+  {
+   "h1": "Der Einstieg",
+   "sub": "Mehr → Inventar. Suche, der große Scan-Knopf, was zu erledigen ist und die letzten Buchungen.",
+   "card": {
+    "title": "Inventar",
+    "text": "Mehr → Inventar"
+   },
+   "left": {
+    "shot": "inventory-home-light"
+   },
+   "leftCaption": "Nach unten ziehen lädt den Stand neu.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Scannen",
+     "text": "Öffnet die Kamera. Sie bleibt nach jeder Buchung offen — so lassen sich viele Dinge hintereinander buchen. Ohne lesbares Etikett hilft **„Code eintippen“**."
+    },
+    {
+     "n": 2,
+     "title": "Plätze, Laser-Teile, Druckliste",
+     "text": "**Plätze** zeigt den Keller mit Regalen und Fächern. **Laser-Teile** ist die Abhakliste der Teile aus dem Laser-Modul. **Druckliste** zeigt die vorgemerkten Etiketten."
+    },
+    {
+     "n": 3,
+     "title": "Zu erledigen",
+     "text": "Was **unter dem Mindestbestand** liegt und welche Teile **defekt** sind. Ein Tipp öffnet den Artikel bzw. das Teil."
+    },
+    {
+     "n": 4,
+     "title": "Zuletzt gebucht",
+     "text": "Die letzten Buchungen mit Person, Platz und Ziel."
+    }
+   ]
+  },
+  {
+   "h1": "Scannen und buchen",
+   "sub": "Ein Platz-Etikett gescannt: Die App zeigt den Artikel an diesem Platz und öffnet die Buchung.",
+   "card": {
+    "title": "Buchen",
+    "text": "Scannen → Platz-Etikett"
+   },
+   "left": {
+    "shot": "inventory-booking-light"
+   },
+   "leftCaption": "Entnehmen ist vorgewählt, weil es am häufigsten vorkommt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Entnehmen",
+     "text": "Menge mit **−** und **+** einstellen oder auf die Zahl tippen und eingeben. Unter **„Wofür?“** das Institut oder **Büro** antippen — ohne Ziel geht es nicht."
+    },
+    {
+     "n": 2,
+     "title": "Hinzufügen",
+     "text": "Für den Wareneingang. Hat der Artikel ein Gebinde, zählt **„+ 1 Karton“** den ganzen Karton dazu."
+    },
+    {
+     "n": 3,
+     "title": "Zählen",
+     "text": "Stimmt die Menge nicht, den **gezählten Bestand** eintragen. Der Hub merkt sich die Differenz."
+    },
+    {
+     "n": 4,
+     "title": "Weiter scannen",
+     "text": "Nach dem Buchen springt die App zurück in die Kamera."
+    }
+   ]
+  },
+  {
+   "h1": "Umlagern",
+   "sub": "Verbrauchsmaterial von einem Fach in ein anderes legen.",
+   "card": {
+    "title": "Umlagern",
+    "text": "Buchung → Umlagern"
+   },
+   "left": {
+    "shot": "inventory-transfer-light"
+   },
+   "leftCaption": "Der Zielplatz wird gescannt oder aus der Liste gewählt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Umlagern wählen",
+     "text": "In der Buchung oben **„Umlagern“** antippen und die Menge einstellen."
+    },
+    {
+     "n": 2,
+     "title": "Zielplatz",
+     "text": "**Zielplatz scannen** und die Kamera auf das Etikett am neuen Fach halten — oder den Platz aus der Liste wählen."
+    },
+    {
+     "n": 3,
+     "title": "Buchen",
+     "text": "Die Menge wandert vom alten zum neuen Platz; im Bewegungsbuch steht beides."
+    }
+   ]
+  },
+  {
+   "h1": "Die Akte eines Ersatzteils",
+   "sub": "Ein Teil-Etikett gescannt: Zustand, Platz und Verlauf des Teils.",
+   "card": {
+    "title": "Teil-Akte",
+    "text": "Scannen → Teil-Etikett"
+   },
+   "left": {
+    "shot": "inventory-unit-light"
+   },
+   "leftCaption": "Jede Aktion ist ein eigener Knopf.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Umlagern",
+     "text": "**Umlagern** antippen und danach das Etikett des neuen Platzes scannen."
+    },
+    {
+     "n": 2,
+     "title": "Status ändern",
+     "text": "**An Institut senden** (Institut wählen), **In Reparatur**, **Als defekt melden** oder **Ausmustern**. Wer das Lager verlässt, verliert seinen Platz; beim Wiedereinlagern liegt das Teil wieder im Lager."
+    },
+    {
+     "n": 3,
+     "title": "Etikett drucken",
+     "text": "Öffnet die Druckseite für dieses Teil — zum Beispiel, wenn das Etikett beschädigt ist."
+    },
+    {
+     "n": 4,
+     "title": "Verlauf",
+     "text": "Alle Bewegungen des Teils mit Person und Datum."
+    }
+   ]
+  },
+  {
+   "h1": "Etikett drucken",
+   "sub": "Vorschau, Format, Anzahl und der Drucker.",
+   "card": {
+    "title": "Etikett drucken",
+    "text": "Teil oder Platz → Etikett drucken"
+   },
+   "left": {
+    "shot": "inventory-label-light"
+   },
+   "leftCaption": "Die Vorschau zeigt Text und Größe des Etiketts.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Drucker einrichten",
+     "text": "Beim ersten Mal unter **„Ändern“** die Adresse des Druckers im WLAN eintragen (steht auf dem Konfigurations-Ausdruck des Druckers). **„Verbindung testen“** zeigt, ob er erreichbar ist."
+    },
+    {
+     "n": 2,
+     "title": "Format und Anzahl",
+     "text": "Das Format kommt aus dem Hub. Passt es nicht zur Rolle, im Web unter **Inventar → Etiketten** ein Format mit den Maßen der Rolle anlegen."
+    },
+    {
+     "n": 3,
+     "title": "Rolle gewechselt",
+     "text": "Nach einem Rollenwechsel **„Rolle gewechselt: kalibrieren“** und danach **„Testdruck“** — der Rahmen muss an der Etikettenkante sitzen."
+    },
+    {
+     "n": 4,
+     "title": "Drucken oder vormerken",
+     "text": "**„Drucken“** schickt das Etikett an den Drucker. **„Auf die Druckliste“** merkt es vor, wenn kein Drucker in der Nähe ist."
+    }
+   ]
+  },
+  {
+   "h1": "Die Druckliste",
+   "sub": "Alle vorgemerkten Etiketten — aus der App und aus dem Web.",
+   "card": {
+    "title": "Druckliste",
+    "text": "Inventar → Druckliste"
+   },
+   "left": {
+    "shot": "inventory-printlist-light"
+   },
+   "leftCaption": "Die Zahl am Knopf im Einstieg zeigt, wie viele Etiketten anstehen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Alle drucken",
+     "text": "Druckt die Liste am Etikettendrucker, Etikett für Etikett. Bricht der Druck ab, bleiben die restlichen Einträge stehen."
+    },
+    {
+     "n": 2,
+     "title": "Entfernen",
+     "text": "Ein Etikett, das doch nicht gebraucht wird, nach links wischen oder antippen und entfernen."
+    },
+    {
+     "n": 3,
+     "title": "Im Büro drucken",
+     "text": "Dieselbe Liste lässt sich im Web als **A4-Bogen** drucken („Betrieb 6“)."
+    }
+   ]
+  },
+  {
+   "h1": "Auf dem iPad",
+   "sub": "Links die Arbeitsliste, rechts der Artikel, das Teil oder der Platz.",
+   "card": {
+    "title": "iPad",
+    "text": "Seitenleiste → Inventar"
+   },
+   "left": {
+    "shot": "inventory-ipad-light"
+   },
+   "leftCaption": "Buchungen öffnen sich als kleines Fenster am Knopf.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Zwei Spalten",
+     "text": "Ein Tipp links öffnet rechts die Einzelheiten — ohne die Liste zu verlassen."
+    },
+    {
+     "n": 2,
+     "title": "Tastatur",
+     "text": "Mit Tastatur: **⌘⇧I** öffnet das Inventar, **⌘⇧S** den Scanner, **⌘⇧F** springt ins Suchfeld."
+    }
+   ]
+  }
+ ]
+}

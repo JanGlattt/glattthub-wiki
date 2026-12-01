@@ -1,6 +1,6 @@
 # Klickanleitungen App — Quellen
 
-Quellen der Serie **App 1–30** (die glatttHub-App auf iPad und iPhone). Standard und
+Quellen der Serie **App 1–31** (die glatttHub-App auf iPad und iPhone). Standard und
 Deck-Format: `klickanleitungen/README.md` und Wiki `docs/KLICKANLEITUNGEN.md`; die Technik der
 App steht im Wiki `IOS-APP.md`.
 
@@ -27,6 +27,7 @@ App steht im Wiki `IOS-APP.md`.
 | **20 — Bonus-Verwaltung in der App** | Monat mit Abschluss-Checkliste, offene Widerrufe entscheiden (Team/Persönlich: zählt, zählt nicht, parken), Minimalziele bearbeiten, Wert-Korrekturen, Zwischenstand/Final einfrieren, Regelwerk mit Chips, Regel-Akte, Assistent in vier Schritten, Sichtbarkeit je Nutzerin, iPad mit Abschnitten links (seit 28.09.2026) |
 | **24 — glatttBert in der App** | Chat-Blatt von jeder Seite (Schnellzugriff, Mehr, Siri, ⌘K), Vorschläge zur Seite, Antworten mit Tabelle/Quellen/Karten, Daumen, Verlauf mit Anpinnen/Umbenennen/Löschen, iPad mit Verlaufsspalte (seit 08.10.2026) |
 | **15 — Die Verkaufsstatistik in der App** | Native Berichtsseite „Wie im Hub“: Standort, Brutto/Netto, Kennzahlen, KPZ pro Institut mit Prognose und Verkäuferinnen, Neukunden, Sales-Mix mit Schaltern, Tabelle hinter jedem Diagramm, Web-Karten im Übergang, iPad (seit 27.09.2026) |
+| **31 — Inventar in der App** | Einstieg mit Scan-Knopf, Scannen und Buchen (Entnehmen, Hinzufügen, Zählen), Umlagern, Teil-Akte mit Statusaktionen, Etikett drucken (Drucker im WLAN, Format, Kalibrieren, Testdruck), Druckliste, iPad (seit 01.12.2026, Bilder aus `InventorySnapshotTests`) |
 | **26 — Ruhezeiten in der App** | Pläne mit Uhr wie der iOS-Schlafplan, eigene Wochentage, ganztags, im Urlaub stumm (askDANTE), Ausnahmen für Bereiche, Anlässe, Chats und Personen; iPad mit Uhr links (seit 14.10.2026) |
 
 | **28 — Die glatttipedia in der App** | Umschalter Institut · Büro · Leitung, Kapitelliste, Suche, Seite als Fließtext mit Chips und Sprungliste, Prozesse als Schrittfolge, Lightbox, Pflichtseite bestätigen, Hilfreich/Veraltet, iPad mit Seitenleiste · Text · Inhaltsverzeichnis (seit 19.10.2026, Bilder aus WissenSnapshotTests) |

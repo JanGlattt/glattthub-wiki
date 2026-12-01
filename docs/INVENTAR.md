@@ -17,9 +17,11 @@ Fallstricke**. Stand: Etappe 1 (01.12.2026, auf Staging).
 - **Gedruckt und gescannt wird in der App**, verwaltet wird auch im Web unter
   *Betrieb → Inventar*.
 
-!!! note "Klickanleitung folgt"
-    Die Anleitung im Nutzerhandbuch entsteht nach der Erfassung des Kellers und dem Test am
-    Etikettendrucker (Abdeckung: `geplant`).
+!!! nutzerhandbuch "Bedienung: Betrieb 6 – Inventar · App 31 – Inventar"
+    [Betrieb 6 – Inventar](https://hilfe.hub.glattt.com/betrieb/6/) (Web: Seite, Lagerplätze,
+    Buchen, Druckliste und Etikettenformate) ·
+    [App 31 – Inventar](https://hilfe.hub.glattt.com/app/31/) (Scannen, Buchen, Teil-Akte,
+    Etikett drucken)
 
 ## Für Entwickler
 
@@ -49,7 +51,7 @@ Migration an die Rollen, die `manage_laser_master_data` tragen (Büro).
 | `inventory_units` | Einzelteile mit Code `T-00412` (aus der ID), Seriennummer, Status, Platz, optional `asset` (Morph auf `LaserAttachment`/`LaserComponent`) |
 | `inventory_movements` | Bewegungsbuch, nur anhängen: receipt, withdrawal, transfer, correction, status |
 | `inventory_label_formats` | Etikettenformate (siehe unten) |
-| `inventory_print_jobs` | Druckliste (angelegt, noch ohne Oberfläche) |
+| `inventory_print_jobs` | Druckliste: Etiketten, die noch gedruckt werden sollen (je Etikett ein offener Eintrag, erneut gesetzt zählt die Anzahl hoch) |
 
 Status eines Teils: `in_stock`, `mounted`, `shipped`, `in_repair`, `defective`, `retired`.
 Montiert, versendet, in Reparatur und ausgemustert nehmen dem Teil den Lagerplatz; wer ein Teil
@@ -69,11 +71,12 @@ wieder einlagert, setzt es damit auf „Im Lager“.
 ### Endpunkte (`hub/inventory/api`)
 
 Lesen (`view_inventory`): `overview`, `locations`, `locations/{id}`, `items`, `items/{id}`,
-`units/{id}`, `scan`, `movements`, `laser-parts`, `label-formats`.
+`units/{id}`, `scan`, `movements`, `laser-parts`, `label-formats`, `print-jobs`.
 
 Schreiben (`manage_inventory`): `POST locations`, `PUT locations/{id}`, `POST items`,
 `PUT items/{id}`, `POST bookings`, `POST units`, `POST units/{id}/move`,
-`POST units/{id}/status`, `POST|PUT|DELETE label-formats`, `GET labels/zpl`.
+`POST units/{id}/status`, `POST|PUT|DELETE label-formats`, `GET labels/zpl`, `GET labels/sheet`,
+`POST print-jobs`, `POST print-jobs/{id}/printed`, `DELETE print-jobs/{id}`.
 
 `POST bookings` kennt vier Aktionen: `receive` (Zugang), `withdraw` (Entnahme, braucht
 `target_branch_id` = Phorest-Branch-ID oder `office`), `transfer` (braucht `to_location_id`),
@@ -130,11 +133,27 @@ Zebra nennt dafür etwa ein Jahr Haltbarkeit — zu kurz für Ersatzteile.
 ### Tests
 
 `tests/Feature/InventoryApiTest.php` (Buchen, Pflicht-Ziel, kein Bestand unter null, Scan,
-Teile, Etikettenformate und Druckdaten, Rechte, Seite, QR-Link, Laser-Teile),
+Teile, Etikettenformate und Druckdaten, Druckliste und PDF-Bogen, Mindestbestand, Rechte, Seite,
+QR-Link, Laser-Teile),
 `tests/Feature/InventoryLaserConsumableTest.php` (Übernahme, Brücke in beide Richtungen).
+
+### Druckliste und Etikettenbogen
+
+Neben dem Etikettendrucker gibt es einen zweiten Druckweg: `GET labels/sheet` liefert die offene
+Druckliste als A4-Bogen (PDF, `LabelSheetService`, Vorlage `pdf/inventory-labels`), mit
+`location_id` alle Platz-Etiketten eines Lagers oder Regals samt allem darunter. Die Etiketten
+stehen in den Maßen ihres Formats mit Schnittrahmen. Die App druckt dieselbe Liste am
+Etikettendrucker und meldet jeden Eintrag über `print-jobs/{id}/printed` ab.
+
+### Mitteilung bei Mindestbestand
+
+Katalog-Anlass `inventory.low_stock` (Modul Betrieb, Zielgruppe Recht `manage_inventory`): eine
+Sammelmeldung je Tag mit Anzahl und den ersten Artikeln. Sie läuft im täglichen Befehl
+`laser:check-reminders` mit — es braucht keinen eigenen Scheduler-Job. Laser-Verbrauchsmaterial
+bleibt außen vor, das meldet weiter `laser.low_stock` je Standort.
 
 ### Offen (spätere Etappen)
 
-Mitteilung bei Mindestbestand, Nachbestellliste und Wareneingang per EAN (Etappe 3); Inventur,
-Institutslager, Statistik „Verbrauch je Institut“ mit CSV-Export, Etikettenbogen als PDF,
-Oberfläche der Druckliste (Etappe 4).
+Nachbestellliste mit Lieferanten und Wareneingang gegen eine Bestellung; Inventur als Zähl-Lauf,
+Institutslager, Statistik „Verbrauch je Institut“ mit CSV-Export; Druck über Bluetooth (braucht
+die Freigabe durch Zebra).

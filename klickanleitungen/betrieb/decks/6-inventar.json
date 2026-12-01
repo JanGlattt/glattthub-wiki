@@ -1,0 +1,157 @@
+{
+ "out": "../pdf/Betrieb-6-Inventar",
+ "meta": "../meta.json",
+ "shots": "../shots",
+ "series": "Betrieb",
+ "nr": 6,
+ "of": 6,
+ "audience": "buero",
+ "title": [
+  "Inventar",
+  "Lager im Keller"
+ ],
+ "subtitle": "Klickanleitung für das Inventar im glatttHub — Bestand sehen, entnehmen und hinzufügen, Lagerplätze anlegen, Etiketten drucken",
+ "eyebrow": "Betrieb · Inventar",
+ "footerArea": "Betrieb",
+ "stand": "01.12.2026",
+ "version": "1.0",
+ "notes": [
+  "Das Inventar führt alles im **Keller der Scharnhorststraße**: Ersatzteile, Verbrauchsmaterial, Büro- und Marketing-Material.",
+  "**Verbrauchsmaterial** hat ein Etikett am Lagerplatz, **große Ersatzteile** bekommen je Stück ein eigenes Etikett.",
+  "Bei jeder **Entnahme** wird gewählt, wofür das Material ist — ein Institut oder das Büro.",
+  "Gescannt und am Etikettendrucker gedruckt wird in der **App** (Anleitung „App 31“), hier wird verwaltet."
+ ],
+ "pages": [
+  {
+   "h1": "Die Seite Inventar",
+   "sub": "Betrieb → Inventar. Oben Suche und die Knöpfe für neue Artikel und Lagerplätze, darunter fünf Bereiche.",
+   "card": {
+    "title": "Inventar",
+    "text": "Betrieb → Inventar"
+   },
+   "left": {
+    "shot": "inventar-web-ueberblick-light"
+   },
+   "leftCaption": "Der Überblick: Kennzahlen, was nachbestellt werden muss, defekte Teile und die letzten Buchungen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Suchen",
+     "text": "Artikelname, EAN oder Etikett-Code eintippen. Mit der **Eingabetaste** wird ein Code wie **T-00412** oder **P-K-R03-F2** direkt geöffnet — so wie ein Scan in der App."
+    },
+    {
+     "n": 2,
+     "title": "Zu erledigen",
+     "text": "Alles, was **unter dem Mindestbestand** liegt, und alle **defekten Teile**. Ein Klick öffnet den Artikel bzw. das Teil. Einmal täglich meldet der Hub dem Büro, wenn etwas nachbestellt werden muss."
+    },
+    {
+     "n": 3,
+     "title": "Zuletzt gebucht",
+     "text": "Die letzten Buchungen mit Person, Platz und Ziel. Das ganze **Bewegungsbuch** steht im Bereich **Bewegungen**."
+    },
+    {
+     "n": 4,
+     "title": "Bereiche",
+     "text": "**Artikel** (Liste mit Bestand, Filter nach Kategorie), **Lagerplätze** (Lager, Regale, Fächer), **Bewegungen** und **Etiketten** (Druckliste und Etikettenformate)."
+    }
+   ]
+  },
+  {
+   "h1": "Lagerplätze",
+   "sub": "Links der Keller als Baum aus Lager, Regal und Fach, rechts der Inhalt des gewählten Platzes.",
+   "card": {
+    "title": "Lagerplätze",
+    "text": "Inventar → Lagerplätze"
+   },
+   "left": {
+    "shot": "inventar-web-plaetze-light"
+   },
+   "leftCaption": "Der Platzcode steht auf dem Etikett: K · R03 · F2 heißt Keller, Regal 3, Fach 2.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Buchen am Platz",
+     "text": "**„Buchen“** neben einem Artikel öffnet das Buchen-Fenster mit diesem Platz."
+    },
+    {
+     "n": 2,
+     "title": "Etikett für den Platz",
+     "text": "**„Etikett auf die Druckliste“** merkt das Platz-Etikett vor. An einem Lager oder Regal erzeugt **„Alle Etiketten als PDF“** einen Bogen mit allen Plätzen darunter — praktisch für die Erstaufnahme."
+    },
+    {
+     "n": 3,
+     "title": "Platz anlegen",
+     "text": "**„+ Lagerplatz“** oben: Art wählen (Lager, Regal, Fach), **„Liegt in“** wählen und den **Platzcode** eintragen, z. B. **K-R03-F2**. An einem gewählten Regal legt **„Unterplatz“** das nächste Fach an."
+    },
+    {
+     "n": 4,
+     "title": "Keller und Laser-Modul",
+     "text": "Am Lager **„Keller“** unter **Bearbeiten** bei **„Gehört zu Laser-Standort“** das Zentrallager wählen. Dann zählt Laser-Verbrauchsmaterial aus dem Keller auch im Laser-Modul."
+    }
+   ]
+  },
+  {
+   "h1": "Entnehmen, hinzufügen, zählen",
+   "sub": "Das Buchen-Fenster öffnet sich über „Buchen“ an einem Artikel oder Platz.",
+   "card": {
+    "title": "Buchen",
+    "text": "Artikel oder Platz → Buchen"
+   },
+   "left": {
+    "shot": "inventar-web-buchen-light"
+   },
+   "leftCaption": "Vier Arten: Entnehmen, Hinzufügen, Umlagern und Zählen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Entnehmen",
+     "text": "Platz und **Menge** wählen, dann **„Wofür?“** — ein Institut oder das Büro. Ohne Ziel lässt sich nicht entnehmen. Liegt am Platz weniger als gewünscht, sagt der Hub, wie viel dort ist."
+    },
+    {
+     "n": 2,
+     "title": "Hinzufügen",
+     "text": "Wareneingang: Menge eintragen. Hat der Artikel ein Gebinde, zählt der Knopf **„+ 1 Karton = + 12“** die Menge hoch."
+    },
+    {
+     "n": 3,
+     "title": "Umlagern",
+     "text": "Menge und **„Nach Lagerplatz“** wählen — das Material wandert von einem Fach ins andere."
+    },
+    {
+     "n": 4,
+     "title": "Zählen",
+     "text": "Stimmt der Bestand nicht, den **gezählten Bestand** eintragen. Der Hub merkt sich die Differenz im Bewegungsbuch; nichts wird überschrieben."
+    }
+   ]
+  },
+  {
+   "h1": "Etiketten: Druckliste und Formate",
+   "sub": "Inventar → Etiketten. Oben die Druckliste, darunter die Etikettenformate.",
+   "card": {
+    "title": "Etiketten",
+    "text": "Inventar → Etiketten"
+   },
+   "left": {
+    "shot": "inventar-web-etiketten-light"
+   },
+   "leftCaption": "Auf der Druckliste steht jedes Etikett, das noch gedruckt werden soll.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Bogen als PDF",
+     "text": "Druckt die ganze Druckliste als **A4-Bogen** auf dem Bürodrucker — zum Ausschneiden oder auf Etikettenbögen. Danach **„Gedruckt, Liste leeren“**. Am Etikettendrucker wird die Liste in der App gedruckt."
+    },
+    {
+     "n": 2,
+     "title": "Etikettenformat anpassen",
+     "text": "Passt eine neue Rolle nicht: **„+ Format“**, die **Breite und Höhe der Rolle in Millimetern** eintragen, Material wählen und **„Standard“** ankreuzen. Danach in der App **„Rolle gewechselt: kalibrieren“** und einen **Testdruck** machen."
+    },
+    {
+     "n": 3,
+     "title": "Teil- und Platz-Etikett",
+     "text": "Für jede Art gibt es ein eigenes Standardformat: klein für Ersatzteile, größer für die Regalkante."
+    }
+   ]
+  }
+ ]
+}

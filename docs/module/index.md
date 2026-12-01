@@ -62,7 +62,7 @@
 
     [:octicons-arrow-right-24: Inventar](../INVENTAR.md)
 
-    <small>Nutzerhandbuch: Anleitung folgt nach der Erfassung des Kellers</small>
+    <small>Nutzerhandbuch: *Betrieb 6*, *App 31*</small>
 
 - :material-cash-register: **Kasse**
 
