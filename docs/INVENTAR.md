@@ -45,7 +45,7 @@ Migration an die Rollen, die `manage_laser_master_data` tragen (Büro).
 
 | Tabelle | Inhalt |
 |---|---|
-| `inventory_locations` | Baum Lager → Regal → Fach (`kind` warehouse/shelf/bin), `code` in Klarschrift (`K-R03-F2`), optional `laser_location_id` (je Laser-Standort höchstens ein Lager) |
+| `inventory_locations` | Baum Lager → Regal → Brett (`kind` warehouse/shelf/bin — die unterste Ebene heißt in der Oberfläche „Brett“ und wird von unten nach oben gezählt), `code` in Klarschrift (`K-R03-B2`), optional `laser_location_id` (je Laser-Standort höchstens ein Lager) |
 | `inventory_items` | Stammdaten; `kind` unit (Einzelteile) oder stock (Verbrauchsmaterial), Kategorie, Einheit, Gebinde, Mindestbestand, EAN, Lieferant, Preis, optional `laser_consumable_id` |
 | `inventory_stocks` | Menge je Artikel und Platz — nur über den `InventoryService` schreiben |
 | `inventory_units` | Einzelteile mit Code `T-00412` (aus der ID), Seriennummer, Status, Platz, optional `asset` (Morph auf `LaserAttachment`/`LaserComponent`) |
@@ -59,7 +59,7 @@ wieder einlagert, setzt es damit auf „Im Lager“.
 
 ### Codes und der Link im QR-Code
 
-- Platz: `P-` + Platzcode (`P-K-R03-F2`), gedruckt als „K · R03 · F2“.
+- Platz: `P-` + Platzcode (`P-K-R03-B2`), gedruckt als „K · R03 · B2“.
 - Teil: `T-` + fünfstellige ID.
 - Im QR-Code steht `<APP_URL>/i/<Code>`. Die Route `/i/{code}` leitet im Browser auf
   `/hub/inventory?scan=<Code>`; die App öffnet den Link als Universal Link
@@ -142,6 +142,44 @@ Rechte, Seite,
 QR-Link, Laser-Teile),
 `tests/Feature/InventoryLaserConsumableTest.php` (Übernahme, Brücke in beide Richtungen).
 
+### Fester Platz, Suche und Regalplan
+
+- **Stammplatz** (`inventory_items.home_location_id`): Jeder Artikel gehört auf ein Brett — je
+  Artikel, nicht je Stück. Der `InventoryService` setzt ihn beim ersten Einlagern (`adoptHome`)
+  und ändert einen gesetzten Platz nie still; verlegt wird er über `PUT items/{id}`
+  (`home_location_id`). Jede Artikel-Zeile trägt `home` (Platz-Zeile oder null).
+- **Liegt falsch:** `overview.misplaced` listet Bestand an einem fremden Brett und Einzelteile im
+  Lager, die woanders liegen als ihr Artikel hingehört.
+- **„Wo ist …?“:** `GET find?q=` sucht nach Name, EAN, Bestellnummer, Seriennummer und
+  Etikett-Code und liefert je Artikel `places` (Platz, Menge, `is_home`). Dieselbe Suche speist die
+  Gruppe „Inventar“ der globalen Hub-Suche (`GlobalSearchService::searchInventory`).
+- **Regalplan:** `GET map` liefert den Platzbaum, je Knoten `home_items` (was dort hingehört, mit
+  Foto und `quantity_here`). Die Bretter werden von unten nach oben gezeichnet.
+- **Etiketten:** Regal und Lager bekommen das Regalschild (Format `usage = shelf`, Start
+  100 × 50 mm), das Brett das schmale Platz-Etikett. Am Brett steht, was dorthin **gehört**.
+- **Platz-Foto:** `POST|DELETE locations/{id}/photo`, Ablage und Auslieferung wie beim Artikelfoto.
+- **Platzcodes:** Die Migration `2026_12_01_200000_…` stellt `…-F<n>` auf `…-B<n>` um, wo der neue
+  Code frei ist. Schon gedruckte Etiketten mit `F` lösen danach nicht mehr auf.
+
+### Entnahme-Listen, Bestellungen, Inventur
+
+`InventoryWorkflowService` und `InventoryWorkflowController`; Mengen ändert weiterhin nur der
+`InventoryService`.
+
+| Ablauf | Tabellen | Endpunkte | Regel |
+|---|---|---|---|
+| Entnahme-Liste | `inventory_pick_lists`, `…_lines` | `pick-lists`, `pick-lists/{id}`, `…/lines/{id}/pick`, `…/close` | Zeilen in Laufreihenfolge (Platzcode, Stammplatz zuerst); Abhaken bucht eine Entnahme für das Institut der Liste |
+| Bestellung | `inventory_orders`, `…_lines` | `orders` (mit `suggestion`), `orders/{id}`, `…/lines/{id}/receive`, `…/close` | Vorschlag = unter Mindestbestand, aufgefüllt auf das Doppelte in ganzen Gebinden; Wareneingang am Stammplatz |
+| Inventur | `inventory_counts`, `…_lines` | `counts`, `counts/{id}`, `…/lines/{id}`, `…/close` | Soll = Bestand beim Start; der Abschluss vergleicht mit dem Bestand **dann** und korrigiert nur gezählte Zeilen; Einzelteile zählt der Lauf nicht |
+
+### Statistik „Verbrauch je Institut“
+
+Registry-Statistik `inventar.verbrauch` (`InventoryConsumptionService`, Partial
+`statistics/inventar/verbrauch`, `public/js/statistics/inventar.js`), eingebunden im Reiter
+„Verbrauch“ und im Eigenen Dashboard wählbar. Quelle sind die Entnahmen des Bewegungsbuchs
+(`target_branch_id`); Einzelteile zählen nicht mit, die Menge mischt Einheiten. CSV-Quelle
+`inventory-consumption` (Export-Seite `inventar`).
+
 ### Artikelfotos
 
 Jeder Artikel hat ein Foto (`inventory_items.photo_path`) — je Artikel, nicht je Stück: Alle
@@ -174,7 +212,7 @@ Sammelmeldung je Tag mit Anzahl und den ersten Artikeln. Sie läuft im tägliche
 `laser:check-reminders` mit — es braucht keinen eigenen Scheduler-Job. Laser-Verbrauchsmaterial
 bleibt außen vor, das meldet weiter `laser.low_stock` je Standort.
 
-### Offen (spätere Etappen)
+### Offen
 
-Nachbestellliste mit Lieferanten und Wareneingang gegen eine Bestellung; Inventur als Zähl-Lauf,
-Institutslager, Statistik „Verbrauch je Institut“ mit CSV-Export.
+Institutslager als eigene Lager, Anforderungen aus den Instituten, native Fassung der
+Statistik-Karte (die App zeigt die Web-Karte).

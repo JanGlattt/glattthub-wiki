@@ -1978,5 +1978,75 @@
   },
   "marks": [],
   "ratio": 2.164102564102564
+ },
+ "inventory-find-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
+ },
+ "inventory-map-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
+ },
+ "inventory-ipad-map-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 3540,
+   "height": 2460
+  },
+  "marks": [],
+  "ratio": 0.6949152542372882
+ },
+ "inventory-picklist-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
+ },
+ "inventory-order-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
+ },
+ "inventory-count-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
+ },
+ "inventory-misplaced-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
  }
 }

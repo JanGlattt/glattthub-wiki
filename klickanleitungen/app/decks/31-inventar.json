@@ -10,22 +10,22 @@
   "Inventar",
   "in der App"
  ],
- "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: scannen, entnehmen und hinzufügen, Ersatzteile verwalten, Etiketten drucken",
+ "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: finden, scannen, buchen, Regalplan, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "App · Inventar",
  "footerArea": "App",
  "stand": "01.12.2026",
- "version": "1.1",
+ "version": "1.2",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
-  "Ein **Platz-Etikett** öffnet das Verbrauchsmaterial an diesem Platz, ein **Teil-Etikett** die Akte des Ersatzteils.",
-  "Jeder Artikel hat ein **Foto** — beim Anlegen gleich aufnehmen, fehlende lassen sich nachfotografieren.",
+  "Jeder Artikel hat ein **Foto** und einen **festen Platz**: „Zu finden: K · R03 · B2“ heißt Regal 3, Brett 2 (von unten gezählt).",
+  "Ein **Brett-Etikett** öffnet das Verbrauchsmaterial an diesem Platz, ein **Teil-Etikett** die Akte des Ersatzteils.",
   "Bei jeder **Entnahme** wird gewählt, wofür das Material ist.",
   "Gedruckt wird am Etikettendrucker über **WLAN oder Bluetooth**. Die Verwaltung im Web beschreibt „Betrieb 6“."
  ],
  "pages": [
   {
    "h1": "Der Einstieg",
-   "sub": "Mehr → Inventar. Suche, der große Scan-Knopf, was zu erledigen ist und die letzten Buchungen.",
+   "sub": "Mehr → Inventar. Suche „Wo ist …?“, der große Scan-Knopf, sechs Kurzwege und was zu erledigen ist.",
    "card": {
     "title": "Inventar",
     "text": "Mehr → Inventar"
@@ -37,32 +37,95 @@
    "steps": [
     {
      "n": 1,
-     "title": "Scannen",
-     "text": "Öffnet die Kamera. Sie bleibt nach jeder Buchung offen — so lassen sich viele Dinge hintereinander buchen. Ohne lesbares Etikett hilft **„Code eintippen“**."
+     "title": "Wo ist …?",
+     "text": "Name, Seriennummer oder EAN tippen — die Antwort zeigt Foto und festen Platz."
     },
     {
      "n": 2,
-     "title": "Plätze, Laser-Teile, Druckliste",
-     "text": "**Plätze** zeigt den Keller mit Regalen und Fächern. **Laser-Teile** ist die Abhakliste der Teile aus dem Laser-Modul. **Druckliste** zeigt die vorgemerkten Etiketten."
+     "title": "Scannen",
+     "text": "Öffnet die Kamera. Sie bleibt nach jeder Buchung offen. Ohne lesbares Etikett hilft **„Code eintippen“**."
     },
     {
      "n": 3,
-     "title": "Zu erledigen",
-     "text": "Was **unter dem Mindestbestand** liegt, welche Teile **defekt** sind und wie viele **Artikel noch kein Foto** haben. Ein Tipp öffnet den Artikel, das Teil oder die Liste zum Nachfotografieren."
+     "title": "Kurzwege",
+     "text": "**Regalplan** (auch Plätze verwalten und erfassen), **Listen** (Entnahme fürs Institut), **Bestellen**, **Inventur**, **Laser-Teile**, **Druckliste**."
     },
     {
      "n": 4,
-     "title": "Zuletzt gebucht",
-     "text": "Die letzten Buchungen mit Person, Platz und Ziel."
+     "title": "Zu erledigen",
+     "text": "Was **unter dem Mindestbestand** liegt, **defekte Teile**, was **falsch liegt** und **Artikel ohne Foto**."
+    }
+   ]
+  },
+  {
+   "h1": "Wo ist …?",
+   "sub": "Die Suche zeigt Foto, festen Platz und wo gerade wie viel liegt.",
+   "card": {
+    "title": "Suche",
+    "text": "Inventar → Suchfeld"
+   },
+   "left": {
+    "shot": "inventory-find-light"
+   },
+   "leftCaption": "Der feste Platz steht groß in der Karte.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Suchen",
+     "text": "Im Einstieg ins Suchfeld tippen."
+    },
+    {
+     "n": 2,
+     "title": "Platz ablesen",
+     "text": "**Zu finden** nennt Regal und Brett. Darunter stehen alle Plätze mit Menge; was nicht am festen Platz liegt, ist markiert."
+    },
+    {
+     "n": 3,
+     "title": "Zum Regalplan",
+     "text": "Ein Tipp auf die Karte öffnet den Regalplan, das Brett ist markiert."
+    }
+   ]
+  },
+  {
+   "h1": "Der Regalplan",
+   "sub": "Der Keller als Bild: Regale als Spalten, Bretter von unten nach oben.",
+   "card": {
+    "title": "Regalplan",
+    "text": "Inventar → Regalplan"
+   },
+   "left": {
+    "shot": "inventory-map-light"
+   },
+   "leftCaption": "Auf jedem Brett die Fotos dessen, was dort hingehört.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Brett antippen",
+     "text": "Öffnet den Platz: Inhalt, Foto des Bretts, was dort hingehört."
+    },
+    {
+     "n": 2,
+     "title": "Plätze verwalten",
+     "text": "**„Plätze verwalten und erfassen“** legt Lager, Regale und Bretter an und lagert neue Artikel ein."
+    },
+    {
+     "n": 3,
+     "title": "Fester Platz",
+     "text": "Wo ein Artikel zum ersten Mal eingelagert wird, gehört er hin. Lagert man später woanders ein, fragt die App nach: trotzdem hier, festen Platz hierher verlegen oder abbrechen."
+    },
+    {
+     "n": 4,
+     "title": "Liegt falsch",
+     "text": "Im Einstieg führt **„Artikel liegen falsch“** zur Liste; **„Zurücklegen“** bucht an den festen Platz."
     }
    ]
   },
   {
    "h1": "Artikel anlegen — mit Foto",
-   "sub": "Plätze → Fach → Material einlagern oder Einzelteil erfassen. Das Foto ist ein eigener Schritt direkt nach dem Namen.",
+   "sub": "Regalplan → Brett → Material einlagern oder Einzelteil erfassen. Das Foto ist ein eigener Schritt direkt nach dem Namen.",
    "card": {
     "title": "Neuer Artikel",
-    "text": "Plätze → Fach → einlagern"
+    "text": "Regalplan → Brett → einlagern"
    },
    "left": {
     "shot": "inventory-create-photo-light"
@@ -127,7 +190,7 @@
   },
   {
    "h1": "Umlagern",
-   "sub": "Verbrauchsmaterial von einem Fach in ein anderes legen.",
+   "sub": "Verbrauchsmaterial von einem Brett auf ein anderes legen.",
    "card": {
     "title": "Umlagern",
     "text": "Buchung → Umlagern"
@@ -145,7 +208,7 @@
     {
      "n": 2,
      "title": "Zielplatz",
-     "text": "**Zielplatz scannen** und die Kamera auf das Etikett am neuen Fach halten — oder den Platz aus der Liste wählen."
+     "text": "**Zielplatz scannen** und die Kamera auf das Etikett am neuen Brett halten — oder den Platz aus der Liste wählen."
     },
     {
      "n": 3,
@@ -252,14 +315,101 @@
    ]
   },
   {
+   "h1": "Entnahme-Liste",
+   "sub": "Zusammenstellen, was an ein Institut geht, und beim Gang durchs Lager abhaken.",
+   "card": {
+    "title": "Listen",
+    "text": "Inventar → Listen"
+   },
+   "left": {
+    "shot": "inventory-picklist-light"
+   },
+   "leftCaption": "Die Zeilen stehen in Laufreihenfolge.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Neue Liste",
+     "text": "Institut antippen, Artikel suchen, Menge einstellen, **Anlegen**."
+    },
+    {
+     "n": 2,
+     "title": "Abhaken",
+     "text": "Am Brett **„Platz scannen“** oder **„Abhaken“** antippen — die Entnahme wird für das Institut gebucht."
+    },
+    {
+     "n": 3,
+     "title": "Abschließen",
+     "text": "Ist alles gepackt, **„Abschließen“**."
+    }
+   ]
+  },
+  {
+   "h1": "Bestellen und Wareneingang",
+   "sub": "Aus dem, was unter dem Mindestbestand liegt, wird eine Bestellung.",
+   "card": {
+    "title": "Bestellen",
+    "text": "Inventar → Bestellen"
+   },
+   "left": {
+    "shot": "inventory-order-light"
+   },
+   "leftCaption": "Beim Eintreffen wird je Zeile abgehakt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Vorschlag",
+     "text": "Die App schlägt Mengen in ganzen Gebinden vor; sie lassen sich ändern. Lieferant eintragen, **Anlegen**."
+    },
+    {
+     "n": 2,
+     "title": "Wareneingang",
+     "text": "Zeile antippen, Menge bestätigen. Der Zugang geht an den **festen Platz**; hat der Artikel noch keinen, den Platz scannen."
+    },
+    {
+     "n": 3,
+     "title": "Erledigt",
+     "text": "Sind alle Zeilen da, schließt sich die Bestellung."
+    }
+   ]
+  },
+  {
+   "h1": "Inventur",
+   "sub": "Ein Zähl-Lauf über ein Lager oder Regal, Brett für Brett.",
+   "card": {
+    "title": "Inventur",
+    "text": "Inventar → Inventur"
+   },
+   "left": {
+    "shot": "inventory-count-light"
+   },
+   "leftCaption": "Abweichungen sind hervorgehoben.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Starten",
+     "text": "Lager oder Regal wählen."
+    },
+    {
+     "n": 2,
+     "title": "Zählen",
+     "text": "Je Zeile die gezählte Menge eintippen; die App sichert nach einer kurzen Pause selbst."
+    },
+    {
+     "n": 3,
+     "title": "Abschließen",
+     "text": "**„Abschließen“** korrigiert die gezählten Abweichungen und sagt, wie viele Bestände geändert wurden. Nicht gezählte Zeilen bleiben, wie sie sind."
+    }
+   ]
+  },
+  {
    "h1": "Auf dem iPad",
-   "sub": "Links die Arbeitsliste, rechts der Artikel, das Teil oder der Platz.",
+   "sub": "Mehr Platz: Arbeitsliste links, rechts der Inhalt; im Regalplan stehen die Regale nebeneinander.",
    "card": {
     "title": "iPad",
     "text": "Seitenleiste → Inventar"
    },
    "left": {
-    "shot": "inventory-ipad-light"
+    "shot": "inventory-ipad-map-light"
    },
    "leftCaption": "Buchungen öffnen sich als kleines Fenster am Knopf.",
    "steps": [
@@ -271,7 +421,7 @@
     {
      "n": 2,
      "title": "Tastatur",
-     "text": "Mit Tastatur: **⌘⇧I** öffnet das Inventar, **⌘⇧S** den Scanner, **⌘⇧F** springt ins Suchfeld."
+     "text": "Mit Tastatur: **⌘⇧I** öffnet das Inventar, **⌘⇧S** den Scanner, **⌘⇧F** springt ins Suchfeld, **⌘⇧R** öffnet den Regalplan."
     }
    ]
   }

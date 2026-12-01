@@ -188,7 +188,7 @@ const PLAN = [
     { id: 'gebucht', kind: 'badge', n: 3, ...L.byText('.inventory-page .card-glattt-title', 'Zuletzt gebucht'), at: 'l' },
   ] },
   { name: 'inventar-web-plaetze-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('locations'); const b = d.flatLocations.find((l) => l.code === 'K-R03-F2'); if (b) await d.selectLocation(b.id); });
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('locations'); const b = d.flatLocations.find((l) => l.code === 'K-R03-B2'); if (b) await d.selectLocation(b.id); });
     await L.wait(page, 1200);
   }]], marks: [
     { id: 'baum', kind: 'frame', color: 'gold', sel: '.inventory-tree' },
@@ -196,12 +196,51 @@ const PLAN = [
     { id: 'etikett', kind: 'badge', n: 2, ...L.byText('.inventory-split button', 'Etikett auf die Druckliste'), at: 'l' },
   ] },
   { name: 'inventar-web-buchen-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('items'); const i = d.items.find((x) => x.name === 'Wasserfilter Vectus'); const b = d.flatLocations.find((l) => l.code === 'K-R03-F2'); d.openBooking(i, b); d.booking.quantity = '2'; });
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('items'); const i = d.items.find((x) => x.name === 'Wasserfilter Vectus'); const b = d.flatLocations.find((l) => l.code === 'K-R03-B2'); d.openBooking(i, b); d.booking.quantity = '2'; });
     await L.wait(page, 1200);
   }]] },
   { name: 'inventar-web-artikel-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
     await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('items'); const i = d.items.find((x) => x.name === 'Wasserfilter Vectus'); if (i) d.openItem(i); });
     await L.wait(page, 1500);
+  }]] },
+  { name: 'inventar-web-woist-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); d.search = 'filter'; await d.findPlace(); });
+    await L.wait(page, 1500);
+  }]] },
+  { name: 'inventar-web-regalplan-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); d.search = 'Wasserfilter'; await d.findPlace(); await d.showOnMap(d.findResults[0]); });
+    await L.wait(page, 1500);
+  }]] },
+  { name: 'inventar-web-liste-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => {
+      const d = Alpine.$data(document.querySelector('.inventory-page'));
+      await d.setView('picks');
+      if (!d.pickLists.length) {
+        await d.startDraft('pick');
+        d.draft.target = (d.targetOptions.find((t) => t.label === 'Hannover') || d.targetOptions[0]).value;
+        for (const [name, qty] of [['Liegenpapier', 12], ['Wasserfilter Vectus', 2], ['Einmalhandschuhe M', 3]]) { const it = d.stockItems.find((i) => i.name === name); if (it) { d.draft.itemId = String(it.id); d.draft.quantity = String(qty); d.addDraftLine(); } }
+        await d.saveDraft();
+        await d.pickLine(d.pickList.lines[0]);
+      } else { await d.openPickList(d.pickLists[0].id); }
+    });
+    await L.wait(page, 1500);
+  }]] },
+  { name: 'inventar-web-bestellung-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('orders'); if (d.orders.length) await d.openOrder(d.orders[0].id); else await d.startDraft('order'); });
+    await L.wait(page, 1500);
+  }]] },
+  { name: 'inventar-web-inventur-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => {
+      const d = Alpine.$data(document.querySelector('.inventory-page'));
+      await d.setView('counts');
+      if (!d.counts.length) { const r = d.flatLocations.find((l) => l.code === 'K-R03'); d.countRootId = String(r.id); await d.startCount(); await d.enterCount(d.count.lines[0], String(d.count.lines[0].expected_quantity)); await d.enterCount(d.count.lines[1], String(Math.max(0, d.count.lines[1].expected_quantity - 1))); }
+      else await d.openCount(d.counts[0].id);
+    });
+    await L.wait(page, 1500);
+  }]] },
+  { name: 'inventar-web-verbrauch-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => { await Alpine.$data(document.querySelector('.inventory-page')).setView('stats'); });
+    await L.wait(page, 4000);
   }]] },
   { name: 'inventar-web-etiketten-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
     await page.evaluate(async () => { await Alpine.$data(document.querySelector('.inventory-page')).setView('labels'); });

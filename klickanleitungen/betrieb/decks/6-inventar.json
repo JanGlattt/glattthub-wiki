@@ -10,22 +10,22 @@
   "Inventar",
   "Lager im Keller"
  ],
- "subtitle": "Klickanleitung für das Inventar im glatttHub — Bestand sehen, entnehmen und hinzufügen, Lagerplätze anlegen, Etiketten drucken",
+ "subtitle": "Klickanleitung für das Inventar im glatttHub — fester Platz und Suche, Regalplan, buchen, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "Betrieb · Inventar",
  "footerArea": "Betrieb",
  "stand": "01.12.2026",
- "version": "1.1",
+ "version": "1.2",
  "notes": [
   "Das Inventar führt alles im **Keller der Scharnhorststraße**: Ersatzteile, Verbrauchsmaterial, Büro- und Marketing-Material.",
-  "**Verbrauchsmaterial** hat ein Etikett am Lagerplatz, **große Ersatzteile** bekommen je Stück ein eigenes Etikett.",
-  "Jeder Artikel hat ein **Foto**, damit man am Bild erkennt, was gemeint ist.",
+  "Jeder Artikel hat ein **Foto** und einen **festen Platz** — Regal und Brett stehen an jedem Artikel unter „Zu finden“.",
+  "**Verbrauchsmaterial** hat ein Etikett am Brett, **große Ersatzteile** bekommen je Stück ein eigenes Etikett.",
   "Bei jeder **Entnahme** wird gewählt, wofür das Material ist — ein Institut oder das Büro.",
-  "Gescannt und am Etikettendrucker gedruckt wird in der **App** (Anleitung „App 31“), hier wird verwaltet."
+  "Gescannt und am Etikettendrucker gedruckt wird in der **App** (Anleitung „App 31“)."
  ],
  "pages": [
   {
    "h1": "Die Seite Inventar",
-   "sub": "Betrieb → Inventar. Oben Suche und die Knöpfe für neue Artikel und Lagerplätze, darunter fünf Bereiche.",
+   "sub": "Betrieb → Inventar. Oben die Suche „Wo ist …?“ und die Knöpfe für neue Artikel und Lagerplätze, darunter die Bereiche.",
    "card": {
     "title": "Inventar",
     "text": "Betrieb → Inventar"
@@ -37,8 +37,8 @@
    "steps": [
     {
      "n": 1,
-     "title": "Suchen",
-     "text": "Artikelname, EAN oder Etikett-Code eintippen. Mit der **Eingabetaste** wird ein Code wie **T-00412** oder **P-K-R03-F2** direkt geöffnet — so wie ein Scan in der App."
+     "title": "Wo ist …?",
+     "text": "Name, EAN oder Etikett-Code eintippen: Die Antwort zeigt **Foto und festen Platz** in großer Schrift. Mit der **Eingabetaste** wird ein Code wie **T-00412** oder **P-K-R03-B2** direkt geöffnet. Auch die **Suche des Hubs** in der Seitenleiste findet Artikel und nennt den Platz."
     },
     {
      "n": 2,
@@ -53,7 +53,7 @@
     {
      "n": 4,
      "title": "Bereiche",
-     "text": "**Artikel** (Liste mit Bestand, Filter nach Kategorie), **Lagerplätze** (Lager, Regale, Fächer), **Bewegungen** und **Etiketten** (Druckliste und Etikettenformate)."
+     "text": "**Artikel**, **Lagerplätze**, **Regalplan**, **Entnahme-Listen**, **Bestellungen**, **Inventur**, **Verbrauch** (Auswertung je Institut), **Bewegungen** und **Etiketten**."
     }
    ]
   },
@@ -92,8 +92,71 @@
    ]
   },
   {
+   "h1": "Fester Platz: Wo ist …?",
+   "sub": "Jeder Artikel gehört auf ein bestimmtes Brett. Die Suche oben zeigt es sofort.",
+   "card": {
+    "title": "Suche",
+    "text": "Inventar → Suchfeld"
+   },
+   "left": {
+    "shot": "inventar-web-woist-light"
+   },
+   "leftCaption": "„Zu finden“ ist der feste Platz; darunter steht, wo gerade wie viel liegt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Fester Platz",
+     "text": "Der Platz, an dem ein Artikel **zum ersten Mal eingelagert** wird, wird sein fester Platz. Ändern lässt er sich am Artikel unter **Bearbeiten → Fester Platz**."
+    },
+    {
+     "n": 2,
+     "title": "Liegt falsch",
+     "text": "Liegt etwas an einem anderen Brett als seinem festen Platz, steht es im Überblick unter **„Liegt falsch“**. Nach dem Zurücklegen **„Zurückgelegt“** anklicken."
+    },
+    {
+     "n": 3,
+     "title": "Beim Einlagern",
+     "text": "Wer an einem anderen Platz einlagert, bekommt einen Hinweis und kann **„Festen Platz hierher verlegen“** ankreuzen — oder den Artikel doch an seinen Platz legen."
+    },
+    {
+     "n": 4,
+     "title": "Im Regalplan zeigen",
+     "text": "Führt zum Regalplan, das Brett ist dort markiert."
+    }
+   ]
+  },
+  {
+   "h1": "Der Regalplan",
+   "sub": "Der Keller als Bild: Regale nebeneinander, Bretter von unten (B1) nach oben.",
+   "card": {
+    "title": "Regalplan",
+    "text": "Inventar → Regalplan"
+   },
+   "left": {
+    "shot": "inventar-web-regalplan-light"
+   },
+   "leftCaption": "Auf jedem Brett die Fotos der Artikel, die dort hingehören. Das gesuchte Brett ist farbig markiert.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Brett anklicken",
+     "text": "Öffnet den Platz mit Inhalt, Foto des Bretts und allem, was dort hingehört."
+    },
+    {
+     "n": 2,
+     "title": "Regalschild und Brett-Etikett",
+     "text": "Für jedes **Regal** gibt es ein großes Schild, für jedes **Brett** ein schmales Etikett für die Kante. Beides unter **Lagerplätze → Etikett auf die Druckliste** oder als PDF-Bogen."
+    },
+    {
+     "n": 3,
+     "title": "Foto des Bretts",
+     "text": "Unter **Lagerplätze** lässt sich je Brett ein Foto hinterlegen — so, wie es eingeräumt aussehen soll."
+    }
+   ]
+  },
+  {
    "h1": "Lagerplätze",
-   "sub": "Links der Keller als Baum aus Lager, Regal und Fach, rechts der Inhalt des gewählten Platzes.",
+   "sub": "Links der Keller als Baum aus Lager, Regal und Brett, rechts der Inhalt des gewählten Platzes.",
    "card": {
     "title": "Lagerplätze",
     "text": "Inventar → Lagerplätze"
@@ -101,7 +164,7 @@
    "left": {
     "shot": "inventar-web-plaetze-light"
    },
-   "leftCaption": "Der Platzcode steht auf dem Etikett: K · R03 · F2 heißt Keller, Regal 3, Fach 2.",
+   "leftCaption": "Der Platzcode steht auf dem Etikett: K · R03 · B2 heißt Keller, Regal 3, Brett 2.",
    "steps": [
     {
      "n": 1,
@@ -116,7 +179,7 @@
     {
      "n": 3,
      "title": "Platz anlegen",
-     "text": "**„+ Lagerplatz“** oben: Art wählen (Lager, Regal, Fach), **„Liegt in“** wählen und den **Platzcode** eintragen, z. B. **K-R03-F2**. An einem gewählten Regal legt **„Unterplatz“** das nächste Fach an."
+     "text": "**„+ Lagerplatz“** oben: Art wählen (Lager, Regal, Brett), **„Liegt in“** wählen und den **Platzcode** eintragen, z. B. **K-R03-B2**. An einem gewählten Regal legt **„Unterplatz“** das nächste Brett an."
     },
     {
      "n": 4,
@@ -150,12 +213,128 @@
     {
      "n": 3,
      "title": "Umlagern",
-     "text": "Menge und **„Nach Lagerplatz“** wählen — das Material wandert von einem Fach ins andere."
+     "text": "Menge und **„Nach Lagerplatz“** wählen — das Material wandert von einem Brett aufs andere."
     },
     {
      "n": 4,
      "title": "Zählen",
      "text": "Stimmt der Bestand nicht, den **gezählten Bestand** eintragen. Der Hub merkt sich die Differenz im Bewegungsbuch; nichts wird überschrieben."
+    }
+   ]
+  },
+  {
+   "h1": "Entnahme-Liste fürs Institut",
+   "sub": "Zusammenstellen, was an ein Institut geht, und Zeile für Zeile abhaken.",
+   "card": {
+    "title": "Entnahme-Listen",
+    "text": "Inventar → Entnahme-Listen"
+   },
+   "left": {
+    "shot": "inventar-web-liste-light"
+   },
+   "leftCaption": "Die Zeilen stehen in Laufreihenfolge durch die Regale.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Neue Liste",
+     "text": "**Institut wählen**, Artikel und Menge hinzufügen, **„Liste anlegen“**."
+    },
+    {
+     "n": 2,
+     "title": "Abhaken",
+     "text": "**„Abhaken“** bucht die Entnahme für das Institut der Liste — vom festen Platz, wenn dort genug liegt. In der App geht das per Scan des Brett-Etiketts."
+    },
+    {
+     "n": 3,
+     "title": "Abschließen",
+     "text": "Ist alles gepackt, **„Abschließen“**. Was fehlt, bleibt als offene Zeile sichtbar; **„Verwerfen“** schließt die Liste ohne weitere Buchung."
+    }
+   ]
+  },
+  {
+   "h1": "Bestellungen und Wareneingang",
+   "sub": "Was unter dem Mindestbestand liegt, wird zur Bestellung — beim Eintreffen wird abgehakt.",
+   "card": {
+    "title": "Bestellungen",
+    "text": "Inventar → Bestellungen"
+   },
+   "left": {
+    "shot": "inventar-web-bestellung-light"
+   },
+   "leftCaption": "Bestellt wird wie bisher beim Lieferanten; hier steht, was unterwegs ist.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Neue Bestellung",
+     "text": "Der Hub schlägt vor, was **unter dem Mindestbestand** liegt — aufgefüllt auf das Doppelte, in ganzen Gebinden. Mengen anpassen, Lieferant eintragen, **„Bestellung anlegen“**."
+    },
+    {
+     "n": 2,
+     "title": "Rest eingetroffen",
+     "text": "Bucht den Zugang am **festen Platz** des Artikels. Hat der Artikel noch keinen, in der App den Platz scannen."
+    },
+    {
+     "n": 3,
+     "title": "Abschluss",
+     "text": "Sind alle Zeilen da, schließt sich die Bestellung selbst."
+    }
+   ]
+  },
+  {
+   "h1": "Inventur",
+   "sub": "Ein Zähl-Lauf über ein Lager oder ein Regal: Soll gegen Gezählt.",
+   "card": {
+    "title": "Inventur",
+    "text": "Inventur → Zähl-Lauf starten"
+   },
+   "left": {
+    "shot": "inventar-web-inventur-light"
+   },
+   "leftCaption": "Abweichungen sind rot markiert. Erst der Abschluss ändert Bestände.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Starten",
+     "text": "**Lager oder Regal** wählen, **„Zähl-Lauf starten“**. Der Hub legt je Brett eine Zeile an für alles, was dort liegt oder hingehört."
+    },
+    {
+     "n": 2,
+     "title": "Zählen",
+     "text": "Die gezählte Menge in die Spalte **Gezählt** eintragen. Der Lauf lässt sich unterbrechen und später fortsetzen."
+    },
+    {
+     "n": 3,
+     "title": "Abschließen und korrigieren",
+     "text": "Korrigiert jede gezählte Zeile, die vom Bestand abweicht, und schreibt es ins Bewegungsbuch. **Nicht gezählte Zeilen bleiben unberührt.** Einzelteile zählt der Lauf nicht — sie werden über ihr Etikett gescannt."
+    }
+   ]
+  },
+  {
+   "h1": "Verbrauch je Institut",
+   "sub": "Auswertung der Entnahmen: Was ging wohin?",
+   "card": {
+    "title": "Verbrauch",
+    "text": "Inventar → Verbrauch"
+   },
+   "left": {
+    "shot": "inventar-web-verbrauch-light"
+   },
+   "leftCaption": "Das Register am Kartenrand schaltet zwischen Diagramm und Tabelle.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Diagramm",
+     "text": "Ein Balken je Institut, gestapelt nach Kategorie; das Büro steht am Ende."
+    },
+    {
+     "n": 2,
+     "title": "Menge oder Wert",
+     "text": "Der Wert in Euro erscheint, sobald an den Artikeln **Einkaufspreise** gepflegt sind."
+    },
+    {
+     "n": 3,
+     "title": "Export",
+     "text": "**„Export“** oben auf der Seite liefert die Zahlen als CSV."
     }
    ]
   },

@@ -767,7 +767,7 @@
     "at": "l",
     "pct": {
      "x": 89.80577256944444,
-     "y": 46.833333333333336,
+     "y": 57.05381944444444,
      "w": 4.847005208333333,
      "h": 3.8663194444444446
     }
@@ -833,6 +833,66 @@
   "ratio": 0.625
  },
  "inventar-web-artikel-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-woist-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-regalplan-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-liste-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-bestellung-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-inventur-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-verbrauch-light": {
   "box": {
    "x": 0,
    "y": 0,
