@@ -54,6 +54,16 @@
 
     <small>Nutzerhandbuch: Serie *Laser*</small>
 
+- :material-archive: **Inventar**
+
+    ---
+
+    Lager im Keller: Lagerplätze, Verbrauchsmaterial und Einzelteile, Bewegungsbuch, Etiketten mit QR-Code, Scan in der App.
+
+    [:octicons-arrow-right-24: Inventar](../INVENTAR.md)
+
+    <small>Nutzerhandbuch: Anleitung folgt nach der Erfassung des Kellers</small>
+
 - :material-cash-register: **Kasse**
 
     ---
