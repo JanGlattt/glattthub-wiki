@@ -1868,5 +1868,15 @@
     },
     "ratio": 0.6949152542372882,
     "marks": []
+  },
+  "appointment-ipad-contract-choice": {
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 2752,
+      "height": 2064
+    },
+    "ratio": 0.75,
+    "marks": []
   }
 }

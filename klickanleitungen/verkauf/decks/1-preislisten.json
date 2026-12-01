@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für das Vertrags-Modul im glatttHub — Preise je Körperzone, Laufzeiten, Rabatte, Zahlungsmodus",
  "eyebrow": "Verkauf · Preislisten",
  "footerArea": "Verkauf",
- "stand": "29.10.2026",
- "version": "1.2",
+ "stand": "01.12.2026",
+ "version": "1.3",
  "notes": [
   "Die Preisliste ist die **Grundlage jedes Vertrags** — sie bestimmt Preis, Laufzeit und Zahlungsmodus.",
   "**Eine aktive Fassung ist gesperrt.** Geändert wird über eine neue Fassung, nie an der laufenden.",
@@ -131,7 +131,7 @@
     {
      "n": 5,
      "title": "Aktionskürzel",
-     "text": "Für Aktionen der Website (Black November): Das Kürzel ist die Gewinnstufe des Aktionscodes, z. B. **BN26-150E** für „150 € Startbonus“ oder **BN26-100P** für „Erste Sitzung gratis“. Über das Kürzel findet das Vertragsformular den Rabatt zur Buchung der Kundin — nur dieser ist dann wählbar. Normale Rabatte lassen das Feld leer."
+     "text": "Für Aktionen der Website (Black November): Das Kürzel ist die Gewinnstufe des Aktionscodes, z. B. **BN26-150E** für „150 € Startbonus“ oder **BN26-100P** für „Erste Sitzung gratis“. Über das Kürzel findet das Vertragsformular den Rabatt zur Buchung der Kundin — nur dieser ist dann wählbar. Normale Rabatte lassen das Feld leer. Die Black-November-Rabatte gelten bis **31.12.2026**."
     }
    ],
    "notes": [
@@ -142,6 +142,10 @@
     {
      "title": "Mehrere Listen im Dropdown",
      "text": "Gibt es für ein Institut eine eigene **und** eine globale Liste, erscheinen **beide** zur Auswahl. Die eigene ersetzt die globale nicht."
+    },
+    {
+     "title": "Aktionscode oder Gratis-Sitzung",
+     "text": "Läuft eine Zugabe-Aktion (Weihnachtssitzung, 01.12.–31.12.2026), wählt die Kundin im Vertragsformular **entweder** ihren Aktionsrabatt **oder** die Gratis-Sitzung. Ein Vertrag mit einem Rabatt **mit Aktionskürzel** bekommt keine Gratis-Sitzung; Rabatte ohne Kürzel schließen sie nicht aus."
     }
    ],
    "hint": {

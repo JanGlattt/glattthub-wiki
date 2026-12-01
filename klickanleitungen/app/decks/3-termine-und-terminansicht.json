@@ -6,14 +6,14 @@
  "of": 30,
  "audience": "institut",
  "footerArea": "App",
- "stand": "09.11.2026",
- "version": "1.22",
+ "stand": "01.12.2026",
+ "version": "1.23",
  "nr": 3,
  "title": [
   "Termine und die",
   "Terminansicht"
  ],
- "subtitle": "Klickanleitung für die glatttHub-App — Terminliste und Kalender, den Termin beginnen, Einstellungszettel, Formulare, Direkt behandeln, Folgetermin und Verlegen",
+ "subtitle": "Klickanleitung für die glatttHub-App — Terminliste und Kalender, den Termin beginnen, Einstellungszettel, Formulare, Aktionscode oder Weihnachtssitzung, Direkt behandeln, Folgetermin und Verlegen",
  "eyebrow": "App · Termine",
  "notes": [
   "Die Terminseite ist nativ: **Liste** mit Kennzahlen und **Kalender**, umschaltbar. Ein Tipp öffnet die **Terminansicht** — auf dem iPad quer als zweispaltige Ansicht über dem Menü.",
@@ -300,6 +300,51 @@
     {
      "title": "Zweite Person",
      "text": "Minderjährige oder Mitunterzeichner: Das Formular bietet **„Zweite Person vor Ort“** oder einen **7-Tage-Link** an — beides landet in derselben Einreichung."
+    }
+   ]
+  },
+  {
+   "id": "aktionscode-oder-weihnachtssitzung",
+   "h1": "Aktionscode oder Weihnachtssitzung",
+   "sub": "Im Behandlungsvertrag wählt eine Kundin mit Black-November-Code im Dezember eines von beiden: ihren Gewinn oder die Weihnachtssitzung. Der Vertrag öffnet in der App wie jedes Formular rechts neben der Sitzungssteuerung.",
+   "card": {
+    "title": "Vertrag: Gewinn oder Gratis-Sitzung",
+    "text": "Goldener Hinweis im Preis-Modul, Umschalter, Preis rechnet mit"
+   },
+   "left": {
+    "shot": "appointment-ipad-contract-choice"
+   },
+   "leftCaption": "**Behandlungsvertrag auf dem iPad:** Unter der Zahlungsoption steht der goldene Hinweis mit Gewinn und Code — darunter der Umschalter.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Vertrag öffnen",
+     "text": "Im Register **Formulare** den **Behandlungsvertrag** antippen, Körperzonen und Zahlungsart wählen. Das Preis-Modul erscheint darunter."
+    },
+    {
+     "n": 2,
+     "title": "Goldener Hinweis",
+     "text": "Hat die Kundin einen Aktionscode, stehen dort Gewinn und Code. Der Aktionsrabatt ist **vorausgewählt** und im Preis eingerechnet. Die Codes gelten bis **31.12.2026**."
+    },
+    {
+     "n": 3,
+     "title": "Die Kundin wählt eines von beiden",
+     "text": "Kundin fragen und antippen: links ihr **Gewinn** (z. B. „150 € Startbonus“), rechts die **„Weihnachtssitzung 2026“** — eine Gratis-Sitzung je Körperzone, die als erste Sitzung gebucht wird. Der Hinweis sagt in Worten, was gilt, der Preis rechnet sofort mit."
+    },
+    {
+     "n": 4,
+     "title": "Weiter wie gewohnt",
+     "text": "AGB, Unterschrift, **„Absenden“**. Bei der Weihnachtssitzung bucht der Hub die Gratis-Sitzung von selbst; der erste Behandlungstermin trägt dann die Leistung „… [Weihnachtssitzung 2026]“."
+    }
+   ],
+   "notes": [
+    {
+     "title": "Kundin ohne Code",
+     "text": "Kein goldener Hinweis, kein Umschalter: Wer vom 01.12. bis 31.12.2026 unterschreibt, bekommt die Weihnachtssitzung **automatisch**."
+    },
+    {
+     "title": "Beides zusammen?",
+     "text": "Nein. Mit Aktionsrabatt gibt es keine Weihnachtssitzung. Gutscheine und Freunde werben bleiben in beiden Fällen möglich."
     }
    ]
   },

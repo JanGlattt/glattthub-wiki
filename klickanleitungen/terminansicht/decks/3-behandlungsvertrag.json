@@ -10,8 +10,8 @@
  "subtitle": "Klickanleitung für den Vertrag im Beratungsgespräch — Körperzonen, Zahlungsart, Preis, Rabatt, Gutschein, AGB und Unterschrift",
  "eyebrow": "Terminansicht · Beratungsgespräch",
  "footerArea": "Terminansicht",
- "stand": "29.10.2026",
- "version": "1.3",
+ "stand": "01.12.2026",
+ "version": "1.4",
  "notes": [
   "Der Preis kommt **automatisch aus der Preisliste** — nichts von Hand eintragen.",
   "Bei **Ratenzahlung** folgt direkt danach das **SEPA-Mandat** (Teil D). Ohne Mandat bleibt der Vertrag unvollständig."
@@ -114,15 +114,6 @@
     "text": "Preisliste, Laufzeit (Raten), optionaler Rabatt"
    },
    "left": {
-    "shot": "f4-vertrag-preisliste",
-    "marks": [
-     {
-      "id": "liste",
-      "n": 1
-     }
-    ]
-   },
-   "right": {
     "shot": "f5-vertrag-zahlungsoption",
     "marks": [
      {
@@ -136,16 +127,33 @@
      {
       "id": "promo",
       "n": 4
+     },
+     {
+      "id": "wahl",
+      "n": 5
      }
     ]
    },
-   "leftCaption": "„Preisliste wählen“ erscheint nur, wenn für das Institut mehrere Listen gültig sind.",
-   "rightCaption": "Zahlungsoption, Rabatt-Auswahl und der goldene Hinweis zum Aktionscode der Kundin.",
+   "right": {
+    "shot": "f5b-vertrag-weihnachtssitzung",
+    "marks": [
+     {
+      "id": "wahl",
+      "n": 5
+     },
+     {
+      "id": "rabatt",
+      "n": 3
+     }
+    ]
+   },
+   "leftCaption": "**Gewinn gewählt** (Vorwahl): Zahlungsoption, goldener Hinweis mit Umschalter, im Feld „Rabatt“ steht der Aktionsrabatt.",
+   "rightCaption": "**Weihnachtssitzung gewählt:** Der Hinweis sagt es in Worten, das Feld „Rabatt“ steht auf „Kein Rabatt“.",
    "steps": [
     {
      "n": 1,
      "title": "Preisliste wählen",
-     "text": "Die Liste bestimmt Preise **und Zahlungsmodus**: „alle Raten SEPA“ = jede Rate per Lastschrift, sonst wird die **1. Rate vor Ort** kassiert."
+     "text": "Nur wenn für das Institut mehrere Listen gelten, steht oben **„Preisliste wählen“**. Die Liste bestimmt Preise **und Zahlungsmodus** („alle Raten SEPA“ oder 1. Rate vor Ort)."
     },
     {
      "n": 2,
@@ -155,22 +163,35 @@
     {
      "n": 3,
      "title": "Rabatt (optional)",
-     "text": "Nur, wenn eine Aktion gilt (z. B. „Halloween“). Standard ist **„Kein Rabatt“**. Rabatte mit **Aktionskürzel** (Black November) stehen hier nur, wenn sie zum Code der Kundin passen."
+     "text": "Nur, wenn eine Aktion gilt. Standard ist **„Kein Rabatt“**. Black-November-Rabatte stehen hier nur passend zum Code der Kundin."
     },
     {
      "n": 4,
      "title": "Aktionscode der Kundin",
-     "text": "Hat die Kundin online einen Umschlag gewonnen, zeigt der goldene Hinweis Gewinn und Code aus ihrer Buchung — der passende Rabatt ist **schon vorausgewählt**. Ein anderer Black-November-Rabatt lässt sich nicht wählen, der Hub lehnt ihn auch beim Absenden ab."
+     "text": "Der goldene Hinweis zeigt Gewinn und Code — der passende Rabatt ist **vorausgewählt** und steht im Feld „Rabatt“. Die Codes gelten bis **31.12.2026**."
+    },
+    {
+     "n": 5,
+     "title": "Aktionscode oder Weihnachtssitzung",
+     "text": "Im Dezember wählt die Kundin **eines von beiden**: ihren Gewinn **oder** die „Weihnachtssitzung 2026“. Kundin fragen, antippen — der **Preis rechnet sofort mit**."
     }
    ],
-   "hint": {
-    "kind": "warn",
-    "text": "**Keine Preise?** „Bitte wählen Sie zuerst Körperzonen aus“ heißt: oben noch Zonen antippen. „Keine gültige Preisliste gefunden“ → Asana-Task ans Büro."
-   },
    "notes": [
     {
+     "title": "Was ist die Weihnachtssitzung?",
+     "text": "Eine **Gratis-Sitzung je Körperzone** für Verträge vom 01.12. bis 31.12.2026. Sie wird als **erste Sitzung** gebucht. Mit Aktionsrabatt gibt es sie nicht — beides zusammen geht nicht; ein anderer Black-November-Rabatt als der gewonnene lässt sich nicht wählen."
+    },
+    {
+     "title": "Kundin ohne Code",
+     "text": "Ohne Aktionscode gibt es keinen Umschalter: Wer vom 01.12. bis 31.12.2026 unterschreibt, bekommt die **Weihnachtssitzung automatisch** — nichts auswählen. Neue Codes werden im Dezember nicht mehr vergeben."
+    },
+    {
      "title": "Kein Hinweis, aber die Kundin nennt einen Code?",
-     "text": "Der Code zählt nur aus der **Online-Buchung** auf glattt.com. Hat die Kundin am Tresen gebucht, gibt es keinen Aktionsrabatt — Asana-Task ans Büro, falls der Fall häufiger vorkommt."
+     "text": "Der Code zählt aus der **Online-Buchung** auf glattt.com oder aus dem Umschlag im Institut (November). Fehlt der Hinweis, gibt es keinen Aktionsrabatt — Asana-Task ans Büro, falls der Fall häufiger vorkommt."
+    },
+    {
+     "title": "Keine Preise?",
+     "text": "„Bitte wählen Sie zuerst Körperzonen aus“ heißt: oben noch Zonen antippen. „Keine gültige Preisliste gefunden“ → Asana-Task ans Büro."
     }
    ]
   },
