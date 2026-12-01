@@ -204,7 +204,9 @@ Management-Sicht wechseln (Stand 09.09.2026):
   „Bonus entfällt" in derselben Zeile. Unter dem Namen steht die Zahl der
   Arbeitstage im Monat. **Wer im Monat keinen Arbeitstag hat, ist nicht
   bonusberechtigt** — die Zeile ist durchgestrichen, es werden keine Ziele
-  gewertet. Ist eine Nutzerin nicht mit ihrem askDANTE-Mitarbeiter verknüpft,
+  gewertet. Am Monatsanfang gilt das erst, sobald für den Monat überhaupt
+  Arbeitszeiten vorliegen (nächtlicher Abgleich) — bis dahin sehen alle ihre
+  Ziele. Ist eine Nutzerin nicht mit ihrem askDANTE-Mitarbeiter verknüpft,
   zeigt die Zeile „nicht verknüpft" (die Karte zählt die Fälle im Kopf): Dann
   sind weder Abwesenheit noch Arbeitstage prüfbar, die Person zählt vorerst als
   berechtigt mit 0 Abwesenheitstagen. Verknüpfung: Admin → Benutzer → Feld
@@ -584,6 +586,11 @@ Das Standard-Bonussystem wird per Migration
   `eligible` und `ineligible_reason` (`no_work_days`). Ohne Arbeitstag im Monat
   bleibt die Zeile im Board, bekommt aber keine Regeln (auch kein Ranking, kein
   Team-Split-Anteil). Ohne Verknüpfung ist die Prüfung nicht möglich → berechtigt.
+  Liegt für den Monat noch **keine einzige** Arbeitszeit vor
+  (`BonusMetricResolver::hasWorkedTimes()`, Monatsanfang vor dem ersten
+  askDANTE-Abgleich), wird niemand ausgeschlossen — sonst wäre das Board am
+  Monatsersten leer (01.12.2026). Wer an den ersten Tagen frei hat, bleibt danach
+  bis zum ersten eigenen Arbeitstag ohne Regeln (bewusst, Jan 01.12.2026).
 - `app/Services/Bonus/BonusCalculationService.php` — `board($month)` berechnet
   den kompletten Stand (Regeln je Empfängerin — `BonusRule::appliesToUser()`
   prüft Klasse **und** `recipient_branch_ids` —, Team-Split mit Deckel,
