@@ -71,6 +71,20 @@ Hub würde die Gratis-Leistung bei jedem Termin erneut buchen. Deshalb:
 Ein eingelöstes Gratis-Abo steht in Phorest also als „archiviert, Rest 1“ (Hub-Abschluss) oder mit
 Rest 0 (Kasse hat ausgecheckt).
 
+### Aktionscode oder Gratis-Sitzung (entweder-oder)
+
+Kundinnen mit Black-November-Code wählen im Dezember 2026 zwischen ihrem Aktionsrabatt und der
+Weihnachtssitzung (Jan, 01.12.2026). Die Rabatte mit Kürzel `BN26-…` gelten dafür bis 31.12.2026.
+
+- `BonusSessionService::assign()`: Trägt der Vertragsrabatt ein Aktionskürzel
+  (`price_discounts.promo_code`), entsteht kein Anspruch. Rabatte ohne Kürzel schließen nichts aus.
+- `PromoCodeService::assertPromoNotDropped()` lehnt einen Vertrag ohne den gewonnenen Rabatt nicht
+  mehr ab, solange eine Zugabe-Aktion läuft (`bonusAlternative()`).
+- Vertragsformular (`form-fill.js`): Der Aktionsrabatt bleibt vorgewählt; der Aktions-Hinweis zeigt
+  einen Umschalter „<Gewinn> | <Name der Aktion>“ (`promoChoose()`). Abgewählt bleibt abgewählt, auch
+  wenn ein Zonen-Tipp den Rabatt zurücksetzt (`promoDeclined`). `/api/forms/promo-suggestion` liefert
+  dazu `alternative: { name }`.
+
 ### Nachbuchen
 
 ```bash
