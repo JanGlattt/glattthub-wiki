@@ -1948,5 +1948,35 @@
   },
   "marks": [],
   "ratio": 2.164102564102564
+ },
+ "inventory-label-bluetooth-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
+ },
+ "inventory-create-photo-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
+ },
+ "inventory-item-photo-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
  }
 }

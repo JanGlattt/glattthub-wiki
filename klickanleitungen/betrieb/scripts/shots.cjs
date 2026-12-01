@@ -199,6 +199,10 @@ const PLAN = [
     await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('items'); const i = d.items.find((x) => x.name === 'Wasserfilter Vectus'); const b = d.flatLocations.find((l) => l.code === 'K-R03-F2'); d.openBooking(i, b); d.booking.quantity = '2'; });
     await L.wait(page, 1200);
   }]] },
+  { name: 'inventar-web-artikel-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('items'); const i = d.items.find((x) => x.name === 'Wasserfilter Vectus'); if (i) d.openItem(i); });
+    await L.wait(page, 1500);
+  }]] },
   { name: 'inventar-web-etiketten-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
     await page.evaluate(async () => { await Alpine.$data(document.querySelector('.inventory-page')).setView('labels'); });
     await L.wait(page, 1200);

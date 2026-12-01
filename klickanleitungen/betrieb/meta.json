@@ -831,5 +831,15 @@
    }
   ],
   "ratio": 0.625
+ },
+ "inventar-web-artikel-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
  }
 }

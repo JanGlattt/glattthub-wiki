@@ -97,7 +97,7 @@ Drucker** — eine andere Rolle braucht ein neues Format, keinen App-Build. `kin
 einen Rahmen an der Etikettenkante, `kind=calibrate` (`~JC`) lässt den Drucker nach einem
 Rollenwechsel die Etikettenlänge neu messen.
 
-Drucker: Zebra ZD421t (Thermotransfer). Der zuerst betrachtete ZQ300 druckt nur thermodirekt;
+Drucker: Zebra ZD421 Thermotransfer (203 dpi, WLAN und Bluetooth). Der zuerst betrachtete ZQ300 druckt nur thermodirekt;
 Zebra nennt dafür etwa ein Jahr Haltbarkeit — zu kurz für Ersatzteile.
 
 ### Anbindung an das Laser-Modul
@@ -127,15 +127,37 @@ Zebra nennt dafür etwa ein Jahr Haltbarkeit — zu kurz für Ersatzteile.
 - **`min_stock` am Artikel** ist bei Laser-Material die Summe der Standort-Mindestbestände zum
   Zeitpunkt der Migration und wird nicht nachgeführt.
 - **Die Druckdaten sind bis zum Test am Gerät ungeprüft** (Lage des QR-Codes, Schriftgrößen).
-- **Bluetooth zum Zebra** braucht vor einer App-Store-Einreichung die Freigabe durch Zebra
-  (PPID); gebaut ist der Druck über WLAN (TCP 9100).
+- **Bluetooth zum Zebra** läuft über das MFi-Protokoll `com.zebra.rawport` (ExternalAccessory,
+  `BluetoothLabelPrinter` in `ios/glatttHub/Inventory/LabelPrinter.swift`). glatttHub ist dafür
+  seit 01.12.2026 bei Apple und Zebra für ZD421-Drucker freigegeben; die **PPID 133363-0044**
+  gehört bei jeder App-Store-Einreichung in die Review Notes, sonst lehnt Apple ab. Ein anderes
+  Druckermodell braucht eine neue Anfrage bei Zebra (`iOSApp@zebra.com`). Der zweite Weg ist
+  WLAN (TCP 9100); der Druckweg wird je Gerät in der Druckseite gewählt.
 
 ### Tests
 
 `tests/Feature/InventoryApiTest.php` (Buchen, Pflicht-Ziel, kein Bestand unter null, Scan,
-Teile, Etikettenformate und Druckdaten, Druckliste und PDF-Bogen, Mindestbestand, Rechte, Seite,
+Teile, Etikettenformate und Druckdaten, Druckliste und PDF-Bogen, Mindestbestand, Artikelfotos,
+Rechte, Seite,
 QR-Link, Laser-Teile),
 `tests/Feature/InventoryLaserConsumableTest.php` (Übernahme, Brücke in beide Richtungen).
+
+### Artikelfotos
+
+Jeder Artikel hat ein Foto (`inventory_items.photo_path`) — je Artikel, nicht je Stück: Alle
+Teile vom Typ „Laserkopf groß“ teilen sich ein Bild. `InventoryPhotoService` dreht Handy-Fotos
+nach dem EXIF-Feld aufrecht und speichert zwei JPEGs (lange Kante 1600 und 400 px) unter
+`inventory/items/<id>/<uuid>-full.jpg` bzw. `-thumb.jpg`; `photo_path` hält den Stamm ohne
+Größen-Endung. Ablage wie die Laser-Medien: `gcs-private` in der Cloud, `public` lokal.
+
+- `POST items/{id}/photo` (multipart, Feld `photo`, JPEG oder PNG bis 15 MB — das Server-Image liest kein WebP) und
+  `DELETE items/{id}/photo` — beide `manage_inventory`, Antwort wie die Artikel-Detailantwort.
+- `GET items/{id}/photo/{thumb|full}` liefert das Bild nur über die Hub-Sitzung.
+- Jede Artikel-Zeile trägt `photo_url` und `photo_full_url`, jede Teil-Zeile `photo_url` ihres
+  Artikels. Die Adresse enthält eine Versionsmarke (`?v=`), ein ersetztes Foto hat also eine neue
+  Adresse und darf lange gecacht werden.
+- `overview.counts.without_photo` und `overview.without_photo` nennen die Artikel ohne Foto,
+  `GET items?without_photo=1` filtert die Liste — für das Nachfotografieren bei der Erfassung.
 
 ### Druckliste und Etikettenbogen
 
@@ -155,5 +177,4 @@ bleibt außen vor, das meldet weiter `laser.low_stock` je Standort.
 ### Offen (spätere Etappen)
 
 Nachbestellliste mit Lieferanten und Wareneingang gegen eine Bestellung; Inventur als Zähl-Lauf,
-Institutslager, Statistik „Verbrauch je Institut“ mit CSV-Export; Druck über Bluetooth (braucht
-die Freigabe durch Zebra).
+Institutslager, Statistik „Verbrauch je Institut“ mit CSV-Export.

@@ -14,10 +14,11 @@
  "eyebrow": "Betrieb · Inventar",
  "footerArea": "Betrieb",
  "stand": "01.12.2026",
- "version": "1.0",
+ "version": "1.1",
  "notes": [
   "Das Inventar führt alles im **Keller der Scharnhorststraße**: Ersatzteile, Verbrauchsmaterial, Büro- und Marketing-Material.",
   "**Verbrauchsmaterial** hat ein Etikett am Lagerplatz, **große Ersatzteile** bekommen je Stück ein eigenes Etikett.",
+  "Jeder Artikel hat ein **Foto**, damit man am Bild erkennt, was gemeint ist.",
   "Bei jeder **Entnahme** wird gewählt, wofür das Material ist — ein Institut oder das Büro.",
   "Gescannt und am Etikettendrucker gedruckt wird in der **App** (Anleitung „App 31“), hier wird verwaltet."
  ],
@@ -42,7 +43,7 @@
     {
      "n": 2,
      "title": "Zu erledigen",
-     "text": "Alles, was **unter dem Mindestbestand** liegt, und alle **defekten Teile**. Ein Klick öffnet den Artikel bzw. das Teil. Einmal täglich meldet der Hub dem Büro, wenn etwas nachbestellt werden muss."
+     "text": "Alles, was **unter dem Mindestbestand** liegt, alle **defekten Teile** und der Hinweis **„Artikel ohne Foto“**. Ein Klick öffnet den Artikel bzw. die Liste zum Nachtragen. Einmal täglich meldet der Hub dem Büro, wenn etwas nachbestellt werden muss."
     },
     {
      "n": 3,
@@ -53,6 +54,40 @@
      "n": 4,
      "title": "Bereiche",
      "text": "**Artikel** (Liste mit Bestand, Filter nach Kategorie), **Lagerplätze** (Lager, Regale, Fächer), **Bewegungen** und **Etiketten** (Druckliste und Etikettenformate)."
+    }
+   ]
+  },
+  {
+   "h1": "Artikel anlegen — mit Foto",
+   "sub": "„+ Artikel“ oben oder „Bearbeiten“ an einem Artikel. Das Foto gehört zum Artikel, nicht zum einzelnen Stück.",
+   "card": {
+    "title": "Artikel",
+    "text": "Inventar → + Artikel"
+   },
+   "left": {
+    "shot": "inventar-web-artikel-light"
+   },
+   "leftCaption": "Das Vorschaubild erscheint danach in jeder Liste neben dem Namen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Bezeichnung und Foto",
+     "text": "Namen eintragen und über **„Datei auswählen“** ein Foto hochladen — am Handy öffnet sich direkt die Kamera. Das Foto lässt sich später ersetzen oder entfernen."
+    },
+    {
+     "n": 2,
+     "title": "Art wählen",
+     "text": "**Verbrauchsmaterial** (Menge am Platz) oder **Einzelteile** (jedes Stück mit eigenem Etikett). Die Art lässt sich später nicht mehr ändern."
+    },
+    {
+     "n": 3,
+     "title": "Einheit, Mindestbestand, Gebinde",
+     "text": "Die **kleinste Einheit**, die entnommen wird (Stück, Flasche, Rolle). Mit **Gebinde** und **Inhalt je Gebinde** bucht der Wareneingang einen ganzen Karton auf einmal."
+    },
+    {
+     "n": 4,
+     "title": "Ohne Foto",
+     "text": "Speichern geht auch ohne Foto. Der Artikel steht dann im Überblick unter **„Artikel ohne Foto“** und in der Artikelliste mit dem Haken **„Nur ohne Foto“**."
     }
    ]
   },

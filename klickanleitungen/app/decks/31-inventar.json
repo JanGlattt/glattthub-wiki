@@ -14,12 +14,13 @@
  "eyebrow": "App · Inventar",
  "footerArea": "App",
  "stand": "01.12.2026",
- "version": "1.0",
+ "version": "1.1",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
   "Ein **Platz-Etikett** öffnet das Verbrauchsmaterial an diesem Platz, ein **Teil-Etikett** die Akte des Ersatzteils.",
+  "Jeder Artikel hat ein **Foto** — beim Anlegen gleich aufnehmen, fehlende lassen sich nachfotografieren.",
   "Bei jeder **Entnahme** wird gewählt, wofür das Material ist.",
-  "Gedruckt wird über **WLAN** am Etikettendrucker. Die Verwaltung im Web beschreibt „Betrieb 6“."
+  "Gedruckt wird am Etikettendrucker über **WLAN oder Bluetooth**. Die Verwaltung im Web beschreibt „Betrieb 6“."
  ],
  "pages": [
   {
@@ -47,12 +48,46 @@
     {
      "n": 3,
      "title": "Zu erledigen",
-     "text": "Was **unter dem Mindestbestand** liegt und welche Teile **defekt** sind. Ein Tipp öffnet den Artikel bzw. das Teil."
+     "text": "Was **unter dem Mindestbestand** liegt, welche Teile **defekt** sind und wie viele **Artikel noch kein Foto** haben. Ein Tipp öffnet den Artikel, das Teil oder die Liste zum Nachfotografieren."
     },
     {
      "n": 4,
      "title": "Zuletzt gebucht",
      "text": "Die letzten Buchungen mit Person, Platz und Ziel."
+    }
+   ]
+  },
+  {
+   "h1": "Artikel anlegen — mit Foto",
+   "sub": "Plätze → Fach → Material einlagern oder Einzelteil erfassen. Das Foto ist ein eigener Schritt direkt nach dem Namen.",
+   "card": {
+    "title": "Neuer Artikel",
+    "text": "Plätze → Fach → einlagern"
+   },
+   "left": {
+    "shot": "inventory-create-photo-light"
+   },
+   "leftCaption": "Das Foto gehört zum Artikel: Alle Stücke derselben Art teilen sich ein Bild.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Name",
+     "text": "So benennen, wie man im Alltag danach fragt: „Wasserfilter Vectus“, nicht die Bestellnummer."
+    },
+    {
+     "n": 2,
+     "title": "Foto aufnehmen",
+     "text": "**Kamera** antippen und das Teil so fotografieren, dass man es erkennt — oder **„Aus Fotos“** wählen. Das Bild lässt sich vor dem Sichern ersetzen oder entfernen."
+    },
+    {
+     "n": 3,
+     "title": "Sichern",
+     "text": "Ohne Foto fragt die App einmal nach; das lässt sich überspringen. Klappt der Upload nicht, bleibt der Artikel bestehen und die App sagt, dass das Foto fehlt."
+    },
+    {
+     "n": 4,
+     "title": "Nachfotografieren",
+     "text": "Im Einstieg unter „Zu erledigen“ führt **„Artikel ohne Foto“** zur Liste. Ein Tipp auf einen Artikel öffnet direkt das Foto-Blatt. In der Artikel-Ansicht öffnet ein Tipp auf das Foto das Vollbild."
     }
    ]
   },
@@ -155,20 +190,20 @@
   },
   {
    "h1": "Etikett drucken",
-   "sub": "Vorschau, Format, Anzahl und der Drucker.",
+   "sub": "Vorschau, Format, Anzahl und der Drucker — über WLAN oder Bluetooth.",
    "card": {
     "title": "Etikett drucken",
     "text": "Teil oder Platz → Etikett drucken"
    },
    "left": {
-    "shot": "inventory-label-light"
+    "shot": "inventory-label-bluetooth-light"
    },
    "leftCaption": "Die Vorschau zeigt Text und Größe des Etiketts.",
    "steps": [
     {
      "n": 1,
      "title": "Drucker einrichten",
-     "text": "Beim ersten Mal unter **„Ändern“** die Adresse des Druckers im WLAN eintragen (steht auf dem Konfigurations-Ausdruck des Druckers). **„Verbindung testen“** zeigt, ob er erreichbar ist."
+     "text": "Oben den Druckweg wählen. **Bluetooth:** Drucker einschalten, **„Koppeln“** antippen und den Zebra-Drucker auswählen — danach erkennt ihn die App von selbst. **WLAN:** die Adresse des Druckers eintragen (steht auf seinem Konfigurations-Etikett) und sichern. **„Verbindung testen“** zeigt, ob er erreichbar ist."
     },
     {
      "n": 2,
