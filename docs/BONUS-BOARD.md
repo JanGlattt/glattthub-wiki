@@ -408,6 +408,27 @@ Disziplinen tragen Goldrahmen, Pille „Entschieden“ und Podest (Silber links,
 rechts), laufende einen Live-Punkt, die Jury-Disziplin einen gestrichelten Rahmen. PDF-Export mit
 Abschnitt Medaillenspiegel + Disziplinen (`BonusBoardExporter::olympiadForPdf()`).
 
+**Erfassungsschluss und Einfrieren (Jan, 01.12.2026).** Nach Monatsende zählt in den Disziplinen
+nur, was bis zum Monatsletzten 23:59:59 **erfasst** war: Die Engine reicht der Kennzahl für
+Olympiade-Regeln die Option `entered_until` mit (`resolveForRule()`), der Resolver filtert damit
+Google-Bewertungen (`google_reviews.created_at`) und Widerrufe (`contract_cancellations.created_at`;
+ein erst danach erfasster Widerruf zählt auch nicht über den inzwischen stornierten Vertrag).
+Anlass: Am 01.12.2026 wurden 22 November-Bewertungen nachgetragen, das Gold im Publikumsliebling
+wechselte nach der Siegerehrung von Osnabrück zu Bremen. Der **Bonus** rechnet ohne
+Erfassungsschluss — dort zählen nachgetragene Bewertungen weiter. Aus Phorest und askDANTE
+abgeglichene Werte (No-Show, Behandlungen, Krankheitstage) haben keinen Erfassungszeitpunkt und
+bewegen sich bis zum Einfrieren.
+
+Der Endstand wird deshalb **an der Olympiade eingefroren**, unabhängig vom Freeze des Boards
+(der erst nach Abwesenheiten und Widerrufen folgt): `bonus_olympiads.frozen_at`,
+`frozen_by_user_id`, `frozen_payload` (Migration `2026_12_01_190000`). `BonusOlympiadService::
+forBoard()` liefert den Schnappschuss statt des frisch gebauten Stands, `frozen_at` steht in der
+Antwort (Web-Untertitel „eingefroren am …“), die Jury-Wertung ist dann gesperrt. Einfrieren:
+`php artisan bonus:olympiad-freeze 2026-11 --apply` (ohne `--apply` Trockenlauf mit
+Medaillenspiegel, `--unfreeze` hebt auf; nur nach Monatsende) oder `FreezeBonusOlympiadJob`.
+November 2026 friert die Migration per verzögertem Job ein. Einen Knopf in der Verwaltung und
+einen automatischen Lauf am Monatsersten gibt es noch nicht.
+
 ### Minimalziele, Widerrufe, Korrekturen, Monatsabschluss
 
 - **Minimalziele**: KPZ-Minimalziel für das Team, **separates
@@ -545,7 +566,7 @@ Migration `2026_08_12_100100_create_bonus_board_tables`:
 | `bonus_revocation_decisions` | Entscheidung je offenem Widerruf × Monat, getrennt `team_decision` / `personal_decision` (count / exclude / park) |
 | `bonus_board_visits` | Letzter Besuch + Snapshot für die Celebration |
 | `bonus_visibility_overrides` | Per-User-Feinsteuerung der Regel-Sichtbarkeit |
-| `bonus_olympiads` | glatttolympia je Monat (Name, Preis je Gold, Gesamtpreis, aktiv) — Migration `2026_11_02_100000`; Disziplinen über `bonus_rules.olympiad_id` + `olympiad_order` |
+| `bonus_olympiads` | glatttolympia je Monat (Name, Preis je Gold, Gesamtpreis, aktiv; eingefrorener Endstand `frozen_at`/`frozen_payload` seit 01.12.2026) — Migration `2026_11_02_100000`; Disziplinen über `bonus_rules.olympiad_id` + `olympiad_order` |
 | `bonus_jury_rankings` | Jury-Platz je Disziplin × Institut (Platz, Notiz, wer, wann) |
 
 Das Standard-Bonussystem wird per Migration
