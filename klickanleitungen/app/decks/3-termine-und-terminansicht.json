@@ -6,8 +6,8 @@
  "of": 31,
  "audience": "institut",
  "footerArea": "App",
- "stand": "01.12.2026",
- "version": "1.23",
+ "stand": "02.12.2026",
+ "version": "1.24",
  "nr": 3,
  "title": [
   "Termine und die",
@@ -247,7 +247,7 @@
     {
      "n": 4,
      "title": "Sichern & nächste Sitzung",
-     "text": "Speichert, merkt die Werte und springt zum nächsten offenen Termin. Im Verlauf tragen die Zeilen **„Papier“** mit dem Datum; der Zettel kennt sie als letzte Werte. Kein Foto-Upload — der Zettel bleibt im Ordner."
+     "text": "Speichert, merkt die Laserwerte und springt zur zeitlich nächsten offenen Sitzung — in der Liste steht die älteste oben. Die Notiz bleibt bei ihrer Sitzung. Im Verlauf tragen die Zeilen **„Papier“** mit dem Datum; der Zettel kennt sie als letzte Werte. Kein Foto-Upload — der Zettel bleibt im Ordner."
     }
    ],
    "right": {

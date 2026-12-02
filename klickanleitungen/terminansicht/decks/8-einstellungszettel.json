@@ -10,8 +10,8 @@
  "subtitle": "Klickanleitung für Bestandskundinnen — Behandlungstermin starten, Einstellungen je Körperzone erfassen, Termin beenden",
  "eyebrow": "Terminansicht · Behandlungstermin",
  "footerArea": "Terminansicht",
- "stand": "26.10.2026",
- "version": "1.8",
+ "stand": "02.12.2026",
+ "version": "1.9",
  "notes": [
   "Der Einstellungszettel wird **bei jeder Behandlung** gepflegt — je Zone Laserkopf, Hauttyp, Haar, empfohlene und genutzte Werte.",
   "Frühere Werte der Kundin stehen im Formular als **Historie** — beim nächsten Termin sind sie sofort sichtbar.",
@@ -104,7 +104,7 @@
     {
      "n": 5,
      "title": "Frühere Sitzungen nachtragen",
-     "text": "Der Knopf über der Figur öffnet den **Papierzettel-Assistenten**: links die früheren Termine der Kundin (nur vor heute), rechts eine Sitzung mit Datum, Behandlerin und den Zonen des laufenden Termins vorgewählt. Nach dem Speichern kennt der Zettel die nachgetragenen Werte als **„letzte Werte“**. Im Zonen-Formular gibt es denselben Knopf unter dem Verlauf, dort mit der offenen Zone vorgewählt; nachgetragene Zeilen tragen dort **„Papier“**. Auch im Nachtrag gibt es **„+ 2. Einstellung“** und **„Gleiche Werte für …“**, und eine ausgeschiedene Kollegin lässt sich als Behandlerin eintragen („Kundenverwaltung 6“)."
+     "text": "Der Knopf über der Figur öffnet den **Papierzettel-Assistenten**: links die früheren Termine der Kundin (nur vor heute, die älteste Sitzung oben), rechts eine Sitzung mit Datum, Behandlerin und den Zonen des laufenden Termins vorgewählt. Nach dem Speichern kennt der Zettel die nachgetragenen Werte als **„letzte Werte“**. Im Zonen-Formular gibt es denselben Knopf unter dem Verlauf, dort mit der offenen Zone vorgewählt; nachgetragene Zeilen tragen dort **„Papier“**. Auch im Nachtrag gibt es **„+ 2. Einstellung“** und **„Gleiche Werte für …“**, und eine ausgeschiedene Kollegin lässt sich als Behandlerin eintragen („Kundenverwaltung 6“)."
     }
    ]
   },

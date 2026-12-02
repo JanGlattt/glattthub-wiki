@@ -9,8 +9,8 @@
  "subtitle": "Klickanleitung für die Kundenverwaltung im glatttHub — eingereichte Formulare, Einstellungszettel und Fotos",
  "eyebrow": "Kundenverwaltung · Unterlagen",
  "footerArea": "Kundenverwaltung",
- "stand": "09.11.2026",
- "version": "1.7",
+ "stand": "02.12.2026",
+ "version": "1.8",
  "notes": [
   "Beide Reiter sind vor allem **Ansicht** — geschrieben wird im laufenden Termin; Einträge des Einstellungszettels lassen sich hier nur **korrigieren** (Dokumente „Terminansicht 2–4“ und H).",
   "Der **Einstellungszettel** ist die wichtigste Vorbereitung auf eine Behandlung: Er zeigt, womit zuletzt gearbeitet wurde.",
@@ -135,7 +135,7 @@
    "notes": [
     {
      "title": "Papierzettel nachtragen",
-     "text": "Der gelbe Hinweis zählt **Behandlungen ohne Einstellungszettel** — **Haaranalyse** und **Qualitätskontrolle** zählen nicht mit, sie brauchen keinen Zettel. **„Nachtragen“** (oder „Sitzung nachtragen“ oben rechts) öffnet den Assistenten: links die vergangenen Termine der Kundin mit „offen“/„erfasst“, rechts **eine Sitzung** — Datum und Behandlerin kommen aus dem Termin, die Zonen als Chips, darunter das Raster mit den Zettelfeldern je Zone. **„Letzte Werte“** übernimmt die jüngste Sitzung der Zone, **„Speichern & nächste Sitzung“** springt zum nächsten offenen Termin und nimmt die Werte mit. „Sitzung ohne Termin“ für Zettel vor der Phorest-Zeit — Datum und Behandlerin sind dann leer und kommen vom Zettel. Ist die Zone an dem Tag **schon erfasst**, fragt der Hub nach: **„Trotzdem speichern“** nur, wenn die Zone wirklich zweimal behandelt wurde. In der Sitzungsliste des Assistenten heißt **„teilweise“**: Zettel vorhanden, aber eine gebuchte Zone fehlt noch — Antippen zeigt welche."
+     "text": "Der gelbe Hinweis zählt **Behandlungen ohne Einstellungszettel** — **Haaranalyse** und **Qualitätskontrolle** zählen nicht mit, sie brauchen keinen Zettel. **„Nachtragen“** (oder „Sitzung nachtragen“ oben rechts) öffnet den Assistenten: links die vergangenen Termine der Kundin mit „offen“/„erfasst“ — **die älteste Sitzung oben**, die nächsten darunter, rechts **eine Sitzung** — Datum und Behandlerin kommen aus dem Termin, die Zonen als Chips, darunter das Raster mit den Zettelfeldern je Zone. **„Letzte Werte“** übernimmt die jüngste Sitzung der Zone, **„Speichern & nächste Sitzung“** springt zur nächsten offenen Sitzung darunter und nimmt die Laserwerte als Vorlage mit — **Notiz und „Nicht behandelt“ bleiben bei ihrer Sitzung**. Die Felder zeigen immer eine Vorlage, nie den gespeicherten Stand; gespeicherte Werte ändert der **Stift** in der Akte. In den Zahlenfeldern gehen nur **ganze Zahlen** (aus „11,1“ wird 11); bei auffälligen Werten (über 60 Joule, über 100 ms, J-Range verdreht) fragt der Hub vor dem Speichern nach. „Sitzung ohne Termin“ für Zettel vor der Phorest-Zeit — Datum und Behandlerin sind dann leer und kommen vom Zettel. Ist die Zone an dem Tag **schon erfasst**, fragt der Hub nach: **„Trotzdem speichern“** nur, wenn die Zone wirklich zweimal behandelt wurde. In der Sitzungsliste des Assistenten heißt **„teilweise“**: Zettel vorhanden, aber eine gebuchte Zone fehlt noch — Antippen wählt nur die fehlenden Zonen vor und nennt die schon erfassten."
     },
     {
      "title": "Etikett „Papier“ und Löschen",

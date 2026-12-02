@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institut",
   "footerArea": "App",
-  "stand": "21.10.2026",
-  "version": "1.5",
+  "stand": "02.12.2026",
+  "version": "1.6",
   "nr": 4,
   "title": [
     "Kunden finden und",
@@ -193,7 +193,7 @@
         {
           "n": 3,
           "title": "Sichern",
-          "text": "**„Sichern“** schließt, **„Sichern & nächste Sitzung“** springt zum nächsten offenen Termin und nimmt die Werte mit. Pflicht sind nur Datum und eine Zone."
+          "text": "**„Sichern“** schließt, **„Sichern & nächste Sitzung“** springt zur zeitlich nächsten offenen Sitzung (die älteste steht oben) und nimmt die Laserwerte mit — die Notiz bleibt bei ihrer Sitzung. Solange der Assistent offen ist, meldet die App nicht automatisch ab. Pflicht sind nur Datum und eine Zone."
         },
         {
           "n": 4,
