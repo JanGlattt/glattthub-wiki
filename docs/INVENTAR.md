@@ -46,6 +46,7 @@ Migration an die Rollen, die `manage_laser_master_data` tragen (Büro).
 | Tabelle | Inhalt |
 |---|---|
 | `inventory_locations` | Baum Lager → Regal → Brett (`kind` warehouse/shelf/bin — die unterste Ebene heißt in der Oberfläche „Brett“ und wird von unten nach oben gezählt), `code` in Klarschrift (`K-R03-B2`), optional `laser_location_id` (je Laser-Standort höchstens ein Lager) |
+| `inventory_categories` | Kategorien als Daten (seit 02.12.2026): `key` (steht in `inventory_items.category`), `label`, `sort_order`, `is_system`. Die sieben mitgelieferten behalten ihre Schlüssel — an `laser_part` und `laser_consumable` hängt Logik —, eigene entstehen über `POST categories` aus dem Artikel-Formular (Web: „Neue Kategorie“, App: letzter Eintrag der Auswahl) und stehen vor „Sonstiges“. Gelesen wird nur über `InventoryCategory::labels()` (je Anfrage einmal); gleicher Name wird abgelehnt. Umbenennen und Löschen gibt es noch nicht. |
 | `inventory_items` | Stammdaten; `kind` unit (Einzelteile) oder stock (Verbrauchsmaterial), Kategorie, Einheit, Gebinde, Mindestbestand, EAN, Lieferant, Preis, optional `laser_consumable_id` |
 | `inventory_stocks` | Menge je Artikel und Platz — nur über den `InventoryService` schreiben |
 | `inventory_units` | Einzelteile mit Code `T-00412` (aus der ID), Seriennummer, Status, Platz, optional `asset` (Morph auf `LaserAttachment`/`LaserComponent`) |
@@ -74,6 +75,7 @@ Lesen (`view_inventory`): `overview`, `locations`, `locations/{id}`, `items`, `i
 `units/{id}`, `scan`, `movements`, `laser-parts`, `label-formats`, `print-jobs`.
 
 Schreiben (`manage_inventory`): `POST locations`, `PUT locations/{id}`, `POST items`,
+`POST categories`,
 `PUT items/{id}`, `POST bookings`, `POST units`, `POST units/{id}/move`,
 `POST units/{id}/status`, `POST|PUT|DELETE label-formats`, `GET labels/zpl`, `GET labels/sheet`,
 `POST print-jobs`, `POST print-jobs/{id}/printed`, `DELETE print-jobs/{id}`.

@@ -14,7 +14,7 @@
  "eyebrow": "App · Inventar",
  "footerArea": "App",
  "stand": "02.12.2026",
- "version": "1.3",
+ "version": "1.4",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
   "Jeder Artikel hat ein **Foto** und einen **festen Platz**: „Zu finden: K · R03 · B2“ heißt Regal 3, Brett 2 (von unten gezählt).",
@@ -122,7 +122,7 @@
   },
   {
    "h1": "Artikel anlegen — mit Foto",
-   "sub": "Neu erfassen → Verbrauchsmaterial oder Einzelteil. Platz, Name, Foto und Mengen stehen als Zeilen im Formular.",
+   "sub": "Neu erfassen → Verbrauchsmaterial oder Einzelteil. Platz, Name, Foto und Mengen stehen als Zeilen im Formular. Unter „Kategorie“ steht ganz unten „Neue Kategorie …“.",
    "card": {
     "title": "Neuer Artikel",
     "text": "Inventar → Neu erfassen"

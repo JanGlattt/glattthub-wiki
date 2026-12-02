@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für das Inventar im glatttHub — fester Platz und Suche, Regalplan, buchen, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "Betrieb · Inventar",
  "footerArea": "Betrieb",
- "stand": "01.12.2026",
- "version": "1.2",
+ "stand": "02.12.2026",
+ "version": "1.3",
  "notes": [
   "Das Inventar führt alles im **Keller der Scharnhorststraße**: Ersatzteile, Verbrauchsmaterial, Büro- und Marketing-Material.",
   "Jeder Artikel hat ein **Foto** und einen **festen Platz** — Regal und Brett stehen an jedem Artikel unter „Zu finden“.",
@@ -59,7 +59,7 @@
   },
   {
    "h1": "Artikel anlegen — mit Foto",
-   "sub": "„+ Artikel“ oben oder „Bearbeiten“ an einem Artikel. Das Foto gehört zum Artikel, nicht zum einzelnen Stück.",
+   "sub": "„+ Artikel“ oben oder „Bearbeiten“ an einem Artikel. Das Foto gehört zum Artikel, nicht zum einzelnen Stück. Fehlt eine Kategorie, legt „Neue Kategorie“ unter der Auswahl sie gleich an.",
    "card": {
     "title": "Artikel",
     "text": "Inventar → + Artikel"
