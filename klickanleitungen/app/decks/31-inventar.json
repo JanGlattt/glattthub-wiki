@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: finden, scannen, buchen, Regalplan, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "App · Inventar",
  "footerArea": "App",
- "stand": "01.12.2026",
- "version": "1.2",
+ "stand": "02.12.2026",
+ "version": "1.3",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
   "Jeder Artikel hat ein **Foto** und einen **festen Platz**: „Zu finden: K · R03 · B2“ heißt Regal 3, Brett 2 (von unten gezählt).",
@@ -25,7 +25,7 @@
  "pages": [
   {
    "h1": "Der Einstieg",
-   "sub": "Mehr → Inventar. Suche „Wo ist …?“, der große Scan-Knopf, sechs Kurzwege und was zu erledigen ist.",
+   "sub": "Mehr → Inventar. Oben die Suche „Wo ist …?“, darunter „Scannen“ und „Neu erfassen“, sechs Kurzwege und was zu erledigen ist.",
    "card": {
     "title": "Inventar",
     "text": "Mehr → Inventar"
@@ -42,8 +42,8 @@
     },
     {
      "n": 2,
-     "title": "Scannen",
-     "text": "Öffnet die Kamera. Sie bleibt nach jeder Buchung offen. Ohne lesbares Etikett hilft **„Code eintippen“**."
+     "title": "Scannen und Neu erfassen",
+     "text": "**Scannen** öffnet die Kamera; sie bleibt nach jeder Buchung offen. **Neu erfassen** (oder **+** oben rechts) legt einen neuen Artikel, ein Einzelteil oder einen Lagerplatz an."
     },
     {
      "n": 3,
@@ -122,41 +122,70 @@
   },
   {
    "h1": "Artikel anlegen — mit Foto",
-   "sub": "Regalplan → Brett → Material einlagern oder Einzelteil erfassen. Das Foto ist ein eigener Schritt direkt nach dem Namen.",
+   "sub": "Neu erfassen → Verbrauchsmaterial oder Einzelteil. Platz, Name, Foto und Mengen stehen als Zeilen im Formular.",
    "card": {
     "title": "Neuer Artikel",
-    "text": "Regalplan → Brett → einlagern"
+    "text": "Inventar → Neu erfassen"
    },
    "left": {
-    "shot": "inventory-create-photo-light"
+    "shot": "inventory-create-new-light"
    },
    "leftCaption": "Das Foto gehört zum Artikel: Alle Stücke derselben Art teilen sich ein Bild.",
    "steps": [
     {
      "n": 1,
-     "title": "Name",
-     "text": "So benennen, wie man im Alltag danach fragt: „Wasserfilter Vectus“, nicht die Bestellnummer."
+     "title": "Platz",
+     "text": "Das Brett wählen oder scannen. Wo ein Artikel zum ersten Mal eingelagert wird, ist sein fester Platz. Der Platz kann zunächst leer bleiben."
     },
     {
      "n": 2,
-     "title": "Foto aufnehmen",
-     "text": "**Kamera** antippen und das Teil so fotografieren, dass man es erkennt — oder **„Aus Fotos“** wählen. Das Bild lässt sich vor dem Sichern ersetzen oder entfernen."
+     "title": "Name und Foto",
+     "text": "So benennen, wie man im Alltag danach fragt. **Foto aufnehmen** oder **Aus Fotos wählen** — das Foto gehört zum Artikel, alle Stücke derselben Art teilen sich ein Bild."
     },
     {
      "n": 3,
-     "title": "Sichern",
-     "text": "Ohne Foto fragt die App einmal nach; das lässt sich überspringen. Klappt der Upload nicht, bleibt der Artikel bestehen und die App sagt, dass das Foto fehlt."
+     "title": "Menge",
+     "text": "**Einheit**, **Mindestbestand**, **Gebinde** (z. B. Karton) und **Inhalt je Gebinde** — darunter steht zur Kontrolle „1 Karton = 12 Stück“. Dann den gezählten Bestand eintragen."
     },
     {
      "n": 4,
-     "title": "Nachfotografieren",
-     "text": "Im Einstieg unter „Zu erledigen“ führt **„Artikel ohne Foto“** zur Liste. Ein Tipp auf einen Artikel öffnet direkt das Foto-Blatt. In der Artikel-Ansicht öffnet ein Tipp auf das Foto das Vollbild."
+     "title": "Sichern",
+     "text": "Ohne Foto fragt die App einmal nach. Fehlende Fotos lassen sich über **„Artikel ohne Foto“** im Einstieg nachholen."
+    }
+   ]
+  },
+  {
+   "h1": "Der Scanner",
+   "sub": "Die Kamera läuft im Vollbild, das Ergebnis erscheint im Blatt darunter.",
+   "card": {
+    "title": "Scannen",
+    "text": "Inventar → Scannen"
+   },
+   "left": {
+    "shot": "inventory-scanner-light"
+   },
+   "leftCaption": "Das Blatt lässt sich am Griff hochziehen; bei einem Treffer zieht es sich selbst auf.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Etikett vor die Kamera",
+     "text": "Brett-Etikett, Teil-Etikett oder den Strichcode einer Verpackung in den Rahmen halten."
+    },
+    {
+     "n": 2,
+     "title": "Code eintippen",
+     "text": "Ist ein Etikett nicht lesbar: im Blatt in die Zeile **„Code eintippen“** tippen, den Code aus der Klarschrift eingeben (z. B. **T-00412** oder **K-R03-B2**) und **Suchen**."
+    },
+    {
+     "n": 3,
+     "title": "Taschenlampe",
+     "text": "Oben rechts — hilfreich im Keller."
     }
    ]
   },
   {
    "h1": "Scannen und buchen",
-   "sub": "Ein Platz-Etikett gescannt: Die App zeigt den Artikel an diesem Platz und öffnet die Buchung.",
+   "sub": "Ein Brett-Etikett gescannt: Im Blatt steht der Artikel an diesem Platz mit der Buchung.",
    "card": {
     "title": "Buchen",
     "text": "Scannen → Platz-Etikett"
@@ -169,7 +198,7 @@
     {
      "n": 1,
      "title": "Entnehmen",
-     "text": "Menge mit **−** und **+** einstellen oder auf die Zahl tippen und eingeben. Unter **„Wofür?“** das Institut oder **Büro** antippen — ohne Ziel geht es nicht."
+     "text": "Menge mit **−** und **+** einstellen oder auf die Zahl tippen — auf dem iPhone erscheint die Zahlentastatur. Unter **„Wofür?“** das Institut oder **Büro** antippen — ohne Ziel geht es nicht."
     },
     {
      "n": 2,
@@ -334,7 +363,7 @@
     {
      "n": 2,
      "title": "Abhaken",
-     "text": "Am Brett **„Platz scannen“** oder **„Abhaken“** antippen — die Entnahme wird für das Institut gebucht."
+     "text": "Unter **„Jetzt entnehmen“** die Menge einstellen (vorbelegt ist der Rest), dann **„Platz scannen“** oder **„Abhaken“** — die Entnahme wird für das Institut gebucht. Halten auf einer Zeile öffnet das Kontextmenü."
     },
     {
      "n": 3,

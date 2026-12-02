@@ -2048,5 +2048,25 @@
   },
   "marks": [],
   "ratio": 2.164102564102564
+ },
+ "inventory-scanner-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
+ },
+ "inventory-create-new-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1170,
+   "height": 2532
+  },
+  "marks": [],
+  "ratio": 2.164102564102564
  }
 }
