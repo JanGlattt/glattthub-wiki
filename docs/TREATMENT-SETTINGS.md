@@ -340,6 +340,46 @@ Einstellungszettel" und Knopf „Sitzung nachtragen") und in der Terminansicht (
   (siehe nächster Abschnitt) — vorher galten Termine mit nur Haaranalyse oder QK als „offen".
   Seit 15.10.2026 zählt auch „Abweichender Kontoinhaber unterschreiben“ nicht (`unterschreib` im
   Muster); „*Vertrag unterschreiben“ fiel schon über das Sternchen bzw. `vertrag` heraus.
+- **Speichern, das „nicht richtig funktioniert“ (Befund 02.12.2026, eine Woche Prod-Log):** Von rund
+  1.900 Nachtrag-Speicherungen wurden 104 abgelehnt (422), 43 kamen aus der App ohne Anmeldung an (401).
+    - *Englische Meldungen:* Der Hub hat keine deutschen Validierungs-Texte; „The entries.0.used_jules
+      field must not be greater than 999.“ verstand niemand (bis zu 14 Versuche hintereinander). Texte und
+      Feldnamen kommen jetzt aus `App\Services\Treatments\TreatmentValidation` (Nachtrag, Korrektur und
+      Zettel im Termin): „„Genutzte Joule“ darf höchstens 999 sein.“
+    - *Ablehnungen stehen im Log:* `TreatmentValidation::logRejection()` schreibt „Behandlungswerte:
+      Speichern abgelehnt“ mit Endpunkt, Status, Grund, betroffenen Feldern, Nutzer-ID und Gerät — ohne
+      Werte und ohne Kundin. Damit lässt sich die nächste Rückmeldung aus Cloud Logging beantworten.
+    - *„teilweise“ ließ sich im Web nicht ergänzen:* `pickSession()` wählte alle gebuchten Zonen vor, auch
+      die schon erfassten — der Hub lehnte dann die ganze Sitzung ab („schon erfasst“). Jetzt bleiben
+      erfasste Zonen abgewählt (`recordedZoneKeys()` aus `entry_zone_ids`, wie in der App) und ein Hinweis
+      nennt sie.
+    - *Felder zeigen eine Vorlage, nie den gespeicherten Stand:* Wer eine erfasste Sitzung antippt, sieht
+      die Vorlage-Werte der Zone (jüngster Eintrag bzw. zuletzt getippte Werte) — das las sich wie
+      „überschrieben“. Der Hinweis sagt das jetzt ausdrücklich; ändern geht nur über den Stift in der Akte.
+    - *Notiz wanderte mit:* Im Web blieb nach „Speichern“ die Notiz (und „Nicht behandelt“) in `values`
+      stehen und stand beim nächsten Öffnen in der nächsten Sitzung; in der App nahm „Sichern & nächste
+      Sitzung“ die Notiz mit. 336 von 1.598 Nachtrag-Notizen gleichen wörtlich der Notiz der Sitzung
+      davor. Beide leeren Notiz und Schalter jetzt nach jedem Speichern; die Laserwerte bleiben Vorlage.
+    - *App meldete mitten im Nachtragen ab:* Der Assistent aus der Kundenakte pausierte die Auto-Abmeldung
+      nicht (Terminansicht und Einstellungszettel tun es). Die Zeit lief beim Lesen des Papierzettels ab,
+      das Vollbild-Blatt blieb über der Anmeldeseite stehen, jedes „Sichern“ endete mit „Unauthenticated.“
+      Das Blatt trägt jetzt `.holdsAutoLogout("Nachtragen")`, 401/419 haben einen deutschen Text (wirkt
+      erst mit dem nächsten App-Build).
+    - *Doppelklick auf „Speichern & nächste Sitzung“:* Ein Klick innerhalb von 0,8 s nach dem Speichern
+      wird verworfen — er träfe schon die nächste Sitzung mit den kopierten Werten.
+- **Zahlenfelder nehmen nur ganze Zahlen** (`num()` in Nachtrag und Korrektur): Bis 02.12.2026 wurden
+  die Ziffern zusammengezogen — „11,1“ wurde `111` (Prod: 41 Nachträge mit ≥ 61 Joule, häufig 101, 102,
+  111, 112; 78 Zeilen mit J-Range „von“ größer „bis“). Jetzt wird ab Komma/Punkt abgeschnitten, das Feld
+  zeigt den gespeicherten Wert und ein Hinweis erklärt es. Vor dem Speichern fragt der Web-Assistent bei
+  unplausiblen Werten nach (`implausibleValues()`: Joule > 60, ms > 100, J-Range von > bis) — Rückfrage,
+  kein Verbot. Der Altbestand ist nicht korrigiert.
+- **Reihenfolge im Web-Assistenten (Jan, 02.12.2026):** Die älteste Sitzung steht oben, die nächsten
+  darunter (Sortierung im Client, die App behält ihre Reihenfolge). „Speichern & nächste Sitzung“ nimmt
+  die nächste offene Sitzung **nach** der gewählten (`nextOpenAfter()`), erst danach offene davor, und
+  rollt die gewählte Zeile ins Bild.
+- **Zettel im Termin ohne Phorest:** Liefert Phorest den Termin beim Speichern nicht, nimmt
+  `appointmentFromLocalData()` Kundin, Behandlerin und Datum aus `stats_historic_appointments` bzw. aus
+  einem schon gespeicherten Zettel des Termins; nur ohne beides bleibt es bei der Absage (404).
 - **Tests:** `tests/Feature/TreatmentBackfillTest.php` (Gruppierung, Neudurchzählung, 422-Fälle,
   Rückfrage bei gleicher Zone am Tag, Löschrechte, Kundenakte-Felder). Wissen: `.github/knowledge/behandlungsdaten-nachtragen.md`.
 
@@ -864,7 +904,6 @@ Route::post('/appointment/{branchId}/{appointmentId}/session/treatment-settings'
     "settings": [{
         "body_zone_id": 5,           // Oder null bei custom zone
         "custom_zone_name": "Kinn",  // Nur bei benutzerdefinierten Zonen
-        "treatment_number": 1,
         "skintel": 42,
         "machine_head": "large",
         "hair_color": "d",
@@ -925,20 +964,22 @@ Route::get('/treatment-settings/photos/{photoId}/view',
 
 ### 🔄 Behandlungsnummerierung
 
-Die Behandlungsnummer wird **automatisch** berechnet:
+Die Behandlungsnummer ist ein **abgeleiteter Wert** und wird immer vom Hub vergeben:
 
-- Pro **Kunde** und **Körperzone** (oder `custom_zone_name`)
-- Zählt alle vergangenen Termine hoch
-- Beim ersten Termin einer Zone: Behandlung #1
-- Bei jedem weiteren Termin: Behandlung #N+1
-
-**Implementierung:**
-```php
-// TreatmentSetting::getNextTreatmentNumber($clientId, $bodyZoneId)
-TreatmentSetting::where('phorest_client_id', $clientId)
-    ->where('body_zone_id', $bodyZoneId)
-    ->max('treatment_number') + 1
-```
+- Pro **Kunde** und **Körperzone** (oder `custom_zone_name`), aufsteigend nach **Behandlungsdatum**
+  (`treated_at`, sonst Anlagetag) — Papier-Nachträge zählen mit, „Nicht behandelt“ nicht.
+- Einzige Rechenstelle ist `TreatmentBackfillService::renumber()`. Sie läuft nach **jedem** Speichern:
+  Nachtrag, Löschen, Datumskorrektur und (seit 02.12.2026) auch nach jedem Speichern des Zettels im Termin.
+- Ein mitgeschicktes `treatment_number` wird **ignoriert**. Bis 02.12.2026 übernahm
+  `saveTreatmentSettings()` die Nummer des Geräts; die stammte vom Laden der Terminansicht. Wurde
+  inzwischen eine ältere Sitzung nachgetragen, entstand eine doppelte Nummer bzw. die neu gezählte Nummer
+  wurde beim erneuten Speichern zurückgeschrieben (Prod: ein Fall, 24.10.2026).
+- Die Nummern sind dadurch lückenlos (1 … N je Zone). Eine Nummer „von Hand“ gibt es nicht — fehlende
+  frühere Sitzungen werden nachgetragen, nicht per Startnummer ausgeglichen.
+- `created_by_user_id` bleibt beim erneuten Speichern des Zettels stehen (Erstellerin = wer die Zeile
+  angelegt hat). Vorher wurde sie von jeder weiteren Speicherung überschrieben und verlor damit das Recht
+  zu korrigieren (`canBeEditedBy()`).
+- Alle Zonen eines Aufrufs („Für 3 Zonen übernehmen“) laufen in einer Transaktion.
 
 #### „Nicht behandelt (zu spät)“ (seit 20.10.2026)
 
@@ -951,8 +992,8 @@ stehen, trägt aber keine Laserwerte und zählt **nicht** als Sitzung der Zone.
 - Zähler (`getNextTreatmentNumber`, `zoneTreatmentCounts`, `treatmentCount`, „N Sitzungen“) lassen solche
   Zeilen aus. Die Zeile selbst behält die Nummer der **letzten behandelten Sitzung davor** (0 davor), damit
   die Historie sortiert bleibt; die Oberfläche zeigt „–“ und das Etikett „nicht behandelt“.
-- `TreatmentBackfillService::renumber()` zählt nur behandelte Zeilen; der Speicher-Endpunkt ruft es auf,
-  sobald der Schalter ein- oder ausgeschaltet wird (die nächste Sitzung rückt nach).
+- `TreatmentBackfillService::renumber()` zählt nur behandelte Zeilen; der Speicher-Endpunkt ruft es nach
+  jedem Speichern auf (die nächste Sitzung rückt nach).
 - Beim Speichern werden Laserwerte, Bereich und zweite Einstellung verworfen; „Heute zusammen behandelt?“
   und die Pflicht „Bereich“ bei „2 Kleine Zonen“ entfallen.
 - **Nachtrags-Assistent (Papierzettel):** derselbe Schalter je Zone und Sitzung (Web: Zeile „Nicht behandelt“ im
