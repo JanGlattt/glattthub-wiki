@@ -303,8 +303,8 @@ Einstellungszettel" und Knopf „Sitzung nachtragen") und in der Terminansicht (
   `openSessionsCount` und `canBackfill`; der Zettel-Endpunkt gibt `is_backfill` und `treated_at` mit.
 - **Web:** Alpine-Komponente `treatmentBackfill` (`public/js/components/treatment-backfill.js`) mit
   Blade-Komponente `<x-treatment-backfill-modal config="…">`; die Seite öffnet sie per
-  `$dispatch('open-treatment-backfill', { zoneKeys })`. „Speichern & nächste Sitzung" nimmt die
-  Werte in die nächste offene Sitzung mit; „Letzte Werte" übernimmt den jüngsten Eintrag der Zone
+  `$dispatch('open-treatment-backfill', { zoneKeys })`. „Speichern & nächste Sitzung" springt zur
+  nächsten offenen Sitzung (seit 03.12.2026 mit leeren Feldern); „Letzte Werte" übernimmt den jüngsten Eintrag der Zone
   (`latest()`-Rückruf: Kundenakte `treatmentsByZone`, Zettel `treatmentHistory`). In der
   Terminansicht werden `clientId`/`branchId` als Funktion übergeben (Kundin erst nach dem Laden
   bekannt), die Terminliste zeigt nur Tage vor dem heutigen.
@@ -318,8 +318,12 @@ Einstellungszettel" und Knopf „Sitzung nachtragen") und in der Terminansicht (
   mit einer am Fenster festen Liste (`openMenu()`, nach oben/unten je nach Platz) und Tastenwahl
   (`pickKey()`: Anfangsbuchstabe, Hauttyp per Ziffer, Entf leert); Enter springt in dasselbe Feld der Zeile
   darunter (`focusBelow()`). Notiz, „Nicht behandelt", Bereich, „+ 2. Einstellung", „Letzte Werte" und
-  „Gleiche Werte für …" liegen hinter den drei Punkten der Zeile (`detailOpen`), „Wie Zeile darüber"
-  (`copyFromAbove()`) steht direkt unter dem Zonennamen. **Fallstrick:** Die Tabelle rollt selbst
+  „Gleiche Werte für …" liegen hinter den drei Punkten der Zeile (`detailOpen`). Hat eine Zeile Werte,
+  steht unter dem Zonennamen „Werte übernehmen für …" (`openCopyMenu()` → `copyTo()`): dieselben
+  Laserwerte in eine andere Zone der Sitzung oder in alle anderen. **Jede Sitzung beginnt leer**
+  (`resetValues()` beim Sitzungswechsel und nach „Speichern & nächste Sitzung", Jan 03.12.2026): Es gibt
+  keine automatische Vorlage mehr, weder aus der vorigen Sitzung noch aus dem Verlauf — nur noch auf Knopf
+  („Letzte Werte"). **Fallstrick:** Die Tabelle rollt selbst
   (`.backfill-sheet-wrap` mit `max-height`), nicht der Modal-Body — nur so bleibt die Kopfzeile stehen,
   weil `position: sticky` am nächsten rollenden Elternteil hängt. Das Korrektur-Fenster nutzt weiter das
   Raster `.backfill-grid` (Spalte je Zone).
