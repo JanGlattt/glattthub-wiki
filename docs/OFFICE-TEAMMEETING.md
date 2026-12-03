@@ -89,6 +89,9 @@ ist, die eingebettet wird.
 und die nicht von einem Agenten angelegt wurden — Mahn-Mails des Hubs und für
 Kunden angelegte Tickets fallen heraus, ebenso die Gruppe „Zahlungsmanagement"
 (sie steht nur zur Einordnung in Tooltip und Tabelle) und gelöschte Tickets.
+Vom Team **als Spam markierte** Tickets (Kennzeichen `spam`) zählen seit 03.12.2026
+weder im Aufkommen noch in der Reaktionszeit und auch nicht in der Info-Spalte;
+der bloße Gmail-Verdacht (`spam_verdacht`) zählt weiter, bis ihn jemand bestätigt.
 Tickets ohne Gruppe zählen zum Kundenservice. „Pro Woche" = Tickets des Monats
 ÷ Tage des Monats × 7; im laufenden Monat nur die verstrichenen Tage. Der
 Median der ersten Reaktion nimmt nur Tickets, die bereits eine Agenten-Antwort
