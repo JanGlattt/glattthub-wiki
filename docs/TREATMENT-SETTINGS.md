@@ -308,6 +308,21 @@ Einstellungszettel" und Knopf „Sitzung nachtragen") und in der Terminansicht (
   (`latest()`-Rückruf: Kundenakte `treatmentsByZone`, Zettel `treatmentHistory`). In der
   Terminansicht werden `clientId`/`branchId` als Funktion übergeben (Kundin erst nach dem Laden
   bekannt), die Terminliste zeigt nur Tage vor dem heutigen.
+- **Tabelle wie der Papierzettel (seit 03.12.2026):** Der Web-Assistent zeigt je Zone **eine Zeile**
+  (zweite Einstellung als weitere Zeile darunter), die Spalten in der Reihenfolge des Zettels: Skintel,
+  Hauttyp, Kopf, Dicke, Farbe, Dichte, Empf. ms, Empf. J min, Empf. J max, Genutzt ms, Genutzt J. Die
+  gebuchten Zonen sind vorgewählt, die Zonen-Auswahl klappt über „Zonen ändern" auf (`zonePickerOpen`).
+  **Skintel oder Hauttyp ist je Zone Pflicht** (`missingSkin`, „nicht behandelt" ausgenommen): `canSave`
+  bleibt falsch, Zeile und Fußleiste nennen die Zone. Die Regel wird nur im Web geprüft — der Endpunkt
+  bleibt tolerant, weil die App dieselbe Route nutzt. Auswahlfelder sind Knöpfe (`.backfill-sheet-pick`)
+  mit einer am Fenster festen Liste (`openMenu()`, nach oben/unten je nach Platz) und Tastenwahl
+  (`pickKey()`: Anfangsbuchstabe, Hauttyp per Ziffer, Entf leert); Enter springt in dasselbe Feld der Zeile
+  darunter (`focusBelow()`). Notiz, „Nicht behandelt", Bereich, „+ 2. Einstellung", „Letzte Werte" und
+  „Gleiche Werte für …" liegen hinter den drei Punkten der Zeile (`detailOpen`), „Wie Zeile darüber"
+  (`copyFromAbove()`) steht direkt unter dem Zonennamen. **Fallstrick:** Die Tabelle rollt selbst
+  (`.backfill-sheet-wrap` mit `max-height`), nicht der Modal-Body — nur so bleibt die Kopfzeile stehen,
+  weil `position: sticky` am nächsten rollenden Elternteil hängt. Das Korrektur-Fenster nutzt weiter das
+  Raster `.backfill-grid` (Spalte je Zone).
 - **Behandlerin nicht mehr im Team** (seit 13.10.2026): Die Auswahl kennt nur aktive
   `phorest_staff`; die Option „Nicht mehr im Team …" schickt `staff_name` (Freitext, ohne
   `staff_id`). Gespeichert in `treatment_settings.staff_name`; überall, wo Behandlerinnen-Namen

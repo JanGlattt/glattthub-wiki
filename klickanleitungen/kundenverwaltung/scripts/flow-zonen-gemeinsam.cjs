@@ -23,14 +23,14 @@ const fixShow = (page) => page.evaluate(() => { document.querySelectorAll('[x-sh
     const b = B();
     b.zoneKeys = ['brust', 'bauch'];
     b.staffId = '__other__'; b.staffName = 'Sabine K.';
-    b.ensureValues('brust');
+    b.ensureValues('brust'); b.detailOpen = { brust: true };
     Object.assign(b.values.brust, { machine_head: 'large', skin_type: 3, hair_color: 'd', hair_thickness: 'm', hair_density: 'm', recommended_ms: 30, recommended_jules_min: 12, recommended_jules_max: 18, used_ms: 30, used_jules: 15 });
   });
   await L.wait(page, 800); await fixShow(page); await L.wait(page, 500);
   const modal = () => page.evaluate(() => { const m = [...document.querySelectorAll('.backfill-modal')].find(e => e.offsetParent !== null); const b = m.getBoundingClientRect(); return { x: Math.max(0, b.x), y: Math.max(0, b.y), width: Math.min(b.width, window.innerWidth), height: Math.min(b.height, window.innerHeight - Math.max(0, b.y)) }; });
   const btn = (t) => { const b = [...document.querySelectorAll('.backfill-modal button')].find(e => e.offsetParent !== null && e.textContent.trim().startsWith(t)); const r = b?.getBoundingClientRect(); return r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null; };
   const sel = (s) => { const e = [...document.querySelectorAll(s)].find(x => x.offsetParent !== null); const r = e?.getBoundingClientRect(); return r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null; };
-  // n5: Behandlerin „Nicht mehr im Team …“ + Spaltenkopf mit „+ 2. Einstellung“ und „Gleiche Werte für Bauch“
+  // n5 (seit 03.12.2026 Tabelle wie der Papierzettel): Behandlerin „Nicht mehr im Team …“ + aufgeklappte Zeile mit „+ 2. Einstellung“ und „Gleiche Werte für Bauch“
   await L.shot(page, 'n5-nachtrag-zweite-einstellung', { clip: await modal(), noScroll: true, marks: [
     { id: 'behandlerin', kind: 'badge', n: 1, fn: sel, fnArg: '.backfill-staff-other', at: 'l' },
     { id: 'zweite', kind: 'badge', n: 2, fn: btn, fnArg: '+ 2. Einstellung', at: 'l' },
@@ -46,21 +46,17 @@ const fixShow = (page) => page.evaluate(() => { document.querySelectorAll('[x-sh
   await L.wait(page, 500);
   await page.evaluate(() => B().copyToPartners('brust'));
   await L.wait(page, 800); await fixShow(page); await L.wait(page, 500);
-  // Raster so weit nach rechts schieben, dass „Brust · Einstellung 2“ ganz zu sehen ist
-  await page.evaluate(() => { const w = [...document.querySelectorAll('.backfill-grid-wrap')].find(e => e.offsetParent !== null); const h = [...document.querySelectorAll('.backfill-grid-head.is-second')].find(e => e.offsetParent !== null); if (w && h) w.scrollLeft += h.getBoundingClientRect().left - w.getBoundingClientRect().left - 200; });
-  await L.wait(page, 500);
   const formClip = await page.evaluate(() => { const f = [...document.querySelectorAll('.backfill-session-form')].find(e => e.offsetParent !== null); const b = f.getBoundingClientRect(); return { x: b.x - 12, y: b.y - 12, width: b.width + 24, height: Math.min(b.height + 24, window.innerHeight - b.y) }; });
   await L.shot(page, 'n6-nachtrag-gleiche-werte', { clip: formClip, noScroll: true, marks: [
-    { id: 'spalte2', kind: 'frame', color: 'gold', fn: sel, fnArg: '.backfill-grid-head.is-second' },
-    { id: 'entfernen', kind: 'badge', n: 4, fn: btn, fnArg: 'Entfernen', at: 'r' },
-    { id: 'bereich', kind: 'badge', n: 5, fn: (t) => { const e = [...document.querySelectorAll('.backfill-grid-label')].find(x => x.offsetParent !== null && x.textContent.trim() === t); const r = e?.getBoundingClientRect(); return r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null; }, fnArg: 'Bereich', at: 'l' },
+    { id: 'spalte2', kind: 'frame', color: 'gold', fn: sel, fnArg: '.backfill-sheet-item.is-second' },
+    { id: 'entfernen', kind: 'badge', n: 4, fn: btn, fnArg: 'Einstellung 2 entfernen', at: 'r' },
+    { id: 'bereich', kind: 'badge', n: 5, fn: sel, fnArg: '.backfill-sheet-item.is-second .backfill-sheet-text', at: 'l' },
     { id: 'notice', kind: 'badge', n: 5, fn: (t) => { const e = [...document.querySelectorAll('.backfill-modal p')].find(x => x.offsetParent !== null && x.textContent.trim().startsWith(t)); const r = e?.getBoundingClientRect(); return r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null; }, fnArg: 'Werte von', at: 'l' },
   ]});
   // n7 (seit 21.10.2026): „Nicht behandelt“ je Zone + Freitext „Bereich“ nur bei „2 Kleine Zonen“
-  await L.openClient(page, 2500);
-  await L.tab(page, 'Behandlungseinstellungen', 4000);
-  await page.addStyleTag({ content: NO_ANIM });
-  await page.evaluate(() => { window.B = () => Alpine.$data(document.querySelector('[x-data^="treatmentBackfill"]')); });
+  // Seite nicht neu laden (der lokale Hub antwortet beim zweiten Laden oft nicht rechtzeitig): Assistent schließen und neu öffnen
+  await page.evaluate(() => { const b = B(); b.close(); b.seconds = {}; b.values = {}; b.detailOpen = {}; b.staffId = ''; b.staffName = ''; b.notice = ''; });
+  await L.wait(page, 500);
   await page.evaluate(() => window.dispatchEvent(new CustomEvent('open-treatment-backfill', { detail: { zoneKeys: ['bauch', 'zwei_kleine_zonen'] } })));
   await page.waitForFunction(() => { const el = document.querySelector('[x-data^="treatmentBackfill"]'); return el && Alpine.$data(el).open && !Alpine.$data(el).loading; }, null, { timeout: 30000 });
   await L.wait(page, 1200);
@@ -73,8 +69,8 @@ const fixShow = (page) => page.evaluate(() => { document.querySelectorAll('[x-sh
   });
   await L.wait(page, 800); await fixShow(page); await L.wait(page, 500);
   await L.shot(page, 'n7-nachtrag-nicht-behandelt', { clip: await modal(), noScroll: true, marks: [
-    { id: 'nt', kind: 'badge', n: 1, fn: (t) => { const e = [...document.querySelectorAll('.backfill-grid-label')].find(x => x.offsetParent !== null && x.textContent.trim() === t); const r = e?.getBoundingClientRect(); return r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null; }, fnArg: 'Nicht behandelt', at: 'l' },
-    { id: 'bereich', kind: 'badge', n: 2, fn: (t) => { const e = [...document.querySelectorAll('.backfill-grid-label')].find(x => x.offsetParent !== null && x.textContent.trim() === t); const r = e?.getBoundingClientRect(); return r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null; }, fnArg: 'Bereich', at: 'l' },
+    { id: 'nt', kind: 'badge', n: 1, fn: sel, fnArg: '.backfill-sheet-item.is-off .checkbox-glattt-wrapper', at: 'l' },
+    { id: 'bereich', kind: 'badge', n: 2, fn: sel, fnArg: '.backfill-sheet-item:not(.is-off) .backfill-sheet-detail .backfill-sheet-text', at: 'l' },
   ]});
   console.log('Spalten', JSON.stringify(await page.evaluate(() => B().columns.map(c => c.col))));
   await page.evaluate(() => B().close());
