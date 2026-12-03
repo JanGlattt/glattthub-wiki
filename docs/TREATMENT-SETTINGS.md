@@ -310,7 +310,7 @@ Einstellungszettel" und Knopf „Sitzung nachtragen") und in der Terminansicht (
   bekannt), die Terminliste zeigt nur Tage vor dem heutigen.
 - **Tabelle wie der Papierzettel (seit 03.12.2026):** Der Web-Assistent zeigt je Zone **eine Zeile**
   (zweite Einstellung als weitere Zeile darunter), die Spalten in der Reihenfolge des Zettels: Skintel,
-  Hauttyp, Kopf, Dicke, Farbe, Dichte, Empf. ms, Empf. J min, Empf. J max, Genutzt ms, Genutzt J. Die
+  Hauttyp, Kopf, Farbe, Dicke, Dichte, Empf. ms, Empf. J min, Empf. J max, Genutzt ms, Genutzt J. Die
   gebuchten Zonen sind vorgewählt, die Zonen-Auswahl klappt über „Zonen ändern" auf (`zonePickerOpen`).
   **Skintel oder Hauttyp ist je Zone Pflicht** (`missingSkin`, „nicht behandelt" ausgenommen): `canSave`
   bleibt falsch, Zeile und Fußleiste nennen die Zone. Die Regel wird nur im Web geprüft — der Endpunkt
