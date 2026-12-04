@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: finden, scannen, buchen, Regalplan, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "App · Inventar",
  "footerArea": "App",
- "stand": "02.12.2026",
- "version": "1.4",
+ "stand": "04.12.2026",
+ "version": "1.5",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
   "Jeder Artikel hat ein **Foto** und einen **festen Platz**: „Zu finden: K · R03 · B2“ heißt Regal 3, Brett 2 (von unten gezählt).",
@@ -300,7 +300,7 @@
     {
      "n": 2,
      "title": "Format und Anzahl",
-     "text": "Das Format kommt aus dem Hub. Passt es nicht zur Rolle, im Web unter **Inventar → Etiketten** ein Format mit den Maßen der Rolle anlegen."
+     "text": "Das Format ist die Rolle im Drucker: **75 × 50 mm** oder **60 × 30 mm**, jede Etikett-Art lässt sich auf beiden drucken. Nach einem Rollenwechsel hier die andere Rolle wählen — die Wahl gilt dann für alle Etiketten. Laser-Teile tragen oben groß ihren Zustand im schwarzen Balken."
     },
     {
      "n": 3,

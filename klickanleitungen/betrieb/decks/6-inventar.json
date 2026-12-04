@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für das Inventar im glatttHub — fester Platz und Suche, Regalplan, buchen, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "Betrieb · Inventar",
  "footerArea": "Betrieb",
- "stand": "02.12.2026",
- "version": "1.3",
+ "stand": "04.12.2026",
+ "version": "1.4",
  "notes": [
   "Das Inventar führt alles im **Keller der Scharnhorststraße**: Ersatzteile, Verbrauchsmaterial, Büro- und Marketing-Material.",
   "Jeder Artikel hat ein **Foto** und einen **festen Platz** — Regal und Brett stehen an jedem Artikel unter „Zu finden“.",
@@ -145,7 +145,7 @@
     {
      "n": 2,
      "title": "Regalschild und Brett-Etikett",
-     "text": "Für jedes **Regal** gibt es ein großes Schild, für jedes **Brett** ein schmales Etikett für die Kante. Beides unter **Lagerplätze → Etikett auf die Druckliste** oder als PDF-Bogen."
+     "text": "Für jedes **Regal** und jedes **Brett** gibt es ein Etikett — beide von der Rolle, die gerade im Drucker liegt. Unter **Lagerplätze → Etikett auf die Druckliste** oder als PDF-Bogen."
     },
     {
      "n": 3,
@@ -358,12 +358,12 @@
     {
      "n": 2,
      "title": "Etikettenformat anpassen",
-     "text": "Passt eine neue Rolle nicht: **„+ Format“**, die **Breite und Höhe der Rolle in Millimetern** eintragen, Material wählen und **„Standard“** ankreuzen. Danach in der App **„Rolle gewechselt: kalibrieren“** und einen **Testdruck** machen."
+     "text": "Angelegt sind die beiden Rollen **75 × 50 mm** und **60 × 30 mm**, beide **für alle Etiketten**. Kommt eine andere Rolle: **„+ Format“**, **Breite und Höhe in Millimetern** eintragen und „Alle Etiketten“ wählen. Nach jedem Rollenwechsel **„Standard“** auf die eingelegte Rolle setzen, in der App **„Rolle gewechselt: kalibrieren“** und einen **Testdruck** machen."
     },
     {
      "n": 3,
-     "title": "Teil- und Platz-Etikett",
-     "text": "Für jede Art gibt es ein eigenes Standardformat: klein für Ersatzteile, größer für die Regalkante."
+     "title": "Was auf dem Etikett steht",
+     "text": "Links der Code zum Scannen, rechts Name, Seriennummer und Nummer des Teils, unten rechts das glattt-Symbol. **Laser-Teile tragen oben groß ihren Zustand** in einem schwarzen Balken (GUT, DEFEKT, IN REPARATUR …). Ändert sich der Zustand, das Etikett neu drucken."
     }
    ]
   }

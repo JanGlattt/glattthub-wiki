@@ -88,16 +88,45 @@ antwortet mit 422 und einem deutschen Text.
 ### Etikettenformate und Druck
 
 Die Etikettengröße ist eine Einstellung, kein Code: `inventory_label_formats` hält je Format
-Name, Art (`unit` = Teil, `location` = Platz), Breite × Höhe in mm, Material (`gap` Lücke,
-`mark` Schwarzmarke, `continuous` Endlos), Auflösung (203/300 dpi), Aufbau (`qr_left`,
-`qr_top`), optional die Schwärzung und das Standardformat je Art.
+Name, Art, Breite × Höhe in mm, Material (`gap` Lücke, `mark` Schwarzmarke, `continuous` Endlos),
+Auflösung (203/300 dpi), Aufbau (`qr_left`, `qr_top`), optional die Schwärzung und den Standard.
+
+**Je Rolle ein Format „für alle Etiketten“ (`usage = all`, seit 04.12.2026).** Im Lager liegt eine
+Rolle im Drucker, und niemand wechselt sie je Etikett-Art: Teil-Etikett, Brett-Etikett und
+Regalschild kommen deshalb von derselben Rolle. Angelegt sind die beiden bestellten Rollen
+(Polyethylen, Thermotransfer mit Harzband): **75 × 50 mm** (Standard) und **60 × 30 mm**. Der
+Standard unter den `all`-Formaten ist die eingelegte Rolle. Ein eigenes Format je Art (`unit`,
+`location`, `shelf`) bleibt möglich und geht als Standard seiner Art vor
+(`InventoryLabelFormat::defaultFor()`).
+
+`overview` liefert die Formate zweimal: `label_format_rows` wie angelegt (Web-Verwaltung) und
+`label_formats` je Etikett-Art aufgefächert — ein `all`-Format steht dort dreimal mit derselben ID.
+Die App filtert nach der Art; so wählen auch ältere App-Stände jede Rolle.
 
 `GET labels/zpl?kind=unit|location|test|calibrate&id=&format_id=&copies=` liefert die fertigen
-Druckdaten als Text. Der `LabelZplRenderer` rechnet Millimeter in Druckpunkte um und setzt
-QR-Code und Schrift in den verfügbaren Platz. **Die App schickt die Bytes unverändert an den
-Drucker** — eine andere Rolle braucht ein neues Format, keinen App-Build. `kind=test` druckt
-einen Rahmen an der Etikettenkante, `kind=calibrate` (`~JC`) lässt den Drucker nach einem
-Rollenwechsel die Etikettenlänge neu messen.
+Druckdaten als Text. Der `LabelZplRenderer` rechnet Millimeter in Druckpunkte um. **Die App
+schickt die Bytes unverändert an den Drucker** — eine andere Rolle braucht ein neues Format,
+keinen App-Build. `kind=test` druckt einen Rahmen an der Etikettenkante, `kind=calibrate` (`~JC`)
+lässt den Drucker nach einem Rollenwechsel die Etikettenlänge neu messen.
+
+**Aufbau des Etiketts (seit 04.12.2026):**
+
+- **QR-Code** links als ZPL-Code (`^BQ`), der **Textteil als Bild** (`^GFA`, Z64 = zlib + Base64 +
+  CRC-16) in der Hausschrift — dieselben Schriftdateien wie die PDFs (`FontSettingsService::pdfFaces()`,
+  Standard Lato). Der Klartext steht zusätzlich als `^FX`-Kommentar in den Druckdaten.
+- Weil die Breite an der Schriftdatei gemessen wird, **bricht der Titel an Wortgrenzen um** (bis
+  drei Zeilen), Zusatzzeilen bis zwei; die Schrift wird kleiner, bevor etwas mit „…“ gekürzt wird.
+  Die eingebaute Druckerschrift ließ sich nur schätzen und druckte Überlänge übereinander.
+- Unten rechts steht das **glattt-Symbol** (einfarbig aus `public/images/glattt-icon.png`), links
+  daneben der Code des Teils.
+- **Zustand als schwarzer Balken mit weißer Schrift** über dem Text (`conditionBadge()`):
+  Laser-Teile tragen immer ihren Zustand aus dem Laser-Modul (GUT, KLEINE RISSE, GROSSE RISSE,
+  DEFEKT); der Status des Teils geht vor (IN REPARATUR, DEFEKT, AUSGEMUSTERT) und erscheint auch an
+  Teilen ohne Laser-Bezug. Ändert sich der Zustand, muss das Etikett neu gedruckt werden.
+- Der PDF-Bogen (`LabelSheetService`) zeigt denselben Balken, aber kein Symbol.
+
+Vorschau ohne Drucker: Druckdaten an einen ZPL-Betrachter geben (z. B. Labelary) — nur mit
+Beispieldaten, keine echten Seriennummern an fremde Dienste.
 
 Drucker: Zebra ZD421 Thermotransfer (203 dpi, WLAN und Bluetooth). Der zuerst betrachtete ZQ300 druckt nur thermodirekt;
 Zebra nennt dafür etwa ein Jahr Haltbarkeit — zu kurz für Ersatzteile.
@@ -157,8 +186,9 @@ QR-Link, Laser-Teile),
   Gruppe „Inventar“ der globalen Hub-Suche (`GlobalSearchService::searchInventory`).
 - **Regalplan:** `GET map` liefert den Platzbaum, je Knoten `home_items` (was dort hingehört, mit
   Foto und `quantity_here`). Die Bretter werden von unten nach oben gezeichnet.
-- **Etiketten:** Regal und Lager bekommen das Regalschild (Format `usage = shelf`, Start
-  100 × 50 mm), das Brett das schmale Platz-Etikett. Am Brett steht, was dorthin **gehört**.
+- **Etiketten:** Regalschild und Brett-Etikett kommen von der eingelegten Rolle (Format
+  `usage = all`); ein eigenes Regalschild-Format (`usage = shelf`) geht vor, wenn eines angelegt
+  ist. Am Brett steht, was dorthin **gehört**.
 - **Platz-Foto:** `POST|DELETE locations/{id}/photo`, Ablage und Auslieferung wie beim Artikelfoto.
 - **Platzcodes:** Die Migration `2026_12_01_200000_…` stellt `…-F<n>` auf `…-B<n>` um, wo der neue
   Code frei ist. Schon gedruckte Etiketten mit `F` lösen danach nicht mehr auf.
