@@ -363,7 +363,7 @@
     {
      "n": 3,
      "title": "Was auf dem Etikett steht",
-     "text": "Links der Code zum Scannen, rechts Name, Seriennummer und Nummer des Teils, unten rechts das glattt-Symbol. **Laser-Teile tragen oben groß ihren Zustand** in einem schwarzen Balken (GUT, DEFEKT, IN REPARATUR …). Ändert sich der Zustand, das Etikett neu drucken."
+     "text": "Links der Code zum Scannen, rechts Name, Seriennummer und Nummer des Teils, unten rechts das glattt-Symbol. **Teile tragen oben groß ihren Zustand** in einem schwarzen Balken: **NEU**, **REPARIERT** oder **GEBRAUCHT** — gewählt beim Anlegen des Teils und änderbar in seiner Akte („Zustand ändern“); dazu DEFEKT oder IN REPARATUR, wenn das Teil so gemeldet ist. Aus der Reparatur zurück wird ein Teil von selbst „Repariert“. Ändert sich der Zustand, das Etikett neu drucken."
     }
    ]
   }

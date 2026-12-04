@@ -49,12 +49,21 @@ Migration an die Rollen, die `manage_laser_master_data` tragen (Büro).
 | `inventory_categories` | Kategorien als Daten (seit 02.12.2026): `key` (steht in `inventory_items.category`), `label`, `sort_order`, `is_system`. Die sieben mitgelieferten behalten ihre Schlüssel — an `laser_part` und `laser_consumable` hängt Logik —, eigene entstehen über `POST categories` aus dem Artikel-Formular (Web: „Neue Kategorie“, App: letzter Eintrag der Auswahl) und stehen vor „Sonstiges“. Gelesen wird nur über `InventoryCategory::labels()` (je Anfrage einmal); gleicher Name wird abgelehnt. Umbenennen und Löschen gibt es noch nicht. |
 | `inventory_items` | Stammdaten; `kind` unit (Einzelteile) oder stock (Verbrauchsmaterial), Kategorie, Einheit, Gebinde, Mindestbestand, EAN, Lieferant, Preis, optional `laser_consumable_id` |
 | `inventory_stocks` | Menge je Artikel und Platz — nur über den `InventoryService` schreiben |
-| `inventory_units` | Einzelteile mit Code `T-00412` (aus der ID), Seriennummer, Status, Platz, optional `asset` (Morph auf `LaserAttachment`/`LaserComponent`) |
+| `inventory_units` | Einzelteile mit Code `T-00412` (aus der ID), Seriennummer, Status, Lagerzustand (`condition`), Platz, optional `asset` (Morph auf `LaserAttachment`/`LaserComponent`) |
 | `inventory_movements` | Bewegungsbuch, nur anhängen: receipt, withdrawal, transfer, correction, status |
 | `inventory_label_formats` | Etikettenformate (siehe unten) |
 | `inventory_print_jobs` | Druckliste: Etiketten, die noch gedruckt werden sollen (je Etikett ein offener Eintrag, erneut gesetzt zählt die Anzahl hoch) |
 
 Status eines Teils: `in_stock`, `mounted`, `shipped`, `in_repair`, `defective`, `retired`.
+
+**Lagerzustand eines Teils** (`inventory_units.condition`, seit 04.12.2026): `new` (Neu), `repaired`
+(Repariert), `used` (Gebraucht), leer = nicht erfasst (Bestand von vor der Spalte). Gewählt beim
+Anlegen (`POST units` mit `condition`, im Web und in der App vorbelegt mit „Neu“), geändert über
+`POST units/{id}/condition` (`InventoryService::setUnitCondition()`, Eintrag „Zustand: Neu →
+Repariert“ im Bewegungsbuch). **Kommt ein Teil aus der Reparatur zurück ins Lager** (Status
+`in_repair` → `in_stock`, auch durch Umlagern), wird es von selbst „repariert“. Die Auswahl liefert
+`overview.unit_conditions`. Der Lagerzustand ist bewusst getrennt vom Status (wo ist das Teil?) und
+vom Zustand im Laser-Modul (Risse, defekt).
 Montiert, versendet, in Reparatur und ausgemustert nehmen dem Teil den Lagerplatz; wer ein Teil
 wieder einlagert, setzt es damit auf „Im Lager“.
 
@@ -77,7 +86,7 @@ Lesen (`view_inventory`): `overview`, `locations`, `locations/{id}`, `items`, `i
 Schreiben (`manage_inventory`): `POST locations`, `PUT locations/{id}`, `POST items`,
 `POST categories`,
 `PUT items/{id}`, `POST bookings`, `POST units`, `POST units/{id}/move`,
-`POST units/{id}/status`, `POST|PUT|DELETE label-formats`, `GET labels/zpl`, `GET labels/sheet`,
+`POST units/{id}/status`, `POST units/{id}/condition`, `POST|PUT|DELETE label-formats`, `GET labels/zpl`, `GET labels/sheet`,
 `POST print-jobs`, `POST print-jobs/{id}/printed`, `DELETE print-jobs/{id}`.
 
 `POST bookings` kennt vier Aktionen: `receive` (Zugang), `withdraw` (Entnahme, braucht
@@ -119,10 +128,11 @@ lässt den Drucker nach einem Rollenwechsel die Etikettenlänge neu messen.
   Die eingebaute Druckerschrift ließ sich nur schätzen und druckte Überlänge übereinander.
 - Unten rechts steht das **glattt-Symbol** (einfarbig aus `public/images/glattt-icon.png`), links
   daneben der Code des Teils.
-- **Zustand als schwarzer Balken mit weißer Schrift** über dem Text (`conditionBadge()`):
-  Laser-Teile tragen immer ihren Zustand aus dem Laser-Modul (GUT, KLEINE RISSE, GROSSE RISSE,
-  DEFEKT); der Status des Teils geht vor (IN REPARATUR, DEFEKT, AUSGEMUSTERT) und erscheint auch an
-  Teilen ohne Laser-Bezug. Ändert sich der Zustand, muss das Etikett neu gedruckt werden.
+- **Zustand als schwarzer Balken mit weißer Schrift** über dem Text (`conditionBadge()`, auch als
+  `label_badge` an jedem Teil in den Antworten). Rangfolge: Status des Teils (IN REPARATUR, DEFEKT,
+  AUSGEMUSTERT) → Schaden aus dem Laser-Modul (KLEINE RISSE, GROSSE RISSE, DEFEKT) → **Lagerzustand**
+  (NEU, REPARIERT, GEBRAUCHT) → „GUT“ aus dem Laser-Modul. Ohne all das bleibt das Etikett ohne
+  Balken. Ändert sich der Zustand, muss das Etikett neu gedruckt werden.
 - Der PDF-Bogen (`LabelSheetService`) zeigt denselben Balken, aber kein Symbol.
 
 Vorschau ohne Drucker: Druckdaten an einen ZPL-Betrachter geben (z. B. Labelary) — nur mit

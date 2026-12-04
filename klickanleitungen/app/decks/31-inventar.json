@@ -122,7 +122,7 @@
   },
   {
    "h1": "Artikel anlegen — mit Foto",
-   "sub": "Neu erfassen → Verbrauchsmaterial oder Einzelteil. Platz, Name, Foto und Mengen stehen als Zeilen im Formular. Unter „Kategorie“ steht ganz unten „Neue Kategorie …“.",
+   "sub": "Neu erfassen → Verbrauchsmaterial oder Einzelteil. Platz, Name, Foto und Mengen stehen als Zeilen im Formular. Unter „Kategorie“ steht ganz unten „Neue Kategorie …“. Beim Einzelteil dazu der Zustand: Neu, Repariert oder Gebraucht.",
    "card": {
     "title": "Neuer Artikel",
     "text": "Inventar → Neu erfassen"
@@ -266,7 +266,7 @@
     {
      "n": 2,
      "title": "Status ändern",
-     "text": "**An Institut senden** (Institut wählen), **In Reparatur**, **Als defekt melden** oder **Ausmustern**. Wer das Lager verlässt, verliert seinen Platz; beim Wiedereinlagern liegt das Teil wieder im Lager."
+     "text": "**An Institut senden** (Institut wählen), **In Reparatur**, **Als defekt melden** oder **Ausmustern**. Wer das Lager verlässt, verliert seinen Platz; beim Wiedereinlagern liegt das Teil wieder im Lager. In der Zeile **Zustand** steht **Neu**, **Repariert** oder **Gebraucht** — antippen ändert ihn. Aus der Reparatur zurück wird ein Teil von selbst „Repariert“. Der Zustand steht groß auf dem Etikett, danach also neu drucken."
     },
     {
      "n": 3,
