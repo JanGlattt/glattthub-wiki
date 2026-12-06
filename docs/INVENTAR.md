@@ -33,7 +33,7 @@ Fallstricke**. Stand: Etappe 1 (01.12.2026, auf Staging).
 | Antworten | `app/Services/Inventory/InventoryPresenter.php` | Eine Antwortform für Web und App |
 | Scan | `app/Services/Inventory/InventoryScanResolver.php` | Gescannten Text auflösen (Platz, Teil, Seriennummer, EAN) |
 | Etiketten | `app/Services/Inventory/LabelZplRenderer.php` | Druckdaten (ZPL) aus dem Etikettenformat |
-| Laser-Teile | `app/Services/Inventory/InventoryLaserParts.php` | Abhakliste und Verknüpfung mit Anbauteilen/Komponenten |
+| Laser-Teile | `app/Services/Inventory/InventoryLaserParts.php` | Abhakliste und Verknüpfung mit Anbauteilen, Komponenten und ganzen Lasern |
 | Laser-Material | `app/Services/Inventory/LaserConsumableBridge.php` | Ein Bestand für Laser-Verbrauchsmaterial, Spiegel ins Laser-Modul |
 | Endpunkte | `app/Http/Controllers/Inventory/InventoryApiController.php` | JSON unter `hub/inventory/api/*` |
 | Web-Seite | `resources/views/hub/inventory/`, `public/js/inventory.js` | Überblick, Artikel, Lagerplätze, Bewegungen, Etiketten |
@@ -49,7 +49,7 @@ Migration an die Rollen, die `manage_laser_master_data` tragen (Büro).
 | `inventory_categories` | Kategorien als Daten (seit 02.12.2026): `key` (steht in `inventory_items.category`), `label`, `sort_order`, `is_system`. Die sieben mitgelieferten behalten ihre Schlüssel — an `laser_part` und `laser_consumable` hängt Logik —, eigene entstehen über `POST categories` aus dem Artikel-Formular (Web: „Neue Kategorie“, App: letzter Eintrag der Auswahl) und stehen vor „Sonstiges“. Gelesen wird nur über `InventoryCategory::labels()` (je Anfrage einmal); gleicher Name wird abgelehnt. Umbenennen und Löschen gibt es noch nicht. |
 | `inventory_items` | Stammdaten; `kind` unit (Einzelteile) oder stock (Verbrauchsmaterial), Kategorie, Einheit, Gebinde, Mindestbestand, EAN, Lieferant, Preis, optional `laser_consumable_id` |
 | `inventory_stocks` | Menge je Artikel und Platz — nur über den `InventoryService` schreiben |
-| `inventory_units` | Einzelteile mit Code `T-00412` (aus der ID), Seriennummer, Status, Lagerzustand (`condition`), Platz, optional `asset` (Morph auf `LaserAttachment`/`LaserComponent`) |
+| `inventory_units` | Einzelteile mit Code `T-00412` (aus der ID), Seriennummer, Status, Lagerzustand (`condition`), Platz, optional `asset` (Morph auf `LaserAttachment`/`LaserComponent`/`Laser`) |
 | `inventory_movements` | Bewegungsbuch, nur anhängen: receipt, withdrawal, transfer, correction, status |
 | `inventory_label_formats` | Etikettenformate (siehe unten) |
 | `inventory_print_jobs` | Druckliste: Etiketten, die noch gedruckt werden sollen (je Etikett ein offener Eintrag, erneut gesetzt zählt die Anzahl hoch) |
@@ -147,6 +147,11 @@ Zebra nennt dafür etwa ein Jahr Haltbarkeit — zu kurz für Ersatzteile.
   bzw. die Komponente; Zustand und Montage stehen weiter dort. `GET laser-parts` listet alle
   nicht montierten Teile mit dem Stand „schon im Inventar?“, `POST units` mit
   `asset_source`/`asset_id` verknüpft (und legt nie doppelt an).
+- **Ganze Laser (seit 04.12.2026).** Dieselbe Liste führt mit `source = laser` die Laser, die nicht
+  in einem Behandlungsraum arbeiten (Betriebsstatus Im Lager, In Reparatur, Außer Betrieb); aktive
+  Laser stehen bewusst nicht darin. Seriennummer ist die der Top-Unit (auch der Scan findet sie),
+  der Artikel heißt „Laser <Modell>“, statt eines Zustands liefert die Zeile den Betriebsstatus.
+  Der Zustandsbalken auf dem Etikett kommt beim Laser nur aus Status und Lagerzustand.
 - **Laser-Verbrauchsmaterial hat einen Bestand.** Die Wahrheit steht in `inventory_stocks`;
   `laser_consumable_stocks.menge` ist ein Spiegel, damit Dashboard, App, Erinnerungen und
   `ConsumableStock::low()` unverändert lesen. Mindestbestand je Standort und letzter Wechsel

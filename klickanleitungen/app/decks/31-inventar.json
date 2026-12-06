@@ -14,7 +14,7 @@
  "eyebrow": "App · Inventar",
  "footerArea": "App",
  "stand": "04.12.2026",
- "version": "1.5",
+ "version": "1.6",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
   "Jeder Artikel hat ein **Foto** und einen **festen Platz**: „Zu finden: K · R03 · B2“ heißt Regal 3, Brett 2 (von unten gezählt).",
@@ -43,12 +43,12 @@
     {
      "n": 2,
      "title": "Scannen und Neu erfassen",
-     "text": "**Scannen** öffnet die Kamera; sie bleibt nach jeder Buchung offen. **Neu erfassen** (oder **+** oben rechts) legt einen neuen Artikel, ein Einzelteil oder einen Lagerplatz an."
+     "text": "**Scannen** öffnet die Kamera; sie bleibt nach jeder Buchung offen. **Neu erfassen** (oder **+** oben rechts) legt einen neuen Artikel, ein Einzelteil oder einen Lagerplatz an. Unter **Laser** steht dort **„Laser oder Laser-Teil erfassen“**: Handstücke, Köpfe, Komponenten und ganze Laser aus dem Laser-Modul bekommen so Etikett und Lagerplatz."
     },
     {
      "n": 3,
      "title": "Kurzwege",
-     "text": "**Regalplan** (auch Plätze verwalten und erfassen), **Listen** (Entnahme fürs Institut), **Bestellen**, **Inventur**, **Laser-Teile**, **Druckliste**."
+     "text": "**Regalplan** (auch Plätze verwalten und erfassen), **Listen** (Entnahme fürs Institut), **Bestellen**, **Inventur**, **Laser-Teile** (auch ganze Laser, die im Lager stehen), **Druckliste**."
     },
     {
      "n": 4,
