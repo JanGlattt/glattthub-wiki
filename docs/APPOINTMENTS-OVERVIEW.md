@@ -658,13 +658,24 @@ Vor jeder Probebehandlung schickt die Leitung eine persönliche Sprachnachricht 
 „Kontakt vor BGs“, siehe [Kundennachrichten](KUNDENNACHRICHTEN.md)). Der Hub verschickt sie nicht, er führt nur die
 Tagesliste und den Haken.
 
-- **Abzeichen** „Sprachnachricht offen“ / „Sprachnachricht gesendet“ an jeder gebuchten Beratung ab heute
-  (`renderVoiceBadge()` in `appointments.js`; nicht an vergangenen Tagen, abgesagten Terminen und der Absage-Spalte).
+- **Abzeichen** „Sprachnachricht offen“ / „Sprachnachricht gesendet“ an jeder Beratung (`renderVoiceBadge()` in
+  `appointments.js`). Ein Knopf ist es nur, solange `needsVoiceMessage()` gilt: gebucht, ab heute, nicht abgesagt,
+  nicht in der Absage-Spalte. Sonst steht dort der Stand zum Nachlesen — „Sprachnachricht gesendet“ oder rot
+  „Keine Sprachnachricht“.
 - **Haken** über das Menü an der Uhrzeit oder die Liste „Sprachnachrichten“ im Seitenkopf (Knopf erscheint nur an
-  Tagen mit Probebehandlungen, mit der Zahl offener Nachrichten). Die Liste zeigt je Kundin das Gerüst zum freien
-  Sprechen mit Vorname, Uhrzeit und dem Vornamen der angemeldeten Person.
+  Tagen mit Probebehandlungen). Die Liste zeigt je Kundin das Gerüst zum freien Sprechen mit Vorname, Uhrzeit und
+  dem Vornamen der angemeldeten Person, nach dem Abhaken dazu, wann und von wem abgehakt wurde.
+- **Nachvollziehen (seit 08.12.2026):** Liste und Zähler führen **jede** Probebehandlung des Tages
+  (`voiceTracked()`), auch beendete, nicht erschienene und die vergangener Tage. Am Knopf steht „N offen“, solange
+  sich noch etwas abhaken lässt, sonst der Stand „3 von 6 gesendet“ und nur bei vollem Stand „alle gesendet“.
+  Vergangene Tage sind nur lesbar: Der Endpunkt lehnt Setzen und Zurücknehmen für ein Datum vor heute mit 422 ab.
+  Vorher zählte die Liste nur abhakbare Termine — an vergangenen Tagen war sie leer und der Knopf meldete
+  „alle gesendet“ (er sollte verschwinden, `display: inline-flex` hob das `hidden`-Attribut auf); auf Prod waren
+  vom 17.11. bis 08.12.2026 tatsächlich 171 von 374 Probebehandlungen abgehakt.
 - **Daten:** `appointment_voice_messages` (`appointment_id` eindeutig, `sent_at`, `sent_by_user_id`). Endpunkt
-  `POST /phorest/appointment-voice-message` (`can:view_appointments`, Standort-Bindung), Stand als `voice_sent_at`
-  in `GET /phorest/appointment-reminder-status` und im Tages-Endpunkt der App.
+  `POST /phorest/appointment-voice-message` (`can:view_appointments`, Standort-Bindung, nur heute und später), Stand
+  als `voice_sent_at` und `voice_sent_by` (Name) in `GET /phorest/appointment-reminder-status`; der Tages-Endpunkt
+  der App liefert nur `voice_sent_at`.
 - **App:** Zeile mit Knopf „Abhaken“ / „Zurücknehmen“ in der nativen Terminübersicht
-  (`AppointmentCard.voiceLine`), die Liste mit dem Gerüst-Text gibt es dort nicht.
+  (`AppointmentCard.voiceLine`), die Liste mit dem Gerüst-Text gibt es dort nicht. Den Stand vergangener Tage
+  zeigt die App noch nicht (nur Web).

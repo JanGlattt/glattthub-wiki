@@ -13,8 +13,8 @@
  ],
  "subtitle": "Klickanleitung für den glatttHub — Zusage der Kundin eintragen und die persönliche Sprachnachricht abhaken, direkt in der Terminübersicht",
  "eyebrow": "Terminansicht · Vor dem Termin",
- "stand": "15.11.2026",
- "version": "1.0",
+ "stand": "08.12.2026",
+ "version": "1.1",
  "notes": [
   "Vor jeder Probebehandlung zählen zwei Dinge: **Hat die Kundin zugesagt?** und **Hat sie die persönliche Sprachnachricht bekommen?**",
   "Beides steht an der Terminkarte und lässt sich dort **mit einem Klick abhaken**.",
@@ -41,17 +41,17 @@
     {
      "n": 2,
      "title": "Sprachnachricht",
-     "text": "**„Sprachnachricht offen“** (orange) oder **„Sprachnachricht gesendet“** (grün)."
+     "text": "**„Sprachnachricht offen“** (orange) oder **„Sprachnachricht gesendet“** (grün). Ist der Termin vorbei und wurde nie abgehakt, steht dort rot **„Keine Sprachnachricht“**."
     },
     {
      "n": 3,
      "title": "Knopf oben",
-     "text": "**„Sprachnachrichten“** im Seitenkopf zeigt, wie viele an diesem Tag noch offen sind, und öffnet die Tagesliste."
+     "text": "**„Sprachnachrichten“** im Seitenkopf zeigt, wie viele an diesem Tag noch offen sind, und öffnet die Tagesliste. Ist nichts mehr abzuhaken, steht dort der Stand — zum Beispiel **„3 von 6 gesendet“**."
     },
     {
      "n": 4,
      "title": "Nur Probebehandlungen",
-     "text": "Die Abzeichen stehen nur an gebuchten Beratungen von heute und später — nicht an Behandlungen und nicht an vergangenen Tagen."
+     "text": "Abhaken lassen sich nur gebuchte Beratungen von heute und später. An beendeten Terminen und an vergangenen Tagen bleibt das Abzeichen stehen, aber nur noch zum Nachlesen."
     }
    ],
    "hint": {
@@ -139,7 +139,7 @@
     {
      "n": 4,
      "title": "Abhaken",
-     "text": "**„Als gesendet abhaken“** — die Zeile wird grau, der Zähler am Knopf sinkt."
+     "text": "**„Als gesendet abhaken“** — die Zeile wird grau, der Zähler am Knopf sinkt. Unter dem Namen steht danach, **wann und von wem** abgehakt wurde."
     }
    ],
    "hint": {
@@ -157,6 +157,58 @@
     {
      "title": "Black November",
      "text": "Den gezogenen Gewinn erwähnen — oder ankündigen, dass die Kundin ihren Umschlag vor Ort zieht."
+    }
+   ]
+  },
+  {
+   "id": "nachlesen",
+   "h1": "Nachsehen, was gesendet wurde",
+   "sub": "An vergangenen Tagen zeigt die Terminübersicht, für welche Probebehandlung die Sprachnachricht abgehakt war.",
+   "card": {
+    "title": "Nachlesen",
+    "text": "Zähler, Abzeichen, Liste"
+   },
+   "left": {
+    "shot": "v6-rueckblick-liste"
+   },
+   "right": {
+    "shot": "v5-rueckblick-karten"
+   },
+   "leftCaption": "Die Tagesliste eines vergangenen Tages: wer abgehakt hat und wann.",
+   "rightCaption": "Dieselben Angaben als Abzeichen an den Terminkarten.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Tag wählen",
+     "text": "Mit den Pfeilen oder über das Datum einen **vergangenen Tag** wählen. Der Filter **„Beratung“** zeigt nur die Probebehandlungen."
+    },
+    {
+     "n": 2,
+     "title": "Zähler lesen",
+     "text": "Am Knopf **„Sprachnachrichten“** steht der Stand des Tages, zum Beispiel **„3 von 6 gesendet“**. **„alle gesendet“** steht dort nur, wenn wirklich jede Probebehandlung abgehakt war."
+    },
+    {
+     "n": 3,
+     "title": "Liste öffnen",
+     "text": "Ein Klick auf den Knopf zeigt jede Probebehandlung mit **„✓ Gesendet“** oder **„Nicht abgehakt“** — bei „Alle Standorte“ mit dem Kürzel des Instituts."
+    },
+    {
+     "n": 4,
+     "title": "Wer und wann",
+     "text": "Unter dem Namen steht, **wann und von wem** abgehakt wurde. So sieht man auch, ob die Nachricht vor dem Termin rausging."
+    }
+   ],
+   "hint": {
+    "text": "**Nachträglich lässt sich nichts ändern.** Ab dem Tag nach dem Termin kann niemand mehr abhaken oder einen Haken zurücknehmen — sonst würde die Liste nichts mehr aussagen."
+   },
+   "notes": [
+    {
+     "title": "Auch am selben Tag",
+     "text": "Ist ein Termin beendet oder die Kundin nicht gekommen, bleibt er in der Liste stehen und zählt weiter mit. Er verschwindet nicht mehr aus dem Zähler."
+    },
+    {
+     "title": "Was der Haken bedeutet",
+     "text": "Der Hub verschickt die Sprachnachricht nicht. Der Haken sagt, dass jemand sie als gesendet eingetragen hat."
     }
    ]
   }
