@@ -13,8 +13,8 @@
   "subtitle": "Klickanleitung für den glatttHub — eigene Kacheln, Kennzahlen, Schnellzugriffe und Neuigkeiten",
   "eyebrow": "Grundlagen · Startseite",
   "footerArea": "Grundlagen",
-  "stand": "02.11.2026",
-  "version": "1.1",
+  "stand": "09.12.2026",
+  "version": "1.2",
   "notes": [
     "Die Startseite ist **persönlich** — jede stellt sie sich so zusammen, wie sie sie braucht.",
     "Was hier steht, sind **Verknüpfungen auf bestehende Auswertungen** — die Zahlen entstehen nicht hier.",
@@ -56,6 +56,44 @@
       ],
       "hint": {
         "text": "**Die Kacheln folgen dem Standort** aus der Seitenleiste. Wer sich über Zahlen wundert, prüft zuerst, welches Institut oben eingestellt ist („Grundlagen 2“)."
+      }
+    },
+    {
+      "id": "zeitdiamanten",
+      "h1": "Zeitdiamanten heute (Leitung)",
+      "sub": "Leitungen sehen unter „Heute“ die Beratungsgespräche aller Institute auf einer Zeitleiste. Ein No-Show ist ein Zeitdiamant: gewonnene Zeit zum Üben mit dem Team. Haben zwei Institute gleichzeitig einen, ist das ein No-Show-Bingo.",
+      "card": {
+        "title": "Zeitdiamanten heute",
+        "text": "No-Shows aller Institute, Bingo, gemeinsame Fenster"
+      },
+      "left": {
+        "shot": "s6-zeitdiamanten"
+      },
+      "leftCaption": "Die Karte **„Zeitdiamanten heute“**: je Institut eine Zeile, die rote Linie ist jetzt, der gestrichelte Rahmen die gemeinsame freie Zeit.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Zeitleiste lesen",
+          "text": "Jeder Balken ist ein Beratungsgespräch oder eine Probebehandlung: **türkis** = stattgefunden, türkis umrandet = läuft, weiß = offen, **gold** = No-Show. Das eigene Institut ist türkis umrahmt."
+        },
+        {
+          "n": 2,
+          "title": "Zeitdiamant",
+          "text": "Ein Termin wird gold, wenn er **10 Minuten nach Beginn nicht im Hub gestartet** wurde oder in der Absage-Spalte liegt. Die Zeit bis zum geplanten Ende ist frei — die Karte nennt, bis wann."
+        },
+        {
+          "n": 3,
+          "title": "No-Show-Bingo",
+          "text": "Sind **zwei Institute gleichzeitig** frei, steht oben „No-Show-Bingo“ mit beiden Instituten und der gemeinsamen Zeit. Jetzt lohnt sich der Griff zum Chat oder Telefon, um sich auszutauschen oder zusammen zu üben."
+        },
+        {
+          "n": 4,
+          "title": "Mögliche Fenster",
+          "text": "Darunter stehen die Zeiten, in denen mehrere Institute **parallel noch offene Beratungen** haben. Fällt dort etwas aus, haben wahrscheinlich beide Zeit."
+        }
+      ],
+      "hint": {
+        "text": "**Die Karte zeigt nur an.** Sie aktualisiert sich jede Minute von selbst. Startet der Termin doch noch, verschwindet der Zeitdiamant. Kundennamen stehen hier bewusst nicht — die Einzelheiten zum eigenen Termin stehen in der Terminübersicht."
       }
     },
     {

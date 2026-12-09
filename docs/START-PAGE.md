@@ -29,6 +29,12 @@ und beliebig viele **Statistik-Kacheln** — dieselbe Karte wie auf der Berichts
 inklusive Diagramm, Tabellen-Register und Info-Panel. Es gibt keine gesonderten
 „Startseiten-Diagramme".
 
+**Zeitdiamanten heute (nur Leitung).** Unter dem Tagesüberblick sehen Leitungen die
+Beratungsgespräche **aller Institute** auf einer Zeitleiste. Ein No-Show ist ein
+„Zeitdiamant" — gewonnene Zeit zum Üben mit dem Team; haben zwei Institute gleichzeitig
+einen, ist das ein „No-Show-Bingo" („wir haben beide jetzt Zeit"). Die Karte zeigt nur an:
+keine Kundennamen, keine Aktionen (Idee Sascha, Entscheidung Jan 09.12.2026).
+
 **Grundsätze:**
 
 - **Die Zahlen aktualisieren sich von selbst** — beim Zurückkehren auf den Tab und
@@ -55,6 +61,7 @@ inklusive Diagramm, Tabellen-Register und Info-Panel. Es gibt keine gesonderten
 | Kachel hinzufügen (Kartentyp, dann Inhalt wählen) | Grundlagen 6 |
 | Kacheln verschieben, Breite umschalten, entfernen, zurücksetzen | Grundlagen 6 |
 | Kennzahlen-Kachel belegen (Suchfeld, bis zu 8 Kennzahlen) | Grundlagen 6 |
+| Zeitdiamanten und No-Show-Bingo lesen (Leitung) | Grundlagen 6 |
 | Standort wählen, dem die Statistik-Kacheln folgen | Grundlagen 2 |
 | Voreinstellung je Rolle pflegen (Admin-Backend) | Admin 8 |
 
@@ -423,6 +430,7 @@ Inhalt zeigt, entscheidet allein die Berechtigung der jeweiligen Kennzahl
 |---|---|---|---|
 | GET | `/hub` | `view_dashboard` | Die Seite |
 | GET | `/hub/start-overview` | `view_dashboard` | Tagesüberblick |
+| GET | `/hub/start/time-diamonds` | `view_time_diamonds` | Zeitdiamanten heute (Web-Karte und native Startseite) |
 | GET | `/hub/start-kpis` | `view_dashboard` | Werte einer Kennzahlen-Kachel |
 | GET | `/hub/start-config` | `view_dashboard` | Eigene Belegung lesen |
 | POST | `/hub/start-config` | `configure_dashboard` | Belegung speichern |
@@ -501,10 +509,56 @@ KPZ sind je Institut und Tag **60 Sekunden gecacht**, die Beratungen ebenfalls
 (ein Phorest-Abruf je Minute und Institut), die Prognose folgt dem
 1-Stunden-Cache der Verkaufsstatistik.
 
+### Zeitdiamanten heute (Leitung)
+
+`TimeDiamondService` (`app/Services/TimeDiamondService.php`), Karte
+`resources/views/hub/start/_time-diamonds.blade.php`, Alpine-Komponente `timeDiamonds()`
+in `public/js/start.js`, Klassen `.time-diamonds-*` im Theme. Fest unter dem
+Tagesüberblick eingebunden (`@can('view_time_diamonds')`), keine konfigurierbare Kachel
+und bewusst **keine Statistik-Komponente** — es ist eine Live-Liste des laufenden Tages
+ohne Zeitraum, siehe `STATISTIK-INVENTAR.md`.
+
+**Zustandsregel — früher als überall sonst.** Tagesüberblick und Terminübersicht werten
+einen offenen Termin erst 30 Minuten nach dem **Ende** als No-Show; dann ist die Zeit
+vorbei. Hier gilt:
+
+| Zustand | Regel |
+|---|---|
+| `done` | Phorest `PAID`/`COMPLETED`; oder gestartet und Endzeit vorbei |
+| `running` | Phorest `CHECKED_IN` oder Hub-Start (`appointment_session_logs.started` heute) |
+| `no_show` | Spalte „Absage …", Phorest `NO_SHOW`, oder gebucht und **10 Minuten nach Beginn nicht gestartet** (`GRACE_MINUTES`) |
+| `open` | gebucht, Beginn noch keine 10 Minuten her |
+
+Ein Zeitdiamant ist **aktiv** (`active`, `free_until`), solange der No-Show-Termin
+läuft (Beginn ≤ jetzt < Ende). **Bingo** = mindestens zwei Institute mit aktivem
+Zeitdiamant; `until` ist das früheste Ende. **Mögliche Fenster** (`windows`, höchstens
+vier, ab 15 Minuten) sind künftige Zeiträume, in denen mindestens zwei Institute
+parallel eine noch offene Beratung haben.
+
+**Fallstricke:**
+
+- Gezählt werden nur Termine mit aktivem Beratungs-Service
+  (`WidgetDayService::consultationServiceIds()`), dedupliziert je Buchung — Beratung +
+  Behandlung ist **ein** Balken über die ganze Dauer.
+- Phorest liefert Zeiten als `15:30:00.000`; der Parser nimmt nur Stunde und Minute.
+- **Alle sichtbaren Institute, auch bei Standort-Bindung** — das ist der Zweck der Karte.
+  Der Endpunkt nimmt deshalb keinen `branch_id` und liefert nur Zeiten und Zustände,
+  **nie** Kundennamen oder Termin-IDs. Ausgeblendete Institute (Institut-Modul) fehlen.
+- Wer „Termin starten" im Hub vergisst, erzeugt einen falschen Zeitdiamanten; er
+  verschwindet, sobald der Termin gestartet oder in Phorest abgerechnet ist.
+- Live aus Phorest, **60 Sekunden für alle gemeinsam gecacht** (`time-diamonds:<Datum>`).
+  Die Web-Karte lädt jede Minute nach, solange der Tab sichtbar ist, und mit dem
+  5-Minuten-Takt der Seite.
+- Das Recht `view_time_diamonds` bekamen per Migration alle Rollen mit
+  `post_branch_chat_announcements` (Institutsleitung wie im Chat) und Super-Admin.
+- Positionen in der Zeitleiste sind CSS-Variablen (`--from`/`--len` in Prozent der Achse)
+  per `:style`; das Layout steht im Theme. Achse 8–20 Uhr, weitet sich auf volle Stunden.
+
 ### Tests
 
 | Datei | Prüft |
 |---|---|
+| `tests/Feature/TimeDiamondServiceTest.php` | 10-Minuten-Regel, Hub-Start, Absage-Spalte, Bingo, mögliche Fenster, ausgeblendete Institute und Stornos, Recht, keine Kundendaten in der Antwort, Karte nur mit Recht |
 | `tests/Feature/StartPageTest.php` | Raster im ersten HTML, Platzhalter statt Spinner, sanftes Neuladen, Statistik-Kacheln über die Registry, Rechte-Filterung, Rollen-Voreinstellung, Layout-Speichern ohne Verlust der Feineinstellung |
 | `tests/Feature/StartPageOverviewServiceTest.php` | Zustands-Gruppierung, Stornos/gelöschte, Tagesgrenze, Standortfilter, Beratungs-Erkennung, Rechte, Mitteilungs-Zähler |
 

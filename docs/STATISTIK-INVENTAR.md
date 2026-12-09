@@ -148,6 +148,12 @@ Badges je Mitarbeiterin — Einzeldatensätze ohne Aggregat/Chart/Register,
 serverseitig gerendert (`partials/badge-vitrine.blade.php`). Als
 Dashboard-Kachel ungeeignet; Details Wiki `GAMIFICATION.md`.
 
+**Ausnahme (bewusst keine Statistik-Komponente):** **„Zeitdiamanten heute"** auf der
+Startseite (Leitung, seit 09.12.2026) ist eine Live-Ansicht der einzelnen
+Beratungstermine des laufenden Tages über alle Institute — kein Aggregat, kein
+Zeitraum, kein Standortfilter, kein Export. Fest unter dem Tagesüberblick, nicht als
+Dashboard-Kachel wählbar; Details Wiki `START-PAGE.md`.
+
 ### HR-Kennzahlen (`view_report_hr_kpis`) — 10 Statistiken, alle (b)
 
 Endpoints einheitlich `date_from/date_to/branch_id`. **Kein DataScope** (Gehaltsschutz via `view_hr_salaries`). Einzige Seite, die `chart-table.js` bereits lädt — Registry-Muster passt hier direkt.

@@ -786,6 +786,16 @@ Migration ein eigenes Layout ohne Kennzahlen-Karussell und KPZ-Chart; die Leitun
 verkaufte KPZ — laufender Monat und Vormonat, nur eigenes Institut) und beide den Schnellzugriff
 **nur Laser** (Wartung hervorgehoben, Laser-Fehler daneben, eine Reihe). Alles im Admin änderbar.
 
+**Zeitdiamanten heute** (`time_diamonds`, Recht `view_time_diamonds`, seit 09.12.2026): direkt
+nach „Heute" sieht die Leitung die Beratungsgespräche aller Institute — No-Shows als
+Zeitdiamant, No-Show-Bingo bei zwei gleichzeitig freien Instituten, mögliche gemeinsame Fenster.
+Reine Anzeige ohne Tipp-Ziel. `CockpitTimeDiamondsCard.swift`: iPad als Zeitleiste
+(`GeometryReader` je Zeile), iPhone als Liste je Institut mit „frei bis"-Kapsel. Daten aus
+**demselben Endpunkt wie die Web-Karte** (`GET /hub/start/time-diamonds`, Modell `TimeDiamonds`),
+geladen in der Task-Gruppe des `StartViewModel` und im Offline-Stand gesichert; kein Timer,
+Aktualisieren durch Ziehen. Regeln und Fallstricke: `START-PAGE.md`, Abschnitt
+„Zeitdiamanten heute". Gespeicherte Rollen-Layouts bekamen den Abschnitt per Migration.
+
 !!! nutzerhandbuch "Bedienung: App 7 – Widgets, Siri, Scanner & Hilfe"
     [https://hilfe.hub.glattt.com/app/7/](https://hilfe.hub.glattt.com/app/7/)
 

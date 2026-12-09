@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institut",
   "footerArea": "App",
-  "stand": "11.10.2026",
-  "version": "1.7",
+  "stand": "09.12.2026",
+  "version": "1.8",
   "nr": 2,
   "title": [
     "Startseite, Menü,",
@@ -65,7 +65,7 @@
     },
     {
       "h1": "Startseite für Mitarbeiterin und Leitung",
-      "sub": "Wer einen persönlichen Bonus hat, sieht ihn groß: eine Karte je Ziel mit Level, Serie und Tagesziel. Die Leitung sieht darunter ihr Team aus der Tagesmessung. Kennzahlen-Karussell und KPZ-Chart gibt es für diese Rollen nicht mehr.",
+      "sub": "Wer einen persönlichen Bonus hat, sieht ihn groß: eine Karte je Ziel mit Level, Serie und Tagesziel. Die Leitung sieht zusätzlich die Zeitdiamanten des Tages und ihr Team aus der Tagesmessung. Kennzahlen-Karussell und KPZ-Chart gibt es für diese Rollen nicht mehr.",
       "card": {
         "title": "Bonus zuerst",
         "text": "Level, Serie, Tagesziel, Team"
@@ -73,25 +73,30 @@
       "left": {
         "shot": "cockpit-leitung-light"
       },
-      "leftCaption": "Startseite einer Leitung: je Ziel eine goldene Bonus-Karte mit Ring (ein nicht mehr erreichbares Ziel grau), das Team mit laufendem Monat (gold) und Vormonat (grau), unten Laser-Wartung und Laser-Fehler.",
+      "leftCaption": "Startseite einer Leitung: oben „Zeitdiamanten heute“ mit laufendem No-Show-Bingo, darunter je Ziel eine goldene Bonus-Karte mit Ring, das Team mit laufendem Monat (gold) und Vormonat (grau), unten Laser-Wartung und Laser-Fehler.",
       "steps": [
         {
           "n": 1,
+          "title": "Zeitdiamanten heute (Leitung)",
+          "text": "Beratungsgespräche **aller Institute**: je Institut, wie viele stattgefunden haben, offen sind oder ausgefallen sind. Ein No-Show ist ein **Zeitdiamant** („frei bis 14:45“) — Zeit zum Üben. Sind zwei Institute gleichzeitig frei, steht oben **„No-Show-Bingo“** mit der gemeinsamen Zeit; darunter mögliche Fenster am restlichen Tag. Auf dem iPad als Zeitleiste, auf dem iPhone als Liste. Die Karte zeigt nur an; zum Aktualisieren die Seite nach unten ziehen."
+        },
+        {
+          "n": 2,
           "title": "Bonus-Karte",
           "text": "Je Ziel eine Karte — auf dem iPhone **wischen**, Punkte darunter zeigen die Position: **Ist / Ziel**, die Stufe (**Bronze ab 100 %, Silber 120 %, Gold 135 %, Diamant 150 %**), was bis zur nächsten Stufe fehlt, die **Serie** (Monate in Folge am Ziel) und das **Tagesziel** — so viel pro verbleibendem Arbeitstag bis 100 %. Ist das Ziel geschafft, ist der Ring geschlossen und die Karte trägt das Abzeichen **„Ziel erreicht“**. Tipp öffnet das Bonus-Board."
         },
         {
-          "n": 2,
+          "n": 3,
           "title": "Nicht mehr erreichbar",
           "text": "Ab **11 Fehltagen** im Monat gibt es für ein Ziel keinen Bonus mehr — die Karte wird **grau** und steht zuletzt („Nicht mehr erreichbar · Fehltage“). Die übrigen Ziele laufen normal weiter."
         },
         {
-          "n": 3,
+          "n": 4,
           "title": "Team (Leitung)",
           "text": "Je Mitarbeiterin **Beratungen, Abschlussrate, KPZ je BG und verkaufte KPZ** — obere Zahl laufender Monat, untere Vormonat. Tipp öffnet die Mitarbeiterperformance."
         },
         {
-          "n": 4,
+          "n": 5,
           "title": "Schnellzugriff",
           "text": "Für Mitarbeiterin und Leitung nur **Laser-Wartung** (gold) und **Laser-Fehler** in einer Reihe. Büro und Admin behalten alle Kacheln. Der Zuschnitt je Rolle steht im Admin unter „App-Startseite je Rolle“."
         }
