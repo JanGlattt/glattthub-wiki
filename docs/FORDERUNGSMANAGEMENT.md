@@ -206,6 +206,19 @@ Modi**:
   nicht wahrgenommener Termin; Anlass war Fall OS001031). Der Verlauf
   dokumentiert solche Fälle als „Forderung von Hand eingebucht".
 
+**Direktzahler hinter dem Kundenkonto (seit 11.12.2026, BI007587 und BI007592):** Beim
+Abschluss eines Direktzahler-Vertrags bucht der Hub die Vertragssumme als Schuld auf das
+Phorest-Kundenkonto (`PhorestContractPurchaseService`). Kassiert das Institut danach als
+normalen Verkauf statt auf das Kundenkonto, bleibt der Saldo stehen und wird nach 14 Tagen ein
+Fall, obwohl bezahlt ist. Die Kassenbuchung sieht der Hub nicht.
+`DebtCaseIntakeService::directContractBehindAccount()` findet deshalb einen passenden Vertrag
+(Direktzahlung, aktiv oder abgeschlossen, höchstens 90 Tage vor dem Fall, Vertragssumme
+zwischen Saldo und doppeltem Saldo); beim automatischen Eröffnen schreibt der Intake einen
+Verlaufseintrag „Hinweis: Der Betrag passt zum Direktzahler-Vertrag …", die Fallseite zeigt
+bei aktivem Fall die Warnung „Vermutlich schon bezahlt" mit Link zum Vertrag, und die
+Fall-Antwort (`/hub/receivables/{case}/data`) trägt `direct_contract_hint`. Der Hub
+entscheidet nichts: Das Büro prüft in Phorest, bucht den Saldo aus und schreibt den Fall ab.
+
 Der Betrag wird beim Anlegen **eingefroren** (`account_principal_cents`) — eine Behandlung,
 die der Kunde danach bucht, erhöht die laufende Mahnung nicht mehr (sonst stimmte der Betrag
 im bereits versendeten Schreiben nicht). Weicht der aktuelle Kontostand später ab, zeigt der
@@ -355,6 +368,17 @@ können eigene Vorlagen-Varianten hinterlegt werden (`dunning_templates`, Cluste
   nicht mehr eingezogen und gehören in die Restforderung. Ohne
   Fälligstellung (Einzel-Lastschrift-Schreiben) bleibt der Abzug, damit der
   Kunde eine noch laufende angehängte Serie nicht doppelt zahlt.
+- **Neustart hebt die Fälligstellung auf (seit 11.12.2026, H004096 und BS000990)**: Startet
+  ein RLS-Fall von vorn, forderte die neue 1. Zahlungserinnerung bisher den ganzen
+  Vertragsrest, weil `full_balance_due` aus der früheren letzten Mahnung stehen blieb
+  (1.779,56 € statt 169,96 €). `DebtCase::liftFullBalanceOnRestart()` setzt das Kennzeichen
+  mit Verlaufseintrag zurück — aufgerufen an drei Stellen: RLS-Entscheid „von vorn"
+  (`resolveRlsDecision`), neue Rücklastschrift auf einem ruhenden Fall
+  (`handleBouncedPayment`) und RZV-Ende mit Wiedereinstieg „Von vorn"
+  (`endRzvAndResumeDunning`). „Im aktuellen Schritt weiter" und die späteren Wiedereinstiege
+  (letzte Mahnung, Entscheid) lassen sie stehen. Nur Einstieg `rls`: Mandatsentzug,
+  Direktzahler und von Hand eröffnete Fälle fordern immer den Rest. Die letzte Mahnung kann
+  später erneut fällig stellen.
 - **Fälligstellung ist eine sichtbare Wahl (08/2026)**: Bei postalischen
   Mahnungen an RLS-Fällen zeigt das Versand-Modal die Checkbox **„Gesamte
   Restsumme des Vertrags fällig stellen"** — vorbelegt nach der Standard-Regel
@@ -660,6 +684,19 @@ Restsumme fällig (Asana Janine, 04.11.2026: OS003724 AC06, OS003350 AC04).
   (Kanal `dunning`, gültig bis zur Zahlungsfrist; ein noch offener Link wird wiederverwendet
   und verlängert). Ohne Platzhalter im Text entsteht kein Token (Vorschauen).
 - Fallseite: Seitenleiste „Fall-Informationen" zeigt „Bankverbindung: Unbrauchbar · neue erbeten".
+- **Auch im harten Weg (seit 11.12.2026, H003872):** Stufe „Neu" mit Vermerk bietet
+  `reminder_bank_details` statt `reminder_hard` — Knopf „1. Zahlungserinnerung senden (alle
+  offenen Schulden + neue Bankverbindung erbitten)". Vorher gab es die Vorlage nur im sanften
+  Weg; ein Bestandsfall im harten Weg bekam die normale Erinnerung ohne Mandats-Link.
+- **Angehängte Rate nach Mandatsende (seit 11.12.2026):** Beendet die Bank das Mandat,
+  storniert der Webhook alle Folgeraten — auch die angehängte. Sie ist damit nicht verloren:
+  Mit der neuen Bankverbindung entsteht der Plan neu. `DebtCaseBalanceService::appendedPendingSums()`
+  zählt deshalb eine stornierte angehängte Rate weiter als „angehängt", wenn der Fall den
+  Vermerk trägt und die Rate ab dem Tag vor `bank_details_invalid_at` storniert wurde
+  (früher vom Büro gestrichene Raten zählen nicht). Der Saldo trägt dann
+  `appended_awaits_mandate = true`; Schreiben und Fallseite nennen die Zeile „Ans Vertragsende
+  angehängte Raten (Einzug mit neuer Bankverbindung)" statt „Bereits im SEPA-Einzug". Die
+  Fälligstellung der Gesamtsumme hebt den Abzug wie gewohnt auf.
 - Bestand: `receivables:reclassify-bank-ended-mandates --dry-run` stellt Fälle „SEPA-Mandat
   entzogen" mit Konto-Code an der geplatzten Rate auf Rücklastschrift um (nur Stufe „Neu",
   einzelne Fälle per `--case=`).
@@ -991,7 +1028,8 @@ Fälligkeit („Heute fällig") ist ebenfalls einmal definiert:
 - **`DunningMessageService`** — Vorlagen-Auflösung (`DunningTemplate::resolve`,
   Cluster vor allgemein), Platzhalter, E-Mail-HTML, PDF-Ablage
   (`receivables/case-{id}/…`, Disk `gcs-private`/`public`).
-  Kontoinhaber ist über `ACCOUNT_HOLDER` fest die **Labrado & Schlüter GmbH**;
+  Kontoinhaber ist über `ACCOUNT_HOLDER` fest die **Labrado + Schlüter GmbH** (seit 11.12.2026
+  mit „+", so führt die Commerzbank das Konto — mit „&" fragten Kundinnen beim Überweisen nach);
   die **IBAN bleibt standortbezogen** (`InstituteBankAccount::forBranch`).
   Ohne Bankverbindung des Standorts bricht jeder Versand ab — Brief wie E-Mail.
   Das E-Mail-HTML kommt aus `emails/dunning-message` (siehe „E-Mail-Rahmen").
@@ -1674,6 +1712,7 @@ Fall, Saldo = Restsumme, Marker als Notizen, Idempotenz.
 
 | Datum | Änderung |
 |---|---|
+| 11.12.2026 | Neustart eines RLS-Falls hebt die Fälligstellung der Gesamtsumme auf (`liftFullBalanceOnRestart()`, H004096/BS000990; Einzelfall-Migration `2026_12_11_100000`); Vorlage „neue Bankverbindung" auch im harten Weg und mit dem Mandatsende stornierte angehängte Raten zählen weiter als angehängt (`appended_awaits_mandate`, H003872); Hinweis „Vermutlich schon bezahlt" an Kundenkonto-Fällen mit passendem Direktzahler-Vertrag (`directContractBehindAccount()`, BI007587); Kontoinhaber der Schreiben „Labrado + Schlüter GmbH" |
 | 27.11.2026 | Per GoCardless eingezogene RZV-Raten werden automatisch gutgeschrieben (`creditRzvCollection()`, Spiegel `rzv_rate`, Wiedervorlage zur nächsten Rate, Schließen mit dem letzten Einzug); Restsummen-Fälle behalten dabei ihre Hauptforderung (OS004130); Befehl `receivables:credit-rzv-collections`; Einstieg `manual`: „Forderungsfall eröffnen“ im Aktionen-Menü des Zahlungen-Reiters ohne geplatzte Rate (OS003395, `openManualCase()`, Route `hub.contracts.open-case`, Rechte `manage_receivables` + `manage_gocardless`); `receivables:repair-appended-fee-mirrors --include-cancelled --contract=…` für Gebühren-Spiegel an stornierten oder gelöschten angehängten Raten (H004645) |
 | 19.11.2026 | Mitangehängte fremde Gebühren mindern die Mahnung nicht mehr (HB000838); Einzug einer angehängten Rate wird auch nach Neustart des Falls gutgeschrieben |
 | 18.11.2026 | Über den Fall bezahlte Raten zählen bei Restsummen-Fällen nur einmal (`settledThroughCaseSums()`, Bs000751); „Fall wieder öffnen“ für bezahlt geschlossene Fälle mit Rest; „Forderungsfall eröffnen“ an geplatzten Raten ohne Fall (H004635); Befehle `contracts:void-duplicate`, `contracts:complete-paid`, `phorest:archive-client-courses --on=` |

@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für den glatttHub — Forderungsaufstellung, § 367-Verrechnung, Seitenspalte, Anschrift, Verlauf",
  "eyebrow": "Forderungen · Fallseite",
  "footerArea": "Forderungen",
- "stand": "16.09.2026",
- "version": "1.0",
+ "stand": "11.12.2026",
+ "version": "1.1",
  "notes": [
   "**§ 367 BGB:** Eingänge tilgen **erst Kosten**, dann die Hauptforderung — nicht umgekehrt.",
   "**Ohne Anschrift kein Postweg** — das ist der häufigste Stopper im Modul.",
@@ -62,6 +62,14 @@
     {
      "title": "„Fällig gestellt“ ändert alles",
      "text": "Solange nur einzelne Raten offen sind, geht es um kleine Beträge. Ist die **Gesamtsumme fällig gestellt**, steht die ganze restliche Vertragsforderung im Raum — und die Schreiben lauten anders."
+    },
+    {
+     "title": "„Vermutlich schon bezahlt“",
+     "text": "Steht dieser Hinweis über einem **Kundenkonto-Fall**, passt der Betrag zu einem Direktzahler-Vertrag. Meist wurde an der Kasse als normaler Verkauf kassiert statt auf das Kundenkonto. Erst in Phorest prüfen; ist das Geld da, den Saldo dort ausbuchen und den Fall abschreiben, statt die Kundin anzuschreiben."
+    },
+    {
+     "title": "Konto erloschen: angehängte Rate wartet",
+     "text": "Hat die Bank das Mandat beendet, steht eine angehängte Rate als „angehängt — Einzug wartet auf neue Bankverbindung“ in der Aufstellung. Sie wird nicht noch einmal angemahnt; das erste Schreiben bittet um die neue Bankverbindung."
     }
    ],
    "table": {

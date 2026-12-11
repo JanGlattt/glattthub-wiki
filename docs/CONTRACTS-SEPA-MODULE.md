@@ -1391,6 +1391,37 @@ stornierte Mandate mit offenen GoCardless-Raten an einem aktiven Vertrag, liest 
 **Live-Status** und stellt nur lebende Mandate (active/submitted/pending_submission) um; liest
 bei GoCardless, schreibt nur lokal.
 
+### Folgevertrag ohne Mandat, weil es beim Widerruf storniert wurde
+
+Ablauf (BI007613, Asana Nancy 09.12.2026): Beim Eintrag des Widerrufs storniert das Büro das
+SEPA-Mandat, danach nimmt die Kundin ein Änderungsangebot an. Wird der Folgevertrag wirksam,
+sucht `ContractChangeOfferService::linkMandate()` ein aktives Mandat, findet nur das stornierte
+und legt ein leeres Mandat „Ausstehend" an. „Bestehendes Mandat verknüpfen" sucht ebenfalls nur
+aktive Mandate (lokal und bei GoCardless) und meldet „Kein bestehendes GoCardless-Mandat
+gefunden". Der Knopf „SEPA-Mandat reaktivieren" am Altvertrag hilft nicht: Er würde dessen
+gesicherten Restplan wieder anlegen.
+
+Seit 11.12.2026 zeigt der SEPA-Reiter des Folgevertrags in diesem Fall den Hinweis, dass das
+Mandat beim Widerruf storniert wurde, und den Knopf **„Storniertes Mandat reaktivieren"**
+(Recht `manage_gocardless`, sensible Aktion „mandates"):
+
+- `ContractController::reinstatablePredecessorMandate($contract)` — liefert das Mandat des
+  abgelösten Vertrags, wenn der Vertrag Folgevertrag eines Widerrufsfalls ist
+  (`contract_cancellations.follow_up_contract_id`), selbst kein Mandat mit GoCardless-ID hat
+  und das Mandat des Altvertrags `cancelled` mit GoCardless-ID ist. Steuert Hinweis und Knopf.
+- `POST /hub/contracts/{contract}/reinstate-predecessor-mandate`
+  (`reinstatePredecessorMandate()`): `GoCardlessApiService::reinstateMandate()`, Status aus
+  der Antwort, Verlaufseintrag `mandate_reinstated`, Widerrufsfall `sepa_cancelled = false` +
+  Ereignis `sepa_reinstated`, danach derselbe Weg wie „Bestehendes Mandat verknüpfen"
+  (`linkContractToClientMandate()` mit Quelle `predecessor_reinstated`,
+  `SyncMandateToGoCardlessJob` legt den Plan **dieses** Vertrags an). Das leere Mandat wird
+  gelöscht, wenn es an keinem Vertrag mehr hängt. Der gesicherte Restplan des Altvertrags
+  bleibt unangetastet.
+- Lehnt GoCardless ab (von Bank oder Kundin entzogen, abgelaufen), bleibt alles wie es war;
+  die Meldung verweist auf „Neues Mandat anfordern".
+- Tests: `tests/Feature/ReinstatePredecessorMandateTest.php`. Nur Web; in der App läuft der
+  SEPA-Reiter für GoCardless-Aktionen ohnehin als eingebettetes Web-Blatt.
+
 ### Dauerauftrag an einem Mandat, das der Hub nicht kennt
 
 Altverträge können bei GoCardless über einen Dauerauftrag (Subscription) an einem Mandat laufen,
@@ -1472,6 +1503,11 @@ Die Update-Blöcke seit April 2026 in der Reihenfolge ihres Entstehens — jewei
 (Asana-Bug, Fall, Entscheidung), der fachlichen Wirkung und der technischen Umsetzung. Neue
 Erkenntnisse werden **nicht** hier, sondern oben an der thematisch passenden Stelle eingearbeitet;
 die Chronik wächst nur um den Verweis. Bedienung: Nutzerhandbuch, Serie „Verträge".
+### Update 11.12.2026 — Folgevertrag: storniertes Mandat reaktivieren
+
+Asana-Bug von Nancy (09.12.2026): BI007613 (siehe „Folgevertrag ohne Mandat, weil es beim
+Widerruf storniert wurde", neuer Endpunkt `reinstate-predecessor-mandate`).
+
 ### Update 15.11.2026 — Unbekanntes Mandat, fremder Dauerauftrag, 0-€-Rate
 
 Asana-Bugs von Janine (11.–13.11.2026): H004635 (siehe „Mandats-ID bei GoCardless unbekannt"),

@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für den glatttHub — Mandats-Zustände, Mandat anlegen, Bankverbindung ändern, Stammdaten korrigieren",
  "eyebrow": "Verträge · Mandat",
  "footerArea": "Verträge",
- "stand": "25.10.2026",
- "version": "1.2",
+ "stand": "11.12.2026",
+ "version": "1.3",
  "notes": [
   "**Nichts davon passiert automatisch** — Mandat und Zahlungsplan legt immer ein Mensch an.",
   "Eine neue **Bankverbindung tauscht das Mandat aus**: altes storniert, neues angelegt, offene Raten umgebucht.",
@@ -85,6 +85,11 @@
       "**SEPA im Widerruf storniert**",
       "Im Widerruf beendet — bewusst",
       "**nichts anlegen** ohne Rücksprache"
+     ],
+     [
+      "**Das SEPA-Mandat wurde beim Eintrag des Widerrufs storniert**",
+      "Folgevertrag nach einer Vertragsänderung: Das Mandat des abgelösten Vertrags ist storniert, lässt sich aber wieder einsetzen",
+      "„Storniertes Mandat reaktivieren“ — die Kundin unterschreibt nicht neu, der Zahlungsplan dieses Vertrags wird angelegt. Lehnt GoCardless ab: „Neues Mandat anfordern“"
      ]
     ]
    },
