@@ -18,6 +18,8 @@ const PLAN = [
   { name: 'fo1-gerichtlich', url: '/hub/receivables', bereich: 'Gerichtliches Verfahren', scrollzu: 'Fälle im gerichtlichen Mahnverfahren' },
   { name: 'fo2-aufstellung', url: '/hub/receivables/' + L.CASE },
   { name: 'fo2-sidebar', url: '/hub/receivables/' + L.CASE },
+  // Kundenkonto-Fall, hinter dem ein Direktzahler-Vertrag steckt: Hinweis „Vermutlich schon bezahlt“ (seit 11.12.2026)
+  { name: 'fo2-direktzahler', url: L.CASE_ACCOUNT ? '/hub/receivables/' + L.CASE_ACCOUNT : null },
   { name: 'fo2-anschrift', url: '/hub/receivables/' + L.CASE, oeffne: 'Anschrift korrigieren', verwerfen: true },
   { name: 'fo2-verlauf', url: '/hub/receivables/' + L.CASE, reiter: 'Verlauf' },
   { name: 'fo2-zahlungen', url: '/hub/receivables/' + L.CASE, reiter: 'Zahlungen' },

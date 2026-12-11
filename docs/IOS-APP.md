@@ -2493,6 +2493,9 @@ SEPA pausieren/fortsetzen, Anschrift, abschreiben). Auf dem iPad stehen Liste un
   `ratenzahlung`, `verlauf` (statt des nie vorhandenen `zahlungen`).
 - **App:** `Receivables/` — `ReceivablesView` (Liste, iPad: Liste + Akte; Blätter Bestand, Gericht,
   Kundenkonto-Fall), `ReceivableCaseView` (Akte, Rückfragen und Blätter an der Wurzel),
+  seit 11.12.2026 mit dem Banner „Vermutlich schon bezahlt“ samt Knopf zum Direktzahler-Vertrag
+  (`direct_contract_hint`) und der Formulierung „angehängt (Einzug wartet auf neue Bankverbindung)“
+  (`balance.appended_awaits_mandate`) — beide Felder optional, ein älterer Hub liefert sie nicht,
   `ReceivableActionSheet` (Schritt-Blatt mit `LetterPreviewView` = WKWebView ohne Scrollen, Höhe aus
   `scrollHeight`, Zoom wie `resizeFrame()`; angepasster Text wird per JS in `#editable-body` gesetzt),
   `ReceivableSheets` (extern, Zahlung mit Zuordnung, Grund-Dialog, Kosten mit Kamera/Fotos/Dateien,

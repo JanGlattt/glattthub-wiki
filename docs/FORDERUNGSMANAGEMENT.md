@@ -1409,7 +1409,10 @@ dafür ist `personalized_replies`. Offene Punkte dazu im Asana-Subtask
 ### Cron
 
 - `receivables:detect-direct-unpaid` täglich 07:15 (Route
-  `/api/cron/detect-direct-unpaid`). Cutoff `signed_at >= 2026-08-01` —
+  `/api/cron/detect-direct-unpaid`). Trifft Verträge mit `source` NULL oder `hub` — in Prod ist
+  die Spalte nullable und der Unterschrift-Flow schreibt seit 10/2026 NULL; bis 11.12.2026
+  filterte der Lauf nur auf `hub` und fand deshalb keinen einzigen Direktzahler. Verträge der
+  Institutsseite (`institute`) und Altverträge bleiben außen vor. Cutoff `signed_at >= 2026-08-01` —
   ältere Bestände über den Excel-Import (offen).
 - `receivables:reconcile-payment-links` stündlich (Route
   `/api/cron/reconcile-debt-payment-links`) — Mollie-Sicherheitsnetz.
@@ -1712,7 +1715,7 @@ Fall, Saldo = Restsumme, Marker als Notizen, Idempotenz.
 
 | Datum | Änderung |
 |---|---|
-| 11.12.2026 | Neustart eines RLS-Falls hebt die Fälligstellung der Gesamtsumme auf (`liftFullBalanceOnRestart()`, H004096/BS000990; Einzelfall-Migration `2026_12_11_100000`); Vorlage „neue Bankverbindung" auch im harten Weg und mit dem Mandatsende stornierte angehängte Raten zählen weiter als angehängt (`appended_awaits_mandate`, H003872); Hinweis „Vermutlich schon bezahlt" an Kundenkonto-Fällen mit passendem Direktzahler-Vertrag (`directContractBehindAccount()`, BI007587); Kontoinhaber der Schreiben „Labrado + Schlüter GmbH" |
+| 11.12.2026 | Neustart eines RLS-Falls hebt die Fälligstellung der Gesamtsumme auf (`liftFullBalanceOnRestart()`, H004096/BS000990; Einzelfall-Migration `2026_12_11_100000`); Vorlage „neue Bankverbindung" auch im harten Weg und mit dem Mandatsende stornierte angehängte Raten zählen weiter als angehängt (`appended_awaits_mandate`, H003872); Hinweis „Vermutlich schon bezahlt" an Kundenkonto-Fällen mit passendem Direktzahler-Vertrag (`directContractBehindAccount()`, BI007587); Kontoinhaber der Schreiben „Labrado + Schlüter GmbH"; `receivables:detect-direct-unpaid` trifft auch Verträge ohne Herkunftsangabe; native Fallakte zeigt den Hinweis und die wartende angehängte Rate |
 | 27.11.2026 | Per GoCardless eingezogene RZV-Raten werden automatisch gutgeschrieben (`creditRzvCollection()`, Spiegel `rzv_rate`, Wiedervorlage zur nächsten Rate, Schließen mit dem letzten Einzug); Restsummen-Fälle behalten dabei ihre Hauptforderung (OS004130); Befehl `receivables:credit-rzv-collections`; Einstieg `manual`: „Forderungsfall eröffnen“ im Aktionen-Menü des Zahlungen-Reiters ohne geplatzte Rate (OS003395, `openManualCase()`, Route `hub.contracts.open-case`, Rechte `manage_receivables` + `manage_gocardless`); `receivables:repair-appended-fee-mirrors --include-cancelled --contract=…` für Gebühren-Spiegel an stornierten oder gelöschten angehängten Raten (H004645) |
 | 19.11.2026 | Mitangehängte fremde Gebühren mindern die Mahnung nicht mehr (HB000838); Einzug einer angehängten Rate wird auch nach Neustart des Falls gutgeschrieben |
 | 18.11.2026 | Über den Fall bezahlte Raten zählen bei Restsummen-Fällen nur einmal (`settledThroughCaseSums()`, Bs000751); „Fall wieder öffnen“ für bezahlt geschlossene Fälle mit Rest; „Forderungsfall eröffnen“ an geplatzten Raten ohne Fall (H004635); Befehle `contracts:void-duplicate`, `contracts:complete-paid`, `phorest:archive-client-courses --on=` |

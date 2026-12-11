@@ -52,6 +52,13 @@ const PLAN = [
   { name: 'vt6-fortsetzen', url: '/hub/contracts/' + L.CONTRACT, oeffne: 'Fortsetzen', verwerfen: true },
   { name: 'vt6-gutschein', url: '/hub/contracts/' + L.CONTRACT, reiter: 'Zahlungen & SEPA' },
   { name: 'vt7-sepa-bereich', url: '/hub/contracts/' + L.CONTRACT, reiter: 'Zahlungen & SEPA' },
+  // Folgevertrag nach Vertragsänderung: Hinweis und Knopf „Storniertes Mandat reaktivieren“ (seit 11.12.2026) —
+  // der Knopf wird NIE gedrückt, er setzt das Mandat bei GoCardless wieder ein
+  { name: 'vt7-mandat-reaktivieren', url: L.CONTRACT_SUCCESSOR ? '/hub/contracts/' + L.CONTRACT_SUCCESSOR : null, reiter: 'Zahlungen & SEPA', karte: 'SEPA-Lastschriftmandat',
+    marks: [
+      { id: 'hinweis', kind: 'badge', n: 1, sel: '.alert-glattt-warning .alert-glattt-title', at: 'l' },
+      { id: 'knopf', kind: 'badge', n: 2, sel: '.sepa-reinstate-row-glattt button', at: 'l' },
+    ] },
   { name: 'vt7-mandat-anlegen', url: '/hub/contracts/' + L.CONTRACT, oeffne: 'Mandat manuell anlegen', verwerfen: true },
   { name: 'vt7-bankverbindung', url: '/hub/contracts/' + L.CONTRACT, oeffne: 'Bankverbindung ändern', verwerfen: true },
   { name: 'vt7-mandat-info', url: '/hub/contracts/' + L.CONTRACT, oeffne: 'Mandat-Informationen ändern', verwerfen: true },
@@ -98,7 +105,10 @@ const PLAN = [
         await L.wait(page, 500);
       }
       await L.wait(page, 800);
-      await L.shot(page, p.name, { marks: p.marks || [], noScroll: !!p.menue });
+      // Nur eine Karte im Bild: dorthin rollen und auf die Karte zuschneiden (ohne Rücksprung nach oben)
+      const clip = p.karte ? await L.cardClip(page, p.karte) : null;
+      if (p.karte) await L.wait(page, 500);
+      await L.shot(page, p.name, { clip, marks: p.marks || [], noScroll: !!p.menue || !!p.karte });
       if (p.verwerfen) { await page.keyboard.press('Escape'); await L.wait(page, 600); letzte = null; }
     } catch (e) {
       console.log('FEHLER bei', p.name, '—', e.message.split('\n')[0]);

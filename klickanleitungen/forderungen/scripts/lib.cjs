@@ -10,4 +10,6 @@ const CASE = process.env.KLICK_CASE || null;   // Aktiver Forderungsfall — ID 
 const CASE_RZV = process.env.KLICK_CASE_RZV || null;   // Optional: Fall mit laufender Ratenzahlungsvereinbarung
 const CASE_JUDICIAL = process.env.KLICK_CASE_JUDICIAL || null;   // Optional: Fall im gerichtlichen Mahnverfahren
 
-module.exports = { ...S, CASE, CASE_RZV, CASE_JUDICIAL };
+const CASE_ACCOUNT = process.env.KLICK_CASE_ACCOUNT || null;   // Optional: Kundenkonto-Fall mit passendem Direktzahler-Vertrag (fo2-direktzahler)
+
+module.exports = { ...S, CASE, CASE_RZV, CASE_JUDICIAL, CASE_ACCOUNT };

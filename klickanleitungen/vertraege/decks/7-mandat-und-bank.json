@@ -179,6 +179,49 @@
    }
   },
   {
+   "h1": "Folgevertrag: storniertes Mandat reaktivieren",
+   "sub": "Nach einer Vertragsänderung fehlt dem neuen Vertrag manchmal das Mandat — weil es beim Widerruf storniert wurde.",
+   "card": {
+    "title": "Mandat reaktivieren",
+    "text": "Altes Mandat für den Folgevertrag wieder einsetzen"
+   },
+   "left": {
+    "shot": "vt7-mandat-reaktivieren"
+   },
+   "leftCaption": "Der SEPA-Bereich eines Folgevertrags, dessen Mandat beim Widerruf storniert wurde.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Hinweis lesen",
+     "text": "Steht hier **„wurde beim Eintrag des Widerrufs storniert“**, gibt es ein altes Mandat der Kundin, das sich wieder einsetzen lässt."
+    },
+    {
+     "n": 2,
+     "title": "Storniertes Mandat reaktivieren",
+     "text": "Der Hub setzt das Mandat bei GoCardless wieder ein und verknüpft es mit **diesem** Vertrag. Die Kundin unterschreibt nicht neu."
+    },
+    {
+     "n": 3,
+     "title": "Zahlungsplan prüfen",
+     "text": "Danach legt der Hub den Zahlungsplan dieses Vertrags an. Kurz prüfen, wann die erste Rate eingezogen wird."
+    }
+   ],
+   "notes": [
+    {
+     "title": "Wann das vorkommt",
+     "text": "Das Mandat wurde beim Widerruf storniert, **danach** hat die Kundin ein Änderungsangebot angenommen. „Bestehendes Mandat verknüpfen“ findet dann nichts, weil es nur aktive Mandate sucht."
+    },
+    {
+     "title": "Der alte Zahlungsplan bleibt storniert",
+     "text": "Reaktiviert wird nur das Mandat. Die Raten des abgelösten Vertrags leben nicht wieder auf."
+    },
+    {
+     "title": "GoCardless lehnt ab",
+     "text": "Hat die Bank oder die Kundin selbst das Mandat entzogen, geht es nicht. Der Hub sagt das sofort — dann über **„Neues Mandat anfordern“** ein neues einholen."
+    }
+   ]
+  },
+  {
    "h1": "Mandat anlegen",
    "sub": "Zwei Wege: über GoCardless mit den vorliegenden Bankdaten — oder von Hand, wenn das Mandat außerhalb entstand.",
    "card": {

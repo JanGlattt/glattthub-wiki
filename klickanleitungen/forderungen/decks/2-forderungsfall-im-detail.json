@@ -64,10 +64,6 @@
      "text": "Solange nur einzelne Raten offen sind, geht es um kleine Beträge. Ist die **Gesamtsumme fällig gestellt**, steht die ganze restliche Vertragsforderung im Raum — und die Schreiben lauten anders."
     },
     {
-     "title": "„Vermutlich schon bezahlt“",
-     "text": "Steht dieser Hinweis über einem **Kundenkonto-Fall**, passt der Betrag zu einem Direktzahler-Vertrag. Meist wurde an der Kasse als normaler Verkauf kassiert statt auf das Kundenkonto. Erst in Phorest prüfen; ist das Geld da, den Saldo dort ausbuchen und den Fall abschreiben, statt die Kundin anzuschreiben."
-    },
-    {
      "title": "Konto erloschen: angehängte Rate wartet",
      "text": "Hat die Bank das Mandat beendet, steht eine angehängte Rate als „angehängt — Einzug wartet auf neue Bankverbindung“ in der Aufstellung. Sie wird nicht noch einmal angemahnt; das erste Schreiben bittet um die neue Bankverbindung."
     }
@@ -100,6 +96,49 @@
      ]
     ]
    }
+  },
+  {
+   "h1": "Hinweis „Vermutlich schon bezahlt“",
+   "sub": "Ein offenes Kundenkonto, hinter dem ein Direktzahler-Vertrag steckt, ist meist längst bezahlt.",
+   "card": {
+    "title": "Vermutlich schon bezahlt",
+    "text": "Kundenkonto-Fall mit Direktzahler-Vertrag"
+   },
+   "left": {
+    "shot": "fo2-direktzahler"
+   },
+   "leftCaption": "Kundenkonto-Fall mit dem Hinweis auf den passenden Direktzahler-Vertrag.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Hinweis oben im Fall",
+     "text": "Der Betrag passt zu einem **Direktzahler-Vertrag** der Kundin. Vertragsnummer, Summe und Abschlussdatum stehen dabei."
+    },
+    {
+     "n": 2,
+     "title": "In Phorest prüfen",
+     "text": "Wurde an der Kasse als **normaler Verkauf** kassiert statt auf das Kundenkonto? Dann ist das Geld da, nur der Saldo steht noch."
+    },
+    {
+     "n": 3,
+     "title": "Ausbuchen und abschreiben",
+     "text": "Saldo in Phorest ausbuchen, den Fall im Hub abschreiben. **Kein Schreiben an die Kundin.**"
+    }
+   ],
+   "notes": [
+    {
+     "title": "Warum der Fall entsteht",
+     "text": "Bei Direktzahlern bucht der Hub die Vertragssumme als Schuld auf das Phorest-Kundenkonto. Wird die Zahlung nicht dagegen gebucht, bleibt der Saldo offen und wird nach 14 Tagen ein Fall."
+    },
+    {
+     "title": "Der Hub entscheidet nichts",
+     "text": "Er sieht die Kassenbuchung nicht. Der Hinweis heißt „vermutlich“ — fehlt die Zahlung in Phorest wirklich, läuft der Fall normal weiter."
+    },
+    {
+     "title": "Im Institut vermeiden",
+     "text": "Zahlungen von Direktzahlern in Phorest immer **auf das Kundenkonto** buchen."
+    }
+   ]
   },
   {
    "h1": "Die Seitenspalte des Falls",
