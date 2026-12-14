@@ -204,6 +204,7 @@ Im WordPress-Admin unter *Einstellungen → glattt Booking*:
 **Verhalten**:
 
 - `booking_duration_seconds` — Verweildauer berechnet via `sessionStorage` Timestamp
+- `booking_flow`, `check_zones`, `check_hair`, `check_skin`, `commitment_confirmed` — Kurz-Check vor dem Kalender (WPglatttBooking 0.40.0, 14.12.2026): Kennung des Ablaufs (`check-1`, `null` = Buchung vor 0.40.0), gewählte Körperzonen, Haar- und Hautfarbe, Pflicht-Häkchen „Dieser Platz ist für mich reserviert“. Dieselben Angaben stehen in der Phorest-Terminnotiz. Grundlage, um Erscheinen und Abschluss nach Ablauf und Antworten auszuwerten
 - `page_view_count` — (noch nicht implementiert, Platzhalter)
 
 **Cookie-Consent** (seit 08/2026 echter Status je Borlabs-Service):
