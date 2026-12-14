@@ -34,7 +34,7 @@ Rollen mit `view_report_office_meeting` vergeben, also admin und Büro.
 |---|---|---|
 | 1 | Seite, Erfassung, Kategorien, Diagramm mit Trichter und frei wählbaren Linien, Tage-Panel, Export | gebaut 14.12.2026 |
 | 2 | Schalter „Ereignisse zeigen“ in allen Zeitverlaufs-Karten; weitere Kennzahlen aus der KpiRegistry (alles mit Verlauf) | gebaut 14.12.2026 |
-| 3 | Vorschläge zum Bestätigen (Bonus-Challenges, Aktionen und Rabatte, Kundennachrichten, Krankheitsstand); glatttBert kennt die Ereignisse | offen |
+| 3 | Vorschläge zum Bestätigen (Bonus-Challenges, Aktionen und Rabatte, Kundennachrichten, Krankheitsstand); glatttBert kennt die Ereignisse | gebaut 14.12.2026 |
 | 4 | Native Seite für iPhone und iPad (ansehen und eintragen), vorher drei Entwürfe | offen |
 
 ### Datenmodell
@@ -114,6 +114,38 @@ höchstens sechs Monate — der Browser holt die 24 Monate in vier Stücken para
 Linien, nur Monatswerte (kein Tage-Panel, keine Hochrechnung, nicht in Tabelle und Export der Karte).
 Langsame Quellen (HR, Mitarbeiterperformance) gehören nicht in diese Liste.
 
+### Vorschläge aus Hub-Daten (Etappe 3)
+
+Der Hub schlägt Ereignisse vor, das Büro entscheidet: **Übernehmen**, **Anpassen** (Formular,
+`suggestion_id` geht mit) oder **Verwerfen**. Tabelle `timeline_event_suggestions` (`source`,
+`source_ref` eindeutig, Status `open`/`accepted`/`dismissed`, `timeline_event_id`).
+
+- **Gesammelt wird beim Öffnen** des Fensters (`GET …/vorschlaege`, höchstens alle zehn Minuten,
+  `?refresh=1` erzwingt) — es gibt keinen Nachtlauf und damit keinen Scheduler-Job. Die Zahl am
+  Knopf stammt vom letzten Sammeln.
+- **Quellen** sind Klassen mit der Schnittstelle `App\Services\TimelineSuggestions\SuggestionSource`,
+  angemeldet per Container-Tag im `AppServiceProvider`. Fällt eine Quelle aus, kommen die anderen
+  trotzdem (Warnung im Log). Vorschläge reichen höchstens 24 Monate zurück.
+
+| Quelle | Liest | Kategorie |
+|---|---|---|
+| `BonusChallengeSource` | `bonus_rules` mit `is_challenge`, Zeitraum aus `metricPeriod()`, sonst der Monat; Institute aus den Empfängern | Team-Challenges |
+| `OfferSource` | befristete `price_discounts` (gleicher Name + Start in mehreren Preislisten = ein Vorschlag mit allen Instituten), `price_lists`, `voucher_products` mit `promo_label`, `bonus_session_campaigns` | Angebote |
+| `CustomerMessageSource` | Schalter aus `CustomerMessageCatalog::TOGGLES` je Standort | Prozessänderungen |
+| `SicknessSource` | `HrKpiService::getAbsenceBreakdown()` je Institut: Monate mit Krankenquote ≥ 10 % und ≥ 1,5 × Median des Instituts, mindestens 40 Solltage | Besonderheiten |
+
+**Kundennachrichten:** Für die Schalter führt der Hub keinen Verlauf. Die Quelle merkt sich den
+zuletzt gesehenen Stand in `timeline_message_states` und schlägt ein Ereignis vor, wenn er sich
+ändert — erst ab dem ersten Lauf, nicht rückwirkend; Datum ist der Tag der letzten Änderung der
+Einstellung. SMS- und E-Mail-Texte gehen als „konkrete Inhalte“ mit, der WhatsApp-Wortlaut liegt bei
+Superchat und fehlt.
+
+**glatttBert** kennt die Ereignisse über das Werkzeug `get_timeline_events`
+(`app/Services/Ai/HubToolExecutor.php`: Zeitraum, Institut, Suchwort; liefert auch Ereignisse, die in
+den Zeitraum hineinlaufen). Es prüft `view_report_event_calendar` für die Fragende und im Team-Chat
+für jedes Mitglied. Eine automatische Ursachenanalyse gibt es nicht — die Anweisung an glatttBert
+lautet, Ereignisse als mögliche Erklärung zu nennen, ohne einen Zusammenhang zu behaupten.
+
 ### Seite und Karte
 
 - Statistik `ereignisse.timeline` (Registry, Kategorie „Ereigniskalender“,
@@ -139,6 +171,8 @@ Langsame Quellen (HR, Mitarbeiterperformance) gehören nicht in diese Liste.
 | GET | `…/ereignisse` (`branch_id`) — Kategorien, Ereignisse, Institute, `can_manage` | `view_report_event_calendar` |
 | POST/PUT/DELETE | `…/ereignisse[/{id}]` | `manage_timeline_events` |
 | POST/PUT/DELETE | `…/kategorien[/{id}]` | `manage_timeline_events` |
+| GET | `…/vorschlaege` (`branch_id`, `refresh`) | `manage_timeline_events` |
+| POST | `…/vorschlaege/{id}/uebernehmen` · `…/verwerfen` | `manage_timeline_events` |
 
 CSV-Export (`page` = `event-calendar`): `event-calendar-monthly` (alle Kennzahlen je Monat),
 `event-calendar-events` (Ereignisliste; der Zeitraum greift auf das Datum der Einführung).
