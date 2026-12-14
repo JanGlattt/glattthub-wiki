@@ -33,7 +33,7 @@ Rollen mit `view_report_office_meeting` vergeben, also admin und Büro.
 | Etappe | Inhalt | Stand |
 |---|---|---|
 | 1 | Seite, Erfassung, Kategorien, Diagramm mit Trichter und frei wählbaren Linien, Tage-Panel, Export | gebaut 14.12.2026 |
-| 2 | Schalter „Ereignisse zeigen“ in allen Zeitverlaufs-Karten; weitere Kennzahlen aus der KpiRegistry (alles mit Verlauf) | offen |
+| 2 | Schalter „Ereignisse zeigen“ in allen Zeitverlaufs-Karten; weitere Kennzahlen aus der KpiRegistry (alles mit Verlauf) | gebaut 14.12.2026 |
 | 3 | Vorschläge zum Bestätigen (Bonus-Challenges, Aktionen und Rabatte, Kundennachrichten, Krankheitsstand); glatttBert kennt die Ereignisse | offen |
 | 4 | Native Seite für iPhone und iPad (ansehen und eintragen), vorher drei Entwürfe | offen |
 
@@ -82,6 +82,38 @@ im Diagramm stehen. Im Browser hält `window.GlatttTimelineEvents` (im Bundle
 per Fenster-Ereignis `timeline-events:changed` an alle Karten und die Liste. Dieses Objekt ist
 die Stelle, an der Etappe 2 andockt.
 
+### Marken in allen Zeitverlaufs-Karten (Etappe 2)
+
+`GlatttEventMarks` in `public/js/statistics/glattt-stats.js` hängt sich über `chartAcquire()` an
+jede Chart-Instanz der Statistik-Karten — keine Karte wurde dafür angefasst:
+
+- Die Schicht umhüllt `setOption` der Instanz und sucht nach jedem Voll-Render Kategorie-Achsen,
+  deren Rubriken sich als Monate oder Tage lesen lassen (`2026-11`, `2026-11-14`, „Nov 2026“,
+  „November 2026“, „Nov 26“, `14.11.2026`, `11/2026`). Findet sie eine, erscheint oben rechts im
+  Diagramm der Schalter (Fähnchen). Er gilt für alle Karten gemeinsam (`localStorage`
+  `timeline-marks-on`).
+- Eingeschaltet zeichnet eine `custom`-Serie je Zeitachse eine gestrichelte Linie mit Punkt in der
+  Kategoriefarbe, auf einer **eigenen unsichtbaren Wert-Achse** (`axisPointer.triggerTooltip: false`)
+  — sonst tauchten die Marken im Tooltip der Karte auf. Die Achse folgt dem Zoom der Karte.
+- Zeiger oder Tipp auf den Punkt zeigt Titel, Kategorie, Zeitraum und die erste Zeile der
+  Beschreibung (`.chart-event-popover-glattt`).
+- Nur wer `view_report_event_calendar` hat, bekommt die Schicht: `<x-statistic>` setzt dann
+  `window.GlatttTimelineConfig`. Standort = Standort des Rahmens.
+- Kein Schalter bei Rubriken wie „Mo 14.12.“ oder „KW 46“ und bei Karten ohne Zeitachse.
+  Vorgaben für neue Karten: `charts.instructions.md`, Abschnitt „Ereignis-Marken“.
+
+### Weitere Kennzahlen aus der KpiRegistry (Etappe 2)
+
+`EventCalendarKpiService` bietet die Kennzahlen der Quellen mit Monatsverlauf an
+(`AppReportsService::HISTORY_SOURCES`: Verkauf, Widerrufe, Forderungen, Gutschein-Aktion, Kunden,
+Besucher — gefiltert auf die Rechte der Nutzerin, ohne Text-Kennzahlen). Die Registry kennt nur
+„Wert für einen Zeitraum“; der Verlauf entsteht aus einem Aufruf je Quelle und Monat
+(`sourceMonth()`, Cache-Eintrag je Quelle, Monat, Standort und Rechte-Zuschnitt; vergangene Monate
+einen Tag frisch). `GET …/kennzahlen` liefert ohne `ids` den Katalog, mit `ids`, `from`, `to`
+höchstens sechs Monate — der Browser holt die 24 Monate in vier Stücken parallel. Höchstens sechs
+Linien, nur Monatswerte (kein Tage-Panel, keine Hochrechnung, nicht in Tabelle und Export der Karte).
+Langsame Quellen (HR, Mitarbeiterperformance) gehören nicht in diese Liste.
+
 ### Seite und Karte
 
 - Statistik `ereignisse.timeline` (Registry, Kategorie „Ereigniskalender“,
@@ -103,6 +135,7 @@ die Stelle, an der Etappe 2 andockt.
 |---|---|---|
 | GET | `/hub/reports/ereigniskalender` | `view_report_event_calendar` |
 | GET | `…/reihen` (`branch_id`) | `view_report_event_calendar` |
+| GET | `…/kennzahlen` (ohne `ids`: Katalog; mit `ids[]`, `from`, `to`, `branch_id`: Monatswerte) | `view_report_event_calendar` + Recht der jeweiligen Kennzahl |
 | GET | `…/ereignisse` (`branch_id`) — Kategorien, Ereignisse, Institute, `can_manage` | `view_report_event_calendar` |
 | POST/PUT/DELETE | `…/ereignisse[/{id}]` | `manage_timeline_events` |
 | POST/PUT/DELETE | `…/kategorien[/{id}]` | `manage_timeline_events` |
