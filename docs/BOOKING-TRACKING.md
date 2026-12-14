@@ -222,3 +222,23 @@ Im WordPress-Admin unter *Einstellungen → glattt Booking*:
   API) und Meta (CAPI): Nur Buchungen mit Einwilligung für den jeweiligen Dienst
   dürfen übermittelt werden.
 - `cookie_consent` (Alt-Feld) bleibt als reiner Banner-Präsenz-Marker (`borlabs`) bestehen.
+
+## Buchungstrichter (seit 14.12.2026)
+
+Der Hub sieht nicht nur fertige Buchungen, sondern jeden Buchungsversuch der Website — auch die abgebrochenen.
+
+- **Tabelle** `booking_funnel_sessions`: eine Zeile je Versuch. `furthest_step` / `furthest_rank` = weiteste erreichte
+  Stufe, `steps` = Stufe → Sekunden seit dem Start, `exit_step` / `exit_how` (`closed` = Fenster geschlossen, `left` =
+  Seite verlassen), `source` (`meta` / `google` / `other`), `device`, `branch_id`, `landing_path`, `completed_at` und
+  `appointment_id` bei fertiger Buchung. Stufen und Bezeichnungen: `BookingFunnelSession::STEPS`.
+- **Endpunkt** `POST /api/v1/booking-funnel` (`BookingFunnelController`, Scope `booking-tracking:write`). Eigene Bremse
+  `throttle:1200,1,booking-funnel` außerhalb von `api-v1`, damit die vielen Stufen-Meldungen das Limit des
+  Buchungs-Trackings nicht aufbrauchen.
+- **Quelle** WPglatttBooking ab 0.43.0: Browser → `admin-ajax.php?action=glattt_funnel` → Hub, ohne auf die Antwort zu
+  warten.
+- **Datenschutz:** zufällige Kennung je Seitenaufruf, die nur im Speicher der Seite lebt; kein Cookie, keine IP, kein
+  Name. Deshalb unabhängig von der Cookie-Zustimmung. Erst die Stufe `gebucht` trägt die Termin-ID.
+- **Fallstrick:** Die `exit`-Meldung beim Verlassen der Seite kommt nicht verlässlich an. Abbrüche immer als „Zeile ohne
+  `completed_at`“ mit ihrer `furthest_step` auswerten, `exit_*` nur als Zusatz.
+- Eine Statistik-Karte dazu gibt es noch nicht.
+
