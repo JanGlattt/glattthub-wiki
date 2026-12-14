@@ -242,3 +242,18 @@ Der Hub sieht nicht nur fertige Buchungen, sondern jeden Buchungsversuch der Web
   `completed_at`“ mit ihrer `furthest_step` auswerten, `exit_*` nur als Zusatz.
 - Eine Statistik-Karte dazu gibt es noch nicht.
 
+
+## Sperre der Online-Buchung nach No-Show (seit 14.12.2026)
+
+Wer in den letzten 28 Tagen ein Beratungsgespräch verpasst hat, ohne abzusagen, kann den nächsten Termin nicht
+online buchen. Die Website zeigt stattdessen Telefonnummer und WhatsApp des gewählten Instituts (Entscheidung Jan,
+14.12.2026).
+
+- **Endpunkt:** `GET /api/v1/booking-eligibility/{clientId}` (Phorest-Client-ID, Bearer-Token wie das
+  Buchungs-Tracking, eigene Bremse `throttle:240,1,booking-eligibility`). Antwort `{"allowed": true|false}`.
+- **Regel:** dieselbe wie die Liste „Termin verpasst“ — `StillConsideringService::missedConsultations()` mit
+  Kunden-Filter, Zeitraum `BookingTrackingController::NO_SHOW_BLOCK_DAYS` (28 Tage). Abgesagte Termine zählen nicht.
+- **Website:** WPglatttBooking ab 0.45.0 fragt nach dem Abgleich der Kundin (`glattt_online_gesperrt()`). Antwortet
+  der Hub nicht, mit einem Fehler oder kennt die Kundin nicht, bleibt die Buchung erlaubt — die Sperre darf nie
+  eine Buchung verhindern, nur weil der Hub nicht erreichbar ist.
+- **Test:** `tests/Feature/BookingTrackingApiTest.php`.
