@@ -274,6 +274,48 @@ Herkunfts-Analyse (Einstieg/entry_referrer).
 - **Legende** klickbar: einzelne Quellen ein-/ausblenden (Auswahl bleibt beim Filterwechsel erhalten)
 - Organische Buchungen ohne erfassten Einstieg (vor Einführung des Trackings) werden ausgeblendet
 
+#### Buchungstrichter der Website (seit 14.12.2026)
+
+Statistik `ads.booking-funnel`: Wie weit die Buchungsversuche auf glattt.com kommen und an welcher Frage
+oder Stelle sie abbrechen. Bis dahin sah der Hub nur fertige Buchungen; Abbrüche standen nur in Matomo
+und nur mit Cookie-Zustimmung (Bericht „Besucher & Buchungs-Funnel"). Anlass: Kurz-Check vor dem
+Kalender seit WPglatttBooking 0.40.0 — die Karte zeigt, was die vier Fragen kosten.
+
+- **Datenquelle:** `booking_funnel_sessions` (Model `BookingFunnelSession`), je Buchungsversuch eine
+  Zeile, geschrieben über `POST /api/v1/booking-funnel` (Plugin ab 0.43.0, siehe `BOOKING-TRACKING.md`).
+  Anonym: zufällige Kennung je Seitenaufruf, kein Cookie, keine IP. Ein Versuch ist ein Seitenaufruf,
+  keine Person — „Gebucht" kann deshalb leicht von den Online-Buchungen aus `booking_trackings` abweichen.
+- **Rechnung:** Je Stufe aus `BookingFunnelSession::STEPS` (Start, Frage 1–4, Kalender, Uhrzeit, Formular,
+  Abschicken, Gebucht) zählen die Versuche mit `furthest_rank >= Rang` — eine Abfrage gruppiert nach
+  `furthest_rank`, kumuliert wird in PHP. Dazu Anteil vom Start, Anteil und Verlust zur Vorstufe und
+  die Stufe mit dem größten Verlust. Wer eine Stufe überspringt (Begleitlink direkt ins Formular),
+  zählt in den übersprungenen Stufen mit; der Trichter fällt dadurch nie unter eine spätere Stufe.
+- **Fallstrick `exit_step`/`exit_how`:** Die Ausstiegs-Meldung beim Verlassen der Seite kommt nicht
+  verlässlich an. Abbrüche deshalb **immer** über die weiteste Stufe auswerten (Zeile ohne
+  `completed_at`), nie über die `exit_*`-Spalten — die Karte liest sie nicht.
+- **Filter:** Zeitraum des Rahmens über `started_at` (`>= von`, `< bis + 1 Tag`), Standort über
+  `BranchVisibility` (Versuche ohne `branch_id` zählen nur bei „Alle Standorte"). Schalter der Karte:
+  Herkunft (Alle | Meta | Google | Sonstige; „Sonstige" = alles außer Meta und Google, auch ohne
+  Herkunft) und Gerät (Alle Geräte | Handy | Rechner) als Karten-Parameter `source`/`device`.
+  **Plattform und Kampagne der Seite wirken nicht** — der Trichter kennt keine Kampagnen, die Karte
+  deklariert deshalb keine `extra_filters`.
+- **Darstellung:** waagerechte Balken je Stufe — kräftig die erreichten Versuche, hell der Verlust zur
+  Vorstufe, rechts Wert und Anteil vom Start; Kennzahlen-Zeile mit Buchungsversuchen, Gebucht,
+  Abgebrochen und größtem Verlust. Tabelle: Stufe, Buchungsversuche, Anteil vom Start, Verlust zur
+  Vorstufe (Zahl und Prozent). Ohne Daten: „Noch keine Buchungsversuche im Zeitraum".
+- **Cache:** `StatisticsCache` (Gruppe `ads`) über `AdsAnalysisService::remember()`; der Schlüssel
+  enthält nur Standort, Zeitraum, Herkunft und Gerät. Neue Versuche leeren den Cache nicht (zu viele
+  Meldungen) — die Karte folgt dem normalen Nachrechnen der Gruppe.
+
+Endpunkt `GET /hub/reports/ads-analysis/booking-funnel` → `getBookingFunnel()` liefert `steps[]`
+(`key`, `label`, `count`, `share_of_start`, `share_of_previous`, `lost`, `lost_rate`), `totals`
+(`attempts`, `booked`, `aborted`, `completion_rate`, `biggest_drop`) sowie die wirksamen `source`/`device`.
+Partial `resources/views/statistics/ads/booking-funnel.blade.php`, JS-Komponente `ads.booking-funnel` in
+`public/js/statistics/ads.js`, CSV-Quelle `ads-booking-funnel` (Langformat Herkunft × Gerät × Stufe),
+Test `tests/Feature/AdsBookingFunnelTest.php`. In der App: `AdsBookingFunnelCard`
+(`MarketingOfficeReportCards.swift`, Baustein F) — Balken je Stufe mit Wert und Anteil vom Start,
+dieselben Schalter, Verluste in der Tabelle; Snapshot `testRenderAdsBookingFunnel`.
+
 #### Buchungsergebnis nach Herkunft (seit 11.11.2026)
 
 Statistik `ads.booking-outcomes`: Was aus den Online-Buchungen geworden ist, je Klickherkunft
@@ -630,6 +672,7 @@ GoogleAdsService (app/Services/)
 | `tests/Unit/MetaAdsServiceTest.php` | Unit-Tests Meta |
 | `tests/Feature/AdsAnalysisMetaTest.php` | Feature-Tests Meta |
 | `tests/Feature/AdsMonthlySourceBreakdownTest.php` | Feature-Tests Quellen-Monate & Kosten pro Lead |
+| `tests/Feature/AdsBookingFunnelTest.php` | Feature-Tests Buchungstrichter der Website (Stufen, Zeitraum, Standort, Herkunft/Gerät, leerer Zustand, CSV) |
 | `tests/Feature/AdsBookingOutcomesTest.php` | Feature-Tests Buchungsergebnis nach Herkunft + gemeinsame Termin-Einordnung (Storno, gelöscht/verlegt, fällige Termine) |
 | `tests/Feature/AdsDailyBookingsTest.php` | Feature-Tests Buchungen pro Tag (Gesamt, Quellen, Plattform-Leads, CSV) |
 
@@ -642,6 +685,7 @@ GET  /hub/reports/ads-analysis/kpis                   → kpis
 GET  /hub/reports/ads-analysis/campaigns              → campaigns
 GET  /hub/reports/ads-analysis/monthly                → monthly        (inkl. total_spend_cents & cost_per_lead_cents)
 GET  /hub/reports/ads-analysis/monthly-sources        → monthlySources (Buchungen pro Quelle × Monat, Anzeige/organisch)
+GET  /hub/reports/ads-analysis/booking-funnel         → bookingFunnel  (Buchungsversuche der Website je Stufe; Kartenschalter source, device)
 GET  /hub/reports/ads-analysis/booking-outcomes       → bookingOutcomes (Ergebnis je Klickherkunft: wahrgenommen, No-Show, storniert, gelöscht, offen + Monatsverlauf)
 GET  /hub/reports/ads-analysis/attribution-gap        → attributionGap (gemeldete Leads vs. eigenes Tracking je Monat/Plattform)
 GET  /hub/reports/ads-analysis/daily-bookings         → dailyBookings  (Buchungen pro Tag: Gesamtreihe + 7-Tage-Schnitt, Quellen-Serien je Tag, plattform-gemeldete Leads)
@@ -994,6 +1038,11 @@ composer require googleads/google-ads-php
 ---
 
 ## Chronik der Änderungen (neueste zuerst)
+
+### 14.12.2026 — Buchungstrichter der Website
+
+- Neue Karte `ads.booking-funnel` (Web, Eigenes Dashboard, App) mit CSV-Quelle `ads-booking-funnel`:
+  Buchungsversuche je Stufe der Online-Buchung aus `booking_funnel_sessions`, Schalter Herkunft und Gerät.
 
 ### 11.11.2026 — Buchungsergebnis nach Herkunft, No-Show-Zählung korrigiert
 
