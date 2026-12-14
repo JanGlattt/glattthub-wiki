@@ -1854,7 +1854,7 @@ Kiosk-Tageserfassung wird nicht nativ nachgebaut (läuft zu einem festen Datum a
 | Personal + Lohnmonat | nativ | Personen aus dem askDANTE-Abbild mit Hub-Profilbild und Zeile „Was ansteht“ (seit 25.10.2026), Akte (Überblick, Vergütung, Zeit, Konto, Vorsorge — betriebliche Altersvorsorge mit Blatt „Stand ändern“ für das Büro, seit 25.10.2026), Hub-Konto anlegen in fünf Schritten, Lohnmonat mit Abschluss, TXT-Übergabe und Brief an die Steuerberatung, Lohnarten (seit 27.09.2026); Teamliste- und Lohnliste-Import bleiben Web (Datei-Upload im Büro), Checklisten Eintritt/Austritt vorerst ausgeblendet |
 | Institute | nativ | Karte zuerst (seit 27.09.2026): Nadeln in Hub-Farbe, Blatt mit Liste/Institut, Unterseiten Kennzahlen, Team, Verwaltung |
 | Bewertungen & Trinkgeld | nativ | Rangliste mit meiner Zeile (seit 29.09.2026; seit 30.10.2026 Sterne zuerst + Reiter Bewertungen mit Filter, Kundin antippen → Akte): Kennzahlen, Segment Sterne/Bewertungen/Trinkgeld/Auszahlung, Zeitraum-Chips, Person als Blatt (iPad daneben), Kommentare nur mit Recht; Startseiten-Karte „Meine Bewertungen“, Beenden-Schalter, Kunden-Sperre; seit 27.11.2026 Sitzungsnummer je Bewertung und Karte „Sterne nach Sitzungsnummer“ im Reiter Sterne |
-| Überlegt noch | nativ | Anrufliste (seit 17.10.2026, Welle 2 seit 18.10.2026: Termin verpasst, Reiter Reaktivierung mit Sammelversand): Reiter Offen/Link/Erledigt, Akte mit Link per WhatsApp, Termin buchen, Nicht erreicht, Ergebnis-Blatt nach dem Anruf; iPad Liste + Akte |
+| Überlegt noch | nativ | Anrufliste (seit 17.10.2026, Welle 2 seit 18.10.2026: Termin verpasst, Reiter Reaktivierung mit Sammelversand; seit 14.12.2026 „Alle anschreiben“ und „Nachfassen per WhatsApp“): Reiter Offen/Link/Erledigt, Akte mit Link per WhatsApp, Termin buchen, Nicht erreicht, Ergebnis-Blatt nach dem Anruf; iPad Liste + Akte |
 | Wissen (glatttipedia) | nativ | Leseansicht „Wie im Hub“ (seit 19.10.2026): Umschalter Institut · Büro · Leitung, Kapitelliste, Suche, Fließtext mit Sprungliste, Pflichtseite bestätigen, Hilfreich/Veraltet, Lightbox; iPad Seitenleiste · Text · Inhaltsverzeichnis. Seit 24.11.2026 Anleitungen, Tool-Seiten mit Zusatzfilter und Tool-Verzeichnis. Redaktion und Kiosk bleiben Web |
 | Zufriedenheit | nativ | Drei Stapel (seit 27.09.2026): Folgeaufgaben mit Anrufen/Termin buchen, Kandidatinnen mit Senden (Rückfrage, Kanal-Hinweis) und Überspringen, Verlauf mit Chips, Detailkarte; Standort-Einstellungen bleiben im Admin |
 | Forderungen | nativ | Arbeitsliste und Akte (seit 27.09.2026): Kennzahlen, drei Register, Bestand nach Stufe, gerichtliche Fälle, Fallakte mit nächstem Schritt, Schreiben-Vorschau, alle Aktionen der Seitenspalte; neues SEPA-Mandat eingebettet, Vorlagen Web |
@@ -2521,6 +2521,8 @@ Zurückkommen das Blatt „Wie lief der Anruf?“. Auf dem iPad stehen Liste und
 Seit 18.10.2026 steht „Termin verpasst“ als eigener Abschnitt über „Heute fällig“ (Akte mit Termin,
 Buchungsweg und automatischer WhatsApp), der vierte Reiter „Reakt.“ listet die Reaktivierung zum Ankreuzen
 mit „Link an N senden“ (Rückfrage am Knopf).
+Seit 14.12.2026 steht über der offenen Liste „Alle anschreiben (N)“ (Nachfass-WhatsApp ohne Anruf, je
+Kundin einmal) und in der Akte „Nachfassen per WhatsApp“ — beides mit Rückfrage am Knopf.
 
 !!! nutzerhandbuch "Bedienung: App 27 – Überlegt noch in der App"
     [https://hilfe.hub.glattt.com/app/27/](https://hilfe.hub.glattt.com/app/27/)
@@ -2533,7 +2535,11 @@ Snapshots: `StillConsideringSnapshotTests` (im Snapshot statt `ScrollView`/`Menu
 (Entwurf 1 „Ein Stapel, Grund als Chip“, Artefakt https://claude.ai/artifact/Bp5sTxKhM2xergJTXjdJRr):
 `StillConsideringRow.reason`, `missedRows`/`dueRows`/`laterRows`, Reiter `.reactivation` mit
 `selected`/`sendSelected()` → `hub/ueberlegt-noch/reaktivierung/senden`; Snapshots `still-considering-missed`
-und `still-considering-reactivation-ipad`. Wiki [Überlegt noch](UEBERLEGT-NOCH.md).
+und `still-considering-reactivation-ipad`. Nachfassen (14.12.2026): `StillConsideringNudgeInfo` aus
+`data.nudge`, `StillConsideringNudgeBar` über der offenen Liste (nicht offline, nicht während der Suche),
+`sendNudges()` → `hub/ueberlegt-noch/nachfassen/senden` (Standort der App), `sendNudge(id)` →
+`…/{id}/nachfassen`; die Zeilen-Felder `nudgeable`, `nudgeSentAt`, `nudgeVariantLabel` sind optional
+(ältere Hub-Stände, gesicherte Offline-Stände). Wiki [Überlegt noch](UEBERLEGT-NOCH.md).
 
 ### Native glatttipedia (Mehr-Seite, seit 19.10.2026)
 

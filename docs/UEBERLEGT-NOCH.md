@@ -17,6 +17,11 @@ für einen neuen Termin; bucht sie nicht, steht sie zwei Tage später zum Anrufe
 nur an freigegebenen Standorten und nur mit Werbeeinwilligung. Dort wird nicht angerufen, sondern
 angekreuzt und der Link an die Auswahl geschickt.
 
+Seit dem 14.12.2026 gibt es außerdem **Nachfassen ohne Anruf**: „Alle anschreiben“ über der offenen Liste
+schickt allen Kundinnen des Instituts mit einer Beratung ohne Abschluss eine WhatsApp mit ihrem
+Buchungslink — jede bekommt sie höchstens einmal, mit dem Text passend zu ihrer Beratung (mit oder ohne
+Probebehandlung). Für eine einzelne Kundin gibt es denselben Knopf in der Zeile.
+
 Damit die Liste auch nach der Umstellung auf den Hub gefüllt bleibt, fragt **„Termin beenden“** bei
 Beratungsterminen das Ergebnis der Beratung als Pflicht ab; ein Vertrag im Termin wird automatisch als
 „Vertrag abgeschlossen“ erfasst.
@@ -85,6 +90,44 @@ Sichtbar ist nur, wer eingewilligt hat oder noch geprüft wird. Versand gesammel
 `POST hub/ueberlegt-noch/reaktivierung/senden` (höchstens 50, je Fall `SendStillConsideringLinkJob`,
 Einwilligung vor jeder Nachricht live).
 
+### Nachfassen per Sammelknopf (Jan, 14.12.2026)
+
+Die Leitung Hannover hat zwei WhatsApp-Texte geliefert, mit denen Kundinnen nach einer Beratung ohne
+Abschluss angeschrieben werden — **ohne vorherigen Anruf**. Über der offenen Liste steht dafür „Alle
+anschreiben (N)“ (gilt für das im Standortfilter gewählte Institut, sonst für alle sichtbaren), dazu
+„Nachfassen“ in jeder Zeile bzw. „Nachfassen per WhatsApp“ in der Akte der App. Beides fragt vorher nach.
+
+| Regel | Umsetzung |
+|---|---|
+| je Kundin höchstens einmal | `still_considering_cases.nudge_sent_at`; geprüft in Abfrage, Job und Sender |
+| zwei Texte nach dem Datum der Beratung | ab `StillConsideringCase::NUDGE_TRIAL_FROM` (13.11.2026) „mit Probebehandlung“ (`nudge_trial_template_id`), davor „ohne Probebehandlung“ (`nudge_template_id`) — `nudgeVariant()`, `StillConsideringSetting::nudgeTemplateFor()` |
+| Platzhalter | fest für alle zehn Vorlagen (`NUDGE_VARIABLE_MAPPING`): `{{1}}` Vorname, `{{2}}` Datum der Beratung, `{{3}}` Buchungs-Token im Knopf `https://hub.glattt.com/shared/booking/{{3}}` |
+| wer anschreibbar ist | `reason = considering`, `status = open`, noch nie nachgefasst, nicht in den letzten 30 Minuten eingereiht, Handynummer in `client_statistics`, Vorlage der Variante hinterlegt und „WhatsApp aktiv“ — `StillConsideringService::nudgeable()` / `nudgeCandidates()` (eine Regel für Zähler, Zeilen-Knopf und Versand) |
+| Sammelversand | `POST hub/ueberlegt-noch/nachfassen/senden` (optional `branch_id`), höchstens 100 je Klick (`NUDGE_BULK_MAX`), jüngste Beratung zuerst, je Kundin ein `SendStillConsideringNudgeJob` (Queue `default`, 3 Sekunden gestaffelt); Antwort mit `queued`, `remaining`, `not_approved` |
+| einzelne Kundin | `POST hub/ueberlegt-noch/{case}/nachfassen` — synchron, Antwort wie die übrigen Zeilen-Aktionen |
+| danach | Status „Link geschickt“, `link_*` wie nach einem Link, Wiedervorlage am Ablauftag; Ereignis `nudge_sent` (Variante, Vorlage) bzw. `nudge_failed` (Grund); Phorest-Notiz „Ohne Anruf per WhatsApp nachgefasst am … von …“ |
+
+`data` liefert dafür den Block `nudge` (`ready`, `trial`, `plain`, `by_branch`, `configured`, `bulk_max`,
+`trial_from`, `requires_consent`) und je Zeile `nudgeable`, `nudge_sent_at`, `nudge_variant(_label)`.
+
+!!! warning "Meta-Freigabe"
+    Die Vorlagen sind als *marketing* eingereicht. Solange Meta sie nicht genehmigt hat, meldet der
+    Einzelknopf „Vorlage noch nicht von Meta genehmigt“ (kein Link, `nudge_sent_at` bleibt leer) und der
+    Sammelknopf reiht nichts ein. Im Admin steht die hinterlegte Vorlage bis dahin mit dem Zusatz „noch
+    nicht von Meta genehmigt“ in der Auswahl.
+
+!!! warning "Einwilligung — offene Entscheidung"
+    `StillConsideringLinkSender::NUDGE_REQUIRES_CONSENT` steht auf `false`: wie beim Link nach dem Anruf
+    wird keine Marketing-Einwilligung geprüft. Auf `true` gestellt, prüft `nudgeBlocker()` vor jedem
+    Versand live die SMS-Marketing-Einwilligung in Phorest. Das ist die einzige Stelle.
+
+Die bestehende Vorlage für den Link **nach** dem Anruf („wie gerade besprochen …“, `template_id`) bleibt
+unverändert. Deshalb ist der Sammelversand eine eigene Job-Klasse: Ein Worker mit altem Code würde über
+den Link-Job genau diese Nachricht an nie angerufene Kundinnen schicken.
+
+Admin: Abschnitt „Nachfassen ohne Anruf (Sammelknopf)“ in **Überlegt noch** (zwei Vorlagen je Standort).
+In „Kundennachrichten“ zählt die Nachricht unter „Überlegt noch“ mit, eine eigene Karte gibt es nicht.
+
 ### No-Show-Aktion Oktober 2026 (Jan, 28.10.2026)
 
 Einmalige E-Mail an jede Kundin, die im Oktober 2026 ihr Beratungsgespräch verpasst hat: persönlicher
@@ -121,7 +164,7 @@ gratis“** bei Abschluss. Wortlaut immer „erste Zahlung“, nie „Rate“.
 |---|---|
 | `still_considering_cases` | je Kundin ein Fall zur letzten Beratung ohne Abschluss: `status` (`open`, `link_sent`, `booked`, `declined`, `unreachable`, `closed`), `close_reason` (`contract`, `appointment`, `new_consultation`), `attempts`, `next_call_on`, Link (`link_token_id`, `link_channel`, `link_expires_at`), Buchung (`booked_via` = `link`/`hub`/`manual`), `note_pending_since`/`note_written_at`, `contract_id` (Erfolg auch nach der Buchung) |
 | `still_considering_events` | Verlauf: Ergebnis, Link, Notiz, Selbstbuchung, Abschluss, nachgetragene Notiz |
-| `still_considering_settings` | je Standort Superchat-Kanal + Vorlage + Platzhalter, E-Mail-Text, `campaign_note` (Aktion für die Notiz); seit Welle 2 je Grund `missed_*` / `reactivation_*` (Schalter, Vorlage, Platzhalter, E-Mail) |
+| `still_considering_settings` | je Standort Superchat-Kanal + Vorlage + Platzhalter, E-Mail-Text, `campaign_note` (Aktion für die Notiz); seit Welle 2 je Grund `missed_*` / `reactivation_*` (Schalter, Vorlage, Platzhalter, E-Mail); seit 14.12.2026 `nudge_template_*` / `nudge_trial_template_*` (Nachfassen ohne/mit Probebehandlung) |
 | `booking_share_tokens.booking_note` | Phorest-Notiz, die eine Selbstbuchung über den Link mitschreibt (`source = still_considering`) |
 
 ### Services und Endpunkte
@@ -134,7 +177,7 @@ gratis“** bei Abschluss. Wortlaut immer „erste Zahlung“, nie „Rate“.
   Website), WhatsApp-Vorlage über `WhatsappTemplateSender`, E-Mail `StillConsideringLinkMail`.
 - Web und App (`hub/ueberlegt-noch/…`, Gate `manage_still_considering`): `data` (`?refresh=1`),
   `{case}/ergebnis` (`booked|unreachable|declined`), `{case}/notiz`, `{case}/link` (`whatsapp|email`),
-  `{case}/kanaele`, `{case}/wieder-oeffnen`.
+  `{case}/kanaele`, `{case}/wieder-oeffnen`, seit 14.12.2026 `nachfassen/senden` und `{case}/nachfassen`.
 - Buchung aus der Liste: `hub/booking/api/book` mit `still_considering_case_id` — Notiz davor, Fall
   abgehakt. Web öffnet das Buchungsfenster der Terminübersicht per `open-appointment-booking` mit
   Vorauswahl; die App den Slot-Finder mit `BookingTarget.stillConsideringCaseId`. Beide bieten
@@ -159,10 +202,13 @@ wird über den Notiz-Endpunkt (`consultation_outcome`). Die Terminnotiz ist die 
 `app/Services/StillConsidering/*`, `app/Services/Consultation/AppointmentConsultationOutcome.php`,
 `app/Http/Controllers/StillConsideringController.php`, `resources/views/hub/still-considering/*`,
 `public/js/still-considering.js`, Admin `app/Filament/Resources/StillConsideringSettings/*`,
-iOS `glatttHub/StillConsidering/*`, Tests `StillConsideringTest`, `AppointmentConsultationOutcomeTest`,
-`StillConsideringSnapshotTests`.
+iOS `glatttHub/StillConsidering/*`, Tests `StillConsideringTest`, `StillConsideringNudgeTest`,
+`AppointmentConsultationOutcomeTest`, `StillConsideringSnapshotTests`.
 
 ## Changelog
+
+- **14.12.2026** — Nachfassen per Sammelknopf: „Alle anschreiben“ je Institut und „Nachfassen“ je Zeile
+  (Web + App), WhatsApp ohne Anruf, je Kundin einmal, zwei Texte nach dem Stichtag 13.11.2026.
 
 - **28.10.2026** — No-Show-Aktion Oktober: Aktions-Mail mit Buchungslink bis 31.10., „erste Zahlung gratis“ in der Terminnotiz; gemeinsame Abfrage `missedConsultations()`.
 - **18.10.2026** — Welle 2: „Termin verpasst“ (automatische WhatsApp am Folgetag, nach zwei Tagen
