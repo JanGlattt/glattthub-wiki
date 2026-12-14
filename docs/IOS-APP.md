@@ -1865,6 +1865,7 @@ Kiosk-Tageserfassung wird nicht nativ nachgebaut (läuft zu einem festen Datum a
 | Verkaufsstatistik | nativ | Berichtsseite „Wie im Hub“ mit KPI-Zeile und allen zwölf Karten nativ (seit 27.09.2026, Build 48) |
 | Zukünftige/Vergangene Beratungsgespräche, Stornierte und gelöschte Termine, Terminstatistik | nativ | Berichtsseiten „Wie im Hub“, alle 21 Karten nativ (seit 27.09.2026); seit 15.11.2026 Rückblick-Kalender und Verlauf oben auf „Vergangene Beratungsgespräche“ (`ConsultationReviewCards.swift`, Umschalter wie im Web, Tagesliste als Popover/Blatt); seit 24.11.2026 Kennzahl „Vorher weg“ im Kalender, vorher stornierte/verlegte/gelöschte Termine mit Auslöser in der Tagesliste und die Linien-Sätze Ergebnis / Verbleib / Auslöser im Verlauf |
 | Alle 11 weiteren Berichtsseiten (Mitarbeiterperformance bis Office-Teammeeting) | nativ | Berichtsseiten „Wie im Hub“, jede Registry-Karte nativ (seit 27.09.2026) |
+| Ereigniskalender | nativ | Diagramm mit Beratungs-Trichter, verkauften KPZ und Ereignis-Punkten, Zeitleiste nach Monaten, Ereignis ansehen/eintragen/ändern/löschen (seit 14.12.2026); Vorschläge, Kategorien und weitere Kennzahlen im Hub |
 | Eigene Dashboards | nativ | Kacheln, KPI-Zeile, Zeitraum wie im Web (seit 27.09.2026); Anlegen im eingebetteten Assistenten, Bearbeiten/Teilen in der Hub-Fassung |
 | Kundenportal (Büro) | nativ | Posteingang mit Kontext (seit 02.10.2026): Aufträge nach Art, Auftrag mit Restbetrag/nächster Rate/Forderungen, Bankverbindung alt → neu, Unterschrift, Prüfpunkte, Übernehmen/Verteilen mit Rückfrage, Ablehnen mit Grund; Erledigt, Konten mit Suche |
 | Unternehmensverträge | nativ | Fristen zuerst (seit 28.09.2026): Kennzahlen, Kosten nach Typ/Standort, Kündigungsfristen mit Ampel, Verträge nach Typ, Vertragsseite mit Dokumenten und Historie; Anlegen/Bearbeiten als eingebettetes Hub-Blatt (Wizard mit KI-Analyse) |
@@ -2691,6 +2692,34 @@ Aktionen über `jsonBody`, Offline-Stand), `CustomerPortalModels` (Zeilen aus `[
 Ablehnen-Blatt). Die Unterschrift lädt die App über `session.download` mit der Web-Sitzung und legt sie
 nicht ab. Übernehmen und Verteilen fragen per `confirmationDialog` am Knopf nach (Jan: gleiche Rechte
 wie im Web, kein Face ID). Snapshots: `CustomerPortalSnapshotTests` (Liste, Auftrag, Konten, iPad).
+
+### Nativer Ereigniskalender (Berichtsseite, seit 14.12.2026)
+
+**Für Endanwender:** Der Bericht „Ereigniskalender“ zeigt in der App das Diagramm mit dem
+Beratungs-Trichter, den verkauften KPZ und den Ereignissen als farbige Punkte; ein Tipp auf einen
+Punkt nennt das Ereignis. Darunter (iPad: daneben) stehen die Ereignisse als Zeitleiste nach
+Monaten mit gebuchten Beratungen, Conversion und KPZ. Mit dem Recht zum Pflegen lassen sich
+Ereignisse eintragen, ändern und löschen.
+
+**Für Entwickler:** Gewählt aus drei Entwürfen (Jan, 14.12.2026: Entwurf 1 „Wie im Hub“ + Zeitleiste
+aus Entwurf 2, https://claude.ai/artifact/SXbCdsi7At66wi6h1SD8ZK). Die Seite läuft im allgemeinen
+Berichts-Rahmen (`ReportPageView`); die Karte `ereignisse.timeline` (Baustein D) ist
+`EventCalendarCard` in `glatttHub/Reports/EventCalendarCards.swift`.
+
+- **Endpunkte wie das Web:** Reihen über den Karten-Endpunkt (`…/reihen`, summierbare Bausteine je
+  Tag — die App summiert Monate selbst, `EventCalendarMonths`), Ereignisse live über
+  `…/ereignisse` (`EventCalendarStore`), Schreiben über `ReportPageModel.send()` (Web-Sitzung);
+  422-Meldungen des Hubs erscheinen im Formular.
+- **Diagramm:** Datums-Achse statt Rubriken — Monatswerte sitzen in der Monatsmitte, Ereignisse am
+  echten Tag. iPhone zeigt 6, iPad 12 Monate. Trichter als gestapelte `AreaMark`, verkaufte KPZ als
+  Linie, Hochrechnung des laufenden Monats gestrichelt mit hohlem Punkt. Tipp über `ChartTapSelect`
+  wählt das nächste Ereignis; die Zeile darunter öffnet es.
+- **Blätter:** Ansehen (`EventCalendarDetailSheet`) → „Bearbeiten“ öffnet das Formular erst im
+  `onDismiss` des ersten Blatts. Reihen und Ereignisse laden in zwei `.task`.
+- **Nicht nativ:** Vorschläge, Kategorien pflegen, weitere Kennzahlen und das Tage-Panel — über ⋯
+  „Hub-Fassung öffnen“.
+- **Tests:** `EventCalendarSnapshotTests` (Bilder hell/dunkel für iPhone und iPad, Monatssummen,
+  Lesen der Antwort, Formular). Offen: UI-Test des Hauptpfads, Deck in der Serie „App“.
 
 ### Native Kundenservice (Mehr-Seite, seit 02.10.2026)
 

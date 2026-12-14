@@ -35,7 +35,7 @@ Rollen mit `view_report_office_meeting` vergeben, also admin und Büro.
 | 1 | Seite, Erfassung, Kategorien, Diagramm mit Trichter und frei wählbaren Linien, Tage-Panel, Export | gebaut 14.12.2026 |
 | 2 | Schalter „Ereignisse zeigen“ in allen Zeitverlaufs-Karten; weitere Kennzahlen aus der KpiRegistry (alles mit Verlauf) | gebaut 14.12.2026 |
 | 3 | Vorschläge zum Bestätigen (Bonus-Challenges, Aktionen und Rabatte, Kundennachrichten, Krankheitsstand); glatttBert kennt die Ereignisse | gebaut 14.12.2026 |
-| 4 | Native Seite für iPhone und iPad (ansehen und eintragen), vorher drei Entwürfe | offen |
+| 4 | Native Seite für iPhone und iPad (ansehen und eintragen), Entwurf 1 + Zeitleiste aus Entwurf 2 — siehe `IOS-APP.md` | gebaut 14.12.2026, noch kein TestFlight-Build |
 
 ### Datenmodell
 
@@ -185,8 +185,7 @@ genannt werden.
   Beratungstag. Nicht gegeneinander abgleichen.
 - **Standort:** Ein Ereignis nur für ausgeblendete Institute erscheint bei „Alle Standorte“
   nicht (`TimelineEvent::appliesToBranch()`).
-- **App:** Bis zur nativen Seite (Etappe 4) zeigt die App die Web-Karte; die Statistik trägt
-  deshalb noch kein Registry-Feld `native`.
+- **App:** Vorschläge, Kategorien, weitere Kennzahlen und das Tage-Panel gibt es nur im Web.
 
 ### Dateien
 
