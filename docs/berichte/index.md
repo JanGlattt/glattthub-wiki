@@ -16,7 +16,7 @@
 
     ---
 
-    Verkaufsstatistik, Der glattt-Kunde, Mitarbeiterperformance, Widerruf-Statistik, HR-Kennzahlen, Gutschein-Aktion, Office-Teammeeting, Ads-Analyse, Besucher-Funnel.
+    Verkaufsstatistik, Der glattt-Kunde, Mitarbeiterperformance, Widerruf-Statistik, HR-Kennzahlen, Gutschein-Aktion, Office-Teammeeting, Ereigniskalender, Ads-Analyse, Besucher-Funnel.
 
     [:octicons-arrow-right-24: Verkaufsstatistik](../SALES-STATISTICS.md) · [Ads-Analyse](../ADS-ANALYSE.md)
 

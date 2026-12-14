@@ -374,3 +374,11 @@ Reines **Übermittlungsprotokoll/Verwaltungs-UI** (Einzeldatensätze mit
 Retry-Aktion, keine Aggregat-Analyse) — bewusst außerhalb der
 Statistik-Registry, siehe `CONVERSION-UPLOAD.md`. Die zugehörigen
 Auswertungen (Kampagnen-Performance) leben weiterhin in der Ads-Analyse.
+
+### Ereigniskalender (Seite: `view_report_event_calendar`) — 1 kachelfähige
+
+`ereignisse.timeline` ist registriert. Die **Ereignisliste** darunter ist eine Live-Liste
+(Einzeldatensätze mit Pflege) und bleibt seiten-exklusiv; ihre Fenster gehören der Karte.
+Eine KPI-Zeile hat die Seite nicht — sie bringt keine eigene Kennzahlen-Quelle mit, die
+Kennzahlen stehen im Diagramm. Siehe `EREIGNISKALENDER.md`.
+
