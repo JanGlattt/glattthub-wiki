@@ -141,6 +141,7 @@ nav:
     - architektur/index.md
     - Design & UI:
       - Design System: DESIGN-SYSTEM.md
+      - Neues Hub-Design (Design 2): HUB-DESIGN-2.md
       - Dark Mode: DARKMODE.md
       - Schriftart-Einstellungen: FONT-EINSTELLUNGEN.md
       - Mobile Design: MOBILE-DESIGN.md
