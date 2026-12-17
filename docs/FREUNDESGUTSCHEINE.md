@@ -50,6 +50,12 @@ dem jüngsten Vertrag.
   `smsMarketingConsent` in Phorest auf `false`.
 - Versand nur mit `APP_ENV=production`: Der Knopf der Vorlagen zeigt fest auf `hub.glattt.com`.
 
+### Von der Konsole starten
+
+`scripts/freundesgutscheine.sh` (mit persönlichem gcloud-Login) ruft `/api/cron/friend-vouchers` auf:
+`status`, `ermitteln`, `test <Kundennummer> <Institut>`, `an|aus <Institut>`, `senden <Institut> <Anzahl>`. Dahinter
+steht `friend-vouchers:campaign` mit denselben Sperren wie auf der Admin-Seite. Kein Scheduler-Job.
+
 ### Auswertung
 
 `VoucherCampaignStatisticsService::getFriendVouchers()` → Statistik `gutscheinaktion.friends` (Web, Dashboard, App),
