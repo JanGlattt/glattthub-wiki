@@ -27,6 +27,13 @@ geschenkt hat, steht auf der Admin-Seite.
    sofort angelegt, sonst über `CreateFriendVoucherJob` (idempotent über die vorab gespeicherte Seriennummer).
 5. Vertrag: `FriendVoucherRules::assertRedeemable()` prüft, `contract_voucher_redemptions` hält die Verrechnung fest.
 
+### Ausdrucken
+
+Beide Seiten bieten eine Karte als PDF (A5 quer, Vorlage `pdf.voucher-gift`). Auf der Karte der Schenkerin
+(`…/{token}/{position}/drucken`) führt der QR-Code zur Einlöseseite, weil es noch keine Gutscheinnummer gibt; nach dem
+Einlösen ist sie nicht mehr abrufbar. Die beschenkte Person druckt ihren Gutschein mit Nummer (`…/{code}/drucken`, nur
+auf dem Gerät, das eingelöst hat).
+
 ### Empfängerinnen
 
 Vertrag `active`, oder `completed`/`modified` mit Besuch in den letzten 12 Monaten; volljährig, Handynummer,
