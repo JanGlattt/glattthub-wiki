@@ -6,7 +6,7 @@ Der Hub schickt Kundinnen rund um Termine, Befragungen und ihr Konto Nachrichten
 und Push. Bis zum 15.11.2026 lagen die Einstellungen dafür an 13 Menüpunkten in vier Admin-Gruppen, mit vier
 getrennten Protokollen. Seitdem gibt es **Admin → Betrieb → Kundennachrichten** mit vier Reitern:
 
-- **Übersicht** — 15 Karten in der Reihenfolge, in der eine Kundin die Nachrichten erlebt (vor der
+- **Übersicht** — 16 Karten in der Reihenfolge, in der eine Kundin die Nachrichten erlebt (vor der
   Probebehandlung, vor der Behandlung, nach dem Termin, Zurückholen, Konto/App/Gutscheine). Jede Karte zeigt
   Zeitpunkt, Kanäle, Stand und den Versand der letzten 30 Tage. Ein Klick öffnet die Nachricht mit dem Stand
   je Standort, dem Schalter „an diesem Standort ein/aus“ und dem Knopf **Bearbeiten**.
@@ -34,7 +34,7 @@ Konzepts und sind nicht gebaut.
 | Baustein | Datei |
 |---|---|
 | Seite | `app/Filament/Pages/CustomerMessages.php`, View `filament/pages/customer-messages.blade.php` |
-| Katalog der 15 Nachrichten, Stand je Standort, Schalter, Mengen | `app/Services/CustomerMessages/CustomerMessageCatalog.php` |
+| Katalog der 16 Nachrichten, Stand je Standort, Schalter, Mengen | `app/Services/CustomerMessages/CustomerMessageCatalog.php` |
 | Gemeinsames Protokoll | `app/Services/CustomerMessages/CustomerMessageLog.php` |
 | Standort-Einstellungen | `app/Models/CustomerMessageBranchSetting.php`, Tabelle `customer_message_branch_settings` |
 | Menü ausblenden, Recht an Einzelseiten | Traits `app/Filament/Concerns/CustomerMessagePart.php`, `CustomerMessageLogPart.php` |
