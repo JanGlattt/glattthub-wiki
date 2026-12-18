@@ -169,6 +169,11 @@ Der Klick auf eine Standort-Kachel bzw. den Start-Hero zählt als **Buchungsstar
 - Meta Pixel `InitiateCheckout`
 - Matomo-Event `Buchung / Start` (Basis für den Besucher-Funnel im Hub)
 
+Nach einer **erfolgreichen** Buchung (Server hat bestätigt) feuert das Pixel `Lead` mit dem Wert aus „Lead-Wert (€)“ und
+seit 0.45.2 mit `eventID: 'bg-<Termin-ID>'`. Der Hub sendet dieselbe Buchung über die Conversions API ebenfalls als
+`Lead` mit dieser ID, Meta zählt sie dadurch einmal (siehe [CONVERSION-UPLOAD](CONVERSION-UPLOAD.md)). Den Lead-Wert
+im Plugin und `META_CAPI_LEAD_VALUE` im Hub immer gleich halten.
+
 Es gibt keinen Weg am Tracking vorbei in den Kalender. Details zur Tracking-Kette: [BOOKING-TRACKING](BOOKING-TRACKING.md), [MATOMO-BESUCHER-TRACKING](MATOMO-BESUCHER-TRACKING.md).
 
 ### Slot-Ausdünnung (45-Minuten-Regel)

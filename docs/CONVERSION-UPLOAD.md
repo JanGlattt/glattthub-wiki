@@ -20,9 +20,16 @@ vorhanden sein:
 
 | Ereignis | Wert | Google-Aktion | Meta-Event |
 |---|---|---|---|
-| BG gebucht | ohne | „BG gebucht" | Schedule |
+| BG gebucht | ohne (Lead: `META_CAPI_LEAD_VALUE`) | „BG gebucht" | Schedule **und** Lead |
 | BG wahrgenommen (kein No-Show) | ohne | „BG wahrgenommen" | AppointmentAttended |
 | Vertrag abgeschlossen | **Bruttovertragswert** | „Vertrag abgeschlossen" | Purchase |
+
+Die Online-Buchung meldet das Pixel der Website zusätzlich im Browser als
+„Lead“. Damit Meta sie nicht doppelt zählt, schickt der Hub seit 18.12.2026
+denselben „Lead“ mit derselben Ereignis-ID auch vom Server — Meta legt beide
+zusammen (Deduplizierung). „Schedule“ bleibt daneben unverändert bestehen;
+**Lead und Schedule in Berichten also nie addieren**, beide stehen für
+dieselbe Buchung.
 
 Widerrufe/Stornierungen werden bewusst **nicht** zurückgemeldet. Kontaktdaten
 (E-Mail, Telefon, Name, PLZ, Ort) gehen ausschließlich SHA-256-gehasht raus;
@@ -96,7 +103,21 @@ conversions:detect (alle 15 Min) ──► conversion_uploads (pending, 1 Zeile 
   Klick-ID gegen ein neueres ohne).
 - **Deduplizierung:** Unique (platform, event_id); event_id = `bg-<appointment>`,
   `bgw-<appointment>`, `vertrag-<contract>` — bei Google zugleich transactionId,
-  bei Meta event_id (dedupliziert auch gegen Pixel-Events).
+  bei Meta event_id.
+- **Pixel ↔ Server bei Meta (seit 18.12.2026):** Meta führt nur Ereignisse mit
+  **gleichem Namen und gleicher ID** zusammen. Das Pixel (WPglatttBooking ab
+  0.45.2) sendet `Lead` mit `eventID: 'bg-<Termin-ID>'` — die Buchungsantwort
+  des Plugins liefert die Termin-ID mit. `MetaConversionSender::buildLeadEvent()`
+  legt je Buchungszeile ein zweites Event `Lead` mit derselben `event_id` in
+  dieselbe Charge, als `action_source: website` (Pflicht dafür:
+  `client_user_agent` aus `booking_trackings.user_agent`, `event_source_url` =
+  `landing_page` ohne Abfrage-Teil, sonst `https://glattt.com/`). Ohne
+  User-Agent geht nur `Schedule`. Die IP aus `booking_trackings` wird **nicht**
+  gesendet — sie ist die des WordPress-Servers bzw. des Load Balancers, nicht
+  die der Kundin. Status und Versuche gelten für beide Events der Zeile
+  gemeinsam. Der Wert kommt aus `META_CAPI_LEAD_VALUE` und muss zur
+  WordPress-Einstellung „Lead-Wert (€)“ passen. „Schedule“ trägt dieselbe ID,
+  wird wegen des anderen Namens aber nicht mit dem Lead verrechnet.
 - **Retry:** Fehlgeschlagene Chargen (API-Fehler) bleiben bis 5 Versuche
   pending; danach failed (im UI manuell reaktivierbar). Der Scope
   `ConversionUpload::pending()` lässt Zeilen mit `retry_after` in der
@@ -144,6 +165,8 @@ Vertrag abgeschlossen 7722111538 (PURCHASE, primär; BG-Stufen sekundär).
 - `GOOGLE_DATAMANAGER_ENABLED=true` — Freischalter des Google-Versands
 - `META_CAPI_ACCESS_TOKEN` — Zugriffsschlüssel aus dem Events Manager
 - `META_CAPI_PIXEL_ID` (Default 664519646083765), `META_CAPI_TEST_EVENT_CODE`
+- `META_CAPI_LEAD_VALUE` (Default 950, Stand WordPress 18.12.2026) — Wert des Server-Leads, gleich der
+  WordPress-Einstellung „Lead-Wert (€)“ im Buchungs-Plugin
 
 Staging hat bewusst **keine** Sende-Credentials — dort füllt sich nur das
 Protokoll, gesendet wird ausschließlich von Prod.
