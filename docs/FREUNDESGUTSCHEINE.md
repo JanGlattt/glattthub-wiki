@@ -13,7 +13,7 @@ Phorest-Kasse muss das Team auf die Notiz am Gutschein achten** („NUR FÜR EIN
 
 **Versand** (Admin → Betrieb → Kundennachrichten → Freundesgutscheine): Empfängerinnen ermitteln, Testnachricht an
 die eigene Kundenakte, Standort einschalten, stapelweise senden (höchstens 500 je Klick und Standort). Der Versand
-ist ab dem 04.01.2027 möglich. **Erfolg:** Karte „Freundesgutscheine“ im Bericht „Gutschein-Aktion“; wer wem
+läuft seit dem 18.12.2026, nur zwischen 9 und 20 Uhr. **Erfolg:** Karte „Freundesgutscheine“ im Bericht „Gutschein-Aktion“; wer wem
 geschenkt hat, steht auf der Admin-Seite.
 
 ## Für Entwickler
