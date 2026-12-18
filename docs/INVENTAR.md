@@ -178,7 +178,18 @@ Zebra nennt dafür etwa ein Jahr Haltbarkeit — zu kurz für Ersatzteile.
   seit 01.12.2026 bei Apple und Zebra für ZD421-Drucker freigegeben; die **PPID 133363-0044**
   gehört bei jeder App-Store-Einreichung in die Review Notes, sonst lehnt Apple ab. Ein anderes
   Druckermodell braucht eine neue Anfrage bei Zebra (`iOSApp@zebra.com`). Der zweite Weg ist
-  WLAN (TCP 9100); der Druckweg wird je Gerät in der Druckseite gewählt.
+  WLAN; der Druckweg wird je Gerät in der Druckseite gewählt.
+- **WLAN-Druck geht über TLS-Port 9143, nicht 9100.** Zebra-Drucker, die seit 08/2025 in der EU
+  verkauft werden (EU-RED, Link-OS ab 7.4.2), haben TCP 9100 ab Werk abgeschaltet — der ZD421 im
+  Büro lehnte die Verbindung ab, die App meldete „antwortet nicht“ (18.12.2026).
+  `NetworkLabelPrinter` schickt das ZPL deshalb über TLS an 9143 („Raw über TLS“) und versucht
+  9100 nur, wenn der Drucker 9143 ablehnt (ältere Geräte). Das Zertifikat des Druckers ist
+  selbstsigniert: `LabelPrinterTrust` merkt sich je Adresse den Fingerabdruck beim ersten Kontakt
+  und lehnt danach jedes andere ab; wer die Adresse über „Ändern“ neu sichert, lernt den Drucker
+  neu an (getauschtes oder zurückgesetztes Gerät). Am Drucker muss nichts freigeschaltet werden.
+  Prüfen ohne App: `printf '^XA…^XZ' | openssl s_client -quiet -connect <ip>:9143`.
+- **`~SD` aus dem Etikettenformat überschreibt die im Drucker gespeicherte Druckdichte** (Büro:
+  25 für Harzband). Ist `darkness` am Format gesetzt, muss der Wert zum Farbband passen.
 
 ### Tests
 
