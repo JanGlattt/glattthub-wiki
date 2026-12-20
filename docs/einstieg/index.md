@@ -34,7 +34,7 @@
 
     Service Worker, Preload, aggregierte Endpunkte, Caching der Berichte, Lazy Loading der schweren Listen.
 
-    [:octicons-arrow-right-24: Performance-Optimierung](../PERFORMANCE-OPTIMIZATION.md) · [Caching](../PERFORMANCE-CACHING.md)
+    [:octicons-arrow-right-24: Performance-Optimierung](../PERFORMANCE-OPTIMIZATION.md) · [Caching](../PERFORMANCE-CACHING.md) · [Tempo-Programm](../TEMPO-PROGRAMM.md)
 
 </div>
 

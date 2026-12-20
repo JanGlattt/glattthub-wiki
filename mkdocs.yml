@@ -135,6 +135,7 @@ nav:
     - Performance:
       - Performance-Optimierung: PERFORMANCE-OPTIMIZATION.md
       - Performance & Caching: PERFORMANCE-CACHING.md
+      - Tempo-Programm: TEMPO-PROGRAMM.md
       - Lazy Loading: LAZY-LOADING-PERFORMANCE.md
 
   - Architektur & Konventionen:
