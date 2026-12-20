@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für den glatttHub — Schritt 3 der Wartung: Handstück, Laserkopf groß, Laserkopf klein und Skintel bewerten und fotografieren",
  "eyebrow": "Laser · Wöchentliche Wartung",
  "footerArea": "Laser",
- "stand": "25.10.2026",
- "version": "1.1",
+ "stand": "20.12.2026",
+ "version": "1.2",
  "notes": [
   "Schritt 3 geht die vier Anbauteile **nacheinander** durch. Je Teil: Zustand wählen, beim Handstück die Impulse, beim Skintel die Tests — und die Fotos.",
   "Fotos je Teil: Handstück **4**, Laserkopf groß **2**, Laserkopf klein **2**, Skintel **3**. Jede Kachel ist Pflicht, solange das Teil montiert ist.",
@@ -144,7 +144,7 @@
   },
   {
    "h1": "Skintel",
-   "sub": "Das Messgerät für den Hauttyp bekommt zusätzlich zwei Testwerte und den Schalter für Probleme.",
+   "sub": "Das Messgerät für den Hauttyp bekommt zusätzlich zwei Testwerte (Pflicht) und den Schalter für Probleme.",
    "card": {
     "title": "Skintel",
     "text": "Testwerte, Probleme, drei Fotos"
@@ -157,12 +157,12 @@
     {
      "n": 1,
      "title": "Test Handfläche",
-     "text": "Messwert 0–50 an der eigenen Handfläche."
+     "text": "Messwert 0–50 an der eigenen Handfläche. **Pflichtfeld** — ohne Wert geht es nicht weiter."
     },
     {
      "n": 2,
      "title": "Test Unterarm",
-     "text": "Messwert 0–50 am Unterarm. Beide Werte zeigen, ob das Skintel plausibel misst."
+     "text": "Messwert 0–50 am Unterarm, ebenfalls **Pflicht**. Beide Werte zeigen, ob das Skintel plausibel misst."
     },
     {
      "n": 3,
@@ -174,7 +174,10 @@
      "title": "Fotos",
      "text": "Referenz auf der Rückseite, Messstelle, Display."
     }
-   ]
+   ],
+   "hint": {
+    "text": "Seit 20.12.2026 lässt sich die Wartung **ohne beide Skintel-Testwerte nicht speichern** — an allen Standorten, im Hub wie in der App. Ist kein Skintel montiert, entfällt der Schritt."
+   }
   }
  ]
 }

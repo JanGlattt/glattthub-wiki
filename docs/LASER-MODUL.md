@@ -232,7 +232,9 @@ erfolgt parallel.
 
 **Schritt 2 – Zustandsprüfung je Anbauteil.** Vier Substeps für die vier Anbauteil-Typen
 (Handstück, Laserkopf groß, Laserkopf klein, Skintel). Je Substep: Zustand (4 Stufen),
-Puls-Zähler (nur Handstück), **Skintel-Tests** (Handflächenwert 0–50, Unterarmwert 0–50,
+Puls-Zähler (nur Handstück), **Skintel-Tests** (Handflächenwert 0–50, Unterarmwert 0–50 — seit
+20.12.2026 **Pflicht**, sobald ein Skintel montiert ist, in `MaintenanceWizard::validateAnbauteil()`
+und `MaintenanceWizardService::anbauteilErrors()` gleich; Anlass: Bielefeld trug sie nicht ein),
 Skintel-Probleme mit Beschreibung) und **Foto-Slots** (Handstück: 4, Laserkopf groß: 2,
 Laserkopf klein: 2, Skintel: 3).
 
