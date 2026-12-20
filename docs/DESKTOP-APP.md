@@ -29,6 +29,7 @@ Die glatttHub Desktop-App ist eine native macOS-Anwendung, die die Web-App (`htt
 | **Zurück / Vor / Neu laden** (seit 1.1.0) | Drei Knöpfe links in der Tab-Leiste, wirken auf den aktiven Tab (jeder Tab hat seinen eigenen Verlauf); Kürzel ⌘[ ⌘] ⌘R |
 | **Rechtsklick-Menü** (seit 1.1.1) | Eigenes Menü im glattt-Look statt Browser-Menü. Auf einem Kunden, Vertrag oder Forderungsfall (Zeile, Karte, Link oder die Detailseite selbst) zeigt es oben, worum es geht (bei Kunden seit 1.1.6 mit **Profilbild** aus „My glattt", sonst Initialen), und bietet: öffnen, in neuem Tab öffnen, direkt zu einem Reiter (Termine, Pakete, Zahlungen, Ratenzahlung …), Kunde/Vertrag öffnen, Kunden-/Vertragsnummer kopieren. In Eingabefeldern Ausschneiden/Kopieren/Einsetzen, überall Zurück/Vorwärts/Neu laden. Rechtsklick auf einen Tab: Neu laden, Duplizieren, Tab/andere Tabs/Tabs rechts schließen |
 | **Eine Anmeldung für alle Tabs** (seit 1.2.3) | Abmelden in einem Tab meldet alle Tabs ab (sie zeigen die Anmeldeseite), Anmelden in einem Tab bringt alle zurück auf ihre Seite. Läuft die Sitzung ab, erscheint in jedem Tab das Anmelde-Fenster; wer sich in einem davon wieder anmeldet, kann überall weiterarbeiten. Meldet sich eine andere Person an, laden die Tabs neu — nichts von der Vorgängerin bleibt stehen |
+| **Neue Leiste im neuen Design** (seit 1.3.0) | Wer im Profil das neue Design eingeschaltet hat, bekommt eine einzige Zeile über der Seite: links Zurück / Vor / Neu laden, dann die Tabs (der aktive ist gold), rechts **Suche**, **Glocke** mit Zähler und der **Avatar**. Der Ring am Avatar zeigt die Zeit bis zur automatischen Abmeldung; ein Klick öffnet Profil, Nutzerhandbuch und Abmelden. Die Suche öffnet als Fenster über dem Inhalt (↑ ↓ wählen, ↵ öffnen, ⌘↵ in neuem Tab, esc schließen), die Mitteilungen als Fenster unter der Glocke. Im bisherigen Design bleibt die Leiste, wie sie war. |
 | **Tabs sortieren** (seit 1.1.1) | Tabs in der Leiste per Drag & Drop verschieben; die Reihenfolge gilt auch für ⌘1…9 |
 | **Overlay-Titelleiste** | Schlankes Design mit macOS Traffic Lights (Schließen/Minimieren/Maximieren) |
 | **Spotlight-Suche** | „glatttHub" eingeben → App öffnen |
@@ -449,6 +450,79 @@ Wird aktuell für Push-Notifications genutzt:
 - Ohne Erkennung würde direkt subscribed werden (kein Opt-in-Dialog)
 - Mit Erkennung: Modal wird trotzdem gezeigt → User entscheidet aktiv
 - Device-Name wird auf `'glatttHub Desktop App'` gesetzt
+
+### Neue Leiste im neuen Design (seit 1.3.0)
+
+Im neuen Hub-Design ([Hub-Design 2](HUB-DESIGN-2.md)) zeichnet die App Tabs, Suche, Glocke und
+Avatar in **einer** Zeile (44 px statt 38 px); die Seitenleiste des Hubs verliert dafür Suchknopf,
+Glocke und Nutzerkarte, und der Inhalt liegt als Blatt mit runder Ecke oben links neben ihr.
+Entscheidung Jan, 20.12.2026: Die App ist die bevorzugte Fassung, der Browser darf anders aussehen.
+
+**Wann sie erscheint — zwei Bedingungen, beide serverseitig:**
+
+| Stelle | Regel |
+|---|---|
+| `NativeApp::desktopBarV2()` | User-Agent `glatttHub-Desktop/<version>` mit Version ≥ `DESKTOP_BAR_MIN_VERSION` (1.3.0) **und** `HubDesign::enabled()` für die angemeldete Nutzerin |
+| `<html class="desktop-bar-v2">` | setzt `layouts/hub` nur in diesem Fall; alle Styles stehen unter `html.desktop-bar-v2` (Theme, Abschnitt „2e Desktop-App mit neuer Leiste“) |
+| `<meta name="glattthub-desktop-bar">` | `v2` oder `classic` (Partial `partials/desktop-bar-meta`, in `layouts/hub`, `fullscreen`, `app`); daneben `glattthub-desktop-user` (Name, Kürzel, Foto, Profil-Adresse als JSON) |
+
+Die App schaltet ihre Leiste **nur** um, wenn die aktive Seite `v2` meldet (`html.chrome-v2` in
+`tabbar.html`). Anmeldeseite, bisheriges Design und Seiten ohne Meta-Tag (Admin, PDF) behalten die
+klassische Leiste bzw. den zuletzt gemeldeten Stand. Ältere Apps bekommen `classic` und die
+unveränderte Seitenleiste — der Hub wird vor der App ausgeliefert und muss für beide stimmen.
+
+**Ablauf:**
+
+1. `preload.cjs` liest je Tab die Meta-Tags und aus dem DOM der Seitenleiste den Zähler der Glocke
+   (`.sidebar-action-badge`), die Auto-Abmeldung (`.auto-logout-time`, Breite von
+   `.countdown-bar-logout-fill`), den Nutzerhandbuch-Link und die rechte Kante der Seitenleiste.
+   Meldung `electron-chrome:report` bei `DOMContentLoaded`, `livewire:navigated`, Größenänderung der
+   Seitenleiste und im Sekundentakt. Die Elemente bleiben deshalb im DOM und werden nur per CSS
+   ausgeblendet.
+2. `tabs.cjs` (`reportChrome`, `applyChrome`) hält `chrome`, `account`, `sidebarWidth` und die
+   Höhe der Leiste (`stripHeight()`, `TAB_STRIP_HEIGHT_V2`). Ein voller Neuaufbau der Leiste
+   (`broadcastState`) passiert nur, wenn sich Art, Seitenleistenbreite oder das Vorhandensein des
+   Kontos ändern; der Sekundentakt schickt nur `electron-tabs:account`.
+3. `tabbar.html` zeichnet die Tabs ab der Blattkante (`--nav-min` = Breite der Seitenleiste), ein
+   Symbol je Tab nach Pfad (`TAB_ICONS`) und rechts die Gruppe aus Suche, Glocke und Avatar
+   (`chromeCluster`, Ring als `conic-gradient`). Wird es eng, schrumpft die Suche zum Symbol
+   (`chrome-compact`).
+4. Klicks gehen als `electron-chrome:search|bell|account` an `tabs.cjs`; Suche und Glocke schickt
+   `commandActive()` als Befehl `search` bzw. `notifications` über die Brücke
+   (`partials/desktop-app-bridge`) in die aktive Seite, der Avatar öffnet ein natives Menü
+   (Profil, Nutzerhandbuch, Abmelden → Befehl `logout`).
+
+**Suche und Mitteilungen über dem Blatt:** Beide hängen am Zustand der Seitenleisten-Komponente
+(`showSearch`, `showNotifications`) und zeigen denselben Inhalt wie in der Seitenleiste — die
+Partials `layouts/partials/global-search-body` und `sidebar-notifications-body` werden dort **und**,
+nur bei `desktopBarV2()`, in zwei `x-teleport="body"`-Fenstern eingebunden
+(`.desk-palette-glattt`, `.desk-notif-glattt`, gemeinsame Klasse `.desk-pop-glattt`). Das Suchfeld
+des Fensters trägt `data-palette-input`; `focusSearchInput()` nimmt es, wenn es da ist. Pfeiltasten
+(`paletteMove`) wandern über den Fokus durch die Treffer, `paletteEnter` öffnet den ersten Treffer
+(⌘↵ in neuem Tab). Die Seitenleiste klappt dabei nicht auf (`desktopBar`-Getter).
+
+**Fallstricke:**
+
+- **Leiste nicht im Sekundentakt neu aufbauen.** Der erste Stand tat das (Auto-Abmeldung im
+  Bericht) — Klicks gingen verloren. Nur `applyAccount()` aktualisiert Zähler und Ring am Bestand.
+- **Neuer Tab ohne Bericht:** Er erbt `chromeInfo` des aktiven Tabs, und `applyChrome()` behält
+  Konto und Seitenleistenbreite, solange ein Tab nichts gemeldet hat — sonst springt die Tab-Reihe
+  beim Öffnen und Schließen nach links (Jan, 20.12.2026).
+- **Der Service Worker nimmt der App die Kennung.** Seitenaufrufe, Skripte und Stylesheets laufen
+  über den Service Worker des Hubs und tragen dann den unveränderten Electron-User-Agent
+  (`glatttHub/1.3.0 Chrome/… Electron/…`) statt `glatttHub-Desktop/…` — `session.setUserAgent`
+  gilt dort nicht. Mit 1.3.0 stand deshalb die neue Leiste, die Seite kam aber wie für einen Browser
+  (alte Suche, Nutzerkarte). Seit 20.12.2026 erkennt `NativeApp::desktopVersion()` auch diesen
+  User-Agent; ab 1.3.1 setzt die App die Kennung per `webRequest.onBeforeSendHeaders` an jeder
+  Anfrage an den Hub. Lokal (ohne HTTPS, also ohne Service Worker) tritt das nicht auf — im Zweifel
+  die Cloud-Run-Logs nach dem User-Agent des Dokument-Aufrufs durchsehen.
+- **Brücke im Browser testen:** `desktop-app-bridge` installiert sich nur, wenn
+  `window.electronBadge` oder `window.electronPush` existiert — im Playwright-Lauf vor dem Laden
+  setzen, dazu den User-Agent `glatttHub-Desktop/1.3.0`.
+- **`capturePage` zeigt nur die Leiste**, nicht die Tab-Ansichten darunter — ein Gesamtbild der
+  echten App gibt es nur per Bildschirmfoto.
+
+Abgesichert durch `HubDesignSwitchTest::test_desktop_bar_only_with_new_design_and_new_app`.
 
 ### Menüleiste & Dock-Menü (seit 1.1.6)
 
@@ -879,7 +953,11 @@ install`) und installiert mit `installer`, **wenn die App nicht läuft**. Läuft
 Später“. „Jetzt neu starten“ legt `relaunch` ab und beendet die App → der Dienst wartet bis 30 s,
 installiert und öffnet die App für die angemeldete Person wieder (`launchctl asuser`). „Später“ +
 normales Beenden legt `quit` ab → Installation sofort nach dem Beenden. „Nach Updates suchen …“
-legt `check-now` ab. Protokolle: `/Library/Logs/glatttHub-updater.log` (Dienst),
+antwortet seit 1.3.1 sofort: Die App liest `latest-mac.yml` selbst (`latestPublished()`), meldet
+bei gleicher Version gleich „glatttHub ist aktuell“ und sonst „glatttHub x.y.z wird geladen“, legt
+`check-now` ab und zeigt am Dock-Symbol einen laufenden Balken, bis der Dienst „bereit“ meldet —
+dann folgt die Neustart-Frage. Vorher wartete die App bis zu einer Minute stumm auf den Dienst
+(Jan, 20.12.2026: „man weiß nicht, ob es funktioniert hat“). Protokolle: `/Library/Logs/glatttHub-updater.log` (Dienst),
 `~/Library/Application Support/glatttHub/logs/updater.log` (App).
 
 **Fallstricke:** Das Postinstall ersetzt `updater.sh` per `mv` (der laufende Dienst hat die
@@ -990,6 +1068,8 @@ Das Profil wird nur bei Änderungen der Berechtigungen neu erzeugt; `asc-profile
 
 | Datum | Version | Änderung |
 |---|---|---|
+| 20.12.2026 | 1.3.1 | App-Kennung an jeder Hub-Anfrage (auch über den Service Worker); „Nach Updates suchen …“ antwortet sofort: „aktuell“ oder „wird geladen“ mit laufendem Balken am Dock-Symbol, danach die Neustart-Frage; Meldung, wenn der Update-Server nicht erreichbar ist |
+| 20.12.2026 | 1.3.0 | **Neue Leiste im neuen Hub-Design:** Tabs (aktiv = gold), Suche, Glocke und Avatar mit Abmelde-Ring in einer Zeile; Suche als Fenster über dem Inhalt, Mitteilungen unter der Glocke; nur bei eingeschaltetem neuen Design (`NativeApp::desktopBarV2()`), sonst unverändert |
 | 15.11.2026 | 1.2.14 | Rechtschreib-Vorschläge und „ins Wörterbuch aufnehmen“ im Rechtsklick-Menü von Eingabefeldern |
 | 01.11.2026 | 1.2.13 | **Tab-Leiste bleibt im Farbschema der Seite:** Dokumente und Bilder schalten die Leiste nicht mehr hell, sie übernehmen das Schema der Seite, aus der sie geöffnet wurden; die Leiste bleibt nach dem Start nicht mehr hell hängen |
 | 01.11.2026 | Hub (SW 2.1.8) | **Vertrag lud weiter herunter:** Der Service Worker fing den PDF-Aufruf ab, die Desktop-App erkannte ihn nicht als Seitenaufruf. Dokument-Adressen laufen jetzt am Worker vorbei — ohne neue App-Version |

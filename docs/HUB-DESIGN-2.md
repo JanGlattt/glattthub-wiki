@@ -63,6 +63,15 @@ JavaScript gesetzte Klasse ginge verloren.
 Die iOS-App (`NativeApp::platform() !== null`) bekommt keine der Klassen: Sie hat eigene native
 Seiten, eingebettete Web-Blätter behalten ihr Aussehen.
 
+**Desktop-App ab 1.3.0:** Zusätzlich trägt `<html>` die Klasse `desktop-bar-v2`, wenn die Nutzerin
+das neue Design eingeschaltet hat **und** die App mindestens 1.3.0 ist
+(`NativeApp::desktopBarV2()`). Dann zeichnet die App Tabs, Suche, Glocke und Avatar in ihrer
+eigenen Zeile; die Seitenleiste blendet Suchknopf, Glocke und Nutzerkarte aus, Suche und
+Mitteilungen öffnen als Fenster über dem Inhalt, und der Inhalt liegt als Blatt mit runder Ecke
+neben der Seitenleiste. Styles nur unter `html.desktop-bar-v2` (Basis-Teil 2e). Im Browser und in
+älteren Apps gibt es die Klasse nie. Details: [Desktop-App](DESKTOP-APP.md), Abschnitt „Neue Leiste
+im neuen Design“.
+
 Endpunkt: `PUT /hub/profile/design` (`ProfileController@updateDesign`, Felder `enabled`,
 `density`). Der Stand steht als `design` in der Profil-Antwort (`GET /hub/profile/data`, dieselbe
 Antwort wie in der App; die App ignoriert das Feld). Nach dem Umschalten lädt die Seite einmal
@@ -188,6 +197,8 @@ fehlt eine, greift der bisherige Platzhalter.
 
 ## Changelog
 
+- **20.12.2026:** Desktop-App 1.3.0 mit neuer Leiste (`desktop-bar-v2`): Suche als Fenster über
+  dem Blatt, Mitteilungen unter der Glocke, Inhalt als Blatt mit runder Ecke.
 - **15.12.2026:** Wellen 2–5: Verkauf, Finanzen, Team, Betrieb, System, Chat-Rahmen,
   Terminansicht, alle Berichtsseiten, Eigenes Dashboard, Anmeldeseite, Institutsseite.
   `HubDesign::currentRouteName()` (Livewire-Aktualisierungen), Basis-Teile 10 und 11,
