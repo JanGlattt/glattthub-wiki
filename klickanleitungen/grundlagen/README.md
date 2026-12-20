@@ -11,7 +11,7 @@ Deck-Format: `klickanleitungen/README.md` und Wiki `docs/KLICKANLEITUNGEN.md`.
 | **4 — Auf dem Handy und Tablet** | Menüleiste unten, Mehr-Menü, Zustandszeile mit aufklappbaren Werkzeugen, Tabellen mit weniger Spalten |
 | **5 — glatttBert fragen** | Assistent öffnen, was er beantwortet, was er nicht kann |
 | **6 — Die Startseite einrichten** | Kacheln, Kennzahlen, Schnellzugriffe, Neuigkeiten |
-| **7 — Die Desktop-App: Tabs & Rechtsklick** | Tab-Leiste mit Zurück/Vor/Neu laden, Kunden in neuem Tab, Rechtsklick-Menü auf Kunde/Vertrag/Fall und auf Tabs, Tastenkürzel |
+| **7 — Die Desktop-App: Tabs & Rechtsklick** | Tab-Leiste mit Zurück/Vor/Neu laden, die neue Leiste im neuen Design (Suche als Fenster, Mitteilungen unter der Glocke, Avatar), Kunden in neuem Tab, Rechtsklick-Menü auf Kunde/Vertrag/Fall und auf Tabs, Tastenkürzel |
 
 Alle fünf richten sich an **die Institute** — sie sind die Voraussetzung für jede weitere Serie.
 
@@ -95,3 +95,18 @@ das Push-Erlaubnis-Fenster des Dev-Modus wird mit „Später“ geschlossen. Der
 Tabs und schließt sie am Ende wieder. Aufgenommen mit Jans Konto — die Seitenleiste zeigt
 deshalb mehr Gruppen, als eine Institute-Mitarbeiterin sieht (bewusst hingenommen, das Bild
 zeigt die Leiste, nicht die Seitenleiste).
+
+### Neue Leiste im neuen Design (20.12.2026)
+
+Die Seiten „Im neuen Design: eine Leiste für alles“, „Die Suche als Fenster“ und „Mitteilungen unter
+der Glocke“ (Bilder `n1-leiste`, `n2-suche`, `n3-mitteilungen`) nimmt
+`scripts/flow7b-desktop-leiste.cjs` auf. Der Lauf startet die App selbst (Electron aus dem
+Hub-Repo, eigener Datenordner) gegen den lokalen Hub, meldet per `KLICK_PIN` an und setzt Leiste
+(44 px) und Seite zu einem Bild zusammen. Das Konto braucht das **neue Design** im Profil — sonst
+bricht der Lauf ab. Kundennamen, Nummern und Mitteilungen ersetzt er nur im DOM; aus der Suche
+bleiben nur „Seiten & Statistiken“ und „Wissen“ im Bild.
+
+```bash
+KLICK_HUB_ROOT=/Applications/MAMP/htdocs/glattthub KLICK_HUB_URL=http://127.0.0.1:8123 KLICK_PIN=… \
+  node scripts/flow7b-desktop-leiste.cjs
+```

@@ -10,15 +10,16 @@
     "Die Desktop-App:",
     "Tabs, Menüs & Rechtsklick"
   ],
-  "subtitle": "Klickanleitung für den glatttHub auf dem Mac — mehrere Seiten nebeneinander, die Menüleiste „Gehe zu“, das Dock-Menü und das Rechtsklick-Menü",
+  "subtitle": "Klickanleitung für den glatttHub auf dem Mac — mehrere Seiten nebeneinander, die neue Leiste mit Suche, Glocke und Avatar, die Menüleiste „Gehe zu“, das Dock-Menü und das Rechtsklick-Menü",
   "eyebrow": "Grundlagen · Desktop-App",
   "footerArea": "Grundlagen",
-  "stand": "24.10.2026",
-  "version": "1.2",
+  "stand": "20.12.2026",
+  "version": "1.3",
   "notes": [
     "Die Desktop-App ist der glatttHub in einem **eigenen Fenster** auf dem Mac — Anmeldung und Bedienung sind dieselben wie im Browser.",
     "Seit Version 1.1: **Tabs** in der Titelzeile, **Zurück / Vor / Neu laden** und ein **Rechtsklick-Menü**, das Kunden, Verträge und Forderungsfälle kennt — bei Kunden seit 1.1.6 mit **Profilbild**.",
-    "Neu in 1.1.6: Die **Menüleiste** oben kennt jetzt alle Hub-Seiten („Gehe zu“), Standort und Farbschema; das **Dock-Menü** zeigt die offenen Tabs."
+    "Neu in 1.1.6: Die **Menüleiste** oben kennt jetzt alle Hub-Seiten („Gehe zu“), Standort und Farbschema; das **Dock-Menü** zeigt die offenen Tabs.",
+    "Neu in 1.3.0: Wer im Profil das **neue Design** eingeschaltet hat, bekommt **eine Leiste** mit Tabs, **Suche**, **Glocke** und **Avatar** — die Suche öffnet als Fenster über dem Inhalt, die Mitteilungen unter der Glocke. Im bisherigen Design bleibt alles, wie es war."
   ],
   "pages": [
     {
@@ -56,6 +57,125 @@
       ],
       "hint": {
         "text": "**Tabs sortieren:** Einen Reiter anfassen und seitlich ziehen — die Nachbarn weichen aus. Die neue Reihenfolge gilt auch für ⌘1 bis ⌘9."
+      }
+    },
+    {
+      "id": "neue-leiste",
+      "h1": "Im neuen Design: eine Leiste für alles",
+      "sub": "Ist im Profil das neue Design eingeschaltet, stehen Tabs, Suche, Mitteilungen und das eigene Konto in einer Zeile ganz oben. Die Seitenleiste zeigt dann nur noch Standort und Menü.",
+      "card": {
+        "title": "Neue Leiste",
+        "text": "Tabs, Suche, Glocke und Avatar in einer Zeile"
+      },
+      "left": {
+        "shot": "n1-leiste"
+      },
+      "leftCaption": "Die Leiste im neuen Design — der aktive Tab **„Kunden“** ist gold, rechts Suche, Glocke und Avatar.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Zurück, Vor, Neu laden",
+          "text": "Wie bisher links neben den Fensterknöpfen — sie wirken auf den **aktiven Tab**."
+        },
+        {
+          "n": 2,
+          "title": "Tabs",
+          "text": "Die Reiter beginnen an der Kante des Inhalts. Der **aktive Tab ist gold**, das Symbol zeigt die Art der Seite. Wechseln, schließen und sortieren wie auf der vorigen Seite beschrieben."
+        },
+        {
+          "n": 3,
+          "title": "Suche",
+          "text": "Ein Klick auf **„Suche oder Befehl“** (oder **⇧⌘F**) öffnet das Suchfenster über dem Inhalt. Wird es eng, schrumpft das Feld zur Lupe."
+        },
+        {
+          "n": 4,
+          "title": "Glocke",
+          "text": "Die rote Zahl zeigt die **ungelesenen Mitteilungen**. Ein Klick öffnet sie direkt darunter."
+        },
+        {
+          "n": 5,
+          "title": "Avatar",
+          "text": "Der **Ring** um das Profilbild läuft mit der Zeit bis zur **automatischen Abmeldung** ab. Ein Klick öffnet **Profil**, **Nutzerhandbuch** und **Abmelden**."
+        }
+      ],
+      "hint": {
+        "text": "**Bisheriges Design?** Dann sieht die Leiste aus wie auf der vorigen Seite, und Suche, Glocke und Abmelden stehen weiter in der Seitenleiste. Das neue Design schaltet jede selbst unter **Profil → Darstellung** ein. Die neue Leiste gibt es ab App-Version 1.3.0."
+      }
+    },
+    {
+      "id": "suchfenster",
+      "h1": "Die Suche als Fenster",
+      "sub": "Im neuen Design öffnet die Suche in der Mitte über dem Inhalt — die Seite dahinter und das Menü links bleiben stehen.",
+      "card": {
+        "title": "Suchfenster",
+        "text": "Tippen, mit den Pfeiltasten wählen, mit ↵ öffnen"
+      },
+      "left": {
+        "shot": "n2-suche"
+      },
+      "leftCaption": "Die Suche nach **„verkauf“** — Treffer nach Art gruppiert, unten die Tastenhinweise.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Tippen",
+          "text": "Der Cursor steht sofort im Feld. Ab **zwei Zeichen** kommen Treffer: Kundinnen, Verträge, Gutscheine, Seiten, Statistiken und Wissen. Vor dem Tippen stehen dort **„Zuletzt gesucht“** und die Sprungziele Termine, Kunden, Verträge, Berichte."
+        },
+        {
+          "n": 2,
+          "title": "Gruppen lesen",
+          "text": "Die Treffer sind **nach Art** sortiert — jede Gruppe hat ihre Überschrift."
+        },
+        {
+          "n": 3,
+          "title": "Wählen und öffnen",
+          "text": "Mit **↑ ↓** durch die Treffer wandern, **↵** öffnet den markierten. Ohne Pfeiltaste öffnet ↵ gleich den **ersten** Treffer. Ein Klick geht genauso."
+        },
+        {
+          "n": 4,
+          "title": "In neuem Tab",
+          "text": "**⌘↵** öffnet den ersten Treffer in einem **neuen Tab** — die aktuelle Seite bleibt offen. **esc** oder ein Klick neben das Fenster schließt die Suche."
+        }
+      ],
+      "hint": {
+        "text": "Gefunden wird nur, was man auch sehen darf — die Suche kennt dieselben Rechte wie das Menü. Mehr zur Suche selbst: Grundlagen 2."
+      }
+    },
+    {
+      "id": "mitteilungen-glocke",
+      "h1": "Mitteilungen unter der Glocke",
+      "sub": "Ein Klick auf die Glocke klappt die ungelesenen Mitteilungen oben rechts auf — ohne die Seite zu verlassen.",
+      "card": {
+        "title": "Mitteilungen",
+        "text": "Lesen, öffnen, als gelesen markieren"
+      },
+      "left": {
+        "shot": "n3-mitteilungen"
+      },
+      "leftCaption": "Das Fenster unter der Glocke mit **fünf neuen** Mitteilungen.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Glocke anklicken",
+          "text": "Das Fenster öffnet direkt darunter; oben rechts steht, **wie viele neu** sind. Ein Klick daneben oder **esc** schließt es wieder."
+        },
+        {
+          "n": 2,
+          "title": "Mitteilung lesen",
+          "text": "Ein Klick auf eine Zeile zeigt sie **ganz** — mit dem Knopf **„Öffnen“**, der zur passenden Seite führt. **„Alle Mitteilungen“** oben geht zurück zur Liste."
+        },
+        {
+          "n": 3,
+          "title": "„Gelesen“",
+          "text": "Markiert **alle** Mitteilungen als gelesen — die Zahl an der Glocke verschwindet."
+        },
+        {
+          "n": 4,
+          "title": "„Alle anzeigen“",
+          "text": "Öffnet die Mitteilungszentrale mit allen, auch den schon gelesenen."
+        }
+      ],
+      "hint": {
+        "text": "Dringliche Mitteilungen tragen einen roten Rand und das Wort **„Dringlich“** — sie stehen oben."
       }
     },
     {
@@ -204,7 +324,7 @@
         {
           "n": 4,
           "title": "„Kunde suchen …“",
-          "text": "Öffnet die **globale Suche** in der Seitenleiste mit dem Cursor im Suchfeld — einfach lostippen."
+          "text": "Öffnet die **globale Suche** mit dem Cursor im Suchfeld — einfach lostippen. Im neuen Design ist das das Suchfenster über dem Inhalt, sonst die Suche in der Seitenleiste."
         }
       ],
       "hint": {
@@ -259,7 +379,11 @@
           ],
           [
             "⌘⇧F",
-            "Globale Suche öffnen"
+            "Globale Suche öffnen (im neuen Design als Fenster über dem Inhalt)"
+          ],
+          [
+            "↑ ↓ · ↵ · ⌘↵ · esc",
+            "Im Suchfenster (neues Design): Treffer wählen · öffnen · in neuem Tab öffnen · schließen"
           ],
           [
             "⌥⌘B",
