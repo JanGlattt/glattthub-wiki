@@ -1,4 +1,4 @@
-# Gutschein-Aktion (Beratungs-WhatsApp)
+# Gutscheine: Verkäufe und Beratungs-WhatsApp-Aktion
 
 Die Gutschein-Aktion besteht aus zwei Teilen, die dieselbe Datengrundlage nutzen: **Teil A** verlängert
 den geschenkten Gutschein automatisch beim Vertragsabschluss, **Teil B** wertet die Aktion auf einer
@@ -32,6 +32,11 @@ ist ausschließlich der geschenkte Anteil, nie ein gekaufter oder regulär erwor
 Kundin wird dabei **nicht** benachrichtigt, jede Verlängerung aber protokolliert. Es gibt nichts zu
 bedienen — der Vorgang läuft im Hintergrund. Die Ausnahmen stehen unten unter
 [Fachregeln der Verlängerung](#fachregeln-der-verlangerung).
+
+**Seit 20.12.2026 heißt der Bericht „Gutscheine“** und zeigt zusätzlich alle **Gutscheinverkäufe**
+an einem Ort: Online-Shop, WhatsApp-Angebot vor dem Beratungsgespräch und Phorest-Kasse, mit Umsatz,
+Gutscheinwert und Anzahl je Tag und Monat. Ein Schalter in der Karte blendet die WhatsApp-Gutscheine
+aus — etwa um zu sehen, ob sich das Werbebudget für den Shop lohnt.
 
 **Teil B beantwortet zwei Fragen:** Wie gut wird die Aktion angenommen (Versand → Kauf → Beratung →
 Vertrag), und verhalten sich Gutscheinkäuferinnen anders als andere Beratungskundinnen? Dafür
@@ -144,7 +149,8 @@ späterer Abschluss den Automatismus nicht durch die Idempotenz-Sperre blockiert
 
 ### Teil B — Aufbau der Berichtsseite
 
-Die Seite liegt unter **Berichte → Gutschein-Aktion** (`/hub/reports/gutscheinaktion`) und folgt dem
+Die Seite liegt unter **Berichte → Gutscheine** (`/hub/reports/gutscheinaktion`, bis 20.12.2026
+„Gutschein-Aktion“; Route und Recht `view_report_voucher_campaign` blieben) und folgt dem
 Standard-Bauplan der Statistikseiten (Kopf-Karte mit Zeitraum-Filter, Sidebar-Standortfilter wirkt
 überall, zweiseitige Karten Diagramm/Tabelle, CSV-Export).
 
@@ -155,6 +161,16 @@ und Ø Vertragswert der Käufer.
 **Drei Analyse-Karten**, alle über die Statistik-Registry auch als Kacheln im Eigenen Dashboard
 verfügbar:
 
+0. **Gutscheinverkäufe** (`gutscheinaktion.sales`, seit 20.12.2026) — Umsatz je Monat (bis 62 Tage je
+   Tag) gestapelt nach Kanal, darüber Umsatz, Gutscheinwert, Anzahl und Stand der Kasse. Schalter
+   „WhatsApp-Gutscheine vor dem BG einbeziehen“ (Parameter `include_campaign`). Kanäle:
+   `shop` = bezahlte `voucher_orders` ohne Kampagnen-Kennzeichen, `campaign` = mit Kennzeichen
+   (`voucher_purchase_tokens.campaign_label` oder `meta.campaign_label`), `kasse` =
+   `phorest_transaction_items` mit `item_type = VOUCHER` (Stand Vortag). Umsatz = kassierter
+   Betrag, Wert = Gutscheinwert inkl. Bonus (Kasse: Preis vor Rabatt, wie die Bonus-Kennzahl
+   `voucher_sales_value`). Kassenposten, deren Seriennummer zu einer Online-Bestellung gehört,
+   zählen nicht doppelt; Erstattungen mindern ihren Tag. Die App zeigt die Monatsreihe `months`
+   als gestapelte Balken (Baustein B).
 1. **Trichter der Gutschein-Aktion** (`gutscheinaktion.funnel`) — versendete WhatsApp → gekaufte
    Gutscheine → wahrgenommene Beratungsgespräche → abgeschlossene Verträge, jeweils mit Quote zur
    Vorstufe und zur ersten Stufe.
@@ -177,12 +193,12 @@ verfügbar:
 
 **Registry-Einträge** (Konvention „einmal definieren"):
 
-- `StatisticRegistry`: `gutscheinaktion.funnel`, `gutscheinaktion.groups`, `gutscheinaktion.monthly`
-  (neue Kategorie `gutscheinaktion`)
+- `StatisticRegistry`: `gutscheinaktion.sales`, `gutscheinaktion.funnel`, `gutscheinaktion.groups`,
+  `gutscheinaktion.monthly` (Kategorie `gutscheinaktion`, angezeigt als „Gutscheine“)
 - `KpiRegistry`: Quelle `gutscheinaktion` (Shape `map`, Vorperiode über `previousPeriodFilters()`)
 - `ReportRegistry`: Eintrag `hub.reports.voucher-campaign` — daraus entstehen Karte auf
   `/hub/reports` **und** Eintrag in der globalen Suche
-- `ReportExportService::SOURCES`: `voucher-campaign-funnel`, `-groups`, `-monthly`
+- `ReportExportService::SOURCES`: `voucher-sales` (je Tag und Kanal), `voucher-campaign-funnel`, `-groups`, `-monthly`
 - `PermissionCatalog` + Migration `2026_08_11_110100_add_voucher_campaign_report_permission.php`
 
 ### Datenquellen der Auswertung

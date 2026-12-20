@@ -20,7 +20,7 @@ Schritt für Schritt steht im Nutzerhandbuch.
 
 **Was der Kalender beantwortet.** An welchen Tagen sind Buchungen eingegangen, wie viele, und was ist
 aus ihnen geworden. Jeder Kalendertag trägt die Gesamtzahl der an diesem Tag **eingegangenen**
-Buchungen plus farbige Badges für stattgefunden, ausstehend, gelöscht und No-Show; daneben steht eine
+Buchungen plus farbige Badges für stattgefunden, ausstehend, nicht erschienen, vorher storniert und gelöscht; daneben steht eine
 Wochen-Zusammenfassung je Standort. Ein Klick auf einen Tag öffnet das **Tagesprotokoll** (seit
 03.11.2026): Kennzahlen des Tages, Eingang je Stunde, Herkunftsmix und alle Buchungen in der
 Reihenfolge ihres Eingangs — mit Uhrzeit, Kundin (neu oder Bestand), Termin und Vorlauf, Institut,
@@ -63,7 +63,8 @@ auch im Eigenen Dashboard nicht mehr. Die native App liest die Kartenfolge aus d
 
 Jeder Tag zeigt die **Gesamtanzahl** Buchungen (große Zahl) und farbige Badges mit der
 Aufschlüsselung: ✓ grün = stattgefundene Termine, ◦ neutral = ausstehend / noch nicht synchronisiert,
-✗ rot = gelöschte Termine, ⚠ orange = No-Shows bzw. No-Show-Rate (je nach Ansichtsmodus). Rechts
+✗ orange = nicht erschienen, ⊘ grau = vor dem Termin storniert (seit 20.12.2026), 🗑 rot =
+gelöschte Termine. Rechts
 neben dem Kalender steht eine **KW-Zusammenfassung** mit der Buchungsanzahl pro Standort.
 
 **Zwei Ansichtsmodi** über einen Toggle: **Anzahl** (Standard, absolute Buchungsanzahl pro Tag) und
@@ -91,13 +92,23 @@ stornierte und gelöschte Termine bleiben ausgegraut in der Liste, weil der Kale
 
 ### Status- und Herkunftswerte
 
+**Zählregel (seit 20.12.2026):** Jede gebuchte Beratung zählt einmal an ihrem Buchungstag — online wie
+offline, auch wenn sie später storniert oder gelöscht wurde — und trägt ihren Ausgang. Vorher prüfte der
+Kalender bei Online-Buchungen Phorests Storno-Feld (`activation_state`, siehe Wissen
+`phorest-storno-ist-activation-state`) nicht: Vorher abgesagte Termine standen nach dem Termintag als
+No-Show (17.11.–20.12.2026: 100 von 447 Online-Buchungen). Offline stornierte Termine fielen dagegen ganz
+aus der Zählung. Kalender, Tagesprotokoll und CSV-Export nutzen dieselbe Einordnung:
+`deleted` → `cancelled` (`activation_state <> 'ACTIVE'` oder `state = 'CANCELLED'`) → `no_show` →
+`future` → `past`. Der Export `consultation-booking-days` liefert je Tag, Institut und **Kanal**
+(online/offline) die Summe und die fünf Ausgänge — für Auswertungen nur der Online-Buchungen (z. B. Meta).
+
 | Status | Farbe | Bedeutung |
 |--------|-------|-----------|
 | Stattgefunden | Grün | Termin wurde abgehalten |
 | Nicht erschienen | Orange | Termin vorbei, nicht als bezahlt/abgeschlossen markiert |
 | Geplant | Blau | Termin liegt heute oder in der Zukunft |
 | Noch offen | Grau | Termin (oder sein Ausgang) steht in keinem Spiegel — Sync-Lücke |
-| Storniert | Rot | Termin abgesagt (Terminhistorie inaktiv bzw. Vorschau `cancelled`) |
+| Storniert | Grau (Kalender) / Rot (Tagesprotokoll) | Termin vor dem Termintag abgesagt (Terminhistorie `activation_state` ≠ `ACTIVE` bzw. Vorschau `cancelled`) |
 | Gelöscht | Rot | Termin wurde gelöscht |
 
 | Herkunft | Bedeutung |

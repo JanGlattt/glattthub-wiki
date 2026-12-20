@@ -7,20 +7,52 @@
  "of": 17,
  "audience": "leitung",
  "title": [
-  "Gutschein-",
-  "Aktion"
+  "Gutscheine"
  ],
- "subtitle": "Klickanleitung für die Berichte im glatttHub — Auswertung der Beratungs-WhatsApp mit Gutschein",
- "eyebrow": "Berichte · Gutschein-Aktion",
+ "subtitle": "Klickanleitung für die Berichte im glatttHub — Gutscheinverkäufe und die Beratungs-WhatsApp mit Gutschein",
+ "eyebrow": "Berichte · Gutscheine",
  "footerArea": "Berichte",
- "stand": "15.09.2026",
- "version": "1.0",
+ "stand": "20.12.2026",
+ "version": "1.1",
  "notes": [
+  "Seit 20.12.2026 heißt der Bericht **„Gutscheine“** und zeigt oben **alle Gutscheinverkäufe**: Online-Shop, WhatsApp-Aktion und Kasse.",
   "Der Bericht misst eine konkrete Aktion: **die WhatsApp mit Gutschein-Link zur ersten Beratungsbuchung**.",
   "Verglichen werden **Kundinnen mit und ohne** Gutschein-Angebot — daraus entsteht die Aussage.",
   "Gemessen wird die **Wirkung**, nicht die Zustellung: Wer den Link nie geöffnet hat, zählt trotzdem mit."
  ],
  "pages": [
+  {
+   "h1": "Gutscheinverkäufe ansehen",
+   "sub": "Online, WhatsApp-Aktion und Kasse an einem Ort.",
+   "card": {
+    "title": "Verkäufe",
+    "text": "Umsatz, Wert und Anzahl"
+   },
+   "left": {
+    "shot": "r12-kopf"
+   },
+   "leftCaption": "Bericht „Gutscheine“, oben die Karte „Gutscheinverkäufe“.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Zeitraum wählen",
+     "text": "Bis zwei Monate zeigt das Diagramm jeden Tag, darüber jeden Monat."
+    },
+    {
+     "n": 2,
+     "title": "Kanäle lesen",
+     "text": "Die Balken trennen **Online-Shop**, **WhatsApp-Aktion** und **Kasse**. Darüber stehen Umsatz, Gutscheinwert und Anzahl."
+    },
+    {
+     "n": 3,
+     "title": "WhatsApp-Gutscheine ausblenden",
+     "text": "Das Häkchen **„WhatsApp-Gutscheine vor dem BG einbeziehen“** abwählen — dann zählt nur, was Shop und Kasse verkaufen."
+    }
+   ],
+   "hint": {
+    "text": "Die **Kasse** kommt aus dem nächtlichen Phorest-Abgleich und steht auf dem **Stand von gestern**."
+   }
+  },
   {
    "h1": "Den Bericht öffnen",
    "sub": "Zeitraum und Vergleichsgruppen.",
