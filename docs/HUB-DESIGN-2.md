@@ -79,12 +79,21 @@ ganz neu.
 
 ### Styles
 
-Alles steht am Ende von `public/css/theme_glattt.css` im Abschnitt **„DESIGN 2“** und hängt an
-den Wurzelklassen — die bestehenden Klassen sind unverändert.
+Alles steht seit 20.12.2026 in einer **eigenen Datei `public/css/theme_glattt_design2.css`** (vorher
+Abschnitt „DESIGN 2“ am Ende von `theme_glattt.css`) und hängt an den Wurzelklassen — die
+bestehenden Klassen sind unverändert. Die Datei lädt nur, wenn das neue Design auf der Seite greifen
+kann (`HubDesign::stylesheetNeeded()`: Schalter der Nutzerin, Geräte- oder Kiosk-Cookie), und zwar
+überall **direkt nach** `theme_glattt.css` über das Partial `partials.theme-design2` — so bleibt die
+Kaskade wie vorher. Wer das neue Design nicht nutzt, lädt rund 590 KB CSS weniger.
+`Design2StylesheetConventionTest` wacht: jede Regel der Datei hängt an `html.design-v2`,
+`html.design-v2-shell` oder `html.desktop-bar-v2`, im Theme steht keine Design-2-Regel mehr, und jede
+Einbindung des Themes zieht die Datei nach. Konventionstests lesen beide Dateien über
+`Tests\Support\ThemeCss::all()`.
 
 | Teil | Inhalt |
 |---|---|
 | 1 Variablen | `--v2-surface`, `--v2-tint`, `--v2-tint-strong`, `--v2-line`, `--v2-line-soft`, `--v2-action`, `--v2-select`, `--v2-space-*`; dazu überschriebene Theme-Variablen (`--card-glass-bg` transparent, `--gradient-primary` einfarbig …) |
+| 1b Award-Grundlage | `--text-tertiary` (≥ 4,5 : 1), `--v2-status-<ok\|warn\|bad\|info\|neutral>-<text\|bg\|line>`, `--v2-danger`, `--v2-chart-1…6`, `--v2-ink` (Text auf Gold); Fokusring Petrol, „Zum Inhalt springen“, Animation `v2ContentIn`, Status-Badges getönt, Gefahr-Knöpfe als Umriss |
 | 2 Rahmen | Hintergrund, Seitenleiste bündig, Inhaltsabstand |
 | 3 Karten → Abschnitte | `.card-glattt` ohne Rahmen/Schatten/Polster, Kopf mit Linie |
 | 4 Kennzahlen | `.stat-strip-glattt` als Zeile |
@@ -93,6 +102,8 @@ den Wurzelklassen — die bestehenden Klassen sind unverändert.
 | 7 Modale | drei Formen, siehe unten |
 | 8 Nachträge | Modal-Kopf, Dunkelmodus, klebende Tabellenköpfe, Formular-Abschnitte, volle Breite, Luft oben |
 | 9 Navigations-Skeletons | `.nav-v2-*` |
+| 10/11 Gemeinsames aus Welle 2/3 | Tabellen ohne Zebra, Hinweise flach, Inhaltskante `--v2-page-pad`, Listen bis an die Ränder |
+| 12 Gemeinsame Bausteine | Reiterband, Chips, Auswahl = Gold, Suchfeld, Seitentitel, Leerzustand, Kennzahlen, Stand, Status-Abzeichen (Award-Welle 20.12.2026) — siehe „Wiederverwendbare Bausteine“ |
 | danach | je Seitengruppe ein Block zwischen `/* V2-SEITE: NAME — Anfang */` und `— Ende */` |
 
 Regeln für neue Styles: nur unter `html.design-v2 …` (Rahmen: `html.design-v2-shell …`), nur
@@ -106,7 +117,7 @@ Partials tragen das Suffix `-v2`. In JavaScript:
 `document.documentElement.classList.contains('design-v2')`. Das alte Design darf sich durch
 keinen Umbau ändern.
 
-Wiederverwendbare Bausteine:
+Wiederverwendbare Bausteine (für jede Aufgabe genau einer — Seitenblöcke setzen nur Lage, nie Optik; Jan, 20.12.2026: „keine redundanten Klassen“):
 
 | Baustein | Datei | Zweck |
 |---|---|---|
@@ -116,6 +127,39 @@ Wiederverwendbare Bausteine:
 | Kennzahlen-Zeile | `components/kpi-dashboard` (nur CSS) | KPI-Dashboard als durchgehende Zeile, Personalisierung unverändert |
 | Reiterband, Zeile mit dem Wichtigsten, Liste neben der Akte | `hub/clients/detail.blade.php`, `partials/keyline-v2`, `partials/switcher-v2` | Muster für Detailseiten |
 | Spalte „Für dich“, Bingo-Band | `hub/start/_aside-v2`, `_bingo-band-v2`; Zuordnung `StartPageConfig::columnFor()` | Startseite |
+| Inhaltskante | `--v2-page-pad` (Teil 11), Seiten ohne Rahmenpolster: `--kd-pad: var(--v2-page-pad)` + `--v2-main-pad: 0px` | eine Kante für alle Seiten (vorher 248 und 255 px) |
+| Reiterband | `.tab-band-glattt` › `.tab-band-glattt-tab` › `.tab-band-glattt-count`, `-note`, `-group` (Teil 12b) | z. B. `<div class="tab-band-glattt" role="tablist"><button class="tab-band-glattt-tab active" role="tab">Offen <span class="tab-band-glattt-count">12</span></button></div>`; aktiv = Gold, Schrift des ersten Reiters auf der Inhaltskante, Band auf Seitenebene bis an die Ränder; Aliase `.contract-v2-tabs`, `.tabs-glattt-sidebar` der Akten |
+| Filter-Chips | `.chips-glattt` › `.chip-glattt` (`.is-active`, `aria-pressed`) › `.chip-glattt-count` (Teil 12c) | Statusfilter der Verträge, Gutscheine, Bereiche der Berichte; Aliase `.cp-chip`, `.coach-chip`, `.pe-chip`, `.chat-filter`, `.support-quick-filter` |
+| Auswahl = Gold | eine Selektor-Liste (Teil 12d) | Reiter, Chips, Segmented Control, Pillen, Kalendertage, Seitenzahlen; neue Auswahl-Elemente kommen in die Liste |
+| Suchfeld | `.search-glattt` (Teil 12e) | ruhiges Feld, im Seitenkopf 16–22 rem, Platzhalter mit „…“ statt abgeschnitten |
+| Seitentitel | `h1.site-title`, `.site-second-line`, `.stats-page-header-h1` (Teil 12f) | eine Größe (1,5 rem, 900) und Oberkante auf jeder Seite inkl. Startseite |
+| Leerzustand | `<x-empty-state-v2 icon title text>` + Knopf als Slot, `components/empty-state-v2.blade.php` (Teil 12g) | `<x-empty-state-v2 icon="inbox" title="Dieser Topf ist leer" text="…"><button class="btn-glattt-secondary btn-glattt-sm">Suche leeren</button></x-empty-state-v2>`; `.empty-state-glattt`, `.empty-state`, `<x-card-state>` sehen gleich aus |
+| Kennzahlen | `.stat-strip-glattt` (Teil 12h), Akten: `.client-v2-keyline-glattt` | Beschriftung über dem Wert, Symbol freiwillig in `--text-secondary`, Farbe nur am Trend |
+| Stand / Datenquelle | `.stat-stand-glattt` (Teil 12i) | „Stand 17:50“ + Aktualisieren; Statusabzeichen im Kopf der Berichtsseiten („Aktuell“, „Sync …“) erscheinen in derselben ruhigen Form, Fehler bleiben rot |
+| Status-Abzeichen | `.badge-glattt-<success\|warning\|danger\|info\|neutral>`, Kopf-Chip `.client-v2-chip-glattt` (Teil 12j) | klein, getönt, feine Linie, Töne `--v2-status-*`; Seiten setzen keine eigene Größe oder Farbe |
+| Modal-Kopf | Teil 7 | Kopf ohne Fläche, Titel dunkel, Schließen-Knopf ohne Rahmen (vorher dreifach definiert) |
+| Dichte Tabelle | Teil 6 | eine Zeilendichte für alle Listen (vorher in sieben Seitenblöcken kopiert) |
+
+### Award-Niveau: zentrale Bausteine (seit 20.12.2026)
+
+Nach dem Audit über 71 Seiten (Schnitt 1,6 von 3) hat Jan verlangt: „Jede Seite muss award-reif
+sein.“ Was dafür zentral gebaut ist und von keiner Seite nachgebaut wird:
+
+| Baustein | Datei | Wirkung |
+|---|---|---|
+| Statusfarben, gedämpfter Text, Palette | Teil 1b | Alle Paare ≥ 4,5 : 1, hell und dunkel; Info in Petrol, nie Blau |
+| Fokus und Tastatur | Teil 1b, `sidebar.blade.php`, `public/js/modal-a11y.js` | Petrol-Ring, „Zum Inhalt springen“, geschlossene Panels nicht fokussierbar, ⌘K = Suche, ⌘J = glatttBert (⇧⌘F bleibt), Reiterbänder mit ←/→/Pos1/Ende |
+| Modale und Info-Panels als Dialog | `public/js/modal-a11y.js` | `role=dialog`, Fokus hinein und zurück, Tab bleibt drin, Esc über den Schließen-Knopf; Modale ohne Größenklasse = Seitenblatt, mobil Blatt von unten |
+| Diagramm-Theme | `public/js/echarts-glattt.js` (`glatttV2Decorate`) | Deutsche Zahlen, Tooltip/Achsen in Hub-Farben, Palette Petrol/Gold; explizite Angaben der Seite gewinnen, Institutsfarben bleiben |
+| Seitenweiche | `<html data-route="…">` | `html.design-v2[data-route^="hub.contracts"] …` statt `body:has(.seite)` — der `:has` kostete bis zu 3 s Stilberechnung je Aufruf |
+| Anzeige-Helfer | `public/js/display-glattt.js` (`GlatttDisplay`) | Phorest-Rohnamen lesbar („Abo.LS-39 — ACHSELN“ → „Achseln · Abo“), Telefonnummern gruppiert, Emojis aus Meldungstiteln |
+| „Noch keine Werte“ | `window.kpiComparisonWithoutBasis` (`kpi-dashboard.js`) | −100 % bzw. ±1.000 % ohne tragfähige Basis neutral statt rot — eine Regel für alle Kennzahlen |
+| Diagramm und Tabelle zusammen | `.stats-table-glattt` + `statsTogether` | Ein Weg in allen 82 Statistik-Partials (`StatsTableTogetherConventionTest`) |
+| Leerzustand | `<x-empty-state-v2>` | Symbol, Titel, ein Satz, nächster Schritt |
+
+Gemeinsame Bausteine für Reiterband, Chips, Suchfeld, Seitentitel, Kennzahlen, Stand und
+Status-Abzeichen stehen in Teil 12 und in `.github/agents/design-system.md`, Abschnitt „Neues Design:
+Bausteine“.
 
 ### Modale: drei Formen
 
@@ -174,6 +218,11 @@ fehlt eine, greift der bisherige Platzhalter.
 - `tests/Feature/HubDesignSwitchTest.php` — Schalter, Wurzelklassen, Dichte, iOS-App ausgenommen.
 - `tests/Feature/StartPageDesignV2Test.php`, `tests/Feature/ReportsDesignV2Test.php` — neues und
   altes Markup der Seiten.
+- `tests/Unit/Design2StylesheetConventionTest.php` — eigene Datei, Wurzelklassen, Einbindung direkt nach dem Theme.
+- `tests/Unit/StatsTableTogetherConventionTest.php` — Diagramm und Tabelle zusammen über einen Weg.
+- `tests/Feature/NavigateShellTest.php` — Seitenwechsel ohne Layout-Ballast.
+- `tests/Feature/TeamDesignV2KeyboardTest.php` — Pfeiltasten an Reiterbändern nur im neuen Design.
+- `tests/Feature/BertGreetingSeenTest.php` — glatttBert-Begrüßung einmal je Konto.
 
 ### Fallstricke
 
@@ -186,17 +235,20 @@ fehlt eine, greift der bisherige Platzhalter.
 - **Seitenleiste ist `@persist`:** Ihr Aussehen hängt an `design-v2-shell`, deshalb trägt jede
   Hub-Seite der Nutzerin diese Klasse, auch nicht umgestellte.
 
-## Offene Punkte (Stand 15.12.2026)
+## Offene Punkte (Stand 20.12.2026)
 
-- Abnahme durch Jan; Dichte „Komfortabel“, Safari, Desktop-App und echtes iPad sind ungeprüft.
+- Abnahme durch Jan auf Staging; echtes iPad und Safari ungeprüft (gemessen in Chromium = Desktop-App).
 - Klickanleitungen zeigen das bisherige Design, bis das neue für alle gilt.
-- Doppelte Bausteine zusammenführen: Zeile mit dem Wichtigsten, Chips und Reiter-Zähler liegen
-  im Block KUNDEN und werden von anderen Blöcken mitbenutzt; zwei Stapel-Klassen für
-  Berichtsseiten; die Regel „eigene Tabelle unter dem Diagramm“ steht in drei Blöcken.
 - Chat: In der Dichte „Kompakt“ ist das Grundmaß 15 px, die Blasen sind dadurch etwa 6 % kleiner.
+- Kundenakte, Reiter Service: liest weiter aus Zendesk (Datenquelle, kein Designthema).
 
 ## Changelog
 
+- **20.12.2026:** Award-Welle nach dem Audit über 71 Seiten: zentrale Grundlage (Teil 1b,
+  `modal-a11y.js`, Diagramm-Theme, `data-route`), gemeinsame Bausteine (Teil 12), alle Seitengruppen
+  auf Note 3 in den zwölf Prüfpunkten nachgezogen (Kontrast ≥ 4,5 : 1, Layout-Sprünge < 0,05,
+  Tastatur, Dunkelmodus, mobil), glatttBert als Seitenblatt, großes Suchfenster auch im Browser.
+  Design 2 in eigene Datei `theme_glattt_design2.css` ausgelagert.
 - **20.12.2026:** Desktop-App 1.3.0 mit neuer Leiste (`desktop-bar-v2`): Suche als Fenster über
   dem Blatt, Mitteilungen unter der Glocke, Inhalt als Blatt mit runder Ecke.
 - **15.12.2026:** Wellen 2–5: Verkauf, Finanzen, Team, Betrieb, System, Chat-Rahmen,

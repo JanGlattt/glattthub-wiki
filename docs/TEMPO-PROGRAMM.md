@@ -118,19 +118,39 @@ Auf Prod über den Nur-Lese-Zugang (`claude_readonly`) oder `prod-artisan.sh`.
 
 Tests: `tests/Feature/WebVitalsTest.php`.
 
+### Stilberechnung: Seitenweichen über `data-route`
+
+Jede Seite trägt ihren Routennamen am `<html>` (`data-route`, serverseitig, überlebt `wire:navigate`).
+Seitenweichen im neuen Design heißen `html.design-v2[data-route^="hub.…"]` statt `body:has(.seite)`.
+Von 221 `body:has()`-Weichen sind die des neuen Designs alle umgestellt; übrig sind allgemeine
+Rahmen-Weichen des alten Designs. Stilberechnung je Aufruf (warm, lokal):
+
+| Seite | vorher | nachher |
+|---|---|---|
+| Startseite | 437 ms | 107 ms |
+| Verträge | 729 ms | 178 ms |
+| Verkaufsstatistik | 3.041 ms | 936 ms vor der Umstellung der Berichte-Blöcke |
+
+### Theme aufgeteilt
+
+Das neue Design steht in `public/css/theme_glattt_design2.css` (588 KB) und lädt nur, wenn es greifen
+kann — wer das neue Design nicht nutzt, lädt 1,7 statt 2,3 MB CSS. Details:
+[Neues Hub-Design](HUB-DESIGN-2.md), Abschnitt „Styles“.
+
+### Desktop-App: Hintergrund-Tabs gedrosselt
+
+`electron/tabs.cjs` → `applyThrottling()`: ungedrosselt nur der sichtbare Tab (im Nebeneinander beide)
+und der erste Tab als Hüter der Echtzeit-Verbindung (Chat, Glocke, Badge). Wirkt ab dem nächsten Build.
+
 ### Nächste Schritte
 
-1. **Seitenweichen ersetzen:** `body:has(.seite)` durch eine Seiten-Klasse am `<html>`, die
-   der Server setzt. Der Gegenversuch auf der Verkaufsstatistik senkte die Stilberechnung
-   von 3.041 auf 223 ms.
-2. **Theme aufteilen:** Grundlage, altes Design, Design 2 und je Seitengruppe eine Datei.
-   Jede Klasse steht genau einmal, ein Konventionstest wacht (Entscheidung Jan,
-   20.12.2026: erlaubt, wenn keine redundanten Klassen entstehen).
-3. **Electron:** Hintergrund-Tabs wieder drosseln und den Chat-Herzschlag anders sichern.
-4. **Skripte ohne `data-navigate-once`:** Rund 20 Skripte im `<body>` des Layouts laufen bei
-   jedem Wechsel neu. Die meisten sichern sich zwar ab, kosten aber trotzdem Ausführungszeit.
+1. Messpunkt auf Prod auswerten (`vitals:report --platform=desktop`), langsamste Seiten zuerst.
+2. Seitenblöcke des neuen Designs je Seitengruppe nur auf ihren Seiten laden (lohnt erst, wenn die
+   Messung zeigt, dass Parsen noch zählt).
+3. Skripte ohne `data-navigate-once` im Layout prüfen (laufen bei jedem Wechsel neu).
 
 ## Changelog
 
+- **20.12.2026 (abends):** Seitenweichen über `data-route`, Theme aufgeteilt, Hintergrund-Tabs der Desktop-App gedrosselt.
 - **20.12.2026:** `@persistShell` für die Rahmen-Teile, Messpunkt `web_vital_samples` mit
   `vitals:report`.
