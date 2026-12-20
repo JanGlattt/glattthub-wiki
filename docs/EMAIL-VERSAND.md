@@ -98,6 +98,27 @@ Host, Port und Passwort sind ausgeblendet und werden nicht gebraucht.
   Delegation; „has not been used“ = Gmail-API im Projekt aus. Ein Absender ohne „Senden als“ wird von
   Gmail still durch das Konto ersetzt.
 
+### E-Mail-Signaturen aller Postfächer (seit 20.12.2026)
+
+Alle Workspace-Postfächer bekommen dieselbe Signatur (Variante „D2“, Entscheidung Jan 20.12.2026):
+Name und Funktion links, Logo rechts, darunter Kontakt, die Institute als verlinkte Städte
+(`glattt.com/standorte/<stadt>/`) und klein die Pflichtangaben der GmbH samt Vertraulichkeitshinweis.
+Institutspostfächer zeigen statt der Firmenadresse ihren Standort mit Telefon, WhatsApp und
+Öffnungszeiten.
+
+- **Setzen:** Admin → System → **E-Mail-Signaturen** (Recht `manage_email_settings`): Vorschau je
+  Postfach, „Setzen“ einzeln, „Nur mein Postfach setzen“, „Alle setzen“. Eigene Änderungen in Gmail
+  werden beim nächsten Setzen überschrieben.
+- **Daten:** `config/mail_signatures.php` (Firma, Institute, Postfächer mit Funktion und Telefon);
+  Vorlage `resources/views/emails/signature.blade.php`; Logik `App\Services\Google\MailSignatureService`.
+- **Technik:** `PATCH users/{postfach}/settings/sendAs/{postfach}` mit `signature`, im Namen des Postfachs
+  über die schlüssellose Delegation (`GoogleDelegation`). Voraussetzung: Bereich
+  `https://www.googleapis.com/auth/gmail.settings.basic` bei Client-ID 118060121939585387594 in der
+  Admin-Konsole. Läuft nur im Hub auf Cloud Run (signJwt), nicht lokal.
+- **Logo** immer als öffentliche PNG-Adresse (`/images/glattt-logo-complete.png` über `PUBLIC_URL`),
+  nie angehängt und nie als SVG: Angehängte Logos erschienen bei Empfängern als Platzhalter
+  „img-…“, SVG zeigt Gmail nicht an.
+
 ### Konfiguration (SMTP)
 
 #### Pflichtfelder
