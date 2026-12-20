@@ -110,9 +110,15 @@ Pflichtformulare (z. B. SEPA-Mandat), Phorest-PDFs dürfen das nicht beeinflusse
 - Die PDFs enthalten IBAN und Unterschrift: nur im privaten Bucket, nie in Logs oder Tickets.
 - `updatedAt` aus GraphQL ist Ortszeit ohne Zone, der REST-Inhalt liefert UTC mit `Z`.
 - Viele Formulare tragen keine Mandatsreferenz; die Datumszuordnung ist der Regelfall.
+- Chromium übernimmt den Seitentitel der Phorest-Weboberfläche („PhorestDesktop“) als PDF-Titel.
+  Der Hub setzt beim Ausliefern „Formular – Kundin – Datum“ per inkrementeller PDF-Aktualisierung
+  (`App\Support\PdfDocumentTitle`); die Dateien im Bucket bleiben unverändert.
 - Der Abzug läuft unter Jans Phorest-Anmeldung — Phorest sieht viele Lese-Abfragen; geschrieben
   wird in Phorest nichts.
 
 ## Changelog
 
+- **20.12.2026:** Import auf Prod: 13.695 PDFs (34 über Mandatsreferenz, 12.600 über Datum, 1.061 ohne
+  Vertrag); Import lädt vorab und schreibt in Blöcken (vorher > 25 Min über den Proxy); PDF-Titel
+  „Formular – Kundin – Datum“.
 - **18.12.2026:** Hub-Seite (Tabelle, Import, Anzeige Web + App), Titelsammlung und Probe-Abzug.
