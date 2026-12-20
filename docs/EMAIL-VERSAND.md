@@ -109,8 +109,13 @@ Institutspostfächer zeigen statt der Firmenadresse ihren Standort mit Telefon, 
 - **Setzen:** Admin → System → **E-Mail-Signaturen** (Recht `manage_email_settings`): Vorschau je
   Postfach, „Setzen“ einzeln, „Nur mein Postfach setzen“, „Alle setzen“. Eigene Änderungen in Gmail
   werden beim nächsten Setzen überschrieben.
-- **Daten:** `config/mail_signatures.php` (Firma, Institute, Postfächer mit Funktion und Telefon);
+- **Daten aus dem Hub:** Personen = aktive Hub-Konten mit Adresse in `labrado-schlueter.com` oder
+  `glattt.com` (Name, **Position**, **Telefon (dienstlich)** `users.work_phone`, Stamm-Institut), gepflegt
+  im Konto unter Hub-Nutzer. Institutspostfächer mit Telefon und WhatsApp aus dem Institut-Modul
+  (`institute_contacts`). `config/mail_signatures.php` hält nur Firmenangaben, Straßenadressen der
+  Institute (Branch-ID → Adresse), ausgeschlossene Konten und gemeinsame Postfächer (kundenservice@).
   Vorlage `resources/views/emails/signature.blade.php`; Logik `App\Services\Google\MailSignatureService`.
+  Nach einer Änderung im Konto die Signatur auf der Admin-Seite neu setzen — sie aktualisiert sich nicht von selbst.
 - **Technik:** `PATCH users/{postfach}/settings/sendAs/{postfach}` mit `signature`, im Namen des Postfachs
   über die schlüssellose Delegation (`GoogleDelegation`). Voraussetzung: Bereich
   `https://www.googleapis.com/auth/gmail.settings.basic` bei Client-ID 118060121939585387594 in der
