@@ -191,6 +191,13 @@ Zebra nennt dafür etwa ein Jahr Haltbarkeit — zu kurz für Ersatzteile.
 - **`~SD` aus dem Etikettenformat überschreibt die im Drucker gespeicherte Druckdichte** (Büro:
   25 für Harzband). Ist `darkness` am Format gesetzt, muss der Wert zum Farbband passen.
 
+**Versatz je Format (`offset_x_mm`, `offset_y_mm`, seit 21.12.2026).** Bedruckt der Drucker eine Rolle
+zu hoch oder zu weit links, schiebt `LabelZplRenderer::at()` jeden Feldanfang (`^FO`) um diese
+Millimeter (−5 bis 5; positiv = nach rechts bzw. unten). Der Versatz steckt nur in den Druckdaten —
+keine `^LT`/`^LS`-Befehle, der Drucker bleibt, wie er eingestellt ist. Geprüft wird mit dem Testdruck:
+Der Rahmen muss rundum 1,5 mm vom Rand stehen. Anlass: ZD421 im Büro druckte die Rolle 75 × 50 mm
+auch nach dem Kalibrieren rund 2 mm zu hoch und 1,5 mm zu weit links.
+
 ### Tests
 
 `tests/Feature/InventoryApiTest.php` (Buchen, Pflicht-Ziel, kein Bestand unter null, Scan,
