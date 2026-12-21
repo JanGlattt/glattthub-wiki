@@ -1011,6 +1011,28 @@ Jan wählte am 16.10.2026 Variante A + C: Ein Anruf soll auch auffallen, wenn ei
 - **Test:** `scripts/anruf-pruefstand/run.sh desk` startet die echte App (eigenes Profil) gegen den lokalen Hub und
   prüft Fenster, Annehmen, Ablehnen und Auflegen.
 
+### Etikettendruck (seit 1.3.3)
+
+Die Inventar-Seite druckt Etiketten am Zebra-Drucker im eigenen Netz. `electron/label-printer.cjs`
+nimmt über `electron-label:send` Adresse und Druckdaten (ZPL, vom Hub gerechnet) entgegen und
+schickt sie wie die iOS-App: zuerst verschlüsselt an **Port 9143** (Raw über TLS — Drucker mit
+EU-RED-Firmware haben 9100 abgeschaltet), nur bei „Connection refused“ an **9100**.
+
+- **Brücke:** `window.electronLabelPrinter.send(host, zpl)` (leer = nur Verbindung prüfen) und
+  `.forget(host)`; Antwort `{ ok, code, message }` mit fertiger deutscher Meldung.
+- **Schutz:** Nur Seiten des Hubs dürfen drucken (`isHubUrl` auf den Absender), und nur an private
+  IPv4-Adressen oder Namen ohne Punkt bzw. auf `.local` — die Brücke öffnet keine Verbindungen ins
+  Internet. Höchstens 2 MB Druckdaten.
+- **Zertifikat:** selbstsigniert; der SHA-256-Fingerabdruck wird beim ersten Kontakt je Adresse in
+  `label-printer-trust.json` (Benutzerordner der App) gemerkt und danach verlangt.
+- **Bestätigung:** Hinter den Druckdaten steht `~HS`; „gedruckt“ gilt erst mit der Statusantwort
+  des Druckers (6 s), sonst Meldung „nicht bestätigt“.
+- **macOS fragt einmal** nach dem Zugriff auf das lokale Netzwerk
+  (`NSLocalNetworkUsageDescription` in `electron-builder.config.cjs`). Wird das abgelehnt, meldet
+  die App „antwortet nicht“ — Freigabe unter Systemeinstellungen → Datenschutz → Lokales Netzwerk.
+- **Tests:** `node --test electron/tests/label-printer.test.cjs` (Adressprüfung, Fingerabdruck,
+  Statusantwort).
+
 ### Bekannte Einschränkungen
 
 | Einschränkung | Beschreibung |
@@ -1068,6 +1090,7 @@ Das Profil wird nur bei Änderungen der Berechtigungen neu erzeugt; `asc-profile
 
 | Datum | Version | Änderung |
 |---|---|---|
+| 21.12.2026 | 1.3.3 | **Etikettendruck am Mac:** Die Inventar-Seite druckt Etiketten direkt am Zebra-Drucker im eigenen Netz (TLS-Port 9143, Rückfall 9100, Bestätigung per Druckerstatus); Karte „Etikettendrucker an diesem Mac“, „Alle drucken“ in der Druckliste |
 | 20.12.2026 | 1.3.1 | App-Kennung an jeder Hub-Anfrage (auch über den Service Worker); „Nach Updates suchen …“ antwortet sofort: „aktuell“ oder „wird geladen“ mit laufendem Balken am Dock-Symbol, danach die Neustart-Frage; Meldung, wenn der Update-Server nicht erreichbar ist |
 | 20.12.2026 | 1.3.0 | **Neue Leiste im neuen Hub-Design:** Tabs (aktiv = gold), Suche, Glocke und Avatar mit Abmelde-Ring in einer Zeile; Suche als Fenster über dem Inhalt, Mitteilungen unter der Glocke; nur bei eingeschaltetem neuen Design (`NativeApp::desktopBarV2()`), sonst unverändert |
 | 15.11.2026 | 1.2.14 | Rechtschreib-Vorschläge und „ins Wörterbuch aufnehmen“ im Rechtsklick-Menü von Eingabefeldern |

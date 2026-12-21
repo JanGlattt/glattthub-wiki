@@ -270,6 +270,26 @@ Druckliste als A4-Bogen (PDF, `LabelSheetService`, Vorlage `pdf/inventory-labels
 stehen in den Maßen ihres Formats mit Schnittrahmen. Die App druckt dieselbe Liste am
 Etikettendrucker und meldet jeden Eintrag über `print-jobs/{id}/printed` ab.
 
+### Druck am Mac (Desktop-App ab 1.3.3)
+
+Seit 21.12.2026 druckt auch die Inventar-Seite des Hubs am Etikettendrucker — aber nur in der
+Desktop-App, denn ein Browser kann den Drucker nicht ansprechen (Rohdaten über TLS, Port 9143).
+Die Seite holt dieselben Druckdaten wie die iOS-App (`GET labels/zpl`) und reicht sie über die
+Preload-Brücke `window.electronLabelPrinter.send(host, zpl)` an den Hauptprozess
+(`electron/label-printer.cjs`, Details in [DESKTOP-APP.md](DESKTOP-APP.md), Abschnitt
+„Etikettendruck“). Es gibt keinen zweiten Renderer: Versatz, Format und Inhalt sind mit dem Druck
+aus der App identisch.
+
+- **Sichtbarkeit:** `printer.available` (Brücke vorhanden) blendet die Karte „Etikettendrucker an
+  diesem Mac“ ein, `canPrint` (zusätzlich Adresse gesichert) die Knöpfe „Alle drucken“ und
+  „Drucken“ in der Druckliste, „Testdruck“ je Format und „Etikett drucken“ an Lagerplatz und
+  Teil-Akte. Im Browser und in älteren App-Versionen bleibt alles wie zuvor.
+- **Adresse je Mac:** `localStorage['inventory.printer.host']`. „Sichern“ ruft
+  `electronLabelPrinter.forget(host)` — die App lernt das Zertifikat des Druckers neu an.
+- **Abhaken:** `printJob()` meldet einen Eintrag erst nach bestätigtem Druck über
+  `print-jobs/{id}/printed` ab; „Alle drucken“ bricht beim ersten Fehler ab, der Rest bleibt stehen.
+- **Rückmeldung** über `window.showToast`; die Fehlermeldungen kommen fertig aus der App.
+
 ### Mitteilung bei Mindestbestand
 
 Katalog-Anlass `inventory.low_stock` (Modul Betrieb, Zielgruppe Recht `manage_inventory`): eine
