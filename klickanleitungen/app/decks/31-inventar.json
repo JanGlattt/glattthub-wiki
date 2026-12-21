@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: finden, scannen, buchen, Regalplan, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "App · Inventar",
  "footerArea": "App",
- "stand": "04.12.2026",
- "version": "1.6",
+ "stand": "21.12.2026",
+ "version": "1.7",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
   "Jeder Artikel hat ein **Foto** und einen **festen Platz**: „Zu finden: K · R03 · B2“ heißt Regal 3, Brett 2 (von unten gezählt).",
@@ -295,7 +295,7 @@
     {
      "n": 1,
      "title": "Drucker einrichten",
-     "text": "Oben den Druckweg wählen. **Bluetooth:** Drucker einschalten, **„Koppeln“** antippen und den Zebra-Drucker auswählen — danach erkennt ihn die App von selbst. **WLAN:** die Adresse des Druckers eintragen (steht auf seinem Konfigurations-Etikett) und sichern. **„Verbindung testen“** zeigt, ob er erreichbar ist."
+     "text": "Oben den Druckweg wählen. **Bluetooth:** Drucker einschalten, **„Koppeln“** antippen und den Zebra-Drucker auswählen — danach erkennt ihn die App von selbst. **WLAN:** die Adresse des Druckers eintragen (steht auf seinem Konfigurations-Etikett) und sichern. **„Verbindung testen“** zeigt, ob er antwortet."
     },
     {
      "n": 2,
@@ -305,7 +305,7 @@
     {
      "n": 3,
      "title": "Rolle gewechselt",
-     "text": "Nach einem Rollenwechsel **„Rolle gewechselt: kalibrieren“** und danach **„Testdruck“** — der Rahmen muss an der Etikettenkante sitzen."
+     "text": "Nach einem Rollenwechsel **„Rolle gewechselt: kalibrieren“** und danach **„Testdruck“** — der Rahmen muss rundum gleich weit vom Rand stehen. Sitzt er versetzt, gleicht das Büro es im Hub am Etikettenformat aus (**Versatz**, Anleitung „Betrieb 6“)."
     },
     {
      "n": 4,

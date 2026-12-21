@@ -242,12 +242,21 @@ const PLAN = [
     await page.evaluate(async () => { await Alpine.$data(document.querySelector('.inventory-page')).setView('stats'); });
     await L.wait(page, 4000);
   }]] },
+  // Etiketten: Die Karte „Etikettendrucker an diesem Mac“ gibt es nur in der Desktop-App — für die Aufnahme
+  // wird ihr Zustand gesetzt (kein Druck, die Brücke zur App fehlt im Browser).
   { name: 'inventar-web-etiketten-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { await Alpine.$data(document.querySelector('.inventory-page')).setView('labels'); });
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('labels'); d.printer.available = true; d.printer.host = '10.10.10.120'; });
     await L.wait(page, 1200);
   }]], marks: [
-    { id: 'bogen', kind: 'badge', n: 1, ...L.byText('.inventory-page a', 'Bogen als PDF'), at: 'l' },
-    { id: 'format', kind: 'badge', n: 2, ...L.byText('.inventory-page .card-glattt-title', 'Etikettenformate'), at: 'l' },
+    { id: 'drucker', kind: 'badge', n: 1, ...L.byText('.inventory-page .card-glattt-title', 'Etikettendrucker an diesem Mac'), at: 'l' },
+    { id: 'liste', kind: 'badge', n: 2, ...L.byText('.inventory-page .card-glattt-title', 'Druckliste'), at: 'l' },
+    { id: 'format', kind: 'badge', n: 3, ...L.byText('.inventory-page .card-glattt-title', 'Etikettenformate'), at: 'l' },
+  ] },
+  { name: 'inventar-web-format-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('labels'); const f = d.formats.find((x) => x.is_default) || d.formats[0]; d.openFormat(f); d.formatForm.offset_x_mm = '1'; d.formatForm.offset_y_mm = '1,5'; });
+    await L.wait(page, 1200);
+  }]], marks: [
+    { id: 'versatz', kind: 'badge', n: 1, ...L.byText('.modal-glattt label', 'Versatz nach rechts in mm'), at: 'l' },
   ] },
 ];
 

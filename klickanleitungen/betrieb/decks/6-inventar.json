@@ -13,14 +13,14 @@
  "subtitle": "Klickanleitung für das Inventar im glatttHub — fester Platz und Suche, Regalplan, buchen, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "Betrieb · Inventar",
  "footerArea": "Betrieb",
- "stand": "04.12.2026",
- "version": "1.4",
+ "stand": "21.12.2026",
+ "version": "1.5",
  "notes": [
   "Das Inventar führt alles im **Keller der Scharnhorststraße**: Ersatzteile, Verbrauchsmaterial, Büro- und Marketing-Material.",
   "Jeder Artikel hat ein **Foto** und einen **festen Platz** — Regal und Brett stehen an jedem Artikel unter „Zu finden“.",
   "**Verbrauchsmaterial** hat ein Etikett am Brett, **große Ersatzteile** bekommen je Stück ein eigenes Etikett.",
   "Bei jeder **Entnahme** wird gewählt, wofür das Material ist — ein Institut oder das Büro.",
-  "Gescannt und am Etikettendrucker gedruckt wird in der **App** (Anleitung „App 31“)."
+  "Gescannt wird in der **App** (Anleitung „App 31“). Gedruckt wird am Etikettendrucker aus der **App** oder am **Mac in der Desktop-App**."
  ],
  "pages": [
   {
@@ -339,8 +339,8 @@
    ]
   },
   {
-   "h1": "Etiketten: Druckliste und Formate",
-   "sub": "Inventar → Etiketten. Oben die Druckliste, darunter die Etikettenformate.",
+   "h1": "Etiketten: am Mac drucken, Druckliste, Formate",
+   "sub": "Inventar → Etiketten. Oben der Etikettendrucker an diesem Mac, darunter die Druckliste und die Etikettenformate.",
    "card": {
     "title": "Etiketten",
     "text": "Inventar → Etiketten"
@@ -348,17 +348,47 @@
    "left": {
     "shot": "inventar-web-etiketten-light"
    },
-   "leftCaption": "Auf der Druckliste steht jedes Etikett, das noch gedruckt werden soll.",
+   "leftCaption": "Die Karte „Etikettendrucker an diesem Mac“ gibt es nur in der Desktop-App (ab Version 1.3.3), nicht im Browser.",
    "steps": [
     {
      "n": 1,
-     "title": "Bogen als PDF",
-     "text": "Druckt die ganze Druckliste als **A4-Bogen** auf dem Bürodrucker — zum Ausschneiden oder auf Etikettenbögen. Danach **„Gedruckt, Liste leeren“**. Am Etikettendrucker wird die Liste in der App gedruckt."
+     "title": "Drucker einmal eintragen",
+     "text": "In der **Desktop-App** die **Adresse des Druckers** eintragen (steht auf dem Konfigurations-Etikett: FEED und CANCEL zwei Sekunden halten, z. B. 10.10.10.120) und **„Sichern“**. Die Adresse gilt nur für diesen Mac; Mac und Drucker müssen im selben Netz sein. **„Verbindung testen“** zeigt, ob der Drucker antwortet. Fragt macOS beim ersten Mal nach dem Zugriff auf das lokale Netzwerk: **erlauben**."
     },
     {
      "n": 2,
-     "title": "Etikettenformat anpassen",
-     "text": "Angelegt sind die beiden Rollen **75 × 50 mm** und **60 × 30 mm**, beide **für alle Etiketten**. Kommt eine andere Rolle: **„+ Format“**, **Breite und Höhe in Millimetern** eintragen und „Alle Etiketten“ wählen. Nach jedem Rollenwechsel **„Standard“** auf die eingelegte Rolle setzen, in der App **„Rolle gewechselt: kalibrieren“** und einen **Testdruck** machen."
+     "title": "Druckliste drucken",
+     "text": "**„Alle drucken“** schickt die ganze Liste an den Etikettendrucker, **„Drucken“** in einer Zeile nur dieses Etikett; was gedruckt ist, verschwindet von der Liste. Ohne Desktop-App: **„Bogen als PDF“** druckt die Liste als A4-Bogen auf dem Bürodrucker, danach **„Gedruckt, Liste leeren“**. An einem Lagerplatz und in der Akte eines Teils steht in der Desktop-App zusätzlich **„Etikett drucken“** — ohne Umweg über die Liste."
+    },
+    {
+     "n": 3,
+     "title": "Etikettenformate",
+     "text": "Angelegt sind die beiden Rollen **75 × 50 mm** und **60 × 30 mm**, beide **für alle Etiketten**. Kommt eine andere Rolle: **„+ Format“**, **Breite und Höhe in Millimetern** eintragen und „Alle Etiketten“ wählen. Nach jedem Rollenwechsel **„Standard“** auf die eingelegte Rolle setzen, **„Rolle gewechselt: kalibrieren“** und einen **Testdruck** machen — am Mac oben in der Drucker-Karte oder in der App."
+    }
+   ]
+  },
+  {
+   "id": "etikettenformat-versatz",
+   "h1": "Etikettenformat: Sitzt der Druck richtig?",
+   "sub": "Inventar → Etiketten → „Bearbeiten“ an einem Format. Der Versatz schiebt den Druck auf dem Etikett, ohne am Drucker etwas zu verstellen.",
+   "card": {
+    "title": "Etikettenformat",
+    "text": "Etiketten → Format → Bearbeiten"
+   },
+   "left": {
+    "shot": "inventar-web-format-light"
+   },
+   "leftCaption": "Der Versatz gilt je Format, also je Rolle — für die App und für den Druck am Mac.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Versatz eintragen",
+     "text": "Zuerst **kalibrieren** und einen **Testdruck** machen: Er druckt einen Rahmen, der rundum gleich weit vom Rand stehen soll. Sitzt er zu weit links, bei **„Versatz nach rechts“** die fehlenden Millimeter eintragen; sitzt er zu hoch, bei **„Versatz nach unten“**. Minus schiebt nach links bzw. nach oben, erlaubt sind −5 bis 5 mm. **„Speichern“**, erneut Testdruck, in Schritten von 0,5 mm nachziehen."
+    },
+    {
+     "n": 2,
+     "title": "Schwärzung",
+     "text": "Das Feld **bleibt in der Regel leer** — dann gilt die Einstellung des Druckers. Ein Wert hier überschreibt sie bei jedem Druck und muss zum Farbband passen."
     },
     {
      "n": 3,

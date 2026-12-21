@@ -10,7 +10,7 @@ Deck-Format: `klickanleitungen/README.md` und Wiki `docs/KLICKANLEITUNGEN.md`.
 | **3 — Formulare erstellen** | Editor, Feldtypen, Bedingungen, Einstellungen | Büro | v1.0, Screenshots offen |
 | **4 — Formulare teilen & Einreichungen** | Link erzeugen, ausfüllen lassen, Eingänge lesen | Institute | v1.0, Screenshots offen |
 | **5 — Services und Körperzonen** | Servicekatalog, Beratungs-Flag, Zuordnung zu Körperzonen | Büro | v1.0, Screenshots offen |
-| **6 — Inventar** | Seite, Lagerplätze, Buchen, Druckliste und Etikettenformate | Büro | v1.0, lokal mit Beispieldaten aufgenommen (01.12.2026) |
+| **6 — Inventar** | Seite, Lagerplätze, Buchen, Druck am Mac (Desktop-App), Druckliste, Etikettenformate mit Versatz | Büro | v1.5, lokal mit Beispieldaten aufgenommen (21.12.2026); die Drucker-Karte wird für die Aufnahme per Skript eingeblendet |
 
 Dokument 4 ist das einzige der Serie, das im Institut gebraucht wird — dort wird ein Formular
 geteilt und der Eingang gelesen, aber keines gebaut.
