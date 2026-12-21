@@ -161,6 +161,24 @@ Gemeinsame Bausteine für Reiterband, Chips, Suchfeld, Seitentitel, Kennzahlen, 
 Status-Abzeichen stehen in Teil 12 und in `.github/agents/design-system.md`, Abschnitt „Neues Design:
 Bausteine“.
 
+### Ladezustände (seit 20./21.12.2026)
+
+Jan: „großer Fan von Skeleton-Loadern“ — Laden als Platzhalter in der Form des Inhalts, sanftes
+Neuladen, Leer und Fehler mit Erklärung und nächstem Schritt. Ein Weg für alles:
+
+| Baustein | Wofür |
+|---|---|
+| `.skeleton-glattt` (Teil 12k) | Ein Stil für jeden Platzhalter: Schriftfarbe zu 8 %, passt hell und dunkel; erscheint erst nach 120 ms (kein Aufblitzen bei Antworten aus dem Cache); kein Glanz bei „Bewegung reduzieren“ |
+| `<x-skeleton-list-v2>` (Teil 12l) | Listen-Platzhalter als echte `.table-glattt` (Kopf 33 px, Zeile 40/54 px) — auch die Form von `<x-stat-skeleton type="table">` |
+| `<x-skeleton-block-v2 shape="detail\|fields\|photos\|text\|cards">` (Teil 12m) | Platzhalter in Modalen, Reitern und Drilldowns statt Ladekreis |
+| `public/js/nav-skeleton.js` (`V2_ROUTES`) | Platzhalter beim Seitenwechsel aus Teilen je Seite (`'head key6 band rows2'`); neue Seite = eine Zeile |
+| `<x-load-error-v2>` | Fehler beim Laden mit Erklärung und „Erneut laden“ — nie ein Leerzustand |
+| `window.hubErrorText()` (`public/js/v2-states.js`) | Deutsche Meldung statt Laravels „Server Error“ (nur im neuen Design) |
+| `aria-busy` an Knöpfen (`v2-states.js`) | Ein Klick, der einen schreibenden Aufruf auslöst, sperrt den Knopf bis zur Antwort (kein Doppelspeichern); Ausnahme per `data-busy="off"` |
+
+Sanftes Neuladen dimmt erst nach 150 ms (`refreshable-glattt` + `is-refreshing`). Fallstricke und
+Messrezept: Projektwissen `ladezustaende-design2`.
+
 ### Modale: drei Formen
 
 Die Form entsteht allein über CSS aus der vorhandenen Größenklasse — kein Markup ändert sich:
@@ -244,6 +262,9 @@ fehlt eine, greift der bisherige Platzhalter.
 
 ## Changelog
 
+- **21.12.2026:** Ladezustände: ein Platzhalter-Stil, Listen- und Block-Platzhalter, Seitenwechsel-
+  Platzhalter je Seite, Fehler mit „Erneut laden“ auf allen Seiten, deutsche Fehlermeldungen, Knöpfe
+  ohne Doppelauslösung.
 - **20.12.2026:** Award-Welle nach dem Audit über 71 Seiten: zentrale Grundlage (Teil 1b,
   `modal-a11y.js`, Diagramm-Theme, `data-route`), gemeinsame Bausteine (Teil 12), alle Seitengruppen
   auf Note 3 in den zwölf Prüfpunkten nachgezogen (Kontrast ≥ 4,5 : 1, Layout-Sprünge < 0,05,
