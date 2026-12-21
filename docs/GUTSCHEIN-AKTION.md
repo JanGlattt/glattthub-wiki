@@ -169,7 +169,12 @@ verfügbar:
    `phorest_transaction_items` mit `item_type = VOUCHER` (Stand Vortag). Umsatz = kassierter
    Betrag, Wert = Gutscheinwert inkl. Bonus (Kasse: Preis vor Rabatt, wie die Bonus-Kennzahl
    `voucher_sales_value`). Kassenposten, deren Seriennummer zu einer Online-Bestellung gehört,
-   zählen nicht doppelt; Erstattungen mindern ihren Tag. Die App zeigt die Monatsreihe `months`
+   zählen nicht doppelt; Erstattungen mindern ihren Tag. Kassenposten kommen nur aus der aktuellen
+   Fassung je Kassentag (`PhorestTransactionMirror::currentItems()`, seit 21.12.2026 — vorher zählten
+   nachgeladene Tage doppelt). **Nach Institut** (seit 21.12.2026, Frage Maren zu Magdeburg): Tabelle
+   unter dem Diagramm, Feld `branches` der Antwort — Online-Gutscheine nach `voucher_orders.branch_id`
+   (im Shop gewählt), Kasse nach dem Institut der Kasse; Reihenfolge und Farbe aus `InstituteColor`,
+   ausgeblendete Institute nur bei Auswahl in der Seitenleiste. Export-Quelle `voucher-sales-branches`. Die App zeigt die Monatsreihe `months`
    als gestapelte Balken (Baustein B).
 1. **Trichter der Gutschein-Aktion** (`gutscheinaktion.funnel`) — versendete WhatsApp → gekaufte
    Gutscheine → wahrgenommene Beratungsgespräche → abgeschlossene Verträge, jeweils mit Quote zur
