@@ -70,6 +70,9 @@ const PLAN = [
     ] },
   // ── 3 Vergangene Beratungsgespräche
   kopf('r3-kopf', '/hub/reports/past-consultations'),
+  // 24.11.2026: Rückblick-Kalender mit der Kennzahl „Vorher weg“ (storniert, verlegt, gelöscht)
+  karte('r3-verbleib', '/hub/reports/past-consultations', 'Rückblick Beratungsgespräche', {
+    steps: [['click', '.segmented-control-glattt-option', 'Vorher weg', 2500]] }),
   karte('r3-verlauf', '/hub/reports/past-consultations', 'Beratungsgespräche-Analyse'),
   karte('r3-ergebnis', '/hub/reports/past-consultations', 'Vorlauf & Termin-Erfolg'),
   // 18.10.2026: Online/Offline-Schalter der No-show-Matrix und das Nachfass-Ergebnis
@@ -163,6 +166,10 @@ const PLAN = [
   karte('r11-bloecke', '/hub/reports/office-meeting', 'SEPA: innerhalb 30 Tagen gezahlt'),
   // ── 12 Gutschein-Aktion
   kopf('r12-kopf', '/hub/reports/gutscheinaktion'),
+  // 21.12.2026: ganze Karte „Gutscheinverkäufe“ mit der neuen Tabelle „Nach Institut“
+  karte('r12-verkaeufe', '/hub/reports/gutscheinaktion', 'Gutscheinverkäufe', { marks: [
+    { id: 'institut', kind: 'frame', color: 'teal', sel: '.voucher-sales-branches' },
+  ] }),
   karte('r12-annahme', '/hub/reports/gutscheinaktion', 'Annahme der Gutschein-Aktion'),
   karte('r12-vergleich', '/hub/reports/gutscheinaktion', 'Gutscheinkäufer im Vergleich'),
   // ── 13 HR-Kennzahlen

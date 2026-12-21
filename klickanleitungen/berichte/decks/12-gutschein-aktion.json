@@ -12,8 +12,8 @@
  "subtitle": "Klickanleitung für die Berichte im glatttHub — Gutscheinverkäufe und die Beratungs-WhatsApp mit Gutschein",
  "eyebrow": "Berichte · Gutscheine",
  "footerArea": "Berichte",
- "stand": "20.12.2026",
- "version": "1.1",
+ "stand": "21.12.2026",
+ "version": "1.2",
  "notes": [
   "Seit 20.12.2026 heißt der Bericht **„Gutscheine“** und zeigt oben **alle Gutscheinverkäufe**: Online-Shop, WhatsApp-Aktion und Kasse.",
   "Der Bericht misst eine konkrete Aktion: **die WhatsApp mit Gutschein-Link zur ersten Beratungsbuchung**.",
@@ -51,6 +51,43 @@
    ],
    "hint": {
     "text": "Die **Kasse** kommt aus dem nächtlichen Phorest-Abgleich und steht auf dem **Stand von gestern**."
+   }
+  },
+  {
+   "h1": "Verkäufe nach Institut",
+   "sub": "Wer verkauft wie viele Gutscheine, online und an der Kasse.",
+   "card": {
+    "title": "Je Institut",
+    "text": "Shop, Aktion, Kasse"
+   },
+   "left": {
+    "shot": "r12-verkaeufe"
+   },
+   "leftCaption": "Karte „Gutscheinverkäufe“ mit der Tabelle „Nach Institut“ (Beispieldaten).",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Tabelle lesen",
+     "text": "Unter dem Diagramm steht **„Nach Institut“**: je Institut Online-Shop, WhatsApp-Aktion, Kasse, Umsatz, Gutscheinwert und Anzahl."
+    },
+    {
+     "n": 2,
+     "title": "Zuordnung verstehen",
+     "text": "Ein **Online-Gutschein** zählt für das Institut, das die Kundin im Shop gewählt hat, ein **Kassen-Gutschein** für das Institut der Kasse."
+    },
+    {
+     "n": 3,
+     "title": "Ein Institut ansehen",
+     "text": "Links in der Seitenleiste ein Institut wählen. Ausgeblendete Institute wie **Magdeburg** vor der Eröffnung erscheinen nur so."
+    },
+    {
+     "n": 4,
+     "title": "Exportieren",
+     "text": "Über **Export** gibt es die Tabelle als CSV („Gutscheinverkäufe je Institut“)."
+    }
+   ],
+   "hint": {
+    "text": "Institute ohne Verkauf im Zeitraum fehlen in der Tabelle."
    }
   },
   {
