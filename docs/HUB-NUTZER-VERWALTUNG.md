@@ -43,8 +43,8 @@ niemand vergibt Rollen oder ändert Konten über die eigene Rechte-Stufe hinaus.
 | Regel | Methode | Greift in |
 |---|---|---|
 | Mindestens eine **aktive** Super-Admin (ohne `archived_from`) | `isLastSuperAdmin()`, `roleChangeError()`, `archiveError()`, `deleteError()` | EditUser, Aktionen, Massenaktionen |
-| Rollen nur bis zur eigenen Stufe (alle Rechte der Rolle selbst haben; Super-Admin-Rolle nur als Super-Admin) | `assignableRoleIds()`, `roleChangeError()` | Formular (ausgegraut), EditUser, `UserProvisioningService::create()`/`options()` (Konto-Assistent der Personalübersicht) |
-| Konten mit mehr Rechten nicht bearbeiten | `canManage()`, `manageError()` | `UserPolicy::update/delete`, Aktionen, Zugang-Karte (`UserAccessController`, 403) |
+| Rollen nur bis zur eigenen Stufe (alle Rechte der Rolle selbst haben; Super-Admin-Rolle nur als Super-Admin; eine Super-Admin vergibt jede Rolle) | `assignableRoleIds()`, `roleChangeError()` | Formular (ausgegraut), EditUser, `UserProvisioningService::create()`/`options()` (Konto-Assistent der Personalübersicht) |
+| Konten mit mehr Rechten nicht bearbeiten — gilt nicht für Super-Admins, die jedes Konto bearbeiten (seit 21.12.2026) | `canManage()`, `manageError()` | `UserPolicy::update/delete`, Aktionen, Zugang-Karte (`UserAccessController`, 403) |
 | Ansehen als | `impersonationError()` | nur mit `impersonate_users`, nie Super-Admins, Archivierte, Dienstkonten |
 
 **Welche Rolle Super-Admin ist**, sagt die Spalte `roles.is_super_admin` (Migration
