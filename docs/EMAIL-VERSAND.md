@@ -103,8 +103,12 @@ Host, Port und Passwort sind ausgeblendet und werden nicht gebraucht.
 Alle Workspace-Postfächer bekommen dieselbe Signatur (Variante „D2“, Entscheidung Jan 20.12.2026):
 Name und Funktion links, Logo rechts, darunter Kontakt, die Institute als verlinkte Städte
 (`glattt.com/standorte/<stadt>/`) und klein die Pflichtangaben der GmbH samt Vertraulichkeitshinweis.
-Institutspostfächer zeigen statt der Firmenadresse ihren Standort mit Telefon, WhatsApp und
-Öffnungszeiten.
+Institutspostfächer **und Mitarbeiterinnen mit Stamm-Institut** zeigen statt der Firmenadresse
+ihren Standort mit Telefon, WhatsApp, Öffnungszeiten und Link auf die eigene Standortseite;
+„Weitere Institute“ lässt das eigene weg. Büro und Geschäftsführung (Stamm-Institut „alle“ oder leer)
+zeigen die Firma (Jan, 21.12.2026). Kontaktangaben stehen mit kleinen goldenen Symbolen statt
+Wörtern, in zwei bündigen Spalten; Telefon (`tel:+49…`), WhatsApp (`wa.me/49…`), E-Mail und Website
+sind klickbar. Freigabe durch die Geschäftsführung steht aus (21.12.2026), bis dahin nur Jans Postfach gesetzt.
 
 - **Setzen:** Admin → System → **E-Mail-Signaturen** (Recht `manage_email_settings`): Vorschau je
   Postfach, „Setzen“ einzeln, „Nur mein Postfach setzen“, „Alle setzen“. Eigene Änderungen in Gmail
@@ -120,6 +124,11 @@ Institutspostfächer zeigen statt der Firmenadresse ihren Standort mit Telefon, 
   über die schlüssellose Delegation (`GoogleDelegation`). Voraussetzung: Bereich
   `https://www.googleapis.com/auth/gmail.settings.basic` bei Client-ID 118060121939585387594 in der
   Admin-Konsole. Läuft nur im Hub auf Cloud Run (signJwt), nicht lokal.
+- **Symbole und Fallen:** Die Symbole sind PNGs (36 px, angezeigt 12 px) unter `public/images/signature/`
+  über die öffentliche Adresse — Gmail und Outlook zeigen in Signaturen kein SVG, Emojis sehen je
+  Programm anders aus. Jedes Symbol trägt `display:inline-block` im eigenen `style`: Das Grundstylesheet
+  des Admin-Backends (und manche Mailprogramme) machen Bilder sonst zum Block, der Text rutscht unter
+  das Symbol. Rufnummern wandelt `MailSignatureService::international()` um („0157-58 15 39 97“ → `4915758153997`).
 - **Logo** immer als öffentliche PNG-Adresse (`/images/glattt-logo-complete.png` über `PUBLIC_URL`),
   nie angehängt und nie als SVG: Angehängte Logos erschienen bei Empfängern als Platzhalter
   „img-…“, SVG zeigt Gmail nicht an.
