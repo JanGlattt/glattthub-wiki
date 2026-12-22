@@ -1,0 +1,267 @@
+{
+ "out": "../pdf/Berichte-18-bwa",
+ "meta": "../meta.json",
+ "shots": "../shots",
+ "series": "Berichte",
+ "nr": 18,
+ "of": 18,
+ "audience": "admin",
+ "title": [
+  "BWA"
+ ],
+ "subtitle": "Klickanleitung für die Berichte im glatttHub — die Auswertungen des Steuerbüros: Ergebnis, Institute im Vergleich, Plan/Ist und Kosten bis zur einzelnen Buchung",
+ "eyebrow": "Berichte · BWA",
+ "footerArea": "Berichte",
+ "stand": "22.12.2026",
+ "version": "1.0",
+ "notes": [
+  "Die **BWA** liest die Auswertungen des Steuerbüros (DATEV-PDFs aus dem Drive-Ordner „BWA und weitere Auswertungen“) jede Nacht selbst ein — niemand muss etwas hochladen.",
+  "Sichtbar nur für die **Geschäftsführung** (Recht „BWA ansehen“, Rollen admin und Super-Admin): Die BWA enthält Gehälter und Buchungstexte.",
+  "Alle Zahlen in dieser Anleitung sind **erfunden**."
+ ],
+ "pages": [
+  {
+   "id": "monat-und-kennzahlen",
+   "h1": "Monat und Kennzahlen",
+   "sub": "Eine Lieferung des Steuerbüros auf einen Blick.",
+   "card": {
+    "title": "Kopf",
+    "text": "Monat wählen, Kennzahlen lesen"
+   },
+   "left": {
+    "shot": "r18-kopf"
+   },
+   "leftCaption": "BWA mit Monatswahl und Kennzahlen-Zeile.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Monat",
+     "text": "Ohne Auswahl steht der neueste Monat, den das Steuerbüro geliefert hat. Alle Karten der Seite folgen dem gewählten Monat."
+    },
+    {
+     "n": 2,
+     "title": "Kennzahlen",
+     "text": "Gesamtleistung, EBITDA, Betriebsergebnis, Marge und Personalquote der Institute — verglichen mit **demselben Monat im Vorjahr**. „Weitere KPIs“ zeigt die Werte seit Januar und die Hochrechnung fürs Jahr."
+    }
+   ],
+   "hint": {
+    "text": "Die BWA kommt etwa **zwei Wochen nach Monatsende**. Der laufende und der vergangene Monat fehlen deshalb meistens noch."
+   }
+  },
+  {
+   "id": "was-auffaellt",
+   "h1": "Was auffällt",
+   "sub": "Die größten Abweichungen des Monats — ein Klick führt zu den Kosten dahinter.",
+   "card": {
+    "title": "Karte",
+    "text": "Abweichungen mit Sprung in die Kosten"
+   },
+   "left": {
+    "shot": "r18-auffaellig"
+   },
+   "leftCaption": "Kostenquoten zum Vorjahr, verfehlter Plan und nachträgliche Korrekturen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Stand",
+     "text": "Datum der Lieferung, auf der die Zahlen beruhen. Liefert das Steuerbüro einen Monat neu, zählt die neueste Fassung."
+    },
+    {
+     "n": 2,
+     "title": "Eintrag anklicken",
+     "text": "Springt in „Kosten aufschlüsseln“ — mit Institut und Kostengruppe schon gewählt, z. B. Bremen › Werbung."
+    }
+   ]
+  },
+  {
+   "id": "institute-im-vergleich",
+   "h1": "Institute im Vergleich",
+   "sub": "Ergebnis je Kostenstelle — direkt oder nach Umlage.",
+   "card": {
+    "title": "Karte",
+    "text": "Direkt oder nach Umlage"
+   },
+   "left": {
+    "shot": "r18-institute"
+   },
+   "leftCaption": "Betriebsergebnis je Kostenstelle.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Nach Umlage",
+     "text": "Verteilt Operations, Office und Geschäftsführung nach Anteil an der Gesamtleistung auf die Institute. Business Development und die NisV-Schule bleiben getrennt, ein Institut ohne Umsatz trägt nichts. „Direkt“ zeigt die Zahlen, wie das Steuerbüro sie bucht."
+    }
+   ],
+   "hint": {
+    "text": "**Monat | seit Januar** schaltet zwischen dem gewählten Monat und dem Jahr bis dahin."
+   }
+  },
+  {
+   "id": "kostenquoten",
+   "h1": "Kostenquoten in der Tabelle",
+   "sub": "Personal, Raum, Werbung und Laser in Prozent der Gesamtleistung.",
+   "card": {
+    "title": "Tabelle",
+    "text": "Quoten und Veränderung zum Vorjahr"
+   },
+   "left": {
+    "shot": "r18-institute-tabelle"
+   },
+   "leftCaption": "Tabellen-Ansicht über die Lasche am Kartenrand.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Rot und grün",
+     "text": "Rot hinterlegt ist eine Quote deutlich **über** dem Schnitt der Institute, grün eine deutlich darunter. Darunter steht die Veränderung zum Vorjahr in Prozentpunkten."
+    }
+   ],
+   "hint": {
+    "text": "Ganz rechts steht die **Plan-Ampel** je Institut. Ein Klick auf den Namen öffnet die Kosten dieses Instituts."
+   }
+  },
+  {
+   "id": "verlauf",
+   "h1": "Ergebnis im Verlauf",
+   "sub": "Jeder Monat seit Beginn, mit Vorjahr und Hochrechnung.",
+   "card": {
+    "title": "Karte",
+    "text": "Gesamtleistung, EBITDA oder Betriebsergebnis"
+   },
+   "left": {
+    "shot": "r18-verlauf"
+   },
+   "leftCaption": "Monatswerte als Säulen, das Vorjahr gestrichelt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Kennzahl wählen",
+     "text": "Oben rechts zwischen Gesamtleistung, EBITDA und Betriebsergebnis umschalten."
+    },
+    {
+     "n": 2,
+     "title": "Hochrechnung",
+     "text": "Das Jahr bisher plus der Rest des Vorjahres — eine einfache Schätzung, kein Plan."
+    }
+   ]
+  },
+  {
+   "id": "plan-ist",
+   "h1": "Plan/Ist",
+   "sub": "Ist gegen den Plan des Steuerbüros je Kostenstelle.",
+   "card": {
+    "title": "Karte",
+    "text": "Nur Positionen mit Planwert"
+   },
+   "left": {
+    "shot": "r18-plan"
+   },
+   "leftCaption": "Ist und Plan der Gesamtleistung je Institut.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Position wählen",
+     "text": "Leistung, Ergebnis, Personal oder Werbung. Die Tabelle zeigt alle Positionen mit Plan und Abweichung."
+    }
+   ],
+   "hint": {
+    "text": "Der Plan des Steuerbüros ist **lückenhaft** — Positionen ohne Planwert sind ausgeblendet. Eine eigene Planung im Hub folgt."
+   }
+  },
+  {
+   "id": "kosten-aufschluesseln",
+   "h1": "Kosten aufschlüsseln",
+   "sub": "Von der Kostengruppe bis zur einzelnen Buchung.",
+   "card": {
+    "title": "Karte",
+    "text": "Kostengruppe › Position › Buchung"
+   },
+   "left": {
+    "shot": "r18-kosten"
+   },
+   "leftCaption": "Nach dem Klick auf „Bremen: Werbung“ in „Was auffällt“.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Pfad",
+     "text": "Zeigt, wo Sie gerade sind. Ein Klick auf „Alle Kosten“ oder die Gruppe geht eine Stufe zurück. Oben wählen Sie die Kostenstelle: alle, nur Institute, Overhead oder ein einzelnes Institut."
+    }
+   ]
+  },
+  {
+   "id": "einzelbuchungen",
+   "h1": "Einzelbuchungen",
+   "sub": "Die Buchungen aus dem Kostennachweis des Steuerbüros.",
+   "card": {
+    "title": "Karte",
+    "text": "Monatsverlauf und Buchungsliste"
+   },
+   "left": {
+    "shot": "r18-buchungen"
+   },
+   "leftCaption": "Position „Google Ads“ in Bremen: sechs Monate und die Buchungen des Monats.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Anteil",
+     "text": "Verteilt das Steuerbüro eine Rechnung auf mehrere Kostenstellen, steht darunter „Anteil 40 % von …“ — der Betrag in der Spalte ist nur der Anteil dieser Kostenstelle."
+    }
+   ]
+  },
+  {
+   "id": "kosten-suchen",
+   "h1": "Kosten suchen",
+   "sub": "Über alle Buchungen: Wo ist welche Ausgabe entstanden?",
+   "card": {
+    "title": "Karte",
+    "text": "Suche nach Lieferant, Text, Konto, Beleg oder Betrag"
+   },
+   "left": {
+    "shot": "r18-suche"
+   },
+   "leftCaption": "Suche nach „Suchmaschine“ seit Januar.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Suchbegriff",
+     "text": "Lieferant, Buchungstext, Konto, Belegnummer oder Betrag (z. B. 49,90). Ohne Suchbegriff stehen die 25 größten Buchungen da, „Mehr anzeigen“ holt bis zu 200."
+    },
+    {
+     "n": 2,
+     "title": "Kosten oder Erlöse",
+     "text": "Standard sind Kosten. Daneben wählen Sie den Zeitraum: Monat, seit Januar, zwölf Monate oder alles."
+    }
+   ],
+   "hint": {
+    "text": "Die Kacheln darunter verteilen die Treffer auf die Kostenstellen — ein Klick grenzt die Liste ein."
+   }
+  },
+  {
+   "id": "stand-und-korrekturen",
+   "h1": "Stand und Korrekturen",
+   "sub": "Was das Steuerbüro nachträglich geändert hat — und die Original-PDFs.",
+   "card": {
+    "title": "Karte",
+    "text": "Korrekturen und Lieferung des Monats"
+   },
+   "left": {
+    "shot": "r18-korrekturen"
+   },
+   "leftCaption": "Nachträgliche Änderungen und die PDFs der Lieferung.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Nachträglich geändert",
+     "text": "Liefert das Steuerbüro einen Monat erneut mit anderen Zahlen, steht hier die Veränderung des Betriebsergebnisses mit beiden Ständen."
+    },
+    {
+     "n": 2,
+     "title": "Original-PDF",
+     "text": "Ein Klick öffnet das PDF des Steuerbüros, so wie es im Drive-Ordner liegt."
+    }
+   ],
+   "hint": {
+    "text": "Ab der nächsten **App-Version** auch in der App (Berichte › BWA) — dieselben Karten, der Monat oben neben dem Standort. Alles auch als **CSV** über „Export“."
+   }
+  }
+ ]
+}

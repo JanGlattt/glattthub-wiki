@@ -23,6 +23,7 @@ Quellen der Serie **Berichte** — ein Rahmendokument plus je eine Anleitung fü
 | **14 — Ads-Analyse** | `/hub/reports/ads-analysis` | Leitung |
 | **15 — Besucher & Buchungs-Funnel** | `/hub/reports/visitor-funnel` | Leitung |
 | **16 — glattt-Pakete Statistik** | `/hub/reports/client-courses` | Leitung |
+| **18 — BWA** | `/hub/reports/bwa` (nur Geschäftsführung, Screenshots mit erfundenen Zahlen: `scripts/shots-bwa.cjs` fängt die Datenaufrufe ab) | Admin |
 
 **Dokument 0 zuerst lesen.** Es erklärt einmal, was auf *jeder* Berichtsseite gleich
 funktioniert — Zeitraum, Standortfilter, die Laschen am Kartenrand (Diagramm ⇄ Tabelle), die

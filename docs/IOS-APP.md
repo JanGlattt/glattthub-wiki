@@ -1866,6 +1866,7 @@ Kiosk-Tageserfassung wird nicht nativ nachgebaut (läuft zu einem festen Datum a
 | Zukünftige/Vergangene Beratungsgespräche, Stornierte und gelöschte Termine, Terminstatistik | nativ | Berichtsseiten „Wie im Hub“, alle 21 Karten nativ (seit 27.09.2026); seit 15.11.2026 Rückblick-Kalender und Verlauf oben auf „Vergangene Beratungsgespräche“ (`ConsultationReviewCards.swift`, Umschalter wie im Web, Tagesliste als Popover/Blatt); seit 24.11.2026 Kennzahl „Vorher weg“ im Kalender, vorher stornierte/verlegte/gelöschte Termine mit Auslöser in der Tagesliste und die Linien-Sätze Ergebnis / Verbleib / Auslöser im Verlauf |
 | Alle 11 weiteren Berichtsseiten (Mitarbeiterperformance bis Office-Teammeeting) | nativ | Berichtsseiten „Wie im Hub“, jede Registry-Karte nativ (seit 27.09.2026) |
 | Ereigniskalender | nativ | Diagramm mit Beratungs-Trichter, verkauften KPZ und Ereignis-Punkten, Zeitleiste nach Monaten, Ereignis ansehen/eintragen/ändern/löschen (seit 14.12.2026); Vorschläge, Kategorien und weitere Kennzahlen im Hub |
+| BWA | nativ | Auswertungen des Steuerbüros „Wie im Hub“ (seit 22.12.2026, nur Geschäftsführung): Monat als Seitenfilter, alle sieben Karten nativ, Säulen ab der Nulllinie für negative Ergebnisse |
 | Eigene Dashboards | nativ | Kacheln, KPI-Zeile, Zeitraum wie im Web (seit 27.09.2026); Anlegen im eingebetteten Assistenten, Bearbeiten/Teilen in der Hub-Fassung |
 | Kundenportal (Büro) | nativ | Posteingang mit Kontext (seit 02.10.2026): Aufträge nach Art, Auftrag mit Restbetrag/nächster Rate/Forderungen, Bankverbindung alt → neu, Unterschrift, Prüfpunkte, Übernehmen/Verteilen mit Rückfrage, Ablehnen mit Grund; Erledigt, Konten mit Suche |
 | Unternehmensverträge | nativ | Fristen zuerst (seit 28.09.2026): Kennzahlen, Kosten nach Typ/Standort, Kündigungsfristen mit Ampel, Verträge nach Typ, Vertragsseite mit Dokumenten und Historie; Anlegen/Bearbeiten als eingebettetes Hub-Blatt (Wizard mit KI-Analyse) |
@@ -2721,6 +2722,31 @@ Berichts-Rahmen (`ReportPageView`); die Karte `ereignisse.timeline` (Baustein D)
 - **Tests:** `EventCalendarSnapshotTests` (Bilder hell/dunkel für iPhone und iPad, Monatssummen,
   Lesen der Antwort, Formular). Offen: UI-Test des Hauptpfads, Deck in der Serie „App“.
 
+### Native BWA (Berichtsseite, seit 22.12.2026)
+
+**Für Endanwender:** Die Auswertungen des Steuerbüros in der App (nur Geschäftsführung, Recht
+`view_bwa`): Monat oben neben dem Standort, Kennzahlen, „Was auffällt“ mit Sprung in die Kosten,
+Institute im Vergleich (direkt oder nach Umlage), Verlauf mit Vorjahr und Hochrechnung,
+Plan/Ist, Kosten bis zur Einzelbuchung, Kostensuche und die Korrekturen mit den Original-PDFs.
+Fachlich: [BWA](BWA.md).
+
+**Für Entwickler:** Muster „Wie im Hub“ (Konzept B, Entwürfe mit iPhone und iPad vom 22.12.2026),
+Karten in `glatttHub/Reports/BwaReportCards.swift`, eingehängt in `ReportStatisticCard`.
+
+- **Monat als Seitenfilter:** neues, allgemeines Rahmenfeld `page_filters` von
+  `/api/app/reports/page` (`AppReportsService::pageFilters`, bisher nur BWA: Schlüssel, Beschriftung,
+  Optionen, erste = Standard). `ReportPageModel.pageFilterValues` hängt die Wahl an jeden
+  Karten-Aufruf, ein Wechsel lädt alle Karten neu; im Kopf ein Menü neben dem Standort.
+- **Sprung zwischen Karten:** `ReportPageModel.request(card:params:)` — die Zielkarte liest
+  `cardRequest`, die Seite scrollt zu ihr (wie `bwa:drill` im Web).
+- **Negative Werte:** Ergebnisse von Overhead-Kostenstellen sind negativ; `StackedColumnsChart`
+  stapelt nur positive Werte. Deshalb eigene Bausteine `BwaMonthBars` (Säulen ab der Nulllinie,
+  Vorjahr gestrichelt, Fenster/Zoom/Tipp wie die übrigen Zeit-Diagramme) und `BwaHorizontalBars`.
+- **KPI-Zeile** zeigt immer den neuesten Monat — `WidgetKpiService` kennt keinen Monatsfilter.
+- **Tests:** `BwaReportSnapshotTests` (hell/dunkel, iPhone und iPad, **nur erfundene Zahlen**;
+  Monatsfilter und Route), PHP `BwaReportEndpointsTest::test_app_rahmen_mit_monatsfilter_und_nativen_karten`.
+  Offen: UI-Test gegen den lokalen Hub, TestFlight-Build, Deck in der Serie „App“.
+
 ### Native Kundenservice (Mehr-Seite, seit 02.10.2026)
 
 Postfach für die Kundenservice-Tickets (`ios/glatttHub/Support/`), dieselben Endpunkte wie das Web.
@@ -3550,6 +3576,7 @@ Geplant: `ios/glatttHub/` (App), `ios/glatttHubWidgets/` (Extension), `ios/Confi
 
 | Datum | Version | Änderung |
 |---|---|---|
+| 22.12.2026 | (nächster Build) | **BWA nativ** (Berichtsseite „Wie im Hub“): Monat über das neue Rahmenfeld `page_filters`, sieben Karten mit Sprung „Was auffällt“ → Kosten, eigene Säulen/Balken für negative Ergebnisse. Kein TestFlight-Build. |
 | 25.11.2026 | (nächster Build) | **Laser: Wartungsprotokoll ansehen** (Entwurf 1 „Protokoll-Blatt“): Blatt mit allen Werten und Fotos einer Wartung aus Geräteakte, Teile-Akte, Kachel „letzte Wartung“ und Raum-Sicht; iPad zweispaltig, Foto-Betrachter mit Wischen und Zoom, PDF über Quick Look, Nachbar-Wartungen, Offline-Stand. |
 | 15.11.2026 | (nächster Build) | **Forderungen:** „Vereinbarung nicht eingehalten …“ im Reiter Ratenzahlung (Blatt `ReceivableRzvBreachSheet`, Optionen und Vorbelegung aus `rzv.breach`, `POST …/rzv/{agreement}/resume-dunning` mit `reentry`); Schritt-Blatt der 1. Mahnung mit Schalter „SEPA-Einzüge jetzt pausieren“ (`sepa_pause_option` → `pause_sepa`). Kein TestFlight-Build |
 | 01.11.2026 | 1.7.1 (131) | **glattt Coach Etappe 2b + 3**: Video-Kundin über Simli-WebRTC (eigener Client, Ton als Rückfall), Zuweisungen verwalten für Leitung/Büro, Feier-Karte nach bestandener Prüfung, Cockpit-Abschnitt „Mein glattt Coach“. |
