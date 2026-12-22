@@ -29,6 +29,8 @@ const PLAN = [
       d.form.name = 'Booking-Masterplan wöchentlich';
       d.step = 2;
       d.reportTab = 'Eigene Dashboards';
+      const first = d.options.statistics.find((s) => s.dashboard);
+      if (first && !d.isChosen(first.key)) d.toggleStatistic(first.key);
     });
     await L.wait(page, 800);
   }]], clip: '.modal-glattt' },
