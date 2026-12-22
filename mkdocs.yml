@@ -261,6 +261,7 @@ nav:
       - glattt-KPIs: GLATTT-KPIS.md
       - CSV-Export: CSV-EXPORT.md
       - Report-Mails (geplanter Versand): REPORT-MAILS.md
+      - Daten-Connector für Claude (MCP): DATEN-CONNECTOR.md
     - Berichtsseiten:
       - Verkaufsstatistik: SALES-STATISTICS.md
       - Der glattt-Kunde: CLIENT-STATISTICS.md

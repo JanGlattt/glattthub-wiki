@@ -10,7 +10,7 @@
 
     Statistik-Registry (`<x-statistic>`), `KpiRegistry`, `ReportRegistry`, CSV-Export-Quellen, geplante Report-Mails, Eigenes Dashboard über den Wizard.
 
-    [:octicons-arrow-right-24: Reports-Modul](../REPORTS-MODULE.md) · [Eigenes Dashboard](../CUSTOM-DASHBOARD.md) · [CSV-Export](../CSV-EXPORT.md)
+    [:octicons-arrow-right-24: Reports-Modul](../REPORTS-MODULE.md) · [Eigenes Dashboard](../CUSTOM-DASHBOARD.md) · [CSV-Export](../CSV-EXPORT.md) · [Daten-Connector (Claude)](../DATEN-CONNECTOR.md)
 
 - :material-chart-line: **Berichtsseiten**
 
