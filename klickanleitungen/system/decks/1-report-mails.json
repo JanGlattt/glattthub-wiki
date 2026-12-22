@@ -13,10 +13,11 @@
  "subtitle": "Klickanleitung für den glatttHub — Auswertungen automatisch per E-Mail erhalten, mit Zeitplan und Empfängern",
  "eyebrow": "System · Report-Mails",
  "footerArea": "System",
- "stand": "24.10.2026",
- "version": "1.1",
+ "stand": "22.12.2026",
+ "version": "1.2",
  "notes": [
   "Report-Mails schicken **bestehende Auswertungen** regelmäßig ins Postfach — sie erzeugen keine neuen Zahlen.",
+  "Statt einzelner Auswertungen geht auch ein **ganzes Eigenes Dashboard** — es kommt immer im aktuellen Stand.",
   "Jede richtet sich ihre eigenen ein; **externe Empfänger** sind möglich, aber bewusst zu wählen.",
   "**Nur was man auch im Hub sehen darf**, lässt sich verschicken."
  ],
@@ -63,6 +64,44 @@
      "text": "Diese Aktion fragt vorher nach: mit **Passkey** (Touch ID oder Face ID), solange noch keiner eingerichtet ist mit der **PIN**. Das Fenster „Kurz bestätigen“ erscheint über der Aktion; danach läuft sie von selbst zu Ende — siehe „Grundlagen 8“."
     }
    ]
+  },
+  {
+   "id": "eigenes-dashboard",
+   "h1": "Ein Eigenes Dashboard per Mail",
+   "sub": "Das ganze Dashboard regelmäßig ins Postfach — so, wie es im Hub aussieht.",
+   "card": {
+    "title": "Eigenes Dashboard",
+    "text": "Ganzes Dashboard als PDF mit allen Kacheln"
+   },
+   "left": {
+    "shot": "sy6-dashboard"
+   },
+   "leftCaption": "Reiter **„Eigene Dashboards“** im Schritt „Inhalte“.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "„Per Mail erhalten“",
+     "text": "Der schnellste Weg: im Kopf des Dashboards auf **„Per Mail erhalten“** — das Fenster öffnet sich mit dem Dashboard schon ausgewählt."
+    },
+    {
+     "n": 2,
+     "title": "„Eigene Dashboards“",
+     "text": "Oder unter **„Neue Report-Mail“** im Schritt „Inhalte“ den Reiter **„Eigene Dashboards“** wählen. Dort stehen die eigenen und die mit dir geteilten."
+    },
+    {
+     "n": 3,
+     "title": "Datenhorizont",
+     "text": "Im Schritt „Anordnen“ gilt der Zeitraum für das ganze Dashboard — leer heißt: Standard-Zeitraum der Report-Mail."
+    },
+    {
+     "n": 4,
+     "title": "Was ankommt",
+     "text": "Im **PDF** jede Kachel als Bild der echten Karte, darunter die Tabelle, dazu Kennzahlen, Links und Notiz-Kacheln. Im Mailtext die Kennzahlen und der Link **„Dashboard im Hub öffnen“**."
+    }
+   ],
+   "hint": {
+    "text": "**Immer der aktuelle Stand:** Wird das Dashboard geändert, ändert sich auch die nächste Mail. Die Notizen unter „Notizen“ kommen bewusst nicht mit — die bleiben im Hub."
+   }
   },
   {
    "h1": "Empfänger und Formate",

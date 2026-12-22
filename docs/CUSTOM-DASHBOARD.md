@@ -82,6 +82,10 @@ das Cockpit **„Booking-Masterplan“** (angelegt per Migration, geteilt mit In
     [https://hilfe.hub.glattt.com/berichte/17/](https://hilfe.hub.glattt.com/berichte/17/) · in der App:
     [App 14 – Berichte in der App](https://hilfe.hub.glattt.com/app/14/)
 
+**Per Mail erhalten (seit 22.12.2026):** Ein Knopf im Kopf jedes Dashboards (eigene und geteilte,
+Recht `manage_own_report_mails`) öffnet den Report-Mail-Wizard mit diesem Dashboard vorbelegt; das
+Dashboard kommt dann nach Zeitplan als PDF mit den echten Karten. Technik: [Report-Mails](REPORT-MAILS.md#eigene-dashboards-als-position-22122026).
+
 **Wo was erledigt wird:**
 
 | Vorgang | Anleitung |

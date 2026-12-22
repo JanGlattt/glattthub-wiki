@@ -20,6 +20,18 @@ const PLAN = [
   { name: 'sy1-report-mails', url: '/hub/report-mails', steps: [['loaded'], neueMail], clip: '.modal-glattt' },
   { name: 'sy2-empfaenger', url: '/hub/report-mails', steps: [['loaded'], neueMail, imFenster('Empfänger')], clip: '.modal-glattt' },
   { name: 'sy3-zustellungen', url: '/hub/report-mails', steps: [['loaded'], ['scroll', '.card-glattt-title', 'Versandprotokoll', 120]], clip: 'card:Versandprotokoll' },
+  // Eigenes Dashboard als Inhalt (22.12.2026): Wizard Schritt 2, Reiter „Eigene Dashboards“ —
+  // liest nur, das Fenster wird verworfen
+  { name: 'sy6-dashboard', url: '/hub/report-mails', steps: [['loaded'], neueMail, ['fn', async (page, L) => {
+    await page.evaluate(() => {
+      const el = document.querySelector('[x-data^="reportMailsApp"]');
+      const d = window.Alpine.$data(el);
+      d.form.name = 'Booking-Masterplan wöchentlich';
+      d.step = 2;
+      d.reportTab = 'Eigene Dashboards';
+    });
+    await L.wait(page, 800);
+  }]], clip: '.modal-glattt' },
   { name: 'sy4-audit', url: '/hub/audit', steps: [['loaded'], ['wait', 1500]], marks: [
     { id: 'score', kind: 'frame', color: 'teal', sel: '.audit-overall-glattt, .card-glattt' },
   ] },

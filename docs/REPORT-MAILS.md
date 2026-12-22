@@ -26,6 +26,13 @@ wird (wird bei jedem Versand neu aufgelöst) und **in welcher Form** (Kernzahlen
 Diagrammen, Excel/CSV im Anhang, Link in den passenden Hub-Bericht mit vorbelegtem Zeitraum —
 kombinierbar).
 
+**Auch ganze Eigene Dashboards (seit 22.12.2026).** Statt einzelner Auswertungen lässt sich ein
+komplettes Eigenes Dashboard abonnieren — eigene und mit einem geteilte. Es kommt immer im aktuellen
+Stand: Kurzanzeige als Kennzahlen-Zeile, Linkleiste, jede Kachel als Bild der echten Karte und darunter
+(wo es eine passende Export-Quelle gibt) die Tabelle, Notiz-Kacheln an ihrer Stelle; der Notiz-Verlauf
+bleibt im Hub. Am schnellsten über den Knopf **„Per Mail erhalten“** im Kopf des Dashboards, der den
+Wizard vorbelegt öffnet.
+
 **Zwei Wege, ein Modul.** Im Hub richtet sich jede Nutzerin unter **Report-Mails** eigene Abos ein;
 Empfängerin ist dabei immer die eigene Hub-Adresse (Recht `manage_own_report_mails`). Abos für andere
 Personen, für Empfängerlisten oder für **externe** Adressen (etwa die Steuerberatung) gibt es nur im
@@ -105,6 +112,9 @@ Abo sofort an die eigene Adresse; das Ergebnis landet im Versandprotokoll dersel
 | Selfservice | `ReportMailController`, `resources/views/hub/report-mails/`, `public/js/report-mails.js` |
 | Abmelden (öffentlich) | `ReportMailUnsubscribeController`, `/shared/report-mail/abmelden/{token}` |
 | Filament | `app/Filament/Resources/ReportMail*` (Gruppe „Report-Mails") |
+| Dashboard → Export-Quelle | `app/Services/ReportMail/StatisticExportMap.php` |
+| Kachel-Bilder (Ticket, Render-Seite, Chromium) | `DashboardCardTicket`, `DashboardCardImageRenderer`, `Shared\ReportMailCardRenderController`, `shared/report-mail-card.blade.php`, `resources/node/render-statistic-cards.mjs` |
+| Dashboard im PDF | `resources/views/pdf/partials/report-mail-dashboard.blade.php` |
 
 ### Inhalt: keine Doppel-Implementierung
 
@@ -122,6 +132,46 @@ Die Inhalte kommen vollständig aus den bestehenden Registries:
   **`ReportMailCatalogTest` bricht, sobald ein neuer Bericht in der
   ReportRegistry auftaucht, der dort nicht zugeordnet ist** — neue Berichte
   also immer mitpflegen (`page`, `kpi_source`, `external_blocked`).
+
+### Eigene Dashboards als Position (22.12.2026)
+
+Entscheidungen Jan, 22.12.2026: Darstellung „Beides“ (echte Karte als Bild **und** Tabelle), Einstieg
+über den Wizard **und** den Knopf auf der Dashboard-Seite, eigene **und** geteilte Dashboards,
+Notiz-Kacheln + Linkleiste ja / Notiz-Verlauf nein, Kurzanzeige automatisch als Kennzahlen-Zeile,
+Admin-Versand an Externe mit den bestehenden Regeln.
+
+- **Datenformat ohne Migration:** Eine Position mit Schlüssel `dashboard:<id>` in `content_items`
+  (`ReportMailContentService::DASHBOARD_PREFIX`, `::dashboardId()`); Datenhorizont je Position wie
+  gehabt. Selfservice-Auswahl = `ReportMailController::viewableDashboards()` (eigene + geteilte),
+  das Speichern verwirft fremde IDs still. Im Filament stehen alle Dashboards im Positions-Select.
+- **Live-Aufbau** (`ReportMailContentService::buildDashboard()`): Der Abo-Besitzer muss das Dashboard
+  sehen dürfen (`viewableBy`), sonst „Nicht enthalten“. Je Kachel dieselben Regeln wie für eine
+  Position — Besitzer-Recht, Empfänger-Recht oder protokollierte Überschreitung, Extern-Sperre über
+  `StatisticExportMap::blockedForExternal()` (Kategorien `personal`, `office`, `kundenservice`,
+  `ereignisse` plus gesperrte Export-Seiten). Externe bekommen keine Linkleiste und keine Links aus
+  Notiz-Kacheln.
+- **Tabelle unter der Kachel:** `StatisticExportMap::MAP` ordnet jede Statistik einer Export-Quelle zu
+  (oder bewusst `null` → nur Bild: Ranking nach Institut, Körperzonen pro Institut, „Was die Daten
+  zeigen“, Mitarbeiter im Detail, Datenqualität Personal, Historischer Buchungsvergleich,
+  No-show-Matrix, Rücklastschriften nach Grund). **`StatisticExportMapTest` bricht, sobald eine neue
+  Statistik ohne Eintrag auftaucht.** Die Tabellen landen auch im CSV-Anhang.
+- **Kachel-Bilder** (`DashboardCardImageRenderer`): Ticket (`DashboardCardTicket`, 10 Min, Rechte des
+  Besitzers, Filter serverseitig) → Render-Seite `/shared/report-mail-card/{ticket}` (hell, ohne
+  Register/Info-Knöpfe; Daten über `/api/shared/report-mail-card/{ticket}/stat/{key}` via
+  `StatisticProxy`) → **ein** Chromium-Lauf für alle Kacheln (`resources/node/render-statistic-cards.mjs`,
+  gleiches Zustandsprotokoll `window.__screenCardState()` wie die Bildschirm-Karten) → PNG wird JPEG
+  auf Weiß (dompdf). Breite 1200 px (voll) bzw. 760 px (halb), Faktor 1,5. Ergebnisse je Lauf gemerkt
+  — mehrere Empfänger mit demselben Standort lösen keine zweite Aufnahme aus. Eigene Bremse
+  `throttle:report-mail-card` je Ticket (die gemeinsame `shared-page` zählte je IP, und alle Aufrufe
+  kommen vom Worker).
+- **Ohne Chromium** (lokal ohne gültiges `SCREENS_CHROMIUM_BINARY`) oder bei Fehlern: Kachel ohne Bild,
+  das PDF zeigt dann das aus der Tabelle abgeleitete Diagramm — eine Report-Mail scheitert nie am Bild.
+  Gemessen lokal: Booking-Masterplan (12 Kacheln) in ~20 s, PDF ~880 KB.
+- **Mailtext:** Kurzanzeige, Kachel-Liste, Linkleiste, „Dashboard im Hub öffnen“ mit `date_from`/
+  `date_to` — die Dashboard-Seite übernimmt den Zeitraum aus der Adresse, ohne die im Browser gemerkte
+  Auswahl zu überschreiben (`custom-dashboard.js::_rangeFromUrl()`).
+- **Bekannte Grenze:** Statistiken ohne Zeitraum-Unterstützung zeigen im Bild ihren eigenen Zeitraum
+  (Hinweis `fixed_range`), die Tabelle darunter folgt dem Zeitraum des Abos.
 
 ### Serverseitige Charts (ECharts-SSR)
 
@@ -173,6 +223,8 @@ Positions-Liste mit Zeitraum je Position, Formate, SoftDeletes),
 
 `tests/Feature/ReportMailTest.php` (Rechte, CRUD, Dispatcher, Rechte-Logik im
 Inhalt inkl. Extern-Sperre, Versand-Job mit Protokoll, Abmelde-Flow),
+`tests/Feature/ReportMailDashboardTest.php` (Dashboard-Position: Auswahl, Rechte je Kachel,
+Extern-Sperre, PDF/CSV, Render-Seite), `tests/Unit/StatisticExportMapTest.php`,
 `tests/Unit/ReportMailPeriodTest.php`, `ReportMailScheduleTest.php`,
 `ReportMailCatalogTest.php` (Registry-Abgleich), `ReportMailChartOptionBuilderTest.php`.
 
