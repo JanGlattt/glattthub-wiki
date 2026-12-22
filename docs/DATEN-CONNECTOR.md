@@ -1,6 +1,6 @@
 # Daten-Connector „glattt Daten“ (MCP für Claude)
 
-!!! info "Stand 22.12.2026 — auf `develop`, Cloud-Einrichtung offen"
+!!! info "Stand 22.12.2026 — live auf Prod (`daten.hub.glattt.com`)"
     Gebaut auf Wunsch der Geschäftsführung: automatisierter Zugriff auf die Rohdaten der
     Statistiken — als eigener Connector der Claude-Organisation (Team-Plan, Owner Jan), mit
     freiem SQL auf eine pseudonymisierte Auswertungs-Schicht. Entscheidungen Jan, 22.12.2026.
@@ -62,6 +62,22 @@ Phorest-Staff, Leistungen, Institute.
   (neue View = neues GRANT). `AnalyticsViewsConventionTest` prüft Sperrliste, Pseudonym,
   Beschreibungen, Quelltabellen und Versionsmarke.
 
+### Laser, Wartung, Inventar und Fotos (Version 2)
+
+27 weitere Views: `analytics_laser_*` (Geräte, Räume, Aufsätze, Bauteile, Standortwechsel, Fehler,
+Reparaturen, STK, Wartungsprotokolle, Fotos, Verbrauchsmaterial, Lebenslauf, Anschaffungen,
+Behördenanzeigen) und `analytics_inventory_*` (Kategorien, Artikel, Einzelstücke, Plätze, Bestände,
+Bewegungen, Inventuren, Bestellungen, Picklisten). Hier sind **Freitexte** und Hub-Konto-IDs enthalten
+(Entscheidung Jan, 22.12.2026 — beschrieben werden Geräte, keine Kundinnen); Freitext-Spalten heißen
+`remark` bzw. `*_details`. Die Wartungsprotokolle enthalten den **Altbestand** ab 2022
+(`source = legacy`), den der Hub selbst ausblendet.
+
+Fotos liefert das Werkzeug **`get_image`** (`source` = `laser_photo` mit `photo_id` aus
+`analytics_laser_photos`, oder `inventory_item`/`inventory_location` mit der ID): JPEG mit höchstens
+1.200 px über dieselben Dienste wie die Hub-Ansichten (`MaintenanceProtocolViewService::photoJpeg(…, 'connector')`,
+`InventoryPhotoService`), nie das Original. Jeder Abruf zählt in die Taktgrenze und steht im Protokoll
+(`sql` = `laser_photo#12`).
+
 ### Abfragen (`AnalyticsQueryService`)
 
 Der eigentliche Schutz ist der DB-Benutzer. Zusätzlich: nur eine Anweisung, nur `SELECT`/`WITH`,
@@ -113,6 +129,14 @@ es noch keine Regel, weil kein gemessener Normalwert vorliegt.
 `scripts/rotation/create-analytics-db-user.sh`, `scripts/data-connector/setup-cloud.sh`,
 Tests `DataConnectorTest`, `AnalyticsViewsConventionTest`.
 
+### Fallstricke laravel/mcp 0.4
+
+- `schema()`/`outputSchema()` ohne Typangabe überschreiben (`ConnectorTool`): Das Paket typisiert auf den
+  JsonSchema-Contract, Laravel 12.33 übergibt die `JsonSchemaTypeFactory` → TypeError bei `tools/list`.
+- Kein Bild-Inhalt im Paket → `App\Mcp\ImageContent`; mehrere Inhalte nur über `Response::make([...])`,
+  ein zurückgegebenes Array wird als SSE-Stream behandelt.
+
 ## Changelog
 
-- 22.12.2026 — erste Fassung (19 Views, SQL-Werkzeug, OAuth, Protokoll).
+- 22.12.2026 — erste Fassung (19 Views, SQL-Werkzeug, OAuth, Protokoll), live auf Prod.
+- 22.12.2026 — Version 2: Laser, Wartung (inkl. Altbestand), Inventar, Werkzeug `get_image`.
