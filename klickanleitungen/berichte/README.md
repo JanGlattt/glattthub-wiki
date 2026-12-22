@@ -56,7 +56,7 @@ Lauf den laufenden — dann zeigen die Bilder einen angebrochenen Zeitraum mit h
 beim nächsten Lauf sieht alles anders aus. Ein abgeschlossener Monat mit Daten in **allen**
 Instituten ist die richtige Wahl.
 
-Der Plan steht oben in `scripts/shots.cjs` — **52 Screenshots**, drei bis vier je Bericht.
+Der Plan steht oben in `scripts/shots.cjs` — **52 Screenshots**, drei bis vier je Bericht; die BWA (Dokument 18) hat ihren eigenen Lauf `scripts/shots-bwa.cjs` mit zehn Screenshots und erfundenen Zahlen.
 Einzeln: `node scripts/shots.cjs r14-kosten`.
 
 ### Der Lauf liest nur
