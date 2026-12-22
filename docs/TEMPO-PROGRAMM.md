@@ -142,15 +142,50 @@ kann — wer das neue Design nicht nutzt, lädt 1,7 statt 2,3 MB CSS. Details:
 `electron/tabs.cjs` → `applyThrottling()`: ungedrosselt nur der sichtbare Tab (im Nebeneinander beide)
 und der erste Tab als Hüter der Echtzeit-Verbindung (Chat, Glocke, Badge). Wirkt ab dem nächsten Build.
 
+### Erste Auswertung und Berichtsseiten: nur die gezeigte Auswertung lädt
+
+Erste Auswertung des Messpunkts am 22.12.2026 (623 Aufrufe seit 20.12.2026, Median / p75): Seitenwechsel
+im neuen Design 183 / 418 ms bis zur neuen Seite, CLS 0 / 0,04, INP 100 / 128 ms. Ausreißer war
+„Zukünftige Beratungsgespräche“ im neuen Design: 3,8–5 s bis fertig, 2,5–5,2 s lange Aufgaben, INP bis
+1,7 s — im alten Design 1,7–2,5 s.
+
+Ursache: Der Rahmen `<x-stats-views>` hält in „Einzeln“ die nicht gezeigten Auswertungen unsichtbar in
+voller Breite (damit kein Diagramm mit Breite 0 zeichnet). Dadurch luden und zeichneten **alle**
+Auswertungen der Seite sofort mit. Seitdem:
+
+- `glattt-stats.js` **parkt** eine Karte, solange sie im Rahmen in „Einzeln“ steht und nicht
+  `is-active` ist: `syncFilters()` merkt sich das Laden nur (`_statPending`), der Takt für stilles
+  Nachladen setzt aus. `statWake(prefetch)` holt es nach.
+- `stats-views.js` → `statsViewWake()` weckt bei jedem Wechsel die gezeigte Karte (in der Übersicht alle)
+  und holt im Leerlauf (1,5 s + `requestIdleCallback`) die **nächste** Auswertung des Navigators vor —
+  ↓ wechselt dann ohne Platzhalter.
+- Gilt für jede Berichtsseite mit `<x-stats-views>`; altes Design, Übersicht und Eigenes Dashboard sind
+  nie geparkt.
+
+Lokal gemessen (Zukünftige Beratungsgespräche): lange Aufgaben 2,6–5,7 s → 0,4–1,0 s, DOM 12.666 → 6.398
+Knoten, Abrufe 36 → 16, bis Netz-Ruhe 7,2 s → 2,5 s.
+
+Zwei weitere Abrufquellen beim selben Lauf:
+
+- `hub.js` → `loadStats()` fragte bei **jedem vollen Seitenaufruf** und alle 5 Minuten bis zu neun
+  Phorest-Endpunkte ab (Kunden, alle Termine des Tages, Personal je Institut) für die Felder
+  `total-clients`/`active-staff`/`appointments-today`, die es in keinem Template mehr gibt. Läuft jetzt
+  nur, wenn eines der Felder existiert.
+- Die Kalender-Karten der Beratungs-Reports holten `/phorest/branches` je Karte; `consultationBranchLoader`
+  teilt sich jetzt einen Abruf (eine Minute gültig).
+
 ### Nächste Schritte
 
-1. Messpunkt auf Prod auswerten (`vitals:report --platform=desktop`), langsamste Seiten zuerst.
+1. Messpunkt nach einer Woche erneut auswerten (`vitals:report --platform=desktop --design=v2`); offen:
+   Serverzeit beim ersten Aufruf (~0,8–1,3 s), Startseite 2,0–2,4 s bis fertig, erster Aufruf nach
+   Deploys 0,9–1,2 MB.
 2. Seitenblöcke des neuen Designs je Seitengruppe nur auf ihren Seiten laden (lohnt erst, wenn die
    Messung zeigt, dass Parsen noch zählt).
 3. Skripte ohne `data-navigate-once` im Layout prüfen (laufen bei jedem Wechsel neu).
 
 ## Changelog
 
+- **22.12.2026:** Erste Auswertung des Messpunkts; Berichtsseiten im neuen Design laden nur die gezeigte Auswertung (+ nächste im Leerlauf), toter Phorest-Abruf in `hub.js` stillgelegt, Institutsliste der Kalender-Karten geteilt.
 - **20.12.2026 (abends):** Seitenweichen über `data-route`, Theme aufgeteilt, Hintergrund-Tabs der Desktop-App gedrosselt.
 - **20.12.2026:** `@persistShell` für die Rahmen-Teile, Messpunkt `web_vital_samples` mit
   `vitals:report`.
