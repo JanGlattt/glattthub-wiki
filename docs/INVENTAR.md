@@ -11,7 +11,12 @@ Fallstricke**. Stand: Etappe 1 (01.12.2026, auf Staging).
   das Etikett klebt am Platz, nicht an der Ware. *Einzelteile* (große Ersatzteile) bekommen je
   Stück ein eigenes Etikett und einen Status.
 - **Ein Scan entscheidet, was passiert.** Platz-Etikett: entnehmen, hinzufügen, zählen.
-  Teil-Etikett: Akte mit Umlagern und Statuswechsel. Hersteller-Seriennummer oder EAN: zuordnen.
+  Teil-Etikett: Akte mit Umlagern und Statuswechsel. Behälter-Etikett: Entnehmen/Hinzufügen
+  direkt am Stammplatz des Artikels. Hersteller-Seriennummer oder EAN: zuordnen.
+- **Behälter-Etikett (seit 23.12.2026).** Für die Kiste, in der Material nach Menge liegt: Name,
+  QR-Code, Stammplatz, Mindestbestand, Kategorie und Bestellangaben, aber **keine Menge** — die
+  ändert sich ständig, das Etikett bleibt gültig. Gibt es für jeden Artikel, auch für Einzelteil-
+  Artikel (Kiste mit gleichen Ersatzteilen; die Stücke behalten ihr Teil-Etikett).
 - **Jede Buchung steht im Bewegungsbuch** mit Person, Zeit, Menge und Ziel. Bei einer Entnahme
   ist das Ziel (Institut oder Büro) Pflicht — daraus entsteht der Verbrauch je Institut.
 - **Gedruckt und gescannt wird in der App**, verwaltet wird auch im Web unter
@@ -71,6 +76,13 @@ wieder einlagert, setzt es damit auf „Im Lager“.
 
 - Platz: `P-` + Platzcode (`P-K-R03-B2`), gedruckt als „K · R03 · B2“.
 - Teil: `T-` + fünfstellige ID.
+- Artikel (Behälter-Etikett): `A-` + fünfstellige ID (`A-00042`), Spalte `inventory_items.code`,
+  entsteht im `created`-Hook aus der ID, Bestand per Migration `2026_12_23_100000`. Der Resolver
+  erkennt nur `A-` mit Ziffern dahinter — Platzcodes stehen immer hinter `P-`, auch ein Lager „A“
+  kollidiert also nicht. Die App wandelt getipptes `a-00042` entsprechend um.
+- Scan eines Behälter-Etiketts: Die Antwort trägt zusätzlich `focus_location` — den Stammplatz,
+  ohne Stammplatz den einzigen Platz mit Bestand. App und Web öffnen damit sofort das Buchen an
+  diesem Platz (auch wenn dort noch 0 liegen); bei einer EAN fehlt das Feld, die Platzwahl bleibt.
 - Im QR-Code steht `<APP_URL>/i/<Code>`. Die Route `/i/{code}` leitet im Browser auf
   `/hub/inventory?scan=<Code>`; die App öffnet den Link als Universal Link
   (`AppleAppSiteAssociationController`, Komponente `/i/*`).
@@ -266,7 +278,17 @@ Größen-Endung. Ablage wie die Laser-Medien: `gcs-private` in der Cloud, `publi
 
 Neben dem Etikettendrucker gibt es einen zweiten Druckweg: `GET labels/sheet` liefert die offene
 Druckliste als A4-Bogen (PDF, `LabelSheetService`, Vorlage `pdf/inventory-labels`), mit
-`location_id` alle Platz-Etiketten eines Lagers oder Regals samt allem darunter. Die Etiketten
+`location_id` alle Platz-Etiketten eines Lagers oder Regals samt allem darunter, mit
+`location_id` + `items=1` die Behälter-Etiketten aller aktiven Artikel, deren Stammplatz darin
+liegt (sortiert nach Platz, dann Name; Knopf „Behälter-Etiketten als PDF“ am Lagerplatz).
+
+**Behälter-Etikett technisch:** `kind=item` in `labels/zpl` und `print-jobs` (Spalte
+`inventory_print_jobs.item_id`), Renderer `LabelZplRenderer::forItem()`, Zeilen aus
+`itemLines()` in fester Rangfolge (Platz → Mindestbestand → Kategorie → Best.-Nr./Lieferant) —
+reicht die Höhe nicht, fallen sie von unten weg. Format-Art `item`; die Rollen-Formate
+`usage = all` gelten mit, `overview.label_formats` fächert sie auch für `item` auf. Ältere
+App-Stände ohne `item` fallen in der Druckseite auf die Platz-Formate zurück. Die Swift-Seite baut
+dieselben Zeilen für die Vorschau (`InventoryLabelTarget.item`). Die Etiketten
 stehen in den Maßen ihres Formats mit Schnittrahmen. Die App druckt dieselbe Liste am
 Etikettendrucker und meldet jeden Eintrag über `print-jobs/{id}/printed` ab.
 

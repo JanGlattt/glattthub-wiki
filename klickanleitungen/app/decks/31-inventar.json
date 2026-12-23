@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: finden, scannen, buchen, Regalplan, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "App · Inventar",
  "footerArea": "App",
- "stand": "21.12.2026",
- "version": "1.7",
+ "stand": "23.12.2026",
+ "version": "1.8",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
   "Jeder Artikel hat ein **Foto** und einen **festen Platz**: „Zu finden: K · R03 · B2“ heißt Regal 3, Brett 2 (von unten gezählt).",
@@ -311,6 +311,41 @@
      "n": 4,
      "title": "Drucken oder vormerken",
      "text": "**„Drucken“** schickt das Etikett an den Drucker. **„Auf die Druckliste“** merkt es vor, wenn kein Drucker in der Nähe ist."
+    }
+   ]
+  },
+  {
+   "id": "behaelter-etikett",
+   "h1": "Behälter-Etikett",
+   "sub": "Für die Kiste, in der Material nach Menge liegt: Name, QR-Code und fester Platz — ohne Menge, damit das Etikett immer stimmt.",
+   "card": {
+    "title": "Behälter-Etikett",
+    "text": "Artikel → Behälter-Etikett"
+   },
+   "left": {
+    "shot": "inventory-item-scan-light"
+   },
+   "leftCaption": "Behälter-Etikett gescannt: Die Buchung steht gleich am festen Platz.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Drucken",
+     "text": "Im Artikel unter dem festen Platz **„Behälter-Etikett“** antippen. Auf dem Etikett stehen Name, Platz, Mindestbestand, Kategorie und Bestellnummer — die Menge nicht, sie ändert sich ständig."
+    },
+    {
+     "n": 2,
+     "title": "Aufkleben",
+     "text": "Das Etikett kommt auf den Behälter. Gibt es den Artikel auch als Einzelteile, behalten die Stücke zusätzlich ihr eigenes Teil-Etikett."
+    },
+    {
+     "n": 3,
+     "title": "Scannen und buchen",
+     "text": "Behälter-Etikett scannen: **Entnehmen** und **Hinzufügen** stehen sofort für den festen Platz bereit. Liegt der Artikel noch woanders, steht dieser Platz unter **„An einem anderen Platz buchen“**."
+    },
+    {
+     "n": 4,
+     "title": "Viele auf einmal",
+     "text": "Alle Behälter eines Regals als Bogen druckt das Büro im Hub: Lagerplatz wählen → **„Behälter-Etiketten als PDF“**."
     }
    ]
   },
