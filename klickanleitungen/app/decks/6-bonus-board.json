@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institut",
   "footerArea": "App",
-  "stand": "02.11.2026",
-  "version": "1.4",
+  "stand": "27.12.2026",
+  "version": "1.5",
   "nr": 6,
   "title": [
     "Das Bonus-Board",
@@ -19,7 +19,8 @@
     "Das Bonus-Board ist in der App **nativ** — Team → Bonus-Board (iPad-Seitenleiste) bzw. Mehr → Team → Bonus-Board (iPhone). Die Zahlen sind dieselben wie im Hub.",
     "**Mein Board** zeigt deine Ziele mit Balken und Zielmarke; gesichert voll, KPZ unter Vorbehalt in Orange. Beim Wiederkommen feiert die App Fortschritte.",
     "Mit Leitungs- oder Büro-Recht gibt es den Umschalter **Management** bzw. **Mein Institut**. Die Verwaltung der Regeln bleibt eine Hub-Seite.",
-    "Seit 02.11.2026 steht die **glatttolympia** oben auf dem Board: Medaillenspiegel der Institute und die zehn Disziplinen als Kacheln — ein Tipp klappt die Rangliste auf."
+    "Seit 02.11.2026 steht die **glatttolympia** oben auf dem Board: Medaillenspiegel der Institute und die zehn Disziplinen als Kacheln — ein Tipp klappt die Rangliste auf.",
+    "Ab Januar 2027 sehen Leitungen ihren **Leitungsbonus** ganz oben auf „Mein Board“: Stufen, vier Monatsziele und Joker."
   ],
   "pages": [
     {
@@ -91,6 +92,45 @@
       "hint": {
         "text": "**Celebration:** Ist ein Wert seit deinem letzten Besuch gestiegen, erscheint oben ein Lob-Banner mit Konfetti — ein Tipp schließt es."
       }
+    },
+    {
+      "id": "leitungsbonus",
+      "h1": "Leitungsbonus mit Stufen",
+      "sub": "Für Leitungen steht ab Januar 2027 ganz oben auf „Mein Board“, um welche Stufe es geht und welche der vier Ziele geschafft sind.",
+      "card": {
+        "title": "Leitungsbonus",
+        "text": "Stufen, vier Ziele, Joker"
+      },
+      "left": {
+        "shot": "bonus-stages-ipad"
+      },
+      "right": {
+        "shot": "bonus-stages-iphone"
+      },
+      "leftCaption": "iPad: die Treppe mit der Stufe dieses Monats in Gold, darunter die vier Ziele.",
+      "rightCaption": "iPhone: dieselbe Karte untereinander.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Stufe",
+          "text": "**500 €**, **1.000 €** oder **2.000 €**. Ab dem dritten Monat in Folge mit allen vier Zielen bleibt es bei Stufe 3."
+        },
+        {
+          "n": 2,
+          "title": "Vier Ziele",
+          "text": "Minimalziel, KPZ je Beratungsgespräch, Freunde werben und Google. Unter jedem Balken steht, was noch fehlt."
+        },
+        {
+          "n": 3,
+          "title": "Joker",
+          "text": "Hält einmal im Jahr automatisch deine Stufe, wenn es um Stufe 2 oder 3 ging. Für diesen Monat gibt es keinen Stufenbonus."
+        },
+        {
+          "n": 4,
+          "title": "KPZ-Bonus",
+          "text": "10 € für jede KPZ über dem Minimalziel, unabhängig von den anderen Zielen."
+        }
+      ]
     },
     {
       "h1": "glatttolympia in der App",

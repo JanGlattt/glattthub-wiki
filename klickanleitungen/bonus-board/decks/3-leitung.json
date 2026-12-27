@@ -10,14 +10,52 @@
  "subtitle": "Klickanleitung für das Bonus-Board im glatttHub — Institut(e) gegen Minimalziele, Boni je Mitarbeiterin, Export",
  "eyebrow": "Bonus-Board · Management",
  "footerArea": "Bonus-Board",
- "stand": "18.09.2026",
- "version": "1.1",
+ "stand": "27.12.2026",
+ "version": "1.2",
  "notes": [
   "Die Management-Sicht gibt es in **zwei Stufen**: Die **Standortleitung** sieht nur ihr eigenes Institut (Umschalter **„Mein Institut“**), das **Büro** alle Institute (Umschalter **„Management“**). Beides sind eigene Rechte.",
   "**Gesichert** ist die Zahl, auf die man sich verlassen kann; der aktuelle Stand enthält Körperzonen unter Widerrufs-Vorbehalt.",
   "Entschieden und abgeschlossen wird nicht hier, sondern in der **Bonus-Verwaltung** („Bonus-Board 4“ und „Bonus-Board 5“)."
  ],
  "pages": [
+  {
+   "id": "leitungsbonus",
+   "h1": "Dein Leitungsbonus",
+   "sub": "Ab Januar 2027 steht dein Bonus als Leitung ganz oben auf „Mein Board“: drei Stufen, vier Monatsziele, ein Joker.",
+   "card": {
+    "title": "Leitungsbonus",
+    "text": "Stufen, vier Ziele, Joker"
+   },
+   "left": {
+    "shot": "q6-leitungsbonus"
+   },
+   "leftCaption": "Beispiel: Es geht um **Stufe 3**, zwei von vier Zielen sind geschafft.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Deine Stufe",
+     "text": "Gold ist die Stufe, um die es in diesem Monat geht: **500 €**, **1.000 €** oder **2.000 €**. Ab dem dritten Monat in Folge bleibt es bei Stufe 3."
+    },
+    {
+     "n": 2,
+     "title": "Was es bringt",
+     "text": "Der Satz darunter sagt, was du bei allen vier Zielen bekommst und was passiert, wenn eines fehlt."
+    },
+    {
+     "n": 3,
+     "title": "Vier Monatsziele",
+     "text": "**Minimalziel**, **KPZ je BG**, **Freunde werben**, **Google**. Ein Haken heißt geschafft. Der Schnitt je BG zählt erst am Monatsende."
+    },
+    {
+     "n": 4,
+     "title": "Joker und KPZ-Bonus",
+     "text": "Der **Joker** hält einmal im Jahr deine Stufe. Der **KPZ-Bonus** bringt 10 € für jede KPZ über dem Minimalziel, auch wenn ein anderes Ziel fehlt."
+    }
+   ],
+   "hint": {
+    "text": "**Ziel verfehlt?** Ging es um Stufe 2 oder 3, greift der Joker von selbst: Die Stufe bleibt, für diesen Monat gibt es aber keinen Stufenbonus. Ohne Joker beginnst du wieder bei Stufe 1. Zum Start geht es im Januar 2027 für alle gleich um Stufe 3."
+   }
+  },
   {
    "h1": "Management-Sicht öffnen",
    "sub": "Derselbe Bildschirm, andere Ansicht: Der Umschalter im Seitenkopf wechselt zwischen eigenem Board und der Sicht auf das Institut bzw. alle Institute.",

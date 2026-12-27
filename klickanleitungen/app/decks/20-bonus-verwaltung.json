@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "leitung",
   "footerArea": "App",
-  "stand": "18.11.2026",
-  "version": "1.2",
+  "stand": "27.12.2026",
+  "version": "1.3",
   "nr": 20,
   "title": [
     "Bonus-Verwaltung",
@@ -50,7 +50,7 @@
         {
           "n": 4,
           "title": "Minimalziele und Korrekturen",
-          "text": "**Minimalziele**: Team, Leitung, Google je Institut, grau = aus dem Vormonat übernommen; **Bearbeiten** öffnet das Blatt mit dem Ziffernblock. **Wert-Korrekturen**: **Neue** öffnet das Blatt (Kennzahl, Bezug, alt/neu, **Begründung** Pflicht); langer Druck entfernt."
+          "text": "**Minimalziele**: Team, Leitung, Google, Freunde werben je Institut, grau = aus dem Vormonat übernommen; **Bearbeiten** öffnet das Blatt mit dem Ziffernblock. **Wert-Korrekturen**: **Neue** öffnet das Blatt (Kennzahl, Bezug, alt/neu, **Begründung** Pflicht); langer Druck entfernt."
         }
       ],
       "hint": {
@@ -92,6 +92,39 @@
       ],
       "hint": {
         "text": "Springertage zählen nur in den **Instituts-KPZ** (Team- und Leitungsziele, Challenges) — nie im persönlichen Bonus. Jeder Tag zählt voll."
+      }
+    },
+    {
+      "id": "stufe-setzen",
+      "h1": "Stufen der Leitungen",
+      "sub": "Um welche Stufe es für jede Leitung im gewählten Monat geht. Der Hub zählt selbst weiter, von Hand setzt du sie nur in Ausnahmen.",
+      "card": {
+        "title": "Stufen",
+        "text": "Stufe und Joker prüfen, setzen"
+      },
+      "left": {
+        "shot": "bonus-admin-stages-light"
+      },
+      "leftCaption": "Abschnitt **Stufen der Leitungen** auf der Monatsseite.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Stufe lesen",
+          "text": "Rechts die Stufe mit ihrem Betrag, darunter das Institut und ob der **Joker** noch da ist."
+        },
+        {
+          "n": 2,
+          "title": "Stufe setzen",
+          "text": "Zeile antippen, Stufe und Joker wählen, **Begründung** eintragen und speichern. Die Begründung steht auch auf dem Board der Leitung."
+        },
+        {
+          "n": 3,
+          "title": "Zurücknehmen",
+          "text": "Zeile erneut antippen und die gesetzte Stufe entfernen, dann gilt wieder die Zählung des Hubs."
+        }
+      ],
+      "hint": {
+        "text": "Ist der Monat final eingefroren, lassen sich Stufen nicht mehr ändern."
       }
     },
     {

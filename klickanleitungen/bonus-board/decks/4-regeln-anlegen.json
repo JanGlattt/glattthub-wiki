@@ -10,8 +10,8 @@
   "subtitle": "Klickanleitung für die Bonus-Verwaltung im glatttHub — vom Assistenten über die Minimalziele bis zur Sichtbarkeit",
   "eyebrow": "Bonus-Board · Verwaltung",
   "footerArea": "Bonus-Board",
-  "stand": "30.11.2026",
-  "version": "1.3",
+  "stand": "27.12.2026",
+  "version": "1.4",
   "notes": [
     "**Das Bonussystem ist eine Einstellung, kein Programm** — jede Regel wird hier angelegt, nichts davon steht im Code.",
     "Eine Regel wirkt **rückwirkend auf den laufenden Monat**: Wer heute etwas ändert, ändert die Zahlen von heute Nacht.",
@@ -291,6 +291,48 @@
       }
     },
     {
+      "id": "stufenbonus",
+      "h1": "Stufenbonus für Leitungen",
+      "sub": "Mehrere Ziele müssen im selben Monat geschafft sein, und der Betrag steigt mit jedem Monat in Folge.",
+      "card": {
+        "title": "Stufenbonus",
+        "text": "Ziele bündeln, Stufen, Joker"
+      },
+      "left": {
+        "shot": "r12-stufen-ziele"
+      },
+      "right": {
+        "shot": "r13-stufen-praemie"
+      },
+      "leftCaption": "Schritt 3: Bedingung **„Mehrere Ziele zusammen (Stufenbonus)“** mit den vier Zielen.",
+      "rightCaption": "Schritt 4: Beträge je Stufe, Joker und Start-Stufe.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Ziele anhaken",
+          "text": "Nur angehakte Ziele zählen. Die Zielwerte je Institut stehen unter **„Minimalziele“**, nur KPZ je Beratungsgespräch gilt für alle Institute gleich."
+        },
+        {
+          "n": 2,
+          "title": "Beträge je Stufe",
+          "text": "Stufe 1 gilt im ersten Monat, die letzte Stufe für jeden weiteren Monat in Folge. **„Stufe hinzufügen“** verlängert die Treppe."
+        },
+        {
+          "n": 3,
+          "title": "Joker je Kalenderjahr",
+          "text": "Greift ab Stufe 2 von selbst: Die Stufe bleibt, der verfehlte Monat bringt keinen Stufenbonus."
+        },
+        {
+          "n": 4,
+          "title": "Start-Stufe",
+          "text": "Gilt nur für Leitungen, die im ersten Monat der Regel dabei sind. Wer später Leitung wird, beginnt bei Stufe 1."
+        }
+      ],
+      "hint": {
+        "text": "Die 10 € je KPZ über dem Minimalziel sind eine **eigene Regel** („Leitungsbonus: KPZ-Bonus“). Sie zahlt auch dann, wenn ein anderes Ziel fehlt."
+      }
+    },
+    {
       "h1": "Minimalziele und Sichtbarkeit",
       "sub": "Zwei kleinere, aber folgenreiche Einstellungen: das Monatsziel je Institut und wer welche Karte sieht.",
       "card": {
@@ -303,13 +345,13 @@
       "right": {
         "shot": "r8-sichtbarkeit"
       },
-      "leftCaption": "Minimalziele — je Institut ein Wert für den gewählten Monat.",
+      "leftCaption": "Minimalziele: je Institut eine Zeile für den gewählten Monat. „wie Team“ heißt: Für die Leitung gilt das Team-Ziel.",
       "rightCaption": "Sichtbarkeit je Nutzerin — Standard, sichtbar oder ausgeblendet.",
       "steps": [
         {
           "n": 1,
-          "title": "Ziel je Institut",
-          "text": "Für den oben gewählten **Monat**. Ohne Minimalziel greifen alle Bedingungen ins Leere, die sich darauf beziehen."
+          "title": "Ziele je Institut",
+          "text": "Für den oben gewählten **Monat**: KPZ, **„Freunde werben (KPZ)“** und Google. Fehlt ein Wert, ist das Ziel im Leitungsbonus nicht zu schaffen. Danach **„Speichern“**."
         },
         {
           "n": 2,

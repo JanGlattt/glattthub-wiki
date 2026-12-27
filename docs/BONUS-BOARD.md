@@ -327,6 +327,40 @@ Sichtbarkeit.
   dieselben Gespräche wie der Nenner von KPZ je BG (Tagesmessung der Staff-Performance,
   `total_consultations`) und ist eine Summe — wird also hochgerechnet.
 
+### Stufenbonus: Leitungsbonus ab Januar 2027
+
+Entscheidung Jan, 27.12.2026. Zwei Regeln der Klasse „Leitung“, gültig ab 01.01.2027 (angelegt von
+der Migration `2026_12_27_180100_start_leadership_bonus_2027`); die früheren Leitungsregeln enden am
+31.12.2026.
+
+**„Leitungsbonus: Stufenbonus“** (`condition_type = all_goals`, `reward_type = stages`): Der Monat
+ist geschafft, wenn das Institut alle vier Ziele erreicht. Mit jedem geschafften Monat in Folge steigt
+die Stufe: 500 €, 1.000 €, ab dem dritten Monat 2.000 €.
+
+| Ziel | Zielwert |
+|---|---|
+| Verkaufte KPZ | Minimalziel je Institut (ab 01/2027: BI 175, H 165, OS 155, HB 105, BS 100) |
+| KPZ je Beratungsgespräch im Team | 2,6 für alle, steht in der Regel |
+| Geworbene KPZ (Freunde werben) | je Institut (BI 26, H 23, OS 21, HB 11, BS 11) |
+| Google | Positiv-Saldo 10 |
+
+**„Leitungsbonus: KPZ-Bonus“**: 10 € je KPZ über dem Minimalziel, immer, auch wenn ein anderes Ziel
+fehlt, und ohne Abwesenheitskürzung.
+
+- **Joker:** einer je Person und Kalenderjahr, greift von selbst, wenn es im verfehlten Monat um
+  Stufe 2 oder höher ging. Die Stufe bleibt, der Stufenbonus dieses Monats ist 0 €. Ohne Joker geht
+  es im Folgemonat wieder um Stufe 1.
+- **Start-Goodie:** Im ersten Monat der Regel (Januar 2027) geht es für alle Leitungen um Stufe 3.
+  Verfehlt jemand den Januar, schützt der Joker Stufe 3. Wer später Leitung wird, beginnt bei Stufe 1
+  mit eigenem Joker.
+- **Stufe und Joker hängen an der Person.** Beim Institutswechsel gehen sie mit; gewertet werden die
+  Ziele des jeweiligen Instituts.
+- **Abwesenheit** kürzt nur den Stufenbonus. Die Stufe läuft weiter, wenn das Institut alle Ziele
+  schafft.
+- **Laufender Monat:** „geschafft“ steht erst am Monatsende fest, vorher zeigt die Karte nur, worum es
+  geht und was fehlt.
+- **Ab 01/2027 gibt es ein Minimalziel für Team und Leitung**, das getrennte Leitungsziel ist leer.
+
 ### glatttolympia: Disziplinen, Medaillen, Jury
 
 Seit 02.11.2026 (Entscheidungen Jan, Entwurf 1 „Medaillenspiegel zuerst“) treten die Institute
@@ -432,12 +466,15 @@ einen automatischen Lauf am Monatsersten gibt es noch nicht.
 ### Minimalziele, Widerrufe, Korrekturen, Monatsabschluss
 
 - **Minimalziele**: KPZ-Minimalziel für das Team, **separates
-  KPZ-Minimalziel für Leitungen** (leer = Team-Ziel gilt) und
-  Google-Mindestziel (Positiv-Saldo) je Institut × Monat. **Ziele gelten
+  KPZ-Minimalziel für Leitungen** (leer = Team-Ziel gilt), geworbene KPZ
+  („Freunde werben“, seit 27.12.2026) und Google-Mindestziel (Positiv-Saldo) je Institut × Monat. **Ziele gelten
   weiter, bis sie geändert werden**: Ein Monat ohne eigenen Eintrag erbt den
   jüngsten früheren Monat (Hinweis „übernommen aus …" in der Verwaltung;
   Speichern legt eigene Monats-Werte an). Jede Speicherung wird per Toast
   bestätigt.
+- **Stufen der Leitungen** (seit 27.12.2026): je Leitung Stufe und Joker des Monats. Eine Stufe lässt
+  sich mit Pflicht-Begründung setzen (z. B. nach einer Elternzeit); die Begründung steht auf dem Board
+  der Leitung, die Folgemonate rechnen von dort weiter. Nach dem finalen Einfrieren gesperrt.
 - **Offene Widerrufe**: je Fall **getrennt für Team-Bonus und persönlichen
   Bonus** „zählt" / „zählt nicht" / „parken" entscheiden (mit optionaler
   Begründung). Ohne Entscheidung zählen die KPZ weiter, stehen aber überall
@@ -542,7 +579,7 @@ Hub-Konto-Wizard der Personalübersicht setzt die Klasse gleich beim Anlegen
 |---|---|
 | glattt Spezialistin | 200 € fix bei Team-Minimalziel **und** Google-Mindestziel |
 | Beratungsgesprächsspezialistin | 10 €/KPZ über Minimalziel teamweit (Deckel min(10 € × n, 20 €)/KPZ, gleichmäßig geteilt) + 200 € Qualitäts-Bonus bei persönlich ≥ 2,6 KPZ/BG |
-| Leitung | 500 € bei Team-Minimalziel + 500 € bei Google-Ziel |
+| Leitung | Stufenbonus 500 / 1.000 / 2.000 € bei allen vier Monatszielen + 10 € je KPZ über dem Minimalziel (ab 01/2027, siehe „Stufenbonus“; bis 12/2026: 500 € Minimalziel + 500 € Google) |
 | Office / Management | keine Standard-Boni — Ziel individueller Baukasten-Regeln und der Management-Sicht |
 
 **Stichtag Monatsende**: Wer am Monatsletzten in einer Klasse ist, wird für den
@@ -556,7 +593,7 @@ Migration `2026_08_12_100100_create_bonus_board_tables`:
 | Tabelle | Zweck |
 |---|---|
 | `user_bonus_classes` | Zeitwirksame Klassen-Historie (Muster `hr_salaries`), Resolver `UserBonusClass::forUserInMonth()` |
-| `bonus_monthly_targets` | Minimalziele je Institut × Monat (KPZ Team + `leadership_kpz_target` für Leitungen, Google-Saldo); `mapForMonth()` erbt fehlende Monate aus dem jüngsten früheren Eintrag |
+| `bonus_monthly_targets` | Minimalziele je Institut × Monat (KPZ Team + `leadership_kpz_target` für Leitungen, `referral_kpz_target` „Freunde werben“, Google-Saldo); `mapForMonth()` erbt fehlende Monate aus dem jüngsten früheren Eintrag |
 | `google_reviews` | Manuell erfasste Einzelbewertungen, Gewicht via Accessor |
 | `bonus_rules` | Der Baukasten (Empfänger, Kennzahl, Bedingung, Prämie, Serien, Sichtbarkeit) — Soft Deletes |
 | `bonus_rule_achievements` | Beim Einfrieren persistierte Monatsergebnisse — Serien-Basis |
@@ -566,6 +603,8 @@ Migration `2026_08_12_100100_create_bonus_board_tables`:
 | `bonus_revocation_decisions` | Entscheidung je offenem Widerruf × Monat, getrennt `team_decision` / `personal_decision` (count / exclude / park) |
 | `bonus_board_visits` | Letzter Besuch + Snapshot für die Celebration |
 | `bonus_visibility_overrides` | Per-User-Feinsteuerung der Regel-Sichtbarkeit |
+| `bonus_stage_results` | Stufenstand je Regel × Person × Monat, geschrieben beim **finalen** Einfrieren: `stage` (um die es ging), `met`, `joker_used`, `next_stage`, `jokers_used`, `months_in_row`, `goals` — Migration `2026_12_27_180000` |
+| `bonus_stage_corrections` | Von der Verwaltung gesetzte Stufe (`month`, `stage`, `jokers_used`, Pflicht-`reason`) |
 | `bonus_olympiads` | glatttolympia je Monat (Name, Preis je Gold, Gesamtpreis, aktiv; eingefrorener Endstand `frozen_at`/`frozen_payload` seit 01.12.2026) — Migration `2026_11_02_100000`; Disziplinen über `bonus_rules.olympiad_id` + `olympiad_order` |
 | `bonus_jury_rankings` | Jury-Platz je Disziplin × Institut (Platz, Notiz, wer, wann) |
 
@@ -681,6 +720,10 @@ Das Standard-Bonussystem wird per Migration
   vorhandenem Tag), `PUT /{id}` (Einsatzort/Stamminstitut/`excluded`/Notiz), `DELETE /{id}`
   (von Hand → löschen, askDANTE → `excluded`). Alles unter `manage_bonus_rules`. Die Nutzerliste
   der Verwaltung (Blade und `/hub/bonus/verwaltung/data`) trägt seit 18.11.2026 `branch_id`.
+- Stufen: `GET /hub/bonus/stufen?month=`, `POST` (Regel, Person, Monat, Stufe, Joker, Begründung),
+  `DELETE /hub/bonus/stufen/{correction}`, Recht `manage_bonus_rules`, 422 bei finalem Monat. Fehlt
+  beim Speichern der Minimalziele das Feld `referral_kpz_target` (ältere App-Stände), bleibt der
+  bisherige Wert stehen.
 - `GoogleReviewController` — Erfassung/Liste/Löschen, Recht `manage_google_reviews`.
 - glatttolympia: `GET /hub/bonus/olympiade/data?month=` (Olympiade, Disziplinen mit Jury-Stand,
   Vorlagen-Katalog, Rechte), `POST /hub/bonus/olympiade` (aus dem Katalog anlegen),
@@ -750,6 +793,8 @@ Kundennamen, CSV-/PDF-Export), `tests/Feature/HrUserLinkServiceTest.php` (askDAN
 `tests/Feature/BonusSpringerDayTest.php` (Springertage: nur Instituts-KPZ, auch in Challenges,
 ohne Einsatzort/ausgeschlossen kein Effekt, askDANTE-Abgleich mit Reisekosten, Handarbeit bleibt,
 Endpunkte, Sperre bei finalem Freeze),
+`tests/Feature/BonusStageRuleTest.php` (Stufen, Joker, Jahreswechsel, neue Leitung, Abwesenheit, finaler
+Stand, gesetzte Stufe, Migration, Abfragezahl),
 `tests/Unit/UserBonusClassTest.php` (Stichtag Monatsende),
 `tests/Unit/GoogleReviewBalanceTest.php` (Zählweise).
 
@@ -790,6 +835,18 @@ Endpunkte, Sperre bei finalem Freeze),
   `projection.achieved` (+ `secured_achieved`) sagt „auf Kurs". Nach
   Monatsende (`monthClosed`) wird normal bewertet. Tests:
   `BonusMetricKindTest`, `BonusEngineTest::test_schnitt_*`.
+- **Stufenbonus** (`App\Services\Bonus\BonusStageService`): `statesFor()` läuft je Person vom Startmonat
+  der Regel bis zum betrachteten Monat. Basis ist je Monat, in dieser Reihenfolge: gesetzte Stufe
+  (`bonus_stage_corrections`), final festgeschriebener Stand (`bonus_stage_results`), sonst live
+  gerechnet. `after()` ist die einzige Stelle für „was kommt danach“ (Stufe hoch, Joker, Neustart).
+  Kennzahl der Regel ist `goal_bundle`, die Ziele stehen in `condition_config.goals`, Beträge, Joker
+  und Start-Stufe in `reward_config`. Die Sätze der Karte kommen fertig vom Server (`stages.texts`),
+  Web und App rendern sie nur.
+  **Bekannte Grenzen:** Nicht final eingefrorene Vormonate rechnen mit dem heutigen Heimatinstitut und
+  der heutigen Regel, deshalb jeden Monat final einfrieren. Wer die Klasse „Leitung“ abgibt und
+  zurückkommt, beginnt bei Stufe 1 (Stufe setzen). Challenges mit prozentualem Aufschlag rechnen den
+  Stufenbonus mit ein. „Parken“ und „zählt nicht“ wirken auf die verkauften, nicht auf die geworbenen
+  KPZ.
 - **Abwesenheitstage** = Krankheit + Urlaub + Sonderurlaub (ohne Wochenende,
   Feiertag, Überstundenabbau); Korrektur über Override `absence_days`.
 - **Springertage (18.11.2026):** Richtung: Stamminstitut (`home_branch_id`) +`kpz_credit`, aufnehmendes

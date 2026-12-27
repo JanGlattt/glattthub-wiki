@@ -10,8 +10,8 @@
  "subtitle": "Klickanleitung für die Bonus-Verwaltung im glatttHub — Widerrufe entscheiden, korrigieren, Springertage, einfrieren, Bewertungen pflegen",
  "eyebrow": "Bonus-Board · Monatsabschluss",
  "footerArea": "Bonus-Board",
- "stand": "19.11.2026",
- "version": "1.3",
+ "stand": "27.12.2026",
+ "version": "1.4",
  "notes": [
   "**Reihenfolge:** erst Widerrufe entscheiden, dann korrigieren und Springertage prüfen, dann einfrieren — danach ist der Monat zu.",
   "Der Abschluss läuft **nicht automatisch**: Ohne diesen Ablauf bleibt der Monat ewig vorläufig.",
@@ -156,6 +156,49 @@
    ],
    "hint": {
     "text": "**Vor dem Einfrieren prüfen:** Steht noch „Institut fehlt“ in der Liste, fehlen dem Monat KPZ-Ausgleiche. Die Checkliste in der App zeigt das als offenen Punkt."
+   }
+  },
+  {
+   "id": "stufe-setzen",
+   "h1": "Stufe einer Leitung setzen",
+   "sub": "Der Hub zählt Stufen und Joker selbst weiter. Nur in Ausnahmen, etwa nach einer Elternzeit, setzt du sie von Hand.",
+   "card": {
+    "title": "Stufe setzen",
+    "text": "Stufe und Joker begründet ändern"
+   },
+   "left": {
+    "shot": "s7-stufen"
+   },
+   "right": {
+    "shot": "s8-stufe-setzen"
+   },
+   "leftCaption": "Karte **„Stufen im …“**: je Leitung die Stufe, um die es im gewählten Monat geht.",
+   "rightCaption": "Fenster **„Stufe setzen“** mit Stufe, Joker und Begründung.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Stufe prüfen",
+     "text": "Hier steht die Stufe dieses Monats mit ihrem Betrag. Hat das Institut alle Ziele geschafft, geht es im Folgemonat eine Stufe höher."
+    },
+    {
+     "n": 2,
+     "title": "Joker prüfen",
+     "text": "**„noch da“** oder der Monat, in dem er eingesetzt wurde. Jede Leitung hat einen Joker je Kalenderjahr."
+    },
+    {
+     "n": 3,
+     "title": "Stift antippen",
+     "text": "Stufe und Joker wählen, **Begründung** eintragen, **„Stufe speichern“**. Die folgenden Monate rechnen von dort weiter."
+    },
+    {
+     "n": 4,
+     "title": "Zurücknehmen",
+     "text": "Der **Papierkorb** löscht die gesetzte Stufe, dann gilt wieder die Zählung des Hubs."
+    }
+   ],
+   "hint": {
+    "kind": "warn",
+    "text": "**Die Begründung steht auch auf dem Board der Leitung.** Ist der Monat final eingefroren, lässt sich die Stufe nicht mehr ändern."
    }
   },
   {

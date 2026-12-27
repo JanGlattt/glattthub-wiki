@@ -2845,6 +2845,17 @@ Sheets in `RootView` und `LoginView`; `CredentialChangeRequest` aus der Login-An
 `HubSession.postCredentials`, Sheet in `RootView` nicht wegwischbar). Snapshots rendern
 `AccessSetupContent` ohne NavigationStack.
 
+### Leitungsbonus mit Stufen (Bonus-Board, ab Build 156)
+
+`BonusStageCard` in `BonusBoardView.swift` steht für Leitungen ganz oben auf „Mein Board“: Treppe, vier
+Ziele, Joker, KPZ-Bonus. Die Sätze kommen aus `stages.texts` der Board-Antwort, die App rechnet nichts
+nach. Bei sehr großer Schrift stehen die Stufen untereinander. Startseite: `CockpitBonusHero` zeigt
+Stufe, „2 von 4 Zielen“ und den Joker (`StartFrame.Bonus.Rule.stages`). Verwaltung:
+`BonusStagesSection`/`BonusStageSheet` (Stufe setzen), Spalte „Werben“ in den Minimalzielen, Zielbündel
+und Stufen im `BonusRuleWizard`. Ältere Builds zeigen die Regel ohne Treppe; das Speichern der
+Stufen-Regel dort lehnt der Hub mit 422 ab. Snapshots `bonus-stages-*`, `bonus-admin-stages-*`; UI-Test
+`BonusAdminUITests` gegen den lokalen Hub. Fachregeln: [Bonus-Board](BONUS-BOARD.md).
+
 ### Native Bonus-Verwaltung (Mehr-Seite, seit 28.09.2026)
 
 **Für Endanwender:** Die Bonus-Verwaltung (Bonus-Board → ⋯ → Verwaltung) stellt in der App den
