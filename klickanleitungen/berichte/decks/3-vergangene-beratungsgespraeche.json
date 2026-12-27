@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für die Berichte im glatttHub — historische Analyse der geführten Beratungen",
  "eyebrow": "Berichte · Vergangene Beratungen",
  "footerArea": "Berichte",
- "stand": "03.11.2026",
- "version": "1.3",
+ "stand": "26.11.2026",
+ "version": "1.5",
  "notes": [
   "Der Rückblick: **Wie viele Beratungen wurden geführt — und was ist daraus geworden?**",
   "Grundlage sind die **tatsächlich durchgeführten** Termine, nicht die gebuchten.",
@@ -51,6 +51,43 @@
    ],
    "hint": {
     "text": "**Durchgeführt heißt durchgeführt.** Gezählt werden nur Termine, die tatsächlich stattgefunden haben — gebuchte und dann abgesagte fehlen hier zu Recht."
+   }
+  },
+  {
+   "h1": "Was mit den gebuchten Beratungen passiert ist",
+   "sub": "Der Rückblick-Kalender ganz oben zeigt je Tag auch die Termine, die vorher aus dem Kalender verschwunden sind.",
+   "card": {
+    "title": "Vorher weg",
+    "text": "Storniert, verlegt oder gelöscht — und von wem"
+   },
+   "left": {
+    "shot": "r3-verbleib"
+   },
+   "leftCaption": "Rückblick Beratungsgespräche mit der Kennzahl **Vorher weg**.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Kennzahl „Vorher weg“",
+     "text": "Oben im Rückblick auf **Vorher weg** stellen. Jeder Tag zeigt, wie viel Prozent der jemals für diesen Tag gebuchten Beratungen vorher storniert, verlegt oder gelöscht wurden."
+    },
+    {
+     "n": 2,
+     "title": "Unterzeile lesen",
+     "text": "„12 gebucht · 2 storniert · 1 verlegt · 0 gelöscht“ — darunter der Auslöser: Kundin selbst, Institut oder Automatik."
+    },
+    {
+     "n": 3,
+     "title": "Tag öffnen",
+     "text": "Ein Klick auf den Tag öffnet die Liste. Jede Zeile nennt die Kundin mit Kundennummer. Der Filter **Vorher weg** zeigt die verschwundenen Termine mit Auslöser, Notiz und neuem Termin."
+    },
+    {
+     "n": 4,
+     "title": "Verlauf",
+     "text": "Im Diagramm darunter unter **Kennzahlen** auf **Verbleib** oder **Auslöser** wechseln."
+    }
+   ],
+   "hint": {
+    "text": "**Verlegt ist nicht verloren.** Verlegt heißt: dieselbe Kundin hat innerhalb von 60 Tagen einen anderen Beratungstermin. Storniert und gelöscht heißt: abgesagt und nicht wiedergekommen. Der Auslöser wird seit dem 25.11.2026 festgehalten. Bei älteren Terminen kennt der Hub ihn nur, wenn der Termin nicht bestätigt und deshalb automatisch storniert wurde oder die Kundin über den Link abgesagt hat — sonst steht dort „Auslöser nicht aufgezeichnet“."
    }
   },
   {
