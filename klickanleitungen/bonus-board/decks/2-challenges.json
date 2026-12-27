@@ -10,8 +10,8 @@
   "subtitle": "Klickanleitung für das Bonus-Board im glatttHub — Monats-Challenges, Rankings und wann ein Platz sicher ist",
   "eyebrow": "Bonus-Board · Challenges",
   "footerArea": "Bonus-Board",
-  "stand": "02.11.2026",
-  "version": "1.2",
+  "stand": "27.12.2026",
+  "version": "1.3",
   "notes": [
     "Eine Challenge gilt **immer für genau einen Monat** — sie beginnt am Ersten und endet mit dem Monat.",
     "Bei **Ranking-Challenges** zählt der Platz gegenüber den anderen, nicht ein fester Zielwert.",
@@ -92,6 +92,12 @@
           "n": 4,
           "title": "Status der Zeile",
           "text": "**Zwischenstand** im laufenden Monat · **ohne Vorbehalt Platz X** = der Platz, der auch ohne strittige Körperzonen hält · **Endstand** nach Monatsende."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Ranking mit eigenem Zeitraum",
+          "text": "Läuft ein Ranking nur einige Tage, zeigt das Board **Zählzeitraum** und **anteiliges Minimalziel** (Verkaufstage des Zeitraums geteilt durch Verkaufstage des Monats). Vorher steht **„startet am …“**, danach **Endstand** — gewertet wird der Stand am letzten Tag um 23:59 Uhr."
         }
       ],
       "hint": {

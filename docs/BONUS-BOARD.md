@@ -814,8 +814,16 @@ Endpunkte, Sperre bei finalem Freeze),
   `prorataTarget()` mit `BonusMetricResolver::kpzSoldUntil()`; das Regelergebnis trägt `prorata`
   (`value`, `target`, `month_target`, `until`, `reached`, `due`). Bis zum Stichtag gilt das
   Zwischenziel in der Hochrechnung als machbar, danach ist ein verfehltes endgültig.
+- **Rankings mit eigenem Zählzeitraum** (`kpz_sold_period`, 27.12.2026, „Champagne Finish“): Scope nur
+  `branch`. `computeKpzSoldPeriod()` summiert die im Zeitraum unterschriebenen Verträge mit dem Stand am
+  letzten Tag, 23:59:59: Storno (`cancelled_at`), Downgrade (`sold_body_zones`), Nachtrag (`created_at`)
+  und Fernabsatz-Wirksamkeit (`effective_from`) nach dem Stichtag ändern nichts mehr. Springertage und
+  geparkte Widerrufe bleiben außen vor. Bei `relative = true` rechnet `applyRankingRule()` gegen
+  Minimalziel × Verkaufstage des Zeitraums ÷ Verkaufstage des Monats (`SellingDays::count()`, Mo–Sa ohne
+  Feiertage des Bundeslands). Die Challenge trägt `period`, `selling_days` und `state`
+  (`upcoming` / `live` / `final`); 0 KPZ bekommt keinen Platz.
 - **Kennzahlen mit eigenem Zählzeitraum** (`'period' => true` in `internalMetrics()`:
-  `backfill_kpz`, `voucher_sales_value`): `resolve()` nimmt dafür `$options` (`from`, `until`, `user_ids`), die
+  `backfill_kpz`, `voucher_sales_value`, `kpz_sold_period`): `resolve()` nimmt dafür `$options` (`from`, `until`, `user_ids`), die
   `BonusCalculationService::metricOptions()` aus der Regel baut — Zeitraum aus
   `condition_config.period_from/period_until` (`BonusRule::metricPeriod()`), Zählende = die
   Empfängerinnen der Regel (`ruleRecipientIds`, in `applyRule()` gesetzt). Der Scope `company`
