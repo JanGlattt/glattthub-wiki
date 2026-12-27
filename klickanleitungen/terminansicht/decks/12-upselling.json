@@ -9,13 +9,14 @@
  "title": [
   "Upselling"
  ],
- "subtitle": "Klickanleitung für den glatttHub — im Termin einen weiteren Vertrag verkaufen oder den laufenden Vertrag durch einen größeren ersetzen",
+ "subtitle": "Klickanleitung für den glatttHub — einen weiteren Vertrag verkaufen oder den laufenden Vertrag durch einen größeren ersetzen, im Termin, danach oder ohne Termin",
  "eyebrow": "Terminansicht · Verkauf",
  "footerArea": "Terminansicht",
- "stand": "25.10.2026",
- "version": "1.0",
+ "stand": "28.12.2026",
+ "version": "1.1",
  "notes": [
-  "**Upselling** gibt es in jeder Terminansicht — im Browser, in der Desktop-App und in der App auf iPhone und iPad.",
+  "**Upselling** gibt es in jeder Terminansicht und im **Kundenprofil** — im Browser, in der Desktop-App und in der App auf iPhone und iPad.",
+  "Es geht **vor, während und nach** dem Termin. Liegt der Termin schon länger zurück oder gibt es keinen, startest du aus dem Kundenprofil.",
   "**Zusatzvertrag:** neue Zonen als eigener Vertrag, der bisherige läuft weiter. **Vertrag ersetzen:** ein größerer Vertrag löst den bisherigen ab, das bisher Gezahlte wird angerechnet.",
   "Unterschrieben wird nur, was fehlt: meist **nur der Behandlungsvertrag** — ein vorhandenes SEPA-Mandat gilt für alle Verträge.",
   "Ob und wann ersetzt werden darf, legt die Leitung im Admin fest (Verkauf → Upselling)."
@@ -137,6 +138,37 @@
    ],
    "hint": {
     "text": "Den Zahlungsplan legt das Büro im SEPA-Reiter an und stoppt dort die Raten des bisherigen Vertrags."
+   }
+  },
+  {
+   "h1": "Aus dem Kundenprofil",
+   "sub": "Fällt die Entscheidung erst nach dem Termin, geht der Verkauf ohne Termin direkt im Kundenprofil.",
+   "card": {
+    "title": "Kundenprofil",
+    "text": "Upselling ohne Termin"
+   },
+   "left": {
+    "shot": "up5-upselling-kundenprofil"
+   },
+   "right": {
+    "shot": "up6-upselling-unterlagen"
+   },
+   "leftCaption": "„Upselling“ steht oben im Kundenprofil.",
+   "rightCaption": "Nach dem Absenden führt der Hub zum nächsten Dokument.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "„Upselling“",
+     "text": "Öffnet dasselbe Fenster wie in der Terminansicht: Weg, Zonen und Paket wählen. In der App steht der Knopf neben **„Termin“**."
+    },
+    {
+     "n": 2,
+     "title": "Unterlagen der Reihe nach",
+     "text": "Der Hub öffnet nur, was fehlt: Kundeninformation, Behandlungsvertrag, SEPA-Mandat. **„Weiter“** führt zum nächsten Dokument, am Ende geht es zurück ins Kundenprofil."
+    }
+   ],
+   "hint": {
+    "text": "Oben rechts im Vertrag steht das **Institut**. Es bestimmt die Preisliste und wo der Verkauf zählt — bitte prüfen, bevor die Kundin unterschreibt."
    }
   }
  ]

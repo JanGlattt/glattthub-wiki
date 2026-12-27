@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institut",
   "footerArea": "App",
-  "stand": "02.12.2026",
-  "version": "1.6",
+  "stand": "28.12.2026",
+  "version": "1.7",
   "nr": 4,
   "title": [
     "Kunden finden und",
@@ -67,16 +67,21 @@
         },
         {
           "n": 2,
+          "title": "Schnellknöpfe",
+          "text": "Anrufen, WhatsApp, E-Mail, Route und **„Termin“** buchen. **„Upselling“** verkauft einen weiteren Vertrag oder ersetzt den laufenden, auch nach dem Termin („Terminansicht 12“)."
+        },
+        {
+          "n": 3,
           "title": "Termine",
           "text": "Nächste und letzte Termine als Karten — antippen öffnet die **Terminansicht** („App 3“)."
         },
         {
-          "n": 3,
+          "n": 4,
           "title": "Bereiche öffnen",
           "text": "Der Pfeil oben rechts in jeder Karte öffnet den passenden **Bereich** (Termine, Pakete, Behandlung …), „Alle Bereiche“ listet alle neun. Sie sind nativ — mit **Reiter-Leiste** zum Wechseln und Pfeil zurück."
         },
         {
-          "n": 4,
+          "n": 5,
           "title": "Aktualisieren",
           "text": "Nach unten ziehen lädt Kundendaten frisch aus Phorest."
         }

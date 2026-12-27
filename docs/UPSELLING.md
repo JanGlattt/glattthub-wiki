@@ -1,8 +1,9 @@
-# Upselling aus der Terminansicht
+# Upselling aus Terminansicht und Kundenprofil
 
 Seit 25.10.2026 lässt sich während eines Termins ein **weiterer Vertrag verkaufen** oder ein
 **laufender Vertrag durch einen größeren ersetzen** — im Web und in der App (iPhone, iPad), aus
-dem Knopf „Upselling“ der Terminansicht. Diese Seite beschreibt **Absicht, Fachregeln, Bausteine,
+dem Knopf „Upselling“ der Terminansicht. Seit 27.12.2026 geht das auch **nach dem beendeten
+Termin** und **ohne Termin aus dem Kundenprofil**. Diese Seite beschreibt **Absicht, Fachregeln, Bausteine,
 Datenmodell und Datenfluss**; die Bedienung Schritt für Schritt steht im Nutzerhandbuch.
 
 !!! nutzerhandbuch "Bedienung: Terminansicht 12 – Upselling"
@@ -30,6 +31,9 @@ Rechnung samt Anrechnung des bisher Gezahlten (Entwurf 2 „Vorher/Nachher“, J
 - **Nur unterschreiben, was fehlt:** Behandlungsvertrag immer; SEPA-Mandat nur ohne gültiges
   Mandat (das Mandat gilt für alle Verträge); Kundeninformation nur, wenn die Kundin noch keinen
   Vertrag hat (alte Papiere liegen nicht im Hub — ein bestehender Vertrag gilt als Nachweis).
+- **Auch nach dem Termin** (Jan, 27.12.2026): Der Knopf in der Terminansicht bleibt nach dem Beenden
+  nutzbar. Im Kundenprofil steht er im Kopf der Seite, dort braucht der Verkauf gar keinen Termin.
+  Verkäuferin ist, wer angemeldet ist.
 
 ---
 
@@ -95,6 +99,33 @@ Begründung nicht an (`UpsellingRules::missingSetting()`).
 7. GoCardless bleibt manuell: Das Büro legt den Plan an und stoppt die Raten des alten Vertrags
    (`ReplacedContractCollectionService`, vorbelegter Haken im SEPA-Reiter).
 
+### Ohne Termin: Kundenprofil (seit 27.12.2026)
+
+Das Fenster ist dasselbe (`open-upselling` mit `appointmentId: null`). Statt der Terminansicht führt
+danach eine **Schrittfolge auf der normalen Ausfüllen-Seite** durch die Unterlagen:
+
+1. `GET hub/upselling/unterlagen?branch_id&client_id&upselling=<JSON>[&shell=native]` (Rechte
+   `sell_upselling` **und** `fill_forms`). `UpsellingSigningFlow::forms()` bestimmt die fehlenden
+   Formulare: Kundeninformation → Behandlungsvertrag → SEPA-Mandat, nach `UpsellingService::documents()`.
+   Weiterleitung auf das erste.
+2. `hub/forms/fill/{form}?clientId&branchId&flow=6,4,5&upselling=<JSON>`: Der Stand steckt **nur in
+   der Adresse**. `pageContext()` liefert Schritte, nächsten Schritt und Rücksprung als
+   `context.flow`; nur der Vertrag bekommt `context.upselling` (Vorbelegung und Nachrechnen wie in
+   der Terminansicht).
+3. Das Ergebnis-Fenster zeigt „Weiter: SEPA Mandat“ bzw. „Zum Kundenprofil“. Ob das Mandat nötig ist,
+   entscheidet erst die Zahlungsart im unterschriebenen Vertrag (`flowNext()` in `form-fill.js`):
+   Einmalzahlung → kein SEPA.
+
+- **Kundeninformation** sind hier die veröffentlichten Formulare der **Beratungs-Services**
+  (`consultation_services.is_consultation`), die weder Vertrag noch SEPA sind, dazu die Erlaubnis bei
+  Minderjährigen — ohne die, die schon gültig unterschrieben vorliegen. In der Terminansicht kommen
+  sie aus den gebuchten Services.
+- **Standort:** der gewählte Standort, sonst der des letzten Termins bzw. das Stamm-Institut. Er
+  bestimmt Preisliste und Institut des Vertrags und lässt sich im Vertrag oben rechts ändern.
+- Weiter geht es mit `location.replace()`: „Zurück“ führt sonst in einen schon unterschriebenen Vertrag.
+- Zonen und Paket kommen nie aus einem gespeicherten Entwurf, die Auswahl des Fensters geht vor.
+- Die Auto-Abmeldung ruht während der Unterlagen (`data-auto-logout-hold`, App `holdsAutoLogout`).
+
 ### Bestandskundin ohne Upselling-Fenster
 
 Wird für eine Kundin mit Vertrag (`CONTRACT_PROOF_STATUSES`) das normale Vertragsformular genutzt
@@ -131,9 +162,13 @@ Ersetzen nicht (der Vorgänger wird `modified`).
   (`PurchaseContractsInPhorestJob`, ein Versuch, Ergebnis am Vertrag).
 - Phorest-Kauf braucht einen mit Phorest verknüpften Verkäufer; sonst „Kein Phorest-Mitarbeiter“.
 
+- **App: `onDismiss` und das Binding.** Bis 27.12.2026 öffnete „Behandlungsvertrag öffnen“ in der App
+  nichts: `upsellingClosed()` prüfte `showUpselling`, das zu dem Zeitpunkt schon `false` ist. Maßgeblich
+  ist das Modell (`signPayload`), nicht das Flag. Test `testUpsellingOpensContractAfterSheetClosed`.
+
 ### Dateien
 
-`app/Services/Upselling/{UpsellingService,UpsellingRules}.php`, `app/Http/Controllers/Hub/UpsellingController.php`,
+`app/Services/Upselling/{UpsellingService,UpsellingRules,UpsellingSigningFlow}.php`, `app/Http/Controllers/Hub/UpsellingController.php`,
 `app/Models/{UpsellingSetting,UpsellingPriceListRule}.php`, `app/Filament/Pages/UpsellingSettings.php`,
 `resources/views/hub/appointment-unified/partials/upselling.blade.php`, `public/js/upselling-panel.js`,
 `ios/glatttHub/AppointmentView/UpsellingSheet.swift`, Tests `tests/Feature/UpsellingTest.php`,
@@ -152,3 +187,6 @@ Ersetzen nicht (der Vorgänger wird `modified`).
 - 27.11.2026 — Pakete werden auch über den Abo-Namen erkannt (`ContractCourseMatcher`), beim Prüfen
   der offenen Sitzungen und beim Archivieren der Alt-Abos; Vertragsänderung im Fernabsatz stempelt
   mehr KPZ als „Upgrade“ (`ContractChangeOfferService::reactionFor()`).
+- 27.12.2026 — Upselling auch nach beendetem Termin und ohne Termin aus dem Kundenprofil (Web, iPhone,
+  iPad) mit eigener Schrittfolge für die Unterlagen; App öffnet nach dem Upselling-Blatt wieder den
+  Behandlungsvertrag.

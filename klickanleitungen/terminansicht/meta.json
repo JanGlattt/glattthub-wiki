@@ -3690,5 +3690,53 @@
    }
   ],
   "ratio": 0.6949152542372882
+ },
+ "up5-upselling-kundenprofil": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1180,
+   "height": 820
+  },
+  "marks": [
+   {
+    "id": "knopf",
+    "kind": "badge",
+    "n": 1,
+    "sel": "[data-client-upselling]",
+    "at": "b",
+    "pct": {
+     "x": 64.80932203389831,
+     "y": 2.02172256097561,
+     "w": 8.785752118644067,
+     "h": 4.188262195121951
+    }
+   }
+  ],
+  "ratio": 0.6949152542372882
+ },
+ "up6-upselling-unterlagen": {
+  "box": {
+   "x": 730,
+   "y": 0,
+   "width": 450,
+   "height": 820
+  },
+  "marks": [
+   {
+    "id": "weiter",
+    "kind": "badge",
+    "n": 2,
+    "sel": ".form-submission-modal [data-flow-next]",
+    "at": "t",
+    "pct": {
+     "x": 58.08333333333333,
+     "y": 92.70198170731707,
+     "w": 36.916666666666664,
+     "h": 5.0114329268292686
+    }
+   }
+  ],
+  "ratio": 1.8222222222222222
  }
 }

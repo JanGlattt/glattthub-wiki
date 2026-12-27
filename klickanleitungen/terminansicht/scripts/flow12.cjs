@@ -1,4 +1,4 @@
-/* Terminansicht 12 — Upselling (up1–up4), seit 25.10.2026
+/* Terminansicht 12 — Upselling (up1–up6), seit 25.10.2026
 
    Läuft auf Staging (`.env.staging`, Phorest live) mit der Magdeburg-Testkundin aus KLICK_APT und
    **sendet nie ab**: Fenster öffnen, Weg/Zonen wählen, Behandlungsvertrag vorbelegt öffnen — der
@@ -15,7 +15,9 @@ const ZUSATZ_ZONEN = /^(Gesicht|2 Kleine Zonen)$/;
   const will = (n) => !nur.length || nur.includes(n);
   const { browser, ctx, page } = await L.launch();
   await L.login(page, ctx);
-  await L.goto(page, `/hub/appointment/${process.env.KLICK_BRANCH}/${process.env.KLICK_APT}`, 7000);
+  // u5/u6 brauchen mit KLICK_UPSELL_CLIENT keinen Termin
+  const ohneTermin = process.env.KLICK_UPSELL_CLIENT && nur.length && nur.every(n => /^up[56]/.test(n));
+  if (!ohneTermin) await L.goto(page, `/hub/appointment/${process.env.KLICK_BRANCH}/${process.env.KLICK_APT}`, 7000);
   // Einführungstour weg — ihr Overlay fängt sonst Klicks ab
   await page.addStyleTag({ content: '.driver-popover,.driver-overlay{display:none!important} body.driver-active, body.driver-active *{pointer-events:auto!important}' });
   const P = () => Alpine.$data(document.querySelector('[x-data="upsellingPanel()"]'));
@@ -89,6 +91,35 @@ const ZUSATZ_ZONEN = /^(Gesicht|2 Kleine Zonen)$/;
       { id: 'gesperrt', kind: 'chip', label: 'schon in einem Vertrag', sel: '.upsell-modal .upsell-zone-chip.is-owned', at: 'b' },
       { id: 'neu', kind: 'frame', color: 'gold', sel: '.upsell-modal .upsell-zone-chip.is-on' },
     ]});
+  }
+
+  // ── u5/u6 Aus dem Kundenprofil (27.12.2026). Das Absenden wird abgefangen — es entsteht keine Einreichung
+  if (will('up5-upselling-kundenprofil') || will('up6-upselling-unterlagen')) {
+    const client = process.env.KLICK_UPSELL_CLIENT || await page.evaluate(() => Alpine.$data(document.querySelector('.apt-detail'))?.clientId || '');
+    await page.route('**/api/forms/*/submit', r => r.fulfill({ json: { success: true, message: 'Formular erfolgreich eingereicht!', data: { id: 999999 } } }));
+    await page.route('**/api/forms/submission/999999/**', r => r.fulfill({ json: { success: true } }));
+    // Rundgang ausblenden (neues Testkonto), Kontaktdaten der Testkundin ersetzt L.mask nicht vollständig
+    const ruhig = () => page.addStyleTag({ content: '.driver-popover,.driver-overlay{display:none!important} body.driver-active, body.driver-active *{pointer-events:auto!important}' });
+    await L.goto(page, `/hub/clients/${client}`, 7000);
+    await ruhig();
+    if (will('up5-upselling-kundenprofil')) await L.shot(page, 'up5-upselling-kundenprofil', { noScroll: true, marks: [
+      { id: 'knopf', kind: 'badge', n: 1, sel: '[data-client-upselling]', at: 'b' },
+    ]});
+    if (will('up6-upselling-unterlagen')) {
+      const auswahl = encodeURIComponent(JSON.stringify({ mode: 'add', zone_keys: ['gesicht'], price_group_id: 0, months: 12 }));
+      const ids = await page.evaluate(async () => {
+        const f = ((await (await fetch('/api/forms', { headers: { Accept: 'application/json' } })).json()).data || []).filter(x => x.is_published);
+        return [f.find(x => x.settings?.contract?.enabled && !x.settings?.contract_change?.enabled)?.id, f.find(x => x.settings?.sepa_mandate?.enabled && !x.settings?.contract?.enabled)?.id];
+      });
+      await L.goto(page, `/hub/forms/fill/${ids[0]}?clientId=${client}&branchId=${process.env.KLICK_BRANCH}&flow=${ids.join(',')}&upselling=${auswahl}`, 5000);
+      await page.evaluate(() => Alpine.$data(document.querySelector('[data-form-flow]')).doSubmitForm());
+      await L.wait(page, 6000);
+      await ruhig();
+      await page.evaluate(() => document.querySelectorAll('.form-submission-modal input').forEach(i => { if (i.value.includes('@')) { i.value = 'kundin@beispiel.de'; i.blur(); } }));
+      await L.shot(page, 'up6-upselling-unterlagen', { clip: await L.clipOf(page, '.form-submission-modal .modal-glattt', 0), noScroll: true, marks: [
+        { id: 'weiter', kind: 'badge', n: 2, sel: '.form-submission-modal [data-flow-next]', at: 't' },
+      ]});
+    }
   }
 
   await browser.close();

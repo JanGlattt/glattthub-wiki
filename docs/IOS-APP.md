@@ -1425,6 +1425,13 @@ Web-Terminansicht übernimmt die Auswahl wie aus dem Web-Fenster. Fehlt die Kund
 führt die Formularliste zuerst dorthin. Snapshot-Test `UpsellingSnapshotTests` (Ersetzen und
 Zusatzvertrag, iPhone/iPad, hell/dunkel). Technik: Wiki `UPSELLING.md`.
 
+**Ohne Termin aus der Kundenübersicht (seit 27.12.2026):** Knopf „Upselling“ in der Aktionszeile
+(`ClientDetailView`, id `client-upselling`), dasselbe `UpsellingSheet`; aus `onDismiss` öffnet
+`UpsellingFormsView` als Vollbild die Schrittfolge des Hubs (`UpsellingModel.signingPath` →
+`/hub/upselling/unterlagen?…&shell=native`). „Fertig“ meldet die Bridge als `formEvent` „closed“ —
+`bridge.js` reicht die Ereignisse dafür auch auf Seiten mit `[data-form-flow]` durch. Danach lädt die
+Übersicht frisch.
+
 ### iPad: native Seitenleiste und Start-Raster (seit 22.09.2026)
 
 **Für Endanwender:** Auf dem iPad ersetzt die App das Menü des Hubs. Im Querformat steht die
