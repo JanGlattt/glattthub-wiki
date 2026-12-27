@@ -8,24 +8,25 @@
  "audience": "buero",
  "title": [
   "Inventar",
-  "Lager im Keller"
+  "Lager und Laser-Teile"
  ],
- "subtitle": "Klickanleitung für das Inventar im glatttHub — fester Platz und Suche, Regalplan, buchen, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
+ "subtitle": "Klickanleitung für das Inventar im glatttHub — finden, buchen, Laser-Teile, Sendungen an die Institute, Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "Betrieb · Inventar",
  "footerArea": "Betrieb",
- "stand": "21.12.2026",
- "version": "1.5",
+ "stand": "27.12.2026",
+ "version": "2.0",
  "notes": [
-  "Das Inventar führt alles im **Keller der Scharnhorststraße**: Ersatzteile, Verbrauchsmaterial, Büro- und Marketing-Material.",
-  "Jeder Artikel hat ein **Foto** und einen **festen Platz** — Regal und Brett stehen an jedem Artikel unter „Zu finden“.",
-  "**Verbrauchsmaterial** hat ein Etikett am Brett, **große Ersatzteile** bekommen je Stück ein eigenes Etikett.",
-  "Bei jeder **Entnahme** wird gewählt, wofür das Material ist — ein Institut oder das Büro.",
-  "Gescannt wird in der **App** (Anleitung „App 31“). Gedruckt wird am Etikettendrucker aus der **App** oder am **Mac in der Desktop-App**."
+  "Das Inventar führt den **Keller der Scharnhorststraße**, alle **Laser-Teile** und das **Laser-Material der Institute**.",
+  "Links steht immer die **Liste**, rechts öffnet sich die **Akte**. Es gibt keine Fenster mehr übereinander.",
+  "**Bestand** meint die Zentrale. Was in den Instituten liegt, steht daneben und zählt nicht zum Mindestbestand.",
+  "Inventar und **Laser-Modul** gehören zusammen: Was hier gebucht wird, gilt sofort auch dort, und umgekehrt.",
+  "Gescannt wird in der **App** (Anleitung „App 31“). Gedruckt wird aus der **App** oder am **Mac in der Desktop-App**."
  ],
  "pages": [
   {
+   "id": "ueberblick",
    "h1": "Die Seite Inventar",
-   "sub": "Betrieb → Inventar. Oben die Suche „Wo ist …?“ und die Knöpfe für neue Artikel und Lagerplätze, darunter die Bereiche.",
+   "sub": "Betrieb → Inventar. Oben Suche und Knöpfe, darunter fünf Bereiche.",
    "card": {
     "title": "Inventar",
     "text": "Betrieb → Inventar"
@@ -33,201 +34,392 @@
    "left": {
     "shot": "inventar-web-ueberblick-light"
    },
-   "leftCaption": "Der Überblick: Kennzahlen, was nachbestellt werden muss, defekte Teile und die letzten Buchungen.",
+   "leftCaption": "Der Überblick zeigt, was gerade zu tun ist.",
    "steps": [
     {
      "n": 1,
-     "title": "Wo ist …?",
-     "text": "Name, EAN oder Etikett-Code eintippen: Die Antwort zeigt **Foto und festen Platz** in großer Schrift. Mit der **Eingabetaste** wird ein Code wie **T-00412** oder **P-K-R03-B2** direkt geöffnet. Auch die **Suche des Hubs** in der Seitenleiste findet Artikel und nennt den Platz."
+     "title": "Suchen",
+     "text": "Name, Seriennummer, EAN oder Etikett-Code eintippen. Mit der **Eingabetaste** öffnet ein Code wie **T-00412** oder **P-K-R03-B2** gleich die passende Akte. Auch die Suche des Hubs findet Artikel."
     },
     {
      "n": 2,
      "title": "Zu erledigen",
-     "text": "Alles, was **unter dem Mindestbestand** liegt, alle **defekten Teile** und der Hinweis **„Artikel ohne Foto“**. Ein Klick öffnet den Artikel bzw. die Liste zum Nachtragen. Einmal täglich meldet der Hub dem Büro, wenn etwas nachbestellt werden muss."
+     "text": "Offene Sendungen, Fehlmengen aus Wartungen, Teile, die nicht zum Laser-Modul passen, offene Listen und wartende Etiketten. **Ein Klick führt an die richtige Stelle.**"
     },
     {
      "n": 3,
      "title": "Zuletzt gebucht",
-     "text": "Die letzten Buchungen mit Person, Platz und Ziel. Das ganze **Bewegungsbuch** steht im Bereich **Bewegungen**."
+     "text": "Die letzten Buchungen mit Person und Uhrzeit. Hat sich jemand vertan: **„Rückgängig“** in der Zeile, bis 24 Stunden nach der Buchung. Alle Buchungen stehen unter **Auswertung**."
     },
     {
      "n": 4,
-     "title": "Bereiche",
-     "text": "**Artikel**, **Lagerplätze**, **Regalplan**, **Entnahme-Listen**, **Bestellungen**, **Inventur**, **Verbrauch** (Auswertung je Institut), **Bewegungen** und **Etiketten**."
+     "title": "Die Bereiche",
+     "text": "**Lager** (Artikel, Plätze, Regalplan) · **Laser-Teile** · **Abläufe** (Sendungen, Nachschub, Listen, Bestellungen, Inventur) · **Auswertung**."
     }
    ]
   },
   {
-   "h1": "Artikel anlegen — mit Foto",
-   "sub": "„+ Artikel“ oben oder „Bearbeiten“ an einem Artikel. Das Foto gehört zum Artikel, nicht zum einzelnen Stück. Fehlt eine Kategorie, legt „Neue Kategorie“ unter der Auswahl sie gleich an.",
+   "id": "lager",
+   "h1": "Lager: Liste und Akte",
+   "sub": "Links alle Artikel mit Platz und Bestand, rechts die Akte des angeklickten Artikels.",
    "card": {
-    "title": "Artikel",
-    "text": "Inventar → + Artikel"
+    "title": "Lager",
+    "text": "Inventar → Lager"
    },
    "left": {
-    "shot": "inventar-web-artikel-light"
+    "shot": "inventar-web-lager-light"
    },
-   "leftCaption": "Das Vorschaubild erscheint danach in jeder Liste neben dem Namen.",
+   "leftCaption": "Die Akte bleibt offen, während du links weiterblätterst.",
    "steps": [
     {
      "n": 1,
-     "title": "Bezeichnung und Foto",
-     "text": "Namen eintragen und über **„Datei auswählen“** ein Foto hochladen — am Handy öffnet sich direkt die Kamera. Das Foto lässt sich später ersetzen oder entfernen."
+     "title": "Minus und Plus",
+     "text": "Bucht direkt am festen Platz. **Mehrere Klicks hintereinander werden eine Buchung.** Unten erscheint kurz **„Rückgängig“**."
     },
     {
      "n": 2,
-     "title": "Art wählen",
-     "text": "**Verbrauchsmaterial** (Menge am Platz) oder **Einzelteile** (jedes Stück mit eigenem Etikett). Die Art lässt sich später nicht mehr ändern."
+     "title": "Minus entnimmt für",
+     "text": "Hier einmal das Institut oder **Büro** wählen, dann gilt es für jedes Minus. Bei **„Jedes Mal fragen“** öffnet sich die Buchung in der Akte."
     },
     {
      "n": 3,
-     "title": "Einheit, Mindestbestand, Gebinde",
-     "text": "Die **kleinste Einheit**, die entnommen wird (Stück, Flasche, Rolle). Mit **Gebinde** und **Inhalt je Gebinde** bucht der Wareneingang einen ganzen Karton auf einmal."
+     "title": "Die Akte",
+     "text": "**Zu finden** nennt Regal und Brett, ein Klick zeigt es im Regalplan. **Reicht noch** rechnet mit dem Verbrauch der letzten 90 Tage. Darunter steht, wo wie viel liegt, und der Verlauf."
     },
     {
      "n": 4,
-     "title": "Ohne Foto",
-     "text": "Speichern geht auch ohne Foto. Der Artikel steht dann im Überblick unter **„Artikel ohne Foto“** und in der Artikelliste mit dem Haken **„Nur ohne Foto“**."
+     "title": "Mehrere auf einmal",
+     "text": "Zeilen ankreuzen: Etiketten vormerken, festen Platz oder Kategorie ändern, archivieren. Geht eine Zeile nicht, bleibt alles unverändert."
     }
    ]
   },
   {
-   "h1": "Fester Platz: Wo ist …?",
-   "sub": "Jeder Artikel gehört auf ein bestimmtes Brett. Die Suche oben zeigt es sofort.",
-   "card": {
-    "title": "Suche",
-    "text": "Inventar → Suchfeld"
-   },
-   "left": {
-    "shot": "inventar-web-woist-light"
-   },
-   "leftCaption": "„Zu finden“ ist der feste Platz; darunter steht, wo gerade wie viel liegt.",
-   "steps": [
-    {
-     "n": 1,
-     "title": "Fester Platz",
-     "text": "Der Platz, an dem ein Artikel **zum ersten Mal eingelagert** wird, wird sein fester Platz. Ändern lässt er sich am Artikel unter **Bearbeiten → Fester Platz**."
-    },
-    {
-     "n": 2,
-     "title": "Liegt falsch",
-     "text": "Liegt etwas an einem anderen Brett als seinem festen Platz, steht es im Überblick unter **„Liegt falsch“**. Nach dem Zurücklegen **„Zurückgelegt“** anklicken."
-    },
-    {
-     "n": 3,
-     "title": "Beim Einlagern",
-     "text": "Wer an einem anderen Platz einlagert, bekommt einen Hinweis und kann **„Festen Platz hierher verlegen“** ankreuzen — oder den Artikel doch an seinen Platz legen."
-    },
-    {
-     "n": 4,
-     "title": "Im Regalplan zeigen",
-     "text": "Führt zum Regalplan, das Brett ist dort markiert."
-    }
-   ]
-  },
-  {
-   "h1": "Der Regalplan",
-   "sub": "Der Keller als Bild: Regale nebeneinander, Bretter von unten (B1) nach oben.",
-   "card": {
-    "title": "Regalplan",
-    "text": "Inventar → Regalplan"
-   },
-   "left": {
-    "shot": "inventar-web-regalplan-light"
-   },
-   "leftCaption": "Auf jedem Brett die Fotos der Artikel, die dort hingehören. Das gesuchte Brett ist farbig markiert.",
-   "steps": [
-    {
-     "n": 1,
-     "title": "Brett anklicken",
-     "text": "Öffnet den Platz mit Inhalt, Foto des Bretts und allem, was dort hingehört."
-    },
-    {
-     "n": 2,
-     "title": "Regalschild und Brett-Etikett",
-     "text": "Für jedes **Regal** und jedes **Brett** gibt es ein Etikett — beide von der Rolle, die gerade im Drucker liegt. Unter **Lagerplätze → Etikett auf die Druckliste** oder als PDF-Bogen."
-    },
-    {
-     "n": 3,
-     "title": "Foto des Bretts",
-     "text": "Unter **Lagerplätze** lässt sich je Brett ein Foto hinterlegen — so, wie es eingeräumt aussehen soll."
-    }
-   ]
-  },
-  {
-   "h1": "Lagerplätze",
-   "sub": "Links der Keller als Baum aus Lager, Regal und Brett, rechts der Inhalt des gewählten Platzes.",
-   "card": {
-    "title": "Lagerplätze",
-    "text": "Inventar → Lagerplätze"
-   },
-   "left": {
-    "shot": "inventar-web-plaetze-light"
-   },
-   "leftCaption": "Der Platzcode steht auf dem Etikett: K · R03 · B2 heißt Keller, Regal 3, Brett 2.",
-   "steps": [
-    {
-     "n": 1,
-     "title": "Buchen am Platz",
-     "text": "**„Buchen“** neben einem Artikel öffnet das Buchen-Fenster mit diesem Platz."
-    },
-    {
-     "n": 2,
-     "title": "Etikett für den Platz",
-     "text": "**„Etikett auf die Druckliste“** merkt das Platz-Etikett vor. An einem Lager oder Regal erzeugt **„Alle Etiketten als PDF“** einen Bogen mit allen Plätzen darunter — praktisch für die Erstaufnahme."
-    },
-    {
-     "n": 3,
-     "title": "Platz anlegen",
-     "text": "**„+ Lagerplatz“** oben: Art wählen (Lager, Regal, Brett), **„Liegt in“** wählen und den **Platzcode** eintragen, z. B. **K-R03-B2**. An einem gewählten Regal legt **„Unterplatz“** das nächste Brett an."
-    },
-    {
-     "n": 4,
-     "title": "Keller und Laser-Modul",
-     "text": "Am Lager **„Keller“** unter **Bearbeiten** bei **„Gehört zu Laser-Standort“** das Zentrallager wählen. Dann zählt Laser-Verbrauchsmaterial aus dem Keller auch im Laser-Modul."
-    }
-   ]
-  },
-  {
-   "h1": "Entnehmen, hinzufügen, zählen",
-   "sub": "Das Buchen-Fenster öffnet sich über „Buchen“ an einem Artikel oder Platz.",
+   "id": "buchen",
+   "h1": "Entnehmen, hinzufügen, umlagern, zählen",
+   "sub": "In der Akte eines Artikels auf den passenden Knopf klicken.",
    "card": {
     "title": "Buchen",
-    "text": "Artikel oder Platz → Buchen"
+    "text": "Artikel → Entnehmen"
    },
    "left": {
     "shot": "inventar-web-buchen-light"
    },
-   "leftCaption": "Vier Arten: Entnehmen, Hinzufügen, Umlagern und Zählen.",
+   "leftCaption": "Zurück zur Akte geht es mit dem Pfeil oben links.",
    "steps": [
     {
      "n": 1,
      "title": "Entnehmen",
-     "text": "Platz und **Menge** wählen, dann **„Wofür?“** — ein Institut oder das Büro. Ohne Ziel lässt sich nicht entnehmen. Liegt am Platz weniger als gewünscht, sagt der Hub, wie viel dort ist."
+     "text": "Menge eintragen und **„Wofür?“** wählen. Ohne Ziel geht es nicht. **Laser-Material für ein Institut ist damit unterwegs** und zählt dort, sobald es angekommen ist."
     },
     {
      "n": 2,
      "title": "Hinzufügen",
-     "text": "Wareneingang: Menge eintragen. Hat der Artikel ein Gebinde, zählt der Knopf **„+ 1 Karton = + 12“** die Menge hoch."
+     "text": "Wareneingang. Hat der Artikel ein Gebinde, zählt **„+ 1 Karton“** die ganze Menge hoch."
     },
     {
      "n": 3,
      "title": "Umlagern",
-     "text": "Menge und **„Nach Lagerplatz“** wählen — das Material wandert von einem Brett aufs andere."
+     "text": "Menge und neuen Platz wählen. Ist es nicht der feste Platz, fragt der Hub, ob er dorthin verlegt werden soll."
     },
     {
      "n": 4,
      "title": "Zählen",
-     "text": "Stimmt der Bestand nicht, den **gezählten Bestand** eintragen. Der Hub merkt sich die Differenz im Bewegungsbuch; nichts wird überschrieben."
+     "text": "Stimmt der Bestand nicht, den **gezählten Bestand** eintragen. Der Hub merkt sich die Differenz."
     }
    ]
   },
   {
-   "h1": "Entnahme-Liste fürs Institut",
+   "id": "artikel-anlegen",
+   "h1": "Neuer Artikel: erst nachsehen",
+   "sub": "„+ Artikel“ sucht zuerst, ob es ihn schon gibt. So steht nichts doppelt im Lager.",
+   "card": {
+    "title": "Neuer Artikel",
+    "text": "Inventar → + Artikel"
+   },
+   "left": {
+    "shot": "inventar-web-anlegen-light"
+   },
+   "leftCaption": "Der Hub findet auch ähnliche Schreibweisen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Bezeichnung eintippen",
+     "text": "So benennen, wie man im Alltag danach fragt. Steht der Artikel schon in der Liste, **anklicken** und dort weiterarbeiten."
+    },
+    {
+     "n": 2,
+     "title": "Nichts davon, neu anlegen",
+     "text": "Foto, **Art** (Verbrauchsmaterial oder Einzelteil mit eigenem Etikett), Einheit, Platz und Mindestbestand. Die Art lässt sich später nicht mehr ändern."
+    },
+    {
+     "n": 3,
+     "title": "Doppelte zusammenführen",
+     "text": "Der Hub meldet unter **„Zu erledigen“**, wenn Artikel gleich heißen. Wählen, welcher bleibt: Bestand, Teile und Verlauf wandern dorthin, die alten Etiketten gelten weiter."
+    },
+    {
+     "n": 4,
+     "title": "Archivieren",
+     "text": "Unter **Bearbeiten**. Geht nur, wenn nichts mehr davon da ist. Der Verlauf bleibt."
+    }
+   ]
+  },
+  {
+   "id": "regalplan",
+   "h1": "Regalplan und Plätze",
+   "sub": "Lager → Regalplan zeigt den Keller als Bild, Lager → Plätze dieselben Plätze als Liste.",
+   "card": {
+    "title": "Regalplan",
+    "text": "Inventar → Lager → Regalplan"
+   },
+   "left": {
+    "shot": "inventar-web-regalplan-light"
+   },
+   "leftCaption": "K · R03 · B2 heißt Keller, Regal 3, Brett 2. Bretter zählen von unten.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Brett anklicken",
+     "text": "Rechts steht, was dort liegt und was dort hingehört."
+    },
+    {
+     "n": 2,
+     "title": "Fester Platz",
+     "text": "Wo ein Artikel zum ersten Mal eingelagert wird, gehört er hin. Liegt etwas woanders, steht es im Überblick unter **„Liegt falsch“**; nach dem Zurücklegen **„Zurückgelegt“** klicken."
+    },
+    {
+     "n": 3,
+     "title": "Neuer Platz",
+     "text": "Unter **Plätze → „+ Platz“** oder am Regal **„Brett anlegen“**."
+    },
+    {
+     "n": 4,
+     "title": "Foto und Etikett",
+     "text": "Am Platz lassen sich ein Foto hinterlegen und das Platz-Etikett oder alle Etiketten darunter als PDF drucken."
+    }
+   ]
+  },
+  {
+   "id": "laser-teile",
+   "h1": "Laser-Teile: wo ist was, und in welchem Zustand?",
+   "sub": "Alle Handstücke, Köpfe und Komponenten mit Seriennummer, gefiltert nach Lage.",
+   "card": {
+    "title": "Laser-Teile",
+    "text": "Inventar → Laser-Teile"
+   },
+   "left": {
+    "shot": "inventar-web-teile-light"
+   },
+   "leftCaption": "Die Farbe rechts zeigt die Lage, die Akte alles Weitere.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Filtern",
+     "text": "**Einsatzbereit**, **Vorgemerkt**, **In Instituten**, **Eingebaut**, **Defekt**, **In Reparatur**. **„Noch nicht erfasst“** zeigt Teile aus dem Laser-Modul ohne Etikett und Platz."
+    },
+    {
+     "n": 2,
+     "title": "Die Akte eines Teils",
+     "text": "Platz, Zustand, Reparaturen mit Kosten und der **Lebenslauf aus dem Laser-Modul**. Passendes Material steht gleich dabei."
+    },
+    {
+     "n": 3,
+     "title": "Defekt melden",
+     "text": "Gilt sofort auch im Laser-Modul. Danach fragt der Hub, ob gleich eine **Reparatur** angelegt werden soll."
+    },
+    {
+     "n": 4,
+     "title": "Alte Teile ohne Nummer",
+     "text": "In der Akte des **Artikels** unter **„Defekte erfassen“** nur die Anzahl eintragen. Sie zählen nie zum Bestand. Taucht eine Nummer auf: **„Nummer nachtragen“**."
+    }
+   ]
+  },
+  {
+   "id": "vormerken",
+   "h1": "Teil für einen Laser vormerken",
+   "sub": "In der Akte eines einsatzbereiten Teils: „Für Laser vormerken“.",
+   "card": {
+    "title": "Vormerken",
+    "text": "Teil → Für Laser vormerken"
+   },
+   "left": {
+    "shot": "inventar-web-vormerken-light"
+   },
+   "leftCaption": "Vormerken geht auch am Laser selbst („Laser 2“) und in der App.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Laser wählen",
+     "text": "Das Teil ist danach für andere gesperrt."
+    },
+    {
+     "n": 2,
+     "title": "Mitschicken",
+     "text": "Steht der Laser in einem Institut, erscheint das Teil sofort unter **Abläufe → Sendungen** zum Losschicken."
+    },
+    {
+     "n": 3,
+     "title": "Einbau",
+     "text": "Eingebaut wird in der **Wartung**. Damit endet die Vormerkung von selbst. Bleibt sie länger liegen, erinnert der Hub einmal."
+    }
+   ]
+  },
+  {
+   "id": "abgleich",
+   "h1": "Laser-Modul und Inventar sagen Verschiedenes",
+   "sub": "Laser-Teile → „Passt nicht zusammen“. Im Alltag bleibt die Liste leer.",
+   "card": {
+    "title": "Abgleich",
+    "text": "Laser-Teile → Passt nicht zusammen"
+   },
+   "left": {
+    "shot": "inventar-web-abgleich-light"
+   },
+   "leftCaption": "Je Zeile steht, was welche Seite sagt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Nachsehen",
+     "text": "Das Teil suchen: Hängt es am Laser oder liegt es im Regal?"
+    },
+    {
+     "n": 2,
+     "title": "Laser-Modul stimmt",
+     "text": "Das Inventar wird angeglichen."
+    },
+    {
+     "n": 3,
+     "title": "Inventar stimmt",
+     "text": "Das Laser-Modul wird angeglichen, ein eingebautes Teil dort also ausgebaut."
+    }
+   ]
+  },
+  {
+   "id": "sendungen",
+   "h1": "Sendungen an die Institute",
+   "sub": "Abläufe → Sendungen. Hier steht, was die Institute angefragt haben, was unterwegs ist und was abgeholt werden soll.",
+   "card": {
+    "title": "Sendungen",
+    "text": "Inventar → Abläufe → Sendungen"
+   },
+   "left": {
+    "shot": "inventar-web-sendungen-light"
+   },
+   "leftCaption": "Oben, was wartet, darunter je Institut, was unterwegs ist.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Losschicken",
+     "text": "Material oder Teil einpacken und **„Losschicken“** klicken. Bei Material den Platz bestätigen, von dem es kommt."
+    },
+    {
+     "n": 2,
+     "title": "Begleitzettel",
+     "text": "Druckt den Zettel mit Code für das Paket. Scannt das Institut ihn, bestätigt es alles auf einmal."
+    },
+    {
+     "n": 3,
+     "title": "Angekommen",
+     "text": "Bestätigt das Institut selbst (App oder Laser-Seite). **Nach fünf Tagen gilt eine Sendung von allein als angekommen.**"
+    },
+    {
+     "n": 4,
+     "title": "Abholungen",
+     "text": "Teile, die ein Institut loswerden will: beim nächsten Besuch **„Mitgenommen“**, zurück im Keller **„Angekommen“**."
+    }
+   ]
+  },
+  {
+   "id": "nachschub",
+   "h1": "Nachschub je Institut",
+   "sub": "Abläufe → Nachschub: Laser-Material je Institut mit Bestand und Mindestmenge.",
+   "card": {
+    "title": "Nachschub",
+    "text": "Inventar → Abläufe → Nachschub"
+   },
+   "left": {
+    "shot": "inventar-web-nachschub-light"
+   },
+   "leftCaption": "Wartungen ziehen das verbrauchte Material vom Bestand des Instituts ab.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Mindestens",
+     "text": "Zahl eintragen: Darunter meldet der Hub das Material als **knapp**."
+    },
+    {
+     "n": 2,
+     "title": "Schicken",
+     "text": "Öffnet die Entnahme für dieses Institut."
+    },
+    {
+     "n": 3,
+     "title": "Kommt",
+     "text": "Zeigt, was angefragt oder schon unterwegs ist."
+    }
+   ]
+  },
+  {
+   "id": "fehlmengen",
+   "h1": "Bei der Wartung fehlte Material",
+   "sub": "Abläufe → Klären. Die Wartung selbst läuft immer weiter, das Büro klärt danach.",
+   "card": {
+    "title": "Klären",
+    "text": "Inventar → Abläufe → Klären"
+   },
+   "left": {
+    "shot": "inventar-web-fehlmenge-light"
+   },
+   "leftCaption": "Am Anfang häufig, bis die Institute ihren Bestand einmal gezählt haben.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Bestand prüfen",
+     "text": "Im Institut nachfragen, wie viel wirklich da ist, und den Bestand über **„Zählen“** richtigstellen."
+    },
+    {
+     "n": 2,
+     "title": "Nachschub schicken",
+     "text": "Bei Bedarf gleich unter **Nachschub**."
+    },
+    {
+     "n": 3,
+     "title": "Geklärt",
+     "text": "Hakt die Meldung ab."
+    }
+   ]
+  },
+  {
+   "id": "wartungs-sets",
+   "h1": "Wartungs-Sets",
+   "sub": "Einmal festlegen, was für eine Wartung gebraucht wird, und je Institut mit einem Klick packen.",
+   "card": {
+    "title": "Wartungs-Sets",
+    "text": "Inventar → Abläufe → Wartungs-Sets"
+   },
+   "left": {
+    "shot": "inventar-web-set-light"
+   },
+   "leftCaption": "Mengen gelten je Laser oder einmal je Institut.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Set anlegen",
+     "text": "**„+ Wartungs-Set“**: Name, Artikel, Mengen. Mit **„Menge gilt je Laser“** rechnet der Hub mit der Zahl der Laser im Institut."
+    },
+    {
+     "n": 2,
+     "title": "Packen für",
+     "text": "Institut wählen, **„Entnahme-Liste anlegen“**. Die Liste steht danach unter **Entnahme-Listen**."
+    }
+   ]
+  },
+  {
+   "id": "entnahme-liste",
+   "h1": "Entnahme-Liste",
    "sub": "Zusammenstellen, was an ein Institut geht, und Zeile für Zeile abhaken.",
    "card": {
     "title": "Entnahme-Listen",
-    "text": "Inventar → Entnahme-Listen"
+    "text": "Inventar → Abläufe → Entnahme-Listen"
    },
    "left": {
     "shot": "inventar-web-liste-light"
@@ -237,110 +429,119 @@
     {
      "n": 1,
      "title": "Neue Liste",
-     "text": "**Institut wählen**, Artikel und Menge hinzufügen, **„Liste anlegen“**."
+     "text": "**„+ Liste“**, Institut wählen, Artikel und Mengen hinzufügen, **„Anlegen“**."
     },
     {
      "n": 2,
      "title": "Abhaken",
-     "text": "**„Abhaken“** bucht die Entnahme für das Institut der Liste — vom festen Platz, wenn dort genug liegt. In der App geht das per Scan des Brett-Etiketts."
+     "text": "Bucht die Entnahme vom genannten Platz. In der App geht das per Scan des Brett-Etiketts."
     },
     {
      "n": 3,
      "title": "Abschließen",
-     "text": "Ist alles gepackt, **„Abschließen“**. Was fehlt, bleibt als offene Zeile sichtbar; **„Verwerfen“** schließt die Liste ohne weitere Buchung."
+     "text": "Was fehlt, bleibt als offene Zeile sichtbar. **„Verwerfen“** schließt die Liste ohne weitere Buchung."
     }
    ]
   },
   {
+   "id": "bestellungen",
    "h1": "Bestellungen und Wareneingang",
-   "sub": "Was unter dem Mindestbestand liegt, wird zur Bestellung — beim Eintreffen wird abgehakt.",
+   "sub": "Abläufe → Bestellungen: oben, was unterwegs ist, darunter der Vorschlag je Lieferant.",
    "card": {
     "title": "Bestellungen",
-    "text": "Inventar → Bestellungen"
+    "text": "Inventar → Abläufe → Bestellungen"
    },
    "left": {
     "shot": "inventar-web-bestellung-light"
    },
-   "leftCaption": "Bestellt wird wie bisher beim Lieferanten; hier steht, was unterwegs ist.",
+   "leftCaption": "Bestellt wird wie bisher beim Lieferanten.",
    "steps": [
     {
      "n": 1,
-     "title": "Neue Bestellung",
-     "text": "Der Hub schlägt vor, was **unter dem Mindestbestand** liegt — aufgefüllt auf das Doppelte, in ganzen Gebinden. Mengen anpassen, Lieferant eintragen, **„Bestellung anlegen“**."
+     "title": "Vorschlag",
+     "text": "Kommt, wenn die Zentrale **unter dem Mindestbestand** liegt oder das Material **keine vier Wochen mehr reicht**. **„Bestellung daraus machen“** übernimmt die Zeilen, Mengen lassen sich ändern."
     },
     {
      "n": 2,
-     "title": "Rest eingetroffen",
-     "text": "Bucht den Zugang am **festen Platz** des Artikels. Hat der Artikel noch keinen, in der App den Platz scannen."
+     "title": "Eingetroffen",
+     "text": "Bucht den Zugang am festen Platz. Hat der Artikel noch keinen, fragt der Hub danach."
     },
     {
      "n": 3,
-     "title": "Abschluss",
-     "text": "Sind alle Zeilen da, schließt sich die Bestellung selbst."
+     "title": "Fertig",
+     "text": "Sind alle Zeilen da, schließt sich die Bestellung selbst. Kommt der Rest nicht mehr: **„Als erledigt schließen“**."
     }
    ]
   },
   {
+   "id": "inventur",
    "h1": "Inventur",
-   "sub": "Ein Zähl-Lauf über ein Lager oder ein Regal: Soll gegen Gezählt.",
+   "sub": "Ein Lager oder Regal zählen, Brett für Brett.",
    "card": {
     "title": "Inventur",
-    "text": "Inventur → Zähl-Lauf starten"
+    "text": "Inventar → Abläufe → Inventur"
    },
    "left": {
     "shot": "inventar-web-inventur-light"
    },
-   "leftCaption": "Abweichungen sind rot markiert. Erst der Abschluss ändert Bestände.",
+   "leftCaption": "Erst der Abschluss ändert Bestände.",
    "steps": [
     {
      "n": 1,
      "title": "Starten",
-     "text": "**Lager oder Regal** wählen, **„Zähl-Lauf starten“**. Der Hub legt je Brett eine Zeile an für alles, was dort liegt oder hingehört."
+     "text": "Lager oder Regal wählen, **„Zählen starten“**."
     },
     {
      "n": 2,
      "title": "Zählen",
-     "text": "Die gezählte Menge in die Spalte **Gezählt** eintragen. Der Lauf lässt sich unterbrechen und später fortsetzen."
+     "text": "Je Zeile die gezählte Menge eintragen. Der Lauf lässt sich unterbrechen und später fortsetzen."
     },
     {
      "n": 3,
      "title": "Abschließen und korrigieren",
-     "text": "Korrigiert jede gezählte Zeile, die vom Bestand abweicht, und schreibt es ins Bewegungsbuch. **Nicht gezählte Zeilen bleiben unberührt.** Einzelteile zählt der Lauf nicht — sie werden über ihr Etikett gescannt."
+     "text": "Korrigiert jede gezählte Zeile, die abweicht. **Nicht gezählte Zeilen bleiben unberührt.** Einzelteile prüft die App über **„Brett prüfen“**."
     }
    ]
   },
   {
-   "h1": "Verbrauch je Institut",
-   "sub": "Auswertung der Entnahmen: Was ging wohin?",
+   "id": "auswertung",
+   "h1": "Auswertung",
+   "sub": "Verbrauch je Institut, Reichweite, Lagerwert und Reparaturkosten, darunter alle Buchungen.",
    "card": {
-    "title": "Verbrauch",
-    "text": "Inventar → Verbrauch"
+    "title": "Auswertung",
+    "text": "Inventar → Auswertung"
    },
    "left": {
-    "shot": "inventar-web-verbrauch-light"
+    "shot": "inventar-web-auswertung-light"
    },
-   "leftCaption": "Das Register am Kartenrand schaltet zwischen Diagramm und Tabelle.",
+   "leftCaption": "Jede Karte gibt es auch für das eigene Dashboard.",
    "steps": [
     {
      "n": 1,
-     "title": "Diagramm",
-     "text": "Ein Balken je Institut, gestapelt nach Kategorie; das Büro steht am Ende."
+     "title": "Diagramm oder Tabelle",
+     "text": "Umschalten am rechten Kartenrand."
     },
     {
      "n": 2,
-     "title": "Menge oder Wert",
-     "text": "Der Wert in Euro erscheint, sobald an den Artikeln **Einkaufspreise** gepflegt sind."
+     "title": "Lagerwert",
+     "text": "Rechnet mit den **Einkaufspreisen** der Artikel. Fehlt ein Preis, sagt die Karte, bei wie vielen."
     },
     {
      "n": 3,
+     "title": "Reparaturkosten",
+     "text": "Je Teile-Art, aus den Reparaturen des Laser-Moduls. Ohne Rechnung zählt der Kostenvoranschlag."
+    },
+    {
+     "n": 4,
      "title": "Export",
-     "text": "**„Export“** oben auf der Seite liefert die Zahlen als CSV."
+     "text": "**„Export“** oben liefert die Zahlen als CSV."
     }
    ]
   },
   {
-   "h1": "Etiketten: am Mac drucken, Druckliste, Formate",
-   "sub": "Inventar → Etiketten. Oben der Etikettendrucker an diesem Mac, darunter die Druckliste und die Etikettenformate.",
+   "id": "etiketten",
+   "h1": "Etiketten drucken",
+   "sub": "Der Knopf „Etiketten“ oben zeigt die Druckliste, die Rollen und den Drucker.",
    "card": {
     "title": "Etiketten",
     "text": "Inventar → Etiketten"
@@ -348,32 +549,37 @@
    "left": {
     "shot": "inventar-web-etiketten-light"
    },
-   "leftCaption": "Die Karte „Etikettendrucker an diesem Mac“ gibt es nur in der Desktop-App (ab Version 1.3.3), nicht im Browser.",
+   "leftCaption": "„Drucker an diesem Mac“ gibt es nur in der Desktop-App (ab Version 1.3.3).",
    "steps": [
     {
      "n": 1,
      "title": "Drucker einmal eintragen",
-     "text": "In der **Desktop-App** die **Adresse des Druckers** eintragen (steht auf dem Konfigurations-Etikett: FEED und CANCEL zwei Sekunden halten, z. B. 10.10.10.120) und **„Sichern“**. Die Adresse gilt nur für diesen Mac; Mac und Drucker müssen im selben Netz sein. **„Verbindung testen“** zeigt, ob der Drucker antwortet. Fragt macOS beim ersten Mal nach dem Zugriff auf das lokale Netzwerk: **erlauben**."
+     "text": "Unter **„Drucker an diesem Mac“** die Adresse eintragen (steht auf dem Konfigurations-Etikett) und sichern. Mac und Drucker müssen im selben Netz sein."
     },
     {
      "n": 2,
-     "title": "Druckliste drucken",
-     "text": "**„Alle drucken“** schickt die ganze Liste an den Etikettendrucker, **„Drucken“** in einer Zeile nur dieses Etikett; was gedruckt ist, verschwindet von der Liste. Ohne Desktop-App: **„Bogen als PDF“** druckt die Liste als A4-Bogen auf dem Bürodrucker, danach **„Gedruckt, Liste leeren“**. An einem Lagerplatz und in der Akte eines Teils steht in der Desktop-App zusätzlich **„Etikett drucken“** — ohne Umweg über die Liste."
+     "title": "Druckliste",
+     "text": "**„Alle drucken“** schickt die ganze Liste an den Drucker. Ohne Desktop-App: **„Bogen als PDF“**, danach **„Gedruckt, Liste leeren“**."
     },
     {
      "n": 3,
-     "title": "Etikettenformate",
-     "text": "Angelegt sind die beiden Rollen **75 × 50 mm** und **60 × 30 mm**, beide **für alle Etiketten**. Kommt eine andere Rolle: **„+ Format“**, **Breite und Höhe in Millimetern** eintragen und „Alle Etiketten“ wählen. Nach jedem Rollenwechsel **„Standard“** auf die eingelegte Rolle setzen, **„Rolle gewechselt: kalibrieren“** und einen **Testdruck** machen — am Mac oben in der Drucker-Karte oder in der App."
+     "title": "Rolle gewechselt",
+     "text": "Der Hub fragt den Drucker, welche Rolle eingelegt ist, und wählt das passende Format. Sonst unter **„Rollen“** selbst wählen, dann **kalibrieren** und **Testdruck**."
+    },
+    {
+     "n": 4,
+     "title": "Kleine Etiketten",
+     "text": "Für Laserköpfe gibt es **25,4 × 12,7 mm** und **18 × 8 mm**, beide mit Seriennummer. **Den Code der kleinsten liest nur die App**, keine normale Handy-Kamera."
     }
    ]
   },
   {
    "id": "etikettenformat-versatz",
-   "h1": "Etikettenformat: Sitzt der Druck richtig?",
-   "sub": "Inventar → Etiketten → „Bearbeiten“ an einem Format. Der Versatz schiebt den Druck auf dem Etikett, ohne am Drucker etwas zu verstellen.",
+   "h1": "Rolle einrichten: Sitzt der Druck richtig?",
+   "sub": "Etiketten → Rollen → „Bearbeiten“. Der Versatz schiebt den Druck auf dem Etikett, ohne am Drucker etwas zu verstellen.",
    "card": {
     "title": "Etikettenformat",
-    "text": "Etiketten → Format → Bearbeiten"
+    "text": "Etiketten → Rollen → Bearbeiten"
    },
    "left": {
     "shot": "inventar-web-format-light"

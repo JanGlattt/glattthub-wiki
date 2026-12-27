@@ -177,11 +177,14 @@ Wiki [Trinkgeld & Qualität](TRINKGELD-QUALITAET.md).
 mit `date_from/date_to/branch_id`, Team nur mit `view_glattt_coach_results`, sonst eigene Einheiten. Export `coach-scores`,
 `coach-ranking` (Seite `coach`). Wiki [glattt Coach](GLATTT-COACH.md).
 
-### Inventar (Seite Betrieb → Inventar, Reiter „Verbrauch“; `view_inventory`) — 1 Statistik (seit 01.12.2026)
+### Inventar (Seite Betrieb → Inventar, Reiter „Auswertung“; `view_inventory`) — 4 Statistiken (seit 01.12.2026, drei weitere seit 27.12.2026)
 
 | Statistik | Registry-Key | Hinweis |
 |---|---|---|
 | Verbrauch je Institut | `inventar.verbrauch` | Entnahmen aus dem Bewegungsbuch je Ziel-Institut, gestapelt nach Kategorie, Menge oder Wert; Tabelle mit den häufigsten Artikeln; CSV-Quelle `inventory-consumption`. Die übrige Inventar-Seite (Bestand, Plätze, Listen, Inventur) ist Verwaltung und bewusst keine Kachel. |
+| Lagerwert | `inventar.wert` | Bestand × Preis je Kategorie; Artikel ohne Preis werden genannt; CSV-Quelle `inventory-value`. |
+| Reichweite | `inventar.reichweite` | Bestand ÷ Verbrauch der letzten 90 Tage in Wochen, knappstes zuerst, fester Zeitraum; CSV-Quelle `inventory-reach`. |
+| Reparaturkosten | `inventar.reparaturkosten` | Anzahl und Kosten je Teile-Art, Tag des Versands; ohne Rechnung der Kostenvoranschlag; CSV-Quelle `inventory-repair-costs`. |
 
 ### glattt-KPIs (`view_report_glattt_kpis`) — 2 Statistiken
 

@@ -1019,7 +1019,9 @@ schickt sie wie die iOS-App: zuerst verschlüsselt an **Port 9143** (Raw über T
 EU-RED-Firmware haben 9100 abgeschaltet), nur bei „Connection refused“ an **9100**.
 
 - **Brücke:** `window.electronLabelPrinter.send(host, zpl)` (leer = nur Verbindung prüfen) und
-  `.forget(host)`; Antwort `{ ok, code, message }` mit fertiger deutscher Meldung.
+  `.forget(host)`; Antwort `{ ok, code, message, status }` mit fertiger deutscher Meldung. `status` ist die rohe
+  Statusantwort des Druckers; die Seite schickt sie an `POST labels/roll` und erfährt so, welche Rolle
+  eingelegt ist (seit 27.12.2026, siehe [INVENTAR.md](INVENTAR.md)).
 - **Schutz:** Nur Seiten des Hubs dürfen drucken (`isHubUrl` auf den Absender), und nur an private
   IPv4-Adressen oder Namen ohne Punkt bzw. auf `.local` — die Brücke öffnet keine Verbindungen ins
   Internet. Höchstens 2 MB Druckdaten.

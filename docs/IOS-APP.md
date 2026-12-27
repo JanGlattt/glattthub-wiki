@@ -1577,6 +1577,17 @@ keine zweite Logik im Backend:
   Web-Ziel räumt die Seite über `setWebView()` ab. Ohne Tab-Leiste (Kiosk) als Vollbild
   (`presentedMorePage`). Neue native Mehr-Seite = Fall in `NativeMorePage` + Pfad in
   `NATIVE_PAGES` der Bridge.
+- **Nie die Web-Fassung einer nativen Seite (seit 27.12.2026).** Zwei Lücken sind geschlossen:
+  (1) `bridge.js` kannte Laser-Akten, Haupttabs, Kundenübersicht, Berichte und den Etikett-Link
+  `/i/{code}` nicht und warf bei Inventar und Gutscheinen die Abfrage weg. Listen: `NATIVE_PAGES`,
+  `NATIVE_PATTERNS`, `NATIVE_WITH_QUERY`, `NATIVE_TABS`, `NATIVE_TAB_PATTERNS` (die beiden letzten
+  gelten nicht in eingebetteten Blättern). (2) Öffnete ein Push oder Link die App, bevor das Menü da
+  war, lud `AppContainer.open()` das Ziel ins Hüllen-WebView. Jetzt wartet **jedes** Ziel in
+  `pendingURL`, bis die Tab-Leiste steht (`waitsForNavigation`).
+  Lädt die App selbst eine Web-Seite, setzt `WebViewStore.navigate` `window.__glatttAppNavigates`,
+  damit die Bridge sie nicht zurückgibt (Schleife). `?view=web` und `?shell=native` bleiben Web.
+  `NativeLinkCoverageTests` führt `bridge.js` in einem WebView aus und bricht, wenn ein Pfad aus
+  `NativeMorePage` oder `ReportPageModel.nativePages` fehlt.
 - **Gemeinsame Bausteine:** `HubSession.jsonBody()` liefert Status **und** Körper auch bei 422
   (Feldfehler des Assistenten), `FixedGrid` (Raster ohne Lazy-Stack, damit der ImageRenderer der
   Snapshot-Tests etwas sieht), `NumberField`/`NumericKeypadField` aus dem Einstellungszettel.
@@ -1638,6 +1649,12 @@ wie im Hub (`KomponentenTyp::parentTyp()`) zur Top-Unit, die Pumpe zur Bottom-Un
   `tests/Feature/Laser/LaserAppApiTest.php` (9 Tests: Räume, Werkbank, Akte, Teile, Reparatur-Kette
   mit Rechnung, STK/Behörde, Rechte).
 
+- **Material & Sendungen (seit 27.12.2026):** iPhone als Zeile auf der Laser-Seite, die `/hub/laser/material`
+  aufschiebt; iPad in der rechten Spalte (`LaserInstituteView`, `LaserInstituteModel`). Paket bestätigen
+  („Alles angekommen“ / „Etwas fehlt“), Nachschub anfordern, loses Teil in die Zentrale geben. In der
+  Geräteakte, Reiter Teile, steht „Ersatz auf Lager“ mit Vormerken. Im Wartungsassistenten fragt der
+  Teiletausch „Wohin kommt das ausgebaute Teil?“. Der Paket-Link `/hub/laser?paket=S-…` öffnet das
+  richtige Institut (`NativeMorePage.parcelCode`, `AppState.laserParcel`).
 - **Wartungsprotokoll ansehen (seit 25.11.2026, Entwurf 1 „Protokoll-Blatt“):** Von drei Entwürfen
   (Protokoll-Blatt, Fotos zuerst, Liste und Protokoll nebeneinander — Artefakt „Wartungsprotokoll
   ansehen“) wählte Jan das Blatt. Tippen auf eine Wartung (Geräteakte → Wartungen, Teile-Akte, Kachel
@@ -1651,6 +1668,29 @@ wie im Hub (`KomponentenTyp::parentTyp()`) zur Top-Unit, die Pumpe zur Bottom-Un
   `last_maintenance_id` nicht — dann fehlt nur der Direkteinstieg. Nachweis:
   `LaserAppSnapshotTests.testRenderLaserProtocol` (iPhone und iPad, hell/dunkel) und
   `testProtocolParsing`; Bilder `laser-protocol-*` in Klickanleitung App 5.
+
+### Natives Inventar: Aufgaben zuerst (neu gebaut 27.12.2026)
+
+Von drei Entwürfen (Canvas „Inventar in der App – drei Entwürfe“) wählte Jan Entwurf 1 „Aufgaben zuerst“ mit
+dem Plus/Minus der Lagerliste aus Entwurf 3. Fachlogik und Endpunkte: [INVENTAR.md](INVENTAR.md).
+
+- **Startseite** (`InventoryHome`): Scannen, „Zu erledigen“ aus `overview` (`InventoryTodo.list` — eine Zeile je
+  Aufgabe, nur wenn es etwas zu tun gibt), Bereiche, Abläufe, zuletzt gebucht. Druckliste hinter dem
+  Drucker-Symbol.
+- **Listen** (`InventoryListScreen`): Lager, Laser-Teile, Einzelteile, Nachbestellen, liegt falsch, ohne Foto.
+  Minus/Plus bucht am Stammplatz; `InventoryQuickStepper` sammelt Tipps zu einer Buchung und bietet
+  „Rückgängig“. Entnahmen fragen einmal nach dem Institut und merken es sich („Entnahme für“).
+- **iPad:** Liste links, Akte rechts; Tippen in der Akte schiebt dort weiter.
+- **Teil-Akte** (`InventoryUnitView`): ein Knopf je Vorgang (Umlagern, Vormerken/Freigeben, Losschicken,
+  Defekt), Rest unter „Mehr“.
+- **Scanner:** ein Blatt unter der Kamera, dessen Inhalt wechselt. Dazu Serien-Scan (viele Teile an einen
+  Platz), Brett prüfen (was fehlt, was gehört nicht hierher) und Seriennummer vom Typenschild lesen
+  (`InventoryScanModes.swift`, Texterkennung auf dem Gerät). `InventoryScanCode.serials` sortiert Daten,
+  Hub-Codes und Wörter aus.
+- **Blätter ohne Mindestgröße:** `.frame(minWidth:minHeight:)` schnitt auf dem iPhone „Abbrechen“ und
+  „Sichern“ ab; nur `idealWidth`/`idealHeight` (`IosSheetSizeConventionTest`).
+- **Nachweis:** `InventoryLogisticsTests` (Regeln und Bilder), `InventorySnapshotTests`, `InventoryUITests`.
+  Kamera-Funktionen lassen sich nur am Gerät prüfen.
 
 ### Laser-Störung melden (seit 23.09.2026)
 
@@ -1844,7 +1884,8 @@ Kiosk-Tageserfassung wird nicht nativ nachgebaut (läuft zu einem festen Datum a
 | Kunden | nativ | Liste + Übersicht (`/api/app/clients`); seit 28.09.2026 alle neun Registerkarten nativ als Unterseiten mit Reiter-Leiste (iPad rechts neben der Übersicht), Kundeninfos bearbeiten, Superchat-Chat mit Vorlagen-Schublade |
 | Benachrichtigungen | nativ | Mitteilungsliste im Mehr-Sheet / iPad-Popover, In-App-Banner |
 | Kasse | nativ | Kassenabschluss (seit 29.09.2026): Monatsliste „Tag für Tag“, Zählen mit Waage und Ziffernblock, Scheine/Münzen als Bilder, iPad Liste + Tag; CSV-Export Web — Details [KASSE.md](KASSE.md) |
-| Laser | nativ | Raum-Sicht des Instituts, Werkbank „Alle“, Geräteakte mit acht Reitern, Teile-Akte, Reparatur/STK/Behörde nativ, Wartungsassistent, Störung melden (seit 26.09.2026), Wartungsprotokoll mit Fotos ansehen (seit 25.11.2026); Inventarisieren, Stammdaten, Verbrauchsmaterial, Berichte Web |
+| Laser | nativ | Raum-Sicht des Instituts, Werkbank „Alle“, Geräteakte mit acht Reitern, Teile-Akte, Reparatur/STK/Behörde nativ, Wartungsassistent, Störung melden (seit 26.09.2026), Wartungsprotokoll mit Fotos ansehen (seit 25.11.2026), Material & Sendungen, Ersatz vormerken (seit 27.12.2026); Inventarisieren, Stammdaten, Verbrauchsmaterial, Berichte Web |
+| Inventar | nativ | „Aufgaben zuerst“ (seit 27.12.2026): Zu erledigen, Lager mit Plus/Minus, Laser-Teile, Regalplan, Sendungen, Listen, Sets, Bestellungen, Inventur, Scanner mit Serien-Scan und Brett prüfen, Etikettendruck; Statistik-Karten Web |
 | Bonus-Board | nativ | Mehr-Seite, beide Sichten, Export per Teilen-Blatt |
 | Termin buchen | nativ | Slot-Finder als Detailseite im Termine-Tab: Kundin (seit 02.11.2026 mit „Letzte Behandlung vor …" aus `last_interval`, Abstand bis zum gewählten Tag in der Rückfrage), Institut, ab wann, Paket-Leistungen, seit 02.11.2026 Auffrischung neben FLEX (beide eingeklappt), im Verlegen-Modus Leistungen und Art aus `reschedule-context` (Beratung → Website-Slots ohne Tageskalender), Vorschläge je Tag, Rückfrage am Slot, iPad-Raster (seit 26.09.2026); Einstiege Plus in der Terminliste, Kundenübersicht, ⌘N; Folgetermin/Verlegen aus der Terminansicht bleiben im Blatt |
 | Verträge | nativ | Liste + Vertragsseite mit vier Reitern (seit 25.09.2026); GoCardless/Ratenplan/Bearbeiten als Web-Blatt; Preislisten, Mappings Web; Freunde werben nativ (27.09.2026) |
@@ -3587,6 +3628,8 @@ Geplant: `ios/glatttHub/` (App), `ios/glatttHubWidgets/` (Extension), `ios/Confi
 
 | Datum | Version | Änderung |
 |---|---|---|
+| 27.12.2026 | (nächster Build) | **Links öffnen immer die native Seite** (Laser-Akten, Berichte, Kundinnen, Etikett-Link, Kaltstart aus Push). **Inventar:** „+“ fragt zuerst „Welcher Artikel?“, „Gibt es schon?“ beim Benennen, Seriennummer wird vorab geprüft und lässt sich im Laser-Modul mit anlegen. Kein TestFlight-Build. |
+| 27.12.2026 | (nächster Build) | **Inventar neu** (Entwurf „Aufgaben zuerst“ mit Plus/Minus), Sendungen, Vormerken, Fehlmengen, Abgleich, Wartungs-Sets, Serien-Scan, Brett prüfen, Seriennummer per Kamera. **Laser:** Material & Sendungen, Ersatz auf Lager, Verbleib des ausgebauten Teils. Kein TestFlight-Build. |
 | 22.12.2026 | (nächster Build) | **BWA nativ** (Berichtsseite „Wie im Hub“): Monat über das neue Rahmenfeld `page_filters`, sieben Karten mit Sprung „Was auffällt“ → Kosten, eigene Säulen/Balken für negative Ergebnisse. Kein TestFlight-Build. |
 | 25.11.2026 | (nächster Build) | **Laser: Wartungsprotokoll ansehen** (Entwurf 1 „Protokoll-Blatt“): Blatt mit allen Werten und Fotos einer Wartung aus Geräteakte, Teile-Akte, Kachel „letzte Wartung“ und Raum-Sicht; iPad zweispaltig, Foto-Betrachter mit Wischen und Zoom, PDF über Quick Look, Nachbar-Wartungen, Offline-Stand. |
 | 15.11.2026 | (nächster Build) | **Forderungen:** „Vereinbarung nicht eingehalten …“ im Reiter Ratenzahlung (Blatt `ReceivableRzvBreachSheet`, Optionen und Vorbelegung aus `rzv.breach`, `POST …/rzv/{agreement}/resume-dunning` mit `reentry`); Schritt-Blatt der 1. Mahnung mit Schalter „SEPA-Einzüge jetzt pausieren“ (`sepa_pause_option` → `pause_sepa`). Kein TestFlight-Build |

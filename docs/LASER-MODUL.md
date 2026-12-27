@@ -245,10 +245,10 @@ Laserkopf klein: 2, Skintel: 3).
   (`AUTO_DEFEKT`, idempotent).
 
 **Schritt 3 – Lager-Check & Abschluss.** Zubehör-Checks, Wasserfilter-Wechsel, Anzahl
-verbrauchter Chiller-Fluid-Flaschen (reduziert den Bestand am Standort) und — seit 10.10.2026 —
+verbrauchter Chiller-Fluid-Flaschen (reduziert seit 27.12.2026 den Bestand des Instituts) und — seit 10.10.2026 —
 die **gezählten Lux-Lotion-Flaschen**: Das Feld ist mit dem Bestand laut Hub vorbelegt, gezählt
 wird, was noch da ist (Leitungs-Workshop, Jan 10.10.2026). Beim Abschluss wird der Bestand am
-Standort auf die gezählte Zahl **gesetzt** (`MaintenanceService::setLuxLotionStock()`), der
+Institut auf die gezählte Zahl **gesetzt** (`MaintenanceService::setLuxLotionStock()`), der
 Verbrauch seit der letzten Zählung wird abgeleitet (`lux_lotion_verbrauch` = Bestand vorher −
 gezählt, nie negativ) und im Protokoll gespeichert (`lux_lotion_bestand`, `lux_lotion_verbrauch`,
 beide nullable = nicht gezählt). Lux-Lotion und Chiller-Fluid sind verschiedene Produkte; der Typ
@@ -291,7 +291,7 @@ Web-Seite sich über `glattt:laser-maintenance-saved` neu. Tests: `tests/Feature
 Beide Oberflächen nutzen `LaserAttachmentService` (`available()` — nicht montierte Teile des Typs,
 defekte am Ende mit `defekt: true`; `findOrRegister()` — neu eingetippte Seriennummer, Präfix aus
 `AnbauteilTyp::serialPrefixes()`, Historie `ANSCHAFFUNG`; `mount()` — beim Tausch Pflicht-Zustand des
-ausgebauten Teils, das ins Lager am Standort geht). App: `GET/POST hub/laser/api/maintenance/{id}/parts/{key}`
+ausgebauten Teils und seit 27.12.2026 die Frage, wohin es kommt). App: `GET/POST hub/laser/api/maintenance/{id}/parts/{key}`
 (`attachment_id` **oder** `new_serial`), Web: `MaintenanceWizard::openPartPicker()/mountPart()`, Partial
 `partials/part-picker.blade.php`. Nach dem Tausch verwirft `MaintenanceWizardService::forgetPartPhotos()`
 die Entwurfs-Fotos des alten Teils, Zustand und Handstück-Pulse sind wieder offen. Zustand ist im Web
@@ -299,6 +299,34 @@ nur noch Pflicht, wenn ein Teil montiert ist (wie in der App).
 
 !!! nutzerhandbuch "Bedienung: Laser 5 – Wartung 3: Anbauteile"
     https://hilfe.hub.glattt.com/laser/5/
+
+### Material, Sendungen und Ersatz im Institut (seit 27.12.2026)
+
+Die Laser-Seite zeigt dem Institut, was aus dem Keller unterwegs ist, was es selbst hat und welche losen
+Teile herumliegen. Fachlich gehören Bestand und Wege zum [Inventar](INVENTAR.md); hier steht nur die
+Sicht mit den Laser-Rechten (`LaserInstituteService`, `LaserInstituteController`,
+`partials/institute.blade.php`, `public/js/laser-institute.js`).
+
+| Endpunkt (`hub/laser/api/app/…`) | Zweck | Recht |
+|---|---|---|
+| `GET institute?branch_id=` | Material mit Mindestbestand, offenen Anfragen und `reach_weeks`, Ankünfte, lose Teile, `can_maintain` | `view_laser` |
+| `POST institute/supply` | Nachschub anfordern | `perform_laser_maintenance` |
+| `POST institute/transfers/{id}/receive` | Einen Posten als angekommen melden | `perform_laser_maintenance` |
+| `POST institute/parts/{id}/to-central` | Teil „soll abgeholt werden“ oder „nehme ich mit“ (`taken_along`) | `perform_laser_maintenance` |
+| `GET parcels/{S-…}`, `POST parcels/{S-…}/receive` | Paket ansehen, ganz bestätigen | `view_laser` / `perform_laser_maintenance` |
+| `GET lasers/{id}/spares` | Passender Ersatz im Institut und im Keller | `view_laser` |
+| `POST`, `DELETE lasers/{id}/spares/{teil}/reserve` | Vormerken, Freigeben (`override` nach Rückfrage) | `perform_laser_maintenance` |
+
+- **Instituts-Bindung:** `guardBranch()`/`guardLaser()` prüfen `allowed_branch_ids` — ein Institut sieht und
+  bestätigt nur Eigenes.
+- **Material wird je Institut geführt**, nicht mehr je Raum: `InstituteStore` liefert das Institutslager zu
+  jedem Raum. Chiller-Fluid, Wasserfilter und Lux-Lotion einer Wartung gehen dort ab
+  (`LaserConsumableBridge::consume()`); ein Wasserfilter-Wechsel zieht einen Filter ab.
+- **Zu wenig Bestand hält keine Wartung auf.** Der fehlende Teil wird als Fehlmenge ans Büro gemeldet.
+- **Teiletausch fragt nach dem Verbleib** des ausgebauten Teils (`removed_destination`: bleibt im Institut,
+  mitgenommen, Abholung) und warnt, wenn das neue Teil für einen anderen Laser vorgemerkt ist
+  (`confirm_reserved`).
+- **Etikett am Paket:** `/i/S-00042` führt auf `/hub/laser?paket=S-00042`, auch in der App.
 
 ### Wartungsprotokoll ansehen (seit 25.11.2026)
 
@@ -384,6 +412,7 @@ Alle Tabellen mit Prefix `laser_` (bzw. `lasers`). Migrationen: `database/migrat
 | `MaintenanceService` | Wartungsabschluss; Zustände, Chiller-Fluid-Verbrauch, Lux-Lotion-Zählung (Bestand setzen), **AUTO_DEFEKT → Reparatur** |
 | `RepairService` | Reparatur anlegen/versenden/zurücknehmen inkl. Statuslogik |
 | `ComplianceService` | STK + Behördenanzeige; `refreshStatuses()` |
+| `LaserInstituteService`, `InstituteStore` | Material, Ankünfte, lose Teile und Ersatz aus Sicht des Instituts; Institutslager zu einem Raum |
 | `ConsumableService` | Bestandsführung pro Standort, Low-Stock, fällige Wechsel |
 | `LaserDashboardService` | Dashboard-KPIs + Warnlisten |
 | `LaserReportService` | Aggregationen für die 6 Reports |
@@ -438,7 +467,7 @@ bestehende Team-Chat trägt das Gespräch (Fotos, Sprachnachricht, Push mit Dire
 5. Versand → Laser `IN_REPARATUR` + `AssetHistory(REPARATUR_VERSAND)`.
 6. Rückkehr → `AssetHistory(REPARATUR_RUECKKEHR)`; bei `AUSGETAUSCHT` neue SN, alte `VERSCHROTTUNG`.
 7. Pulses werden nur protokolliert (keine Warnung).
-8. Verbrauchsmaterial: Warnung bei Unterschreitung Mindestbestand.
+8. Verbrauchsmaterial: Warnung bei Unterschreitung Mindestbestand; ein Bestand je Institut (seit 27.12.2026).
 9. Rechnung Pflicht-Upload bei Anschaffung **und** Reparatur-Rückkehr.
 10. **Alle Foto-Kacheln sind Pflicht** (Laser: 8, je montiertes Anbauteil seine 2–4; `MaintenanceWizard::photoRules()`); Fotos werden im Entwurf gesichert; Video nur im Fehler-Modal.
 11. Jedes relevante Ereignis schreibt automatisch einen `AssetHistory`-Eintrag.

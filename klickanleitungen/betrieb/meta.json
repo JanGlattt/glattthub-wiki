@@ -721,7 +721,7 @@
     "at": "l",
     "pct": {
      "x": 22.84722222222222,
-     "y": 56.888888888888886,
+     "y": 58.94444444444444,
      "w": 7.762586805555556,
      "h": 3.3333333333333335
     }
@@ -732,8 +732,8 @@
     "n": 3,
     "at": "l",
     "pct": {
-     "x": 61.736111111111114,
-     "y": 56.888888888888886,
+     "x": 22.84722222222222,
+     "y": 114.09722222222223,
      "w": 9.79275173611111,
      "h": 3.3333333333333335
     }
@@ -748,43 +748,7 @@
    "width": 1440,
    "height": 900
   },
-  "marks": [
-   {
-    "id": "baum",
-    "kind": "frame",
-    "color": "gold",
-    "pct": {
-     "x": 22.84722222222222,
-     "y": 44.111111111111114,
-     "w": 20.97222222222222,
-     "h": 145.35069444444443
-    }
-   },
-   {
-    "id": "buchen",
-    "kind": "badge",
-    "n": 1,
-    "at": "l",
-    "pct": {
-     "x": 89.80577256944444,
-     "y": 57.05381944444444,
-     "w": 4.847005208333333,
-     "h": 3.8663194444444446
-    }
-   },
-   {
-    "id": "etikett",
-    "kind": "badge",
-    "n": 2,
-    "at": "l",
-    "pct": {
-     "x": 84.20464409722223,
-     "y": 37.55555555555555,
-     "w": 11.837022569444445,
-     "h": 3.722222222222222
-    }
-   }
-  ],
+  "marks": [],
   "ratio": 0.625
  },
  "inventar-web-buchen-light": {
@@ -798,53 +762,6 @@
   "ratio": 0.625
  },
  "inventar-web-etiketten-light": {
-  "box": {
-   "x": 0,
-   "y": 0,
-   "width": 1440,
-   "height": 900
-  },
-  "marks": [
-   {
-    "id": "drucker",
-    "kind": "badge",
-    "n": 1,
-    "at": "l",
-    "pct": {
-     "x": 17.708333333333336,
-     "y": 24.192708333333332,
-     "w": 15.044487847222221,
-     "h": 2.5
-    }
-   },
-   {
-    "id": "liste",
-    "kind": "badge",
-    "n": 2,
-    "at": "l",
-    "pct": {
-     "x": 17.708333333333336,
-     "y": 35.85069444444444,
-     "w": 6.720920138888889,
-     "h": 2.703125
-    }
-   },
-   {
-    "id": "format",
-    "kind": "badge",
-    "n": 3,
-    "at": "l",
-    "pct": {
-     "x": 17.708333333333336,
-     "y": 62.33854166666667,
-     "w": 8.102213541666666,
-     "h": 2.5
-    }
-   }
-  ],
-  "ratio": 0.625
- },
- "inventar-web-artikel-light": {
   "box": {
    "x": 0,
    "y": 0,
@@ -904,7 +821,7 @@
   "marks": [],
   "ratio": 0.625
  },
- "inventar-web-verbrauch-light": {
+ "inventar-web-format-light": {
   "box": {
    "x": 0,
    "y": 0,
@@ -914,27 +831,104 @@
   "marks": [],
   "ratio": 0.625
  },
- "inventar-web-format-light": {
+ "inventar-web-lager-light": {
   "box": {
    "x": 0,
    "y": 0,
    "width": 1440,
    "height": 900
   },
-  "marks": [
-   {
-    "id": "versatz",
-    "kind": "badge",
-    "n": 1,
-    "at": "l",
-    "pct": {
-     "x": 71.42361111111111,
-     "y": 66.35416666666667,
-     "w": 9.625651041666666,
-     "h": 1.875
-    }
-   }
-  ],
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-anlegen-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-teile-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-vormerken-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-set-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-abgleich-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-sendungen-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-nachschub-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-fehlmenge-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
+  "ratio": 0.625
+ },
+ "inventar-web-auswertung-light": {
+  "box": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900
+  },
+  "marks": [],
   "ratio": 0.625
  }
 }

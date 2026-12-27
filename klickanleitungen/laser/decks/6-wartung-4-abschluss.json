@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für den glatttHub — Schritt 4 der Wartung: Verbrauch erfassen, Kommentar, Wartung abschließen, das Protokoll wiederfinden und mit allen Fotos ansehen",
  "eyebrow": "Laser · Wöchentliche Wartung",
  "footerArea": "Laser",
- "stand": "25.11.2026",
- "version": "1.2",
+ "stand": "27.12.2026",
+ "version": "1.3",
  "notes": [
   "Der letzte Schritt schreibt das **Protokoll**: verbrauchtes Chiller-Fluid, gezählte Lux-Lotion, Kommentar, dann **Wartung abschließen**.",
   "Beim Abschluss passiert automatisch: Protokoll mit allen Fotos, Historien-Eintrag, Zustände an den Teilen, Bestände am Standort aktualisiert — und bei „Defekt“ ein Reparatur-Vorgang.",
@@ -36,7 +36,7 @@
     {
      "n": 1,
      "title": "Chiller-Fluid",
-     "text": "Anzahl der in dieser Woche verbrauchten Flaschen. Der Hub zieht sie vom Bestand des Standorts ab."
+     "text": "Anzahl der verbrauchten Flaschen. Der Hub zieht sie vom **Bestand des Instituts** ab, alle Räume teilen sich einen Bestand. Ist laut Hub zu wenig da, geht die Wartung trotzdem weiter und das Büro klärt es."
     },
     {
      "n": 2,

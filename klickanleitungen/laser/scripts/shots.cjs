@@ -228,6 +228,11 @@ const PLAN = [
     { id: 'lager', kind: 'badge', n: 4, ...L.byText('.kpi-card div', 'Lager-Unterschreitungen'), at: 'l' },
     { id: 'geraete', kind: 'chip', label: 'Zur Geräteliste', ...L.byText('a.btn-glattt-primary', 'Geräte'), at: 'l' },
   ] },
+  // Karte „Material & Sendungen“ (seit 27.12.2026): lokal mit Beispieldaten, KLICK_BRANCH = Phorest-ID des Instituts
+  { name: 'l1b-material-sendungen', url: '/hub/laser', steps: [['loaded'], ['fn', async (page, L) => {
+    await page.evaluate((b) => { const el = document.querySelector('#material'); const d = Alpine.$data(el); if (b) d.branch = b; }, process.env.KLICK_BRANCH || '');
+    await L.wait(page, 2500);
+  }], ['scroll', '#material .card-glattt-title', 'Material']] },
   { name: 'l2-geraeteliste', url: '/hub/laser/devices', steps: [['loaded'], ['wait', 1200]], marks: [
     { id: 'status', kind: 'badge', n: 1, ...L.byText('th', 'Status'), at: 't' },
     { id: 'standort', kind: 'badge', n: 2, ...L.byText('th', 'Standort'), at: 't' },
@@ -251,6 +256,7 @@ const PLAN = [
     { id: 'anbauteile', kind: 'badge', n: 2, ...L.byText('.card-glattt-title', 'Montierte Anbauteile'), at: 'l' },
     { id: 'zustand', kind: 'badge', n: 3, sel: 'main table .badge-glattt', at: 'r' },
   ] },
+  { name: 'l2b-ersatz', url: GERAET, steps: [['loaded'], reiter('Komponenten'), ['wait', 2000], ['scroll', '#ersatz .card-glattt-title', 'Ersatz']] },
   { name: 'l6-historie', url: GERAET, steps: [['loaded'], reiter('Historie')], marks: [
     { id: 'ereignis', kind: 'badge', n: 1, ...L.byText('th', 'Ereignis'), at: 't' },
     { id: 'details', kind: 'badge', n: 2, ...L.byText('th', 'Details'), at: 't' },

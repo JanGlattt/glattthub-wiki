@@ -6,8 +6,8 @@
  "of": 31,
  "audience": "institut",
  "footerArea": "App",
- "stand": "25.11.2026",
- "version": "1.4",
+ "stand": "27.12.2026",
+ "version": "1.5",
  "nr": 5,
  "title": [
   "Laser",
@@ -215,6 +215,40 @@
    }
   },
   {
+   "id": "material",
+   "h1": "Material und Sendungen",
+   "sub": "Laser → Material. Was unterwegs ist, was im Institut liegt und welche Teile dort lose sind.",
+   "card": {
+    "title": "Material",
+    "text": "Laser → Material"
+   },
+   "left": {
+    "shot": "laser-material-light"
+   },
+   "leftCaption": "Rot heißt leer, darunter steht, was schon angefragt ist.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Alles angekommen",
+     "text": "Paket ausgepackt und alles da? Antippen bucht alles ein. Der Code auf dem Paket geht auch per Scanner. **„Etwas fehlt“** bestätigt die Posten einzeln."
+    },
+    {
+     "n": 2,
+     "title": "Nachschub anfordern",
+     "text": "Material und Menge wählen. Das Büro bekommt eine Mitteilung."
+    },
+    {
+     "n": 3,
+     "title": "Lose Teile",
+     "text": "Ausgebaute Teile im Institut: **„In die Zentrale“** meldet sie zur Abholung oder als mitgenommen."
+    }
+   ],
+   "right": {
+    "shot": "laser-spares-light"
+   },
+   "rightCaption": "**Ersatz auf Lager** in der Akte des Lasers (Reiter **Teile**): **„Vormerken“** sperrt ein Teil für diesen Laser, **„Freigeben“** hebt es auf."
+  },
+  {
    "h1": "Geräte und Fälligkeit",
    "sub": "Der Schnellzugriff „Laser-Wartung“ öffnet alle Geräte: überfällig zuerst, dann aktuell, dann Geräte ohne Wochenwartung. Ein Tipp startet den Assistenten.",
    "card": {
@@ -402,7 +436,7 @@
     {
      "n": 3,
      "title": "Köpfe",
-     "text": "Je zwei Fotos: innen und außen. Ein Teil, das **nicht montiert** ist, braucht keine Fotos — die App sagt es. Fehlt ein Teil oder wurde es getauscht: **„Montieren“** bzw. **„Tauschen“** neben der Seriennummer. Im Blatt ein Teil aus dem Lager wählen (defekte stehen rot markiert am Ende) oder unter **„Neue Seriennummer“** die Nummer eines frisch gelieferten Teils eintippen. Beim Tausch zuerst den Zustand des ausgebauten Teils angeben."
+     "text": "Je zwei Fotos: innen und außen. Ein Teil, das **nicht montiert** ist, braucht keine Fotos — die App sagt es. Fehlt ein Teil oder wurde es getauscht: **„Montieren“** bzw. **„Tauschen“** neben der Seriennummer. Im Blatt ein Teil aus dem Lager wählen (defekte stehen rot markiert am Ende) oder unter **„Neue Seriennummer“** die Nummer eines frisch gelieferten Teils eintippen. Beim Tausch zuerst den **Zustand** des ausgebauten Teils angeben und **wo es bleibt**: im Institut, mit in die Zentrale oder zur Abholung."
     },
     {
      "n": 4,
@@ -412,7 +446,7 @@
     {
      "n": 5,
      "title": "Lager & Abschluss",
-     "text": "Anzahl verbrauchter **Chiller-Fluid-Flaschen** (mindert den Bestand am Standort) und die **vorhandenen Lux-Lotion-Flaschen** — gezählt, nicht verbraucht; die Zahl ist mit dem Bestand laut Hub vorbelegt und wird zum neuen Bestand. Dann Kommentar, Zusammenfassung — **„Wartung abschließen“**."
+     "text": "Anzahl verbrauchter **Chiller-Fluid-Flaschen** (vom Bestand des Instituts) und die **vorhandenen Lux-Lotion-Flaschen** — gezählt, nicht verbraucht; die Zahl ist mit dem Bestand laut Hub vorbelegt und wird zum neuen Bestand. Dann Kommentar, Zusammenfassung — **„Wartung abschließen“**."
     },
     {
      "n": 6,

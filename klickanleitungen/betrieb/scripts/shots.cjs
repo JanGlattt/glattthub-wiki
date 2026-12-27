@@ -44,6 +44,13 @@ const kasseStandort = ['fn', async (page, L) => {
   await L.wait(page, 2500);
 }];
 
+// Inventar: eine Aktion auf der Seiten-Komponente ausführen und warten, bis sie geladen hat
+const inv = (action) => ['fn', async (page, L) => {
+  await page.evaluate(`(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); d.search = ''; await (${action.toString()})(d); })()`).catch((e) => console.log('INVENTAR:', e.message.slice(0, 200)));
+  await page.waitForFunction(() => !Alpine.$data(document.querySelector('.inventory-page')).loading, null, { timeout: 15000 }).catch(() => {});
+  await L.wait(page, 1500);
+}];
+
 const PLAN = [
   // ── Betrieb 1: Institute
   { name: 'b1-institute', url: INSTITUT, steps: [['loaded']], marks: [
@@ -180,84 +187,38 @@ const PLAN = [
     { id: 'tresor', kind: 'badge', n: 1, ...L.byText('.cash-modal .form-glattt-label, .cash-modal label, .cash-modal h4', 'Tresor'), at: 'l' },
     { id: 'bewegungen', kind: 'badge', n: 2, ...L.byText('.cash-modal h4, .cash-modal .cash-section-title', 'Bewegungen'), at: 'l' },
   ] },
-  // ── Betrieb 6: Inventar (seit 01.12.2026 — lokal mit Beispieldaten des Kellers aufgenommen)
+  // ── Betrieb 6: Inventar (seit 27.12.2026 Liste und Akte — lokal mit Beispieldaten des Kellers aufgenommen)
   { name: 'inventar-web-ueberblick-light', url: '/hub/inventory', steps: [['loaded'], ['wait', 1500]], marks: [
-    { id: 'reiter', kind: 'frame', color: 'gold', sel: '.inventory-tabs' },
+    { id: 'reiter', kind: 'frame', color: 'gold', sel: '.inventory-page .tab-band-glattt, .inventory-tabs' },
     { id: 'suche', kind: 'badge', n: 1, sel: '.inventory-page .search-glattt', at: 'l' },
     { id: 'erledigen', kind: 'badge', n: 2, ...L.byText('.inventory-page .card-glattt-title', 'Zu erledigen'), at: 'l' },
     { id: 'gebucht', kind: 'badge', n: 3, ...L.byText('.inventory-page .card-glattt-title', 'Zuletzt gebucht'), at: 'l' },
   ] },
-  { name: 'inventar-web-plaetze-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('locations'); const b = d.flatLocations.find((l) => l.code === 'K-R03-B2'); if (b) await d.selectLocation(b.id); });
-    await L.wait(page, 1200);
-  }]], marks: [
-    { id: 'baum', kind: 'frame', color: 'gold', sel: '.inventory-tree' },
-    { id: 'buchen', kind: 'badge', n: 1, ...L.byText('.inventory-split button', 'Buchen'), at: 'l' },
-    { id: 'etikett', kind: 'badge', n: 2, ...L.byText('.inventory-split button', 'Etikett auf die Druckliste'), at: 'l' },
-  ] },
-  { name: 'inventar-web-buchen-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('items'); const i = d.items.find((x) => x.name === 'Wasserfilter Vectus'); const b = d.flatLocations.find((l) => l.code === 'K-R03-B2'); d.openBooking(i, b); d.booking.quantity = '2'; });
-    await L.wait(page, 1200);
-  }]] },
-  { name: 'inventar-web-artikel-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('items'); const i = d.items.find((x) => x.name === 'Wasserfilter Vectus'); if (i) d.openItem(i); });
-    await L.wait(page, 1500);
-  }]] },
-  { name: 'inventar-web-woist-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); d.search = 'filter'; await d.findPlace(); });
-    await L.wait(page, 1500);
-  }]] },
-  { name: 'inventar-web-regalplan-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); d.search = 'Wasserfilter'; await d.findPlace(); await d.showOnMap(d.findResults[0]); });
-    await L.wait(page, 1500);
-  }]] },
-  { name: 'inventar-web-liste-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => {
-      const d = Alpine.$data(document.querySelector('.inventory-page'));
-      await d.setView('picks');
-      if (!d.pickLists.length) {
-        await d.startDraft('pick');
-        d.draft.target = (d.targetOptions.find((t) => t.label === 'Hannover') || d.targetOptions[0]).value;
-        for (const [name, qty] of [['Liegenpapier', 12], ['Wasserfilter Vectus', 2], ['Einmalhandschuhe M', 3]]) { const it = d.stockItems.find((i) => i.name === name); if (it) { d.draft.itemId = String(it.id); d.draft.quantity = String(qty); d.addDraftLine(); } }
-        await d.saveDraft();
-        await d.pickLine(d.pickList.lines[0]);
-      } else { await d.openPickList(d.pickLists[0].id); }
-    });
-    await L.wait(page, 1500);
-  }]] },
-  { name: 'inventar-web-bestellung-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('orders'); if (d.orders.length) await d.openOrder(d.orders[0].id); else await d.startDraft('order'); });
-    await L.wait(page, 1500);
-  }]] },
-  { name: 'inventar-web-inventur-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => {
-      const d = Alpine.$data(document.querySelector('.inventory-page'));
-      await d.setView('counts');
-      if (!d.counts.length) { const r = d.flatLocations.find((l) => l.code === 'K-R03'); d.countRootId = String(r.id); await d.startCount(); await d.enterCount(d.count.lines[0], String(d.count.lines[0].expected_quantity)); await d.enterCount(d.count.lines[1], String(Math.max(0, d.count.lines[1].expected_quantity - 1))); }
-      else await d.openCount(d.counts[0].id);
-    });
-    await L.wait(page, 1500);
-  }]] },
-  { name: 'inventar-web-verbrauch-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { await Alpine.$data(document.querySelector('.inventory-page')).setView('stats'); });
-    await L.wait(page, 4000);
-  }]] },
-  // Etiketten: Die Karte „Etikettendrucker an diesem Mac“ gibt es nur in der Desktop-App — für die Aufnahme
-  // wird ihr Zustand gesetzt (kein Druck, die Brücke zur App fehlt im Browser).
-  { name: 'inventar-web-etiketten-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('labels'); d.printer.available = true; d.printer.host = '10.10.10.120'; });
-    await L.wait(page, 1200);
-  }]], marks: [
-    { id: 'drucker', kind: 'badge', n: 1, ...L.byText('.inventory-page .card-glattt-title', 'Etikettendrucker an diesem Mac'), at: 'l' },
-    { id: 'liste', kind: 'badge', n: 2, ...L.byText('.inventory-page .card-glattt-title', 'Druckliste'), at: 'l' },
-    { id: 'format', kind: 'badge', n: 3, ...L.byText('.inventory-page .card-glattt-title', 'Etikettenformate'), at: 'l' },
-  ] },
-  { name: 'inventar-web-format-light', url: '/hub/inventory', steps: [['loaded'], ['fn', async (page, L) => {
-    await page.evaluate(async () => { const d = Alpine.$data(document.querySelector('.inventory-page')); await d.setView('labels'); const f = d.formats.find((x) => x.is_default) || d.formats[0]; d.openFormat(f); d.formatForm.offset_x_mm = '1'; d.formatForm.offset_y_mm = '1,5'; });
-    await L.wait(page, 1200);
-  }]], marks: [
-    { id: 'versatz', kind: 'badge', n: 1, ...L.byText('.modal-glattt label', 'Versatz nach rechts in mm'), at: 'l' },
-  ] },
+  { name: 'inventar-web-lager-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => {
+    await d.go('stock', 'items'); const i = d.items.find((x) => x.name === 'Wasserfilter Vectus'); await d.showItem(i.id); d.quickTarget = d.quickTargetOptions.find((t) => t.label === 'Bielefeld')?.value || d.quickTarget;
+  })] },
+  { name: 'inventar-web-anlegen-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('stock', 'items'); d.startItem(null); d.itemForm.name = 'Wasserfilter'; await d.findSimilar(); })] },
+  { name: 'inventar-web-buchen-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => {
+    await d.go('stock', 'items'); await d.showItem(d.items.find((x) => x.name === 'Wasserfilter Vectus').id); d.startBooking('withdraw'); d.booking.quantity = '2';
+  })] },
+  { name: 'inventar-web-woist-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('stock', 'items'); d.search = 'filter'; await d.onSearch(); })] },
+  { name: 'inventar-web-regalplan-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('stock', 'items'); await d.showOnMap(d.items.find((x) => x.name === 'Wasserfilter Vectus')); })] },
+  { name: 'inventar-web-plaetze-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('stock', 'places'); const walk = (l) => l.flatMap((x) => [x, ...walk(x.children || [])]); await d.showLocation(walk(d.locationTree).find((l) => l.code === 'K-R03-B2').id); })] },
+  { name: 'inventar-web-teile-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('parts'); await d.showUnit(d.units.find((u) => u.serial === 'VL3M26011').id); })] },
+  { name: 'inventar-web-vormerken-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('parts'); await d.showUnit(d.units.find((u) => u.serial === 'VL3M26011').id); await d.runUnitAction('reserve'); d.act.laserId = d.act.laserId || String(d.lasers[0]?.id || d.lasers[0]?.value || ''); })] },
+  { name: 'inventar-web-abgleich-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('parts', 'mismatch'); })] },
+  { name: 'inventar-web-sendungen-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'transfers'); })] },
+  { name: 'inventar-web-nachschub-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'supply'); })] },
+  { name: 'inventar-web-fehlmenge-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'shortages'); })] },
+  { name: 'inventar-web-set-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'kits'); d.showKit(d.kits[0]); })] },
+  { name: 'inventar-web-liste-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'picks'); if (d.pickLists.length) await d.showPick(d.pickLists[0].id); })] },
+  { name: 'inventar-web-bestellung-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'orders'); if (d.orders.length) await d.showOrder(d.orders[0].id); })] },
+  { name: 'inventar-web-inventur-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'counts'); if (d.counts.length) await d.showCount(d.counts[0].id); })] },
+  { name: 'inventar-web-auswertung-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('stats'); }), ['wait', 5000]] },
+  // Etiketten: Der Druck am Mac geht nur in der Desktop-App — für die Aufnahme wird ihr Zustand gesetzt
+  // (kein Druck, die Brücke zur App fehlt im Browser).
+  { name: 'inventar-web-etiketten-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { d.printer.available = true; d.printer.host = '10.10.10.120'; d.showPrinter('list'); })] },
+  { name: 'inventar-web-format-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { d.showPrinter('formats'); const f = d.formats.find((x) => x.is_default) || d.formats[0]; d.startFormat(f); d.formatForm.offset_x_mm = '1'; d.formatForm.offset_y_mm = '1,5'; })] },
 ];
 
 P.run(PLAN, L, { nur: process.argv.slice(2) });

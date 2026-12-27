@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für das Laser-Modul im glatttHub — was das Dashboard meldet, wo die Geräte stehen und wie die Bauteil-Ansicht funktioniert",
  "eyebrow": "Laser · Dashboard und Geräte",
  "footerArea": "Laser",
- "stand": "18.09.2026",
- "version": "1.0",
+ "stand": "27.12.2026",
+ "version": "1.1",
  "notes": [
   "Das Modul führt alle **Cynosure-Vectus-Laser** mit Standort, Zustand, Wartungen und Teilen — es ersetzt die Excel-Listen und den Foto-Versand per WhatsApp.",
   "Die **Top-Unit-Seriennummer** (z. B. 35-1982) ist überall die Kennung des Geräts.",
@@ -58,6 +58,36 @@
     "kind": "warn",
     "text": "**Überfällig heißt: diese Woche noch machen.** Die Wartung ist wöchentliche Pflicht — das Dashboard zeigt es an, erledigen muss es das Institut."
    }
+  },
+  {
+   "id": "material-sendungen",
+   "h1": "Material & Sendungen im Institut",
+   "sub": "Laser → „Material & Sendungen“ oben rechts. Hier bestätigt das Institut Pakete und fordert Nachschub an.",
+   "card": {
+    "title": "Material & Sendungen",
+    "text": "Betrieb → Laser"
+   },
+   "left": {
+    "shot": "l1b-material-sendungen"
+   },
+   "leftCaption": "Bei einem festen Standort ist das Institut schon gewählt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Ist angekommen",
+     "text": "Paket auspacken und jeden Posten bestätigen. Was fehlt, bleibt offen. **Schneller geht es mit dem Code auf dem Paket:** mit der Handy-Kamera scannen, dann **„Alles angekommen“**."
+    },
+    {
+     "n": 2,
+     "title": "Nachschub",
+     "text": "Neben dem Material **„Nachschub“** klicken, Menge eintragen, **„Anfordern“**. Das Büro bekommt eine Mitteilung."
+    },
+    {
+     "n": 3,
+     "title": "In die Zentrale",
+     "text": "Für ausgebaute Teile, die im Institut liegen: **„Soll abgeholt werden“** oder **„Ich nehme es jetzt mit“**."
+    }
+   ]
   },
   {
    "h1": "Die Geräteliste",

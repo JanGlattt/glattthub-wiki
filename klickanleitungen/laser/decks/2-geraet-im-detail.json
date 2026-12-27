@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für das Laser-Modul im glatttHub — die Detailseite eines Lasers: Gerätedaten, montierte Teile, Historie und Anschaffung",
  "eyebrow": "Laser · Gerätedetail",
  "footerArea": "Laser",
- "stand": "18.09.2026",
- "version": "1.0",
+ "stand": "27.12.2026",
+ "version": "1.1",
  "notes": [
   "Die Detailseite hat **acht Reiter**. Diese Anleitung zeigt Übersicht, Komponenten & Anbauteile, Historie und Anschaffung — Wartungen, Reparaturen, Fehler und STK haben eigene Anleitungen.",
   "Alles auf dieser Seite gehört zu **einem** Gerät; die Teile haben zusätzlich eigene Seiten („Laser 10“)."
@@ -81,6 +81,36 @@
     "kind": "warn",
     "text": "**Defekt heißt Reparatur.** Sobald ein Teil in der Wartung als Defekt bewertet wird, legt der Hub automatisch einen Reparatur-Vorgang an („Laser 8“)."
    }
+  },
+  {
+   "id": "ersatz",
+   "h1": "Ersatz auf Lager",
+   "sub": "Laser-Akte → Komponenten. Unter den verbauten Teilen steht, welches Ersatzteil es gibt.",
+   "card": {
+    "title": "Ersatz",
+    "text": "Laser-Akte → Komponenten"
+   },
+   "left": {
+    "shot": "l2b-ersatz"
+   },
+   "leftCaption": "Was schon im Institut liegt, steht zuerst.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Teil finden",
+     "text": "Je Art die einsatzbereiten Teile mit Seriennummer und Platz."
+    },
+    {
+     "n": 2,
+     "title": "Vormerken",
+     "text": "Sperrt das Teil für diesen Laser. Liegt es im Keller, wird es gleich zum Mitschicken gemeldet."
+    },
+    {
+     "n": 3,
+     "title": "Freigeben",
+     "text": "Wird es doch nicht gebraucht, ist es damit wieder für alle da."
+    }
+   ]
   },
   {
    "h1": "Historie",

@@ -10,50 +10,86 @@
   "Inventar",
   "in der App"
  ],
- "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: finden, scannen, buchen, Regalplan, Entnahme-Listen, Bestellungen, Inventur, Etiketten",
+ "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: Aufgaben, Lager, scannen, Laser-Teile, Sendungen, Regalplan, Listen, Etiketten",
  "eyebrow": "App · Inventar",
  "footerArea": "App",
- "stand": "23.12.2026",
- "version": "1.8",
+ "stand": "27.12.2026",
+ "version": "2.0",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
-  "Jeder Artikel hat ein **Foto** und einen **festen Platz**: „Zu finden: K · R03 · B2“ heißt Regal 3, Brett 2 (von unten gezählt).",
-  "Ein **Brett-Etikett** öffnet das Verbrauchsmaterial an diesem Platz, ein **Teil-Etikett** die Akte des Ersatzteils.",
-  "Bei jeder **Entnahme** wird gewählt, wofür das Material ist.",
+  "Die Startseite zeigt zuerst, **was zu tun ist**. Darunter geht es ins Lager und zu den Abläufen.",
+  "**Vertippt?** Jede Buchung lässt sich 24 Stunden lang mit **„Rückgängig“** zurücknehmen.",
+  "**Bestand** meint die Zentrale. Was in den Instituten liegt, steht in der Akte des Artikels.",
   "Gedruckt wird am Etikettendrucker über **WLAN oder Bluetooth**. Die Verwaltung im Web beschreibt „Betrieb 6“."
  ],
  "pages": [
   {
-   "h1": "Der Einstieg",
-   "sub": "Mehr → Inventar. Oben die Suche „Wo ist …?“, darunter „Scannen“ und „Neu erfassen“, sechs Kurzwege und was zu erledigen ist.",
+   "id": "start",
+   "h1": "Die Startseite: Aufgaben zuerst",
+   "sub": "Mehr → Inventar. Oben die Suche, dann „Zu erledigen“, darunter Lager und Abläufe.",
    "card": {
     "title": "Inventar",
     "text": "Mehr → Inventar"
    },
    "left": {
-    "shot": "inventory-home-light"
+    "shot": "inventory-start-light"
    },
    "leftCaption": "Nach unten ziehen lädt den Stand neu.",
    "steps": [
     {
      "n": 1,
-     "title": "Wo ist …?",
-     "text": "Name, Seriennummer oder EAN tippen — die Antwort zeigt Foto und festen Platz."
+     "title": "Zu erledigen",
+     "text": "Sendungen, Abholungen, Fehlmengen, Knappes und Falschliegendes. **Antippen führt direkt zur Aufgabe.**"
     },
     {
      "n": 2,
-     "title": "Scannen und Neu erfassen",
-     "text": "**Scannen** öffnet die Kamera; sie bleibt nach jeder Buchung offen. **Neu erfassen** (oder **+** oben rechts) legt einen neuen Artikel, ein Einzelteil oder einen Lagerplatz an. Unter **Laser** steht dort **„Laser oder Laser-Teil erfassen“**: Handstücke, Köpfe, Komponenten und ganze Laser aus dem Laser-Modul bekommen so Etikett und Lagerplatz."
+     "title": "Suchen",
+     "text": "Name, Seriennummer oder EAN. Die Antwort zeigt Foto und festen Platz."
     },
     {
      "n": 3,
-     "title": "Kurzwege",
-     "text": "**Regalplan** (auch Plätze verwalten und erfassen), **Listen** (Entnahme fürs Institut), **Bestellen**, **Inventur**, **Laser-Teile** (auch ganze Laser, die im Lager stehen), **Druckliste**."
+     "title": "Scannen",
+     "text": "Der große Knopf unten öffnet die Kamera. **+** oben rechts erfasst Artikel, Teile und Plätze."
     },
     {
      "n": 4,
-     "title": "Zu erledigen",
-     "text": "Was **unter dem Mindestbestand** liegt, **defekte Teile**, was **falsch liegt** und **Artikel ohne Foto**."
+     "title": "Lager und Abläufe",
+     "text": "**Lager**, **Laser-Teile**, **Regalplan**, dazu Entnahme-Listen, Bestellungen, Inventur, Sendungen, Wartungs-Sets und Druckliste."
+    }
+   ]
+  },
+  {
+   "id": "lager",
+   "h1": "Lager: Minus und Plus",
+   "sub": "Die Liste aller Artikel. Buchen geht direkt in der Zeile.",
+   "card": {
+    "title": "Lager",
+    "text": "Inventar → Lager"
+   },
+   "left": {
+    "shot": "inventory-stock-list-light"
+   },
+   "leftCaption": "Mehrere Tipps hintereinander werden eine Buchung.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Entnahme für",
+     "text": "Einmal wählen, wofür entnommen wird. Das gilt dann für jedes **Minus**. Ohne Auswahl fragt die App nach."
+    },
+    {
+     "n": 2,
+     "title": "Minus und Plus",
+     "text": "Bucht am festen Platz des Artikels. Orange heißt: unter dem Mindestbestand."
+    },
+    {
+     "n": 3,
+     "title": "Rückgängig",
+     "text": "Steht nach der Buchung direkt unter der Zeile."
+    },
+    {
+     "n": 4,
+     "title": "Zeile antippen",
+     "text": "Öffnet die Akte mit Plätzen, Reichweite und Verlauf."
     }
    ]
   },
@@ -72,7 +108,7 @@
     {
      "n": 1,
      "title": "Suchen",
-     "text": "Im Einstieg ins Suchfeld tippen."
+     "text": "Auf der Startseite ins Suchfeld tippen."
     },
     {
      "n": 2,
@@ -116,41 +152,67 @@
     {
      "n": 4,
      "title": "Liegt falsch",
-     "text": "Im Einstieg führt **„Artikel liegen falsch“** zur Liste; **„Zurücklegen“** bucht an den festen Platz."
+     "text": "Auf der Startseite führt **„Artikel liegen falsch“** zur Liste; **„Zurücklegen“** bucht an den festen Platz."
     }
    ]
   },
   {
-   "h1": "Artikel anlegen — mit Foto",
-   "sub": "Neu erfassen → Verbrauchsmaterial oder Einzelteil. Platz, Name, Foto und Mengen stehen als Zeilen im Formular. Unter „Kategorie“ steht ganz unten „Neue Kategorie …“. Beim Einzelteil dazu der Zustand: Neu, Repariert oder Gebraucht.",
+   "id": "erfassen",
+   "h1": "Neu erfassen: erst nachsehen",
+   "sub": "„+“ oben rechts → Verbrauchsmaterial oder Einzelteil. Beim Tippen sucht die App, ob es den Artikel schon gibt.",
    "card": {
     "title": "Neuer Artikel",
-    "text": "Inventar → Neu erfassen"
+    "text": "Inventar → +"
    },
    "left": {
-    "shot": "inventory-create-new-light"
+    "shot": "inventory-create-similar-light"
    },
-   "leftCaption": "Das Foto gehört zum Artikel: Alle Stücke derselben Art teilen sich ein Bild.",
+   "leftCaption": "Ein Treffer lässt sich antippen und weiterbenutzen.",
    "steps": [
     {
      "n": 1,
-     "title": "Platz",
-     "text": "Das Brett wählen oder scannen. Wo ein Artikel zum ersten Mal eingelagert wird, ist sein fester Platz. Der Platz kann zunächst leer bleiben."
+     "title": "Namen eintippen",
+     "text": "Steht der Artikel schon da, **antippen**. So entsteht kein Doppel."
     },
     {
      "n": 2,
-     "title": "Name und Foto",
-     "text": "So benennen, wie man im Alltag danach fragt. **Foto aufnehmen** oder **Aus Fotos wählen** — das Foto gehört zum Artikel, alle Stücke derselben Art teilen sich ein Bild."
+     "title": "Neu anlegen",
+     "text": "Platz, Foto, Einheit und Mindestbestand. Unter „Kategorie“ steht ganz unten **„Neue Kategorie …“**."
     },
     {
      "n": 3,
-     "title": "Menge",
-     "text": "**Einheit**, **Mindestbestand**, **Gebinde** (z. B. Karton) und **Inhalt je Gebinde** — darunter steht zur Kontrolle „1 Karton = 12 Stück“. Dann den gezählten Bestand eintragen."
+     "title": "Sichern",
+     "text": "Oben rechts. Ohne Foto fragt die App einmal nach."
+    }
+   ]
+  },
+  {
+   "id": "seriennummer",
+   "h1": "Seriennummer lesen statt abtippen",
+   "sub": "Beim Erfassen eines Laser-Teils „Mit der Kamera lesen“ antippen.",
+   "card": {
+    "title": "Seriennummer",
+    "text": "Neu erfassen → Einzelteil"
+   },
+   "left": {
+    "shot": "inventory-scan-serial-light"
+   },
+   "leftCaption": "Die App prüft gleich, ob das Laser-Modul die Nummer kennt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Typenschild in den Rahmen",
+     "text": "Die App liest die Nummer von selbst. Hat sie die falsche erwischt, unter **„Auch gelesen“** die richtige antippen."
     },
     {
-     "n": 4,
-     "title": "Sichern",
-     "text": "Ohne Foto fragt die App einmal nach. Fehlende Fotos lassen sich über **„Artikel ohne Foto“** im Einstieg nachholen."
+     "n": 2,
+     "title": "Prüfen",
+     "text": "Die Nummer lässt sich vor dem Übernehmen noch ändern."
+    },
+    {
+     "n": 3,
+     "title": "Fertig",
+     "text": "Kennt das Laser-Modul das Teil schon, wird es verknüpft. Ist es laut Laser-Modul noch **eingebaut**, warnt die App."
     }
    ]
   },
@@ -247,6 +309,96 @@
    ]
   },
   {
+   "id": "serie",
+   "h1": "Viele Teile auf einmal: Serie",
+   "sub": "Im Scanner oben auf „Serie“ stellen.",
+   "card": {
+    "title": "Serie",
+    "text": "Scannen → Serie"
+   },
+   "left": {
+    "shot": "inventory-scan-series-light"
+   },
+   "leftCaption": "Rot markierte Teile gehen nicht mit, der Grund steht dabei.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Ziel wählen",
+     "text": "Das Brett, auf das alles soll. **„Ändern“** wechselt es."
+    },
+    {
+     "n": 2,
+     "title": "Teil für Teil scannen",
+     "text": "Jedes Etikett kommt auf die Liste, die Kamera bleibt offen."
+    },
+    {
+     "n": 3,
+     "title": "Einlagern",
+     "text": "Bucht alle Teile in einem Schritt."
+    }
+   ]
+  },
+  {
+   "id": "brett-pruefen",
+   "h1": "Stimmt das Brett? „Brett prüfen“",
+   "sub": "Brett-Etikett scannen, dann die Kamera langsam über das Brett führen.",
+   "card": {
+    "title": "Brett prüfen",
+    "text": "Scannen → Brett prüfen"
+   },
+   "left": {
+    "shot": "inventory-scan-shelf-light"
+   },
+   "leftCaption": "Mehrere Etiketten gleichzeitig im Bild sind in Ordnung.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Fehlt noch",
+     "text": "Sollte laut Hub hier liegen, wurde aber noch nicht gesehen."
+    },
+    {
+     "n": 2,
+     "title": "Gehört woanders hin",
+     "text": "Zurücklegen oder mit **„Fremde Teile hierher umlagern“** den neuen Platz übernehmen."
+    },
+    {
+     "n": 3,
+     "title": "Fertig, nächstes Brett",
+     "text": "Weiter mit dem nächsten Brett-Etikett."
+    }
+   ]
+  },
+  {
+   "id": "laser-teile",
+   "h1": "Laser-Teile",
+   "sub": "Alle Teile mit Seriennummer, gefiltert nach Lage.",
+   "card": {
+    "title": "Laser-Teile",
+    "text": "Inventar → Laser-Teile"
+   },
+   "left": {
+    "shot": "inventory-units-light"
+   },
+   "leftCaption": "Die Zahlen an den Filtern zeigen, wie viele es sind.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Filtern",
+     "text": "Einsatzbereit, vorgemerkt, in Instituten, eingebaut, defekt, in Reparatur."
+    },
+    {
+     "n": 2,
+     "title": "Teil antippen",
+     "text": "Öffnet die Akte."
+    },
+    {
+     "n": 3,
+     "title": "Passt nicht zusammen",
+     "text": "Sagen Laser-Modul und Inventar Verschiedenes, steht es auf der Startseite unter **„Zu erledigen“**. Je Teil antippen, was stimmt."
+    }
+   ]
+  },
+  {
    "h1": "Die Akte eines Ersatzteils",
    "sub": "Ein Teil-Etikett gescannt: Zustand, Platz und Verlauf des Teils.",
    "card": {
@@ -260,23 +412,171 @@
    "steps": [
     {
      "n": 1,
-     "title": "Umlagern",
-     "text": "**Umlagern** antippen und danach das Etikett des neuen Platzes scannen."
+     "title": "Für Laser vormerken",
+     "text": "Sperrt das Teil für diesen Laser. Steht er in einem Institut, wird es gleich zum Mitschicken gemeldet."
     },
     {
      "n": 2,
-     "title": "Status ändern",
-     "text": "**An Institut senden** (Institut wählen), **In Reparatur**, **Als defekt melden** oder **Ausmustern**. Wer das Lager verlässt, verliert seinen Platz; beim Wiedereinlagern liegt das Teil wieder im Lager. In der Zeile **Zustand** steht **Neu**, **Repariert** oder **Gebraucht** — antippen ändert ihn. Aus der Reparatur zurück wird ein Teil von selbst „Repariert“. Der Zustand steht groß auf dem Etikett, danach also neu drucken."
+     "title": "An Institut schicken",
+     "text": "Das Teil ist unterwegs, bis das Institut die Ankunft bestätigt."
     },
     {
      "n": 3,
-     "title": "Etikett drucken",
-     "text": "Öffnet die Druckseite für dieses Teil — zum Beispiel, wenn das Etikett beschädigt ist."
+     "title": "Defekt melden, Reparatur, Zustand",
+     "text": "Gilt sofort auch im Laser-Modul. Nach **Defekt** bietet die App gleich eine Reparatur an. **Neu**, **Repariert** oder **Gebraucht** steht groß auf dem Etikett, nach einer Änderung also neu drucken."
     },
     {
      "n": 4,
      "title": "Verlauf",
-     "text": "Alle Bewegungen des Teils mit Person und Datum."
+     "text": "Alle Bewegungen und der Lebenslauf aus dem Laser-Modul. An der letzten Buchung steht **„Rückgängig“**."
+    }
+   ],
+   "id": "teil-akte"
+  },
+  {
+   "id": "sendungen",
+   "h1": "Sendungen an die Institute",
+   "sub": "Was die Institute brauchen, was unterwegs ist und was abgeholt werden soll.",
+   "card": {
+    "title": "Sendungen",
+    "text": "Inventar → Sendungen"
+   },
+   "left": {
+    "shot": "inventory-transfers-light"
+   },
+   "leftCaption": "Auf dem iPad stehen Sendung und Paket nebeneinander.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Losgeschickt",
+     "text": "Einpacken und antippen. Bei Material den Platz bestätigen."
+    },
+    {
+     "n": 2,
+     "title": "Mitgenommen",
+     "text": "Für Teile, die im Institut zur Abholung liegen. Zurück im Keller **„Angekommen“**."
+    },
+    {
+     "n": 3,
+     "title": "Paket",
+     "text": "Der Begleitzettel trägt einen Code. **Scannen bestätigt die ganze Sendung.**"
+    },
+    {
+     "n": 4,
+     "title": "Von allein",
+     "text": "Nach fünf Tagen gilt eine Sendung als angekommen."
+    }
+   ]
+  },
+  {
+   "id": "wartungs-sets",
+   "h1": "Wartungs-Sets packen",
+   "sub": "Was für eine Wartung gebraucht wird, als fertige Liste.",
+   "card": {
+    "title": "Wartungs-Sets",
+    "text": "Inventar → Wartungs-Sets"
+   },
+   "left": {
+    "shot": "inventory-kits-light"
+   },
+   "leftCaption": "Angelegt und geändert werden Sets im Hub am Rechner.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Set wählen",
+     "text": "Mengen „je Laser“ rechnet die App mit den Lasern des Instituts."
+    },
+    {
+     "n": 2,
+     "title": "Institut antippen",
+     "text": "Daraus entsteht eine **Entnahme-Liste**, die gleich geöffnet wird."
+    }
+   ]
+  },
+  {
+   "h1": "Entnahme-Liste",
+   "sub": "Zusammenstellen, was an ein Institut geht, und beim Gang durchs Lager abhaken.",
+   "card": {
+    "title": "Entnahme-Liste",
+    "text": "Inventar → Entnahme-Listen"
+   },
+   "left": {
+    "shot": "inventory-picklist-light"
+   },
+   "leftCaption": "Die Zeilen stehen in Laufreihenfolge.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Neue Liste",
+     "text": "Institut antippen, Artikel suchen, Menge einstellen, **Anlegen**."
+    },
+    {
+     "n": 2,
+     "title": "Abhaken",
+     "text": "Unter **„Jetzt entnehmen“** die Menge einstellen (vorbelegt ist der Rest), dann **„Platz scannen“** oder **„Abhaken“** — die Entnahme wird für das Institut gebucht. Halten auf einer Zeile öffnet das Kontextmenü."
+    },
+    {
+     "n": 3,
+     "title": "Abschließen",
+     "text": "Ist alles gepackt, **„Abschließen“**."
+    }
+   ]
+  },
+  {
+   "h1": "Bestellen und Wareneingang",
+   "sub": "Aus dem, was unter dem Mindestbestand liegt, wird eine Bestellung.",
+   "card": {
+    "title": "Bestellen",
+    "text": "Inventar → Bestellungen"
+   },
+   "left": {
+    "shot": "inventory-order-light"
+   },
+   "leftCaption": "Beim Eintreffen wird je Zeile abgehakt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Vorschlag",
+     "text": "Die App schlägt je Lieferant vor, was unter dem Mindestbestand liegt oder keine vier Wochen mehr reicht. Mengen ändern, **Anlegen**."
+    },
+    {
+     "n": 2,
+     "title": "Wareneingang",
+     "text": "Zeile antippen, Menge bestätigen. Der Zugang geht an den **festen Platz**; hat der Artikel noch keinen, den Platz scannen."
+    },
+    {
+     "n": 3,
+     "title": "Erledigt",
+     "text": "Sind alle Zeilen da, schließt sich die Bestellung."
+    }
+   ]
+  },
+  {
+   "h1": "Inventur",
+   "sub": "Ein Zähl-Lauf über ein Lager oder Regal, Brett für Brett.",
+   "card": {
+    "title": "Inventur",
+    "text": "Inventar → Inventur"
+   },
+   "left": {
+    "shot": "inventory-count-light"
+   },
+   "leftCaption": "Abweichungen sind hervorgehoben.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Starten",
+     "text": "Lager oder Regal wählen."
+    },
+    {
+     "n": 2,
+     "title": "Zählen",
+     "text": "Je Zeile die gezählte Menge eintippen; die App sichert nach einer kurzen Pause selbst."
+    },
+    {
+     "n": 3,
+     "title": "Abschließen",
+     "text": "**„Abschließen“** korrigiert die gezählten Abweichungen und sagt, wie viele Bestände geändert wurden. Nicht gezählte Zeilen bleiben, wie sie sind."
     }
    ]
   },
@@ -299,8 +599,8 @@
     },
     {
      "n": 2,
-     "title": "Format und Anzahl",
-     "text": "Das Format ist die Rolle im Drucker: **75 × 50 mm** oder **60 × 30 mm**, jede Etikett-Art lässt sich auf beiden drucken. Nach einem Rollenwechsel hier die andere Rolle wählen — die Wahl gilt dann für alle Etiketten. Laser-Teile tragen oben groß ihren Zustand im schwarzen Balken."
+     "title": "Rolle und Anzahl",
+     "text": "Meldet der Drucker, welche Rolle eingelegt ist, **wählt die App das Format selbst**. Sonst hier wählen: 75 × 50 mm, 60 × 30 mm oder die kleinen Etiketten für Laserköpfe (25,4 × 12,7 und 18 × 8 mm). **Den Code der kleinsten liest nur diese App.**"
     },
     {
      "n": 3,
@@ -359,7 +659,7 @@
    "left": {
     "shot": "inventory-printlist-light"
    },
-   "leftCaption": "Die Zahl am Knopf im Einstieg zeigt, wie viele Etiketten anstehen.",
+   "leftCaption": "Die Zahl auf der Startseite zeigt, wie viele Etiketten anstehen.",
    "steps": [
     {
      "n": 1,
@@ -375,93 +675,6 @@
      "n": 3,
      "title": "Im Büro drucken",
      "text": "Dieselbe Liste lässt sich im Web als **A4-Bogen** drucken („Betrieb 6“)."
-    }
-   ]
-  },
-  {
-   "h1": "Entnahme-Liste",
-   "sub": "Zusammenstellen, was an ein Institut geht, und beim Gang durchs Lager abhaken.",
-   "card": {
-    "title": "Listen",
-    "text": "Inventar → Listen"
-   },
-   "left": {
-    "shot": "inventory-picklist-light"
-   },
-   "leftCaption": "Die Zeilen stehen in Laufreihenfolge.",
-   "steps": [
-    {
-     "n": 1,
-     "title": "Neue Liste",
-     "text": "Institut antippen, Artikel suchen, Menge einstellen, **Anlegen**."
-    },
-    {
-     "n": 2,
-     "title": "Abhaken",
-     "text": "Unter **„Jetzt entnehmen“** die Menge einstellen (vorbelegt ist der Rest), dann **„Platz scannen“** oder **„Abhaken“** — die Entnahme wird für das Institut gebucht. Halten auf einer Zeile öffnet das Kontextmenü."
-    },
-    {
-     "n": 3,
-     "title": "Abschließen",
-     "text": "Ist alles gepackt, **„Abschließen“**."
-    }
-   ]
-  },
-  {
-   "h1": "Bestellen und Wareneingang",
-   "sub": "Aus dem, was unter dem Mindestbestand liegt, wird eine Bestellung.",
-   "card": {
-    "title": "Bestellen",
-    "text": "Inventar → Bestellen"
-   },
-   "left": {
-    "shot": "inventory-order-light"
-   },
-   "leftCaption": "Beim Eintreffen wird je Zeile abgehakt.",
-   "steps": [
-    {
-     "n": 1,
-     "title": "Vorschlag",
-     "text": "Die App schlägt Mengen in ganzen Gebinden vor; sie lassen sich ändern. Lieferant eintragen, **Anlegen**."
-    },
-    {
-     "n": 2,
-     "title": "Wareneingang",
-     "text": "Zeile antippen, Menge bestätigen. Der Zugang geht an den **festen Platz**; hat der Artikel noch keinen, den Platz scannen."
-    },
-    {
-     "n": 3,
-     "title": "Erledigt",
-     "text": "Sind alle Zeilen da, schließt sich die Bestellung."
-    }
-   ]
-  },
-  {
-   "h1": "Inventur",
-   "sub": "Ein Zähl-Lauf über ein Lager oder Regal, Brett für Brett.",
-   "card": {
-    "title": "Inventur",
-    "text": "Inventar → Inventur"
-   },
-   "left": {
-    "shot": "inventory-count-light"
-   },
-   "leftCaption": "Abweichungen sind hervorgehoben.",
-   "steps": [
-    {
-     "n": 1,
-     "title": "Starten",
-     "text": "Lager oder Regal wählen."
-    },
-    {
-     "n": 2,
-     "title": "Zählen",
-     "text": "Je Zeile die gezählte Menge eintippen; die App sichert nach einer kurzen Pause selbst."
-    },
-    {
-     "n": 3,
-     "title": "Abschließen",
-     "text": "**„Abschließen“** korrigiert die gezählten Abweichungen und sagt, wie viele Bestände geändert wurden. Nicht gezählte Zeilen bleiben, wie sie sind."
     }
    ]
   },
