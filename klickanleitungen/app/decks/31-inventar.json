@@ -14,7 +14,7 @@
  "eyebrow": "App · Inventar",
  "footerArea": "App",
  "stand": "28.12.2026",
- "version": "2.1",
+ "version": "2.2",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
   "Die Startseite zeigt zuerst, **was zu tun ist**. Darunter geht es ins Lager und zu den Abläufen.",
@@ -124,7 +124,7 @@
   },
   {
    "h1": "Der Regalplan",
-   "sub": "Der Keller als Bild: Regale als Spalten, Bretter von unten nach oben.",
+   "sub": "Das Lager als Bild: ein Regal nach dem anderen, Brett 1 unten.",
    "card": {
     "title": "Regalplan",
     "text": "Inventar → Regalplan"
@@ -136,23 +136,64 @@
    "steps": [
     {
      "n": 1,
+     "title": "Lager wählen",
+     "text": "Oben steht, **in welchem Lager** du bist. Antippen wechselt das Lager oder legt ein neues an."
+    },
+    {
+     "n": 2,
+     "title": "Regal wählen",
+     "text": "Die kleinen Zeichnungen antippen oder seitlich wischen."
+    },
+    {
+     "n": 3,
      "title": "Brett antippen",
      "text": "Öffnet den Platz: Inhalt, Foto des Bretts, was dort hingehört."
     },
     {
-     "n": 2,
+     "n": 4,
      "title": "Plätze verwalten",
      "text": "**„Plätze verwalten und erfassen“** legt Lager, Regale und Bretter an und lagert neue Artikel ein."
     },
     {
+     "n": 5,
+     "title": "Liegt falsch",
+     "text": "Auf der Startseite führt **„Artikel liegen falsch“** zur Liste; **„Zurücklegen“** bucht an den festen Platz."
+    }
+   ],
+   "id": "regalplan"
+  },
+  {
+   "id": "aufteilen",
+   "h1": "Auf mehrere Bretter aufteilen",
+   "sub": "Für Material, das mehrere Bretter oder Regale füllt, zum Beispiel Aloe Vera.",
+   "card": {
+    "title": "Aufteilen",
+    "text": "Artikel → Plätze"
+   },
+   "left": {
+    "shot": "inventory-split-light"
+   },
+   "leftCaption": "Jedes Brett bekommt seine eigene Menge.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Artikel öffnen",
+     "text": "Unter „Plätze“ auf **„Auf mehrere Bretter aufteilen“** tippen."
+    },
+    {
+     "n": 2,
+     "title": "Weiterer Platz",
+     "text": "Brett scannen oder aus der Liste wählen."
+    },
+    {
      "n": 3,
-     "title": "Fester Platz",
-     "text": "Wo ein Artikel zum ersten Mal eingelagert wird, gehört er hin. Lagert man später woanders ein, fragt die App nach: trotzdem hier, festen Platz hierher verlegen oder abbrechen."
+     "title": "Mengen eintragen",
+     "text": "Unten steht die Summe. Weicht sie vom bisherigen Bestand ab, wird der Unterschied als **Zählung** gebucht."
     },
     {
      "n": 4,
-     "title": "Liegt falsch",
-     "text": "Auf der Startseite führt **„Artikel liegen falsch“** zur Liste; **„Zurücklegen“** bucht an den festen Platz."
+     "title": "Sichern",
+     "text": "Alle genannten Bretter sind danach **feste Plätze**. Das rote Minus nimmt ein Brett wieder heraus, sein Bestand zieht auf die übrigen um."
     }
    ]
   },
@@ -183,6 +224,36 @@
      "n": 3,
      "title": "Sichern",
      "text": "Oben rechts. Ohne Foto fragt die App einmal nach."
+    }
+   ]
+  },
+  {
+   "id": "bauteil",
+   "h1": "Laser-Bauteil erfassen",
+   "sub": "„+“ → Einzelteil mit Etikett. Die Bauteile eines Lasers stehen zum Antippen bereit.",
+   "card": {
+    "title": "Bauteil",
+    "text": "Inventar → + → Einzelteil"
+   },
+   "left": {
+    "shot": "inventory-create-part-light"
+   },
+   "leftCaption": "Hat der Artikel ein Foto, steht es auf der Kachel.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Bauteil antippen",
+     "text": "Zum Beispiel **Handstück** oder **Skintel**. Alle Handstücke sammeln sich so in einem Artikel, jedes mit eigener Seriennummer."
+    },
+    {
+     "n": 2,
+     "title": "Seriennummer, Platz, Zustand",
+     "text": "Ausfüllen und **Sichern**. Danach kommt das Etikett."
+    },
+    {
+     "n": 3,
+     "title": "Etwas anderes?",
+     "text": "Darunter suchen, scannen oder neu anlegen."
     }
    ]
   },

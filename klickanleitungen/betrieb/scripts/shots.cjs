@@ -201,6 +201,10 @@ const PLAN = [
   { name: 'inventar-web-buchen-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => {
     await d.go('stock', 'items'); await d.showItem(d.items.find((x) => x.name === 'Wasserfilter Vectus').id); d.startBooking('withdraw'); d.booking.quantity = '2';
   })] },
+  { name: 'inventar-web-aufteilen-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => {
+    await d.go('stock', 'items'); await d.showItem(d.items.find((x) => x.name === 'Wasserfilter Vectus').id); d.startSplit();
+    d.split.rows[0].quantity = '5'; d.split.rows[1].locationId = d.binOptions.find((o) => o.label.startsWith('K · R04 · B3'))?.value || d.binOptions[3].value; d.split.rows[1].quantity = '4';
+  })] },
   { name: 'inventar-web-woist-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('stock', 'items'); d.search = 'filter'; await d.onSearch(); })] },
   { name: 'inventar-web-regalplan-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('stock', 'items'); await d.showOnMap(d.items.find((x) => x.name === 'Wasserfilter Vectus')); })] },
   { name: 'inventar-web-plaetze-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('stock', 'places'); const walk = (l) => l.flatMap((x) => [x, ...walk(x.children || [])]); await d.showLocation(walk(d.locationTree).find((l) => l.code === 'K-R03-B2').id); })] },

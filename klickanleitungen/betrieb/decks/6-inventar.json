@@ -14,7 +14,7 @@
  "eyebrow": "Betrieb · Inventar",
  "footerArea": "Betrieb",
  "stand": "28.12.2026",
- "version": "2.1",
+ "version": "2.2",
  "notes": [
   "Das Inventar führt den **Keller der Scharnhorststraße**, alle **Laser-Teile** und das **Laser-Material der Institute**.",
   "Links steht immer die **Liste**, rechts öffnet sich die **Akte**. Es gibt keine Fenster mehr übereinander.",
@@ -125,6 +125,36 @@
      "n": 4,
      "title": "Zählen",
      "text": "Stimmt der Bestand nicht, den **gezählten Bestand** eintragen. Der Hub merkt sich die Differenz."
+    }
+   ]
+  },
+  {
+   "id": "aufteilen",
+   "h1": "Auf mehrere Plätze aufteilen",
+   "sub": "Für Material, das mehrere Bretter oder Regale füllt. In der Akte des Artikels, unter „Wo es liegt“.",
+   "card": {
+    "title": "Aufteilen",
+    "text": "Artikel → Auf mehrere Plätze aufteilen"
+   },
+   "left": {
+    "shot": "inventar-web-aufteilen-light"
+   },
+   "leftCaption": "Je Zeile ein Platz und die Menge, die dort liegt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Plätze und Mengen",
+     "text": "Je Zeile einen Platz wählen und eintragen, was dort liegt. **„Weiterer Platz“** fügt eine Zeile hinzu, leere Zeilen zählen nicht."
+    },
+    {
+     "n": 2,
+     "title": "Summe prüfen",
+     "text": "Weicht sie vom bisherigen Bestand ab, wird der Unterschied als **Zählung** gebucht."
+    },
+    {
+     "n": 3,
+     "title": "Aufteilen",
+     "text": "Alle genannten Plätze sind danach **feste Plätze** und stehen im Regalplan. Nichts davon gilt als „liegt falsch“."
     }
    ]
   },

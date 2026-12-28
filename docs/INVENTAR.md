@@ -78,6 +78,7 @@ Migration an die Rollen, die `manage_laser_master_data` tragen (Büro).
 | `inventory_items` | Stammdaten; `kind` unit (Einzelteile) oder stock (Verbrauchsmaterial), Kategorie, Einheit, Gebinde, Mindestbestand, EAN, Lieferant, Preis, optional `laser_consumable_id` |
 | `inventory_items.merged_into_id` | Aufgelöster Artikel (gelöscht) zeigt auf den verbliebenen; `InventoryItem::current()` folgt ihm, damit gedruckte Behälter-Etiketten weiter führen |
 | `inventory_duplicate_dismissals` | „Kein Doppel“: Artikelpaare, die nicht mehr vorgeschlagen werden (kleinere ID zuerst) |
+| `inventory_item_places` | Weitere feste Plätze eines Artikels neben dem Stammplatz (`item_id`, `location_id`, eindeutig) |
 | `inventory_stocks` | Menge je Artikel und Platz — nur über den `InventoryService` schreiben |
 | `inventory_units` | Einzelteile mit Code `T-00412` (aus der ID), Seriennummer, Status, Lagerzustand (`condition`), Platz, optional `asset` (Morph auf `LaserAttachment`/`LaserComponent`/`Laser`) |
 | `inventory_movements` | Bewegungsbuch, nur anhängen: receipt, withdrawal, transfer, correction, status |
@@ -121,6 +122,14 @@ wieder einlagert, setzt es damit auf „Im Lager“.
   `kind` = `location` | `unit` | `item` | `laser_part` | `unknown` plus den Feldern der
   jeweiligen Detailantwort.
 
+### Bauteil-Arten beim Erfassen (seit 28.12.2026)
+
+`overview.laser_part_types` nennt je Bauteil-Art des Lasers (`KomponentenTyp`, `AttachmentTyp`) den zugehörigen Artikel
+(`item`, sonst null). `POST units` nimmt statt `item_id` auch `part_type`: Gibt es noch keinen Artikel dazu, legt der Hub ihn
+einmal an und nimmt danach immer denselben. Die Zuordnung steht in `InventoryLaserParts::itemForType()` und verträgt
+Schreibweisen („Bottom Unit“ = „Bottom-Unit“, „Chillermodul Pumpe“ = Pumpe). So entstehen keine doppelten Artikel mehr je
+Handstück. Neu ist die Art `CHILLER` („Chiller-Modul“), sie gehört in der Laser-Grafik zur Bottom-Unit.
+
 ### Endpunkte (`hub/inventory/api`)
 
 Lesen (`view_inventory`): `overview`, `locations`, `locations/{id}`, `items`, `items/{id}`,
@@ -133,7 +142,7 @@ Auswertungen `consumption`, `stock-value`, `reach`, `repair-costs`; dazu `no-inf
 
 Schreiben (`manage_inventory`): `POST locations`, `PUT locations/{id}`, `POST items`,
 `POST categories`,
-`PUT items/{id}`, `POST bookings`, `POST units`, `POST units/{id}/move`,
+`PUT items/{id}`, `PUT items/{id}/places`, `POST bookings`, `POST units`, `POST units/{id}/move`,
 `POST units/{id}/status`, `POST units/{id}/condition`, `POST|PUT|DELETE label-formats`, `GET labels/zpl`, `GET labels/sheet`,
 `POST print-jobs`, `POST print-jobs/{id}/printed`, `DELETE print-jobs/{id}`,
 `POST items/{id}/merge` (`source_ids[]`), `POST items/{id}/archive` (`archived`, 422 bei Restbestand),
@@ -366,6 +375,14 @@ im Institut),
   Artikel, nicht je Stück. Der `InventoryService` setzt ihn beim ersten Einlagern (`adoptHome`)
   und ändert einen gesetzten Platz nie still; verlegt wird er über `PUT items/{id}`
   (`home_location_id`). Jede Artikel-Zeile trägt `home` (Platz-Zeile oder null).
+- **Mehrere feste Plätze** (seit 28.12.2026, TestFlight 410): Füllt ein Material mehrere Bretter, stehen die
+  weiteren Plätze in `inventory_item_places`; der Stammplatz bleibt `home_location_id`. `PUT items/{id}/places`
+  (`places[]` mit `location_id`, `quantity`) verteilt den Bestand (`InventoryService::distribute()`): erst
+  Umlagerungen, nur ein Unterschied in der Summe wird zur Zählkorrektur. Genannte Plätze sind danach fest, weggelassene
+  nicht mehr. Bestand in Instituten bleibt unberührt. Einzelteile lehnt der Endpunkt ab (422). Jede Artikel-Zeile trägt
+  `extra_homes`; ob ein Platz „richtig“ ist, entscheidet nur `InventoryPresenter::belongsAt()` — nie selbst mit
+  `home_location_id` vergleichen. Die Zusatzplätze lädt der Presenter einmal je Anfrage. Beim Zusammenführen doppelter
+  Artikel ziehen die festen Plätze mit um.
 - **Liegt falsch:** `overview.misplaced` listet Bestand an einem fremden Brett und Einzelteile im
   Lager, die woanders liegen als ihr Artikel hingehört.
 - **„Wo ist …?“:** `GET find?q=` sucht nach Name, EAN, Bestellnummer, Seriennummer und

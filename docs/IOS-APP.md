@@ -1702,6 +1702,15 @@ dem Plus/Minus der Lagerliste aus Entwurf 3. Fachlogik und Endpunkte: [INVENTAR.
 - **Regalplan „Vor dem Regal“** (27.12.2026, Entwurf 1): Ein Regal füllt den Bildschirm, Brett 1 unten. Wischen oder die
   kleine Regal-Zeichnung wechselt das Regal, das iPad zeigt zwei nebeneinander. `ScrollViewReader` setzt das Startregal;
   `scrollPosition(id:)` allein ließ Zeichnung und Regal auseinanderlaufen.
+- **Lager im Regalplan** (28.12.2026, TestFlight 414): Oben steht immer das Lager, auch wenn es nur eines gibt. Das Menü
+  wechselt es und legt ein neues an; der Plan zeigt genau ein Lager.
+- **Bauteil-Kacheln** (408): „Einzelteil“ beginnt mit den Bauteilen des Lasers (`InventoryPartGrid`), Endpunkt-Feld
+  `part_type`. Ohne `laser_part_types[].item` (älterer Hub) bleibt das Formular wie bisher.
+- **Aufteilen** (410): `InventorySplitSheet`, Einstieg in der Karte „Plätze“. „Gehört nach …“ prüft überall
+  `InventoryItemRow.liesWrong(at:)`, nie den Stammplatz allein.
+- **Artikelbilder** (409): `InventoryPhotoStore` lädt höchstens sechs Bilder zugleich, sichtbare Regale zuerst, bis zu drei
+  Versuche, unabhängig von der Ansicht. Vorher fragte der Plan alle (rund 60) auf einen Schlag an; der Hub startete dafür
+  weitere Instanzen, und deren erste Bilder kamen nach bis zu 47 Sekunden.
 - **iPad:** Liste links, Akte rechts; Tippen in der Akte schiebt dort weiter.
 - **Teil-Akte** (`InventoryUnitView`): ein Knopf je Vorgang (Umlagern, Vormerken/Freigeben, Losschicken,
   Defekt), Rest unter „Mehr“.
@@ -3651,6 +3660,7 @@ Geplant: `ios/glatttHub/` (App), `ios/glatttHubWidgets/` (Extension), `ios/Confi
 
 | Datum | Version | Änderung |
 |---|---|---|
+| 28.12.2026 | nächster Build | **TestFlight 407–414:** Material auf mehrere Bretter aufteilen, Bauteil-Kacheln beim Erfassen, Lager-Auswahl im Regalplan, Bilder laden zuverlässig, weicher Übergang unter der Kopfleiste auf allen nativen Seiten mit `scrollsUnderSafeArea(.bottom)`. |
 | 28.12.2026 | 1.9.0 (158) | **Upselling, Laser-Wartung und TestFlight 396–406:** Upselling nach beendetem Termin und ohne Termin aus dem Kundenprofil (Schrittfolge nur durch fehlende Unterlagen), Laser-Auswertung und Lebensweg der Teile nativ, „Noch da?“ für Teile ohne Info, Bauteil bei Fehlern und Reparaturen, Prüfregel Maschine − Handstück. Enthält außerdem alles aus 1.9.0 (157) vom 27.12.2026: Inventar neu, Links öffnen immer die native Seite. |
 | 27.12.2026 | 1.9.0 (157) | **Links öffnen immer die native Seite** (Laser-Akten, Berichte, Kundinnen, Etikett-Link, Kaltstart aus Push). **Inventar:** „+“ fragt zuerst „Welcher Artikel?“, „Gibt es schon?“ beim Benennen, Seriennummer wird vorab geprüft und lässt sich im Laser-Modul mit anlegen. |
 | 27.12.2026 | 1.9.0 (157) | **Inventar neu** (Entwurf „Aufgaben zuerst“ mit Plus/Minus), Sendungen, Vormerken, Fehlmengen, Abgleich, Wartungs-Sets, Serien-Scan, Brett prüfen, Seriennummer per Kamera. **Laser:** Material & Sendungen, Ersatz auf Lager, Verbleib des ausgebauten Teils. |
