@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für das Inventar im glatttHub — finden, buchen, Laser-Teile, Sendungen an die Institute, Listen, Bestellungen, Inventur, Etiketten",
  "eyebrow": "Betrieb · Inventar",
  "footerArea": "Betrieb",
- "stand": "27.12.2026",
- "version": "2.0",
+ "stand": "28.12.2026",
+ "version": "2.1",
  "notes": [
   "Das Inventar führt den **Keller der Scharnhorststraße**, alle **Laser-Teile** und das **Laser-Material der Institute**.",
   "Links steht immer die **Liste**, rechts öffnet sich die **Akte**. Es gibt keine Fenster mehr übereinander.",
@@ -160,6 +160,11 @@
      "n": 4,
      "title": "Archivieren",
      "text": "Unter **Bearbeiten**. Geht nur, wenn nichts mehr davon da ist. Der Verlauf bleibt."
+    },
+    {
+     "n": 5,
+     "title": "Teilenummer und Shop",
+     "text": "Am Artikel lassen sich **Hersteller-Teilenummer** und **Link zum Shop** hinterlegen. Der Link dient nur zum Nachschlagen, bestellt wird wie bisher."
     }
    ]
   },
@@ -214,7 +219,7 @@
     {
      "n": 1,
      "title": "Filtern",
-     "text": "**Einsatzbereit**, **Vorgemerkt**, **In Instituten**, **Eingebaut**, **Defekt**, **In Reparatur**. **„Noch nicht erfasst“** zeigt Teile aus dem Laser-Modul ohne Etikett und Platz."
+     "text": "**Einsatzbereit**, **Vorgemerkt**, **In Instituten**, **Eingebaut**, **Defekt**, **In Reparatur**. **„Noch nicht erfasst“** zeigt Teile aus dem Laser-Modul ohne Etikett und Platz. Filter ohne Treffer blendet der Hub aus."
     },
     {
      "n": 2,
@@ -290,6 +295,69 @@
      "n": 3,
      "title": "Inventar stimmt",
      "text": "Das Laser-Modul wird angeglichen, ein eingebautes Teil dort also ausgebaut."
+    }
+   ]
+  },
+  {
+   "id": "noch-da",
+   "h1": "„Noch da?“ Teile ohne Info",
+   "sub": "Laser-Teile → „Noch da?“. Hier stehen Teile, zu denen lange niemand etwas eingetragen hat.",
+   "card": {
+    "title": "„Noch da?“ Teile ohne Info",
+    "text": "Teile ohne Info bestätigen"
+   },
+   "left": {
+    "shot": "inventar-web-nochda-light"
+   },
+   "leftCaption": "Teile, die bestätigt werden sollen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Nachsehen",
+     "text": "Liegt das Teil noch am genannten Platz?"
+    },
+    {
+     "n": 2,
+     "title": "Noch da",
+     "text": "Bestätigt es für die nächste Zeit. In der App bestätigt **„Brett prüfen“** ein ganzes Brett auf einmal."
+    },
+    {
+     "n": 3,
+     "title": "Nicht da",
+     "text": "Die Akte öffnen und eintragen, wo das Teil ist."
+    }
+   ],
+   "hint": {
+    "text": "In der **Zentrale** fragt der Hub nach drei Monaten ohne Eintrag, in den **Instituten** nach einem Monat."
+   }
+  },
+  {
+   "id": "nummer-bestaetigen",
+   "h1": "Nummer bestätigen",
+   "sub": "Laser-Teile → „Nummer bestätigen“. Neue Seriennummern aus der Wartung, mit dem Foto vom Etikett.",
+   "card": {
+    "title": "Nummer bestätigen",
+    "text": "Neue Nummern aus der Wartung"
+   },
+   "left": {
+    "shot": "inventar-web-nummern-light"
+   },
+   "leftCaption": "Eine neue Seriennummer mit dem Etikettfoto.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Foto vergleichen",
+     "text": "Das Bild anklicken, um es groß zu sehen."
+    },
+    {
+     "n": 2,
+     "title": "Nummer stimmt",
+     "text": "Die Nummer ist richtig, das Teil bleibt so."
+    },
+    {
+     "n": 3,
+     "title": "Korrigieren",
+     "text": "Bei einem Tippfehler die richtige Nummer eintragen. Einbauort und Zustand gehen auf das richtige Teil über."
     }
    ]
   },

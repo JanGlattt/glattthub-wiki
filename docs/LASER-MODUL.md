@@ -29,7 +29,10 @@ Altdaten-Import**; die Bedienung Schritt für Schritt steht im Nutzerhandbuch.
     - [Berechtigungen](#berechtigungen)
     - [Oberfläche: Seiten, Reiter und Assistenten](#oberflache-seiten-reiter-und-assistenten)
     - [Wartungsassistent: Countdown, Pflichtfotos, Entwurf](#wartungsassistent-countdown-pflichtfotos-entwurf)
+    - [Prüfungen in der Wartung](#prufungen-in-der-wartung-zahler-nummern-tausch-seit-27122026)
     - [Wartungsprotokoll ansehen](#wartungsprotokoll-ansehen-seit-25112026)
+    - [Auswertungen und Lebensweg](#auswertungen-und-lebensweg-seit-27122026)
+    - [„Noch da?“: Teile ohne Info](#noch-da-teile-ohne-info-seit-27122026)
     - [Datenmodell (Tabellen)](#datenmodell-tabellen)
     - [Enums](#enums)
     - [Services](#services)
@@ -74,6 +77,8 @@ Behördenanzeige laufen dort nativ — Anleitung App 5.
 - **Eine Rechnung ist Pflicht**, sobald Anschaffungsdaten erfasst werden und bei jeder
   Reparatur-Rückkehr.
 - **Ein als defekt markiertes Teil erzeugt automatisch einen Reparatur-Vorgang.**
+- **Zähler und Seriennummern werden bei jeder Wartung geprüft** (seit 27.12.2026). Passt ein Zählerstand
+  nicht, fragt der Hub nach, statt zu sperren.
 - **Jedes relevante Ereignis landet in der Historie** des Geräts bzw. Teils.
 
 **Wo was erledigt wird** — die Anleitung nennt Felder, Pflichtangaben und Folgewirkungen:
@@ -93,6 +98,7 @@ Behördenanzeige laufen dort nativ — Anleitung App 5.
 | Laser und Teile inventarisieren, Ersatzteil erfassen | Laser 11 |
 | Stammdaten: Standorte, Dienstleister, Verbrauchsmaterial und Bestände | Laser 12 |
 | Reports zum Laser-Park | Laser 13 |
+| Laser-Auswertung: Impulse je Raum, Fehlercodes, Reparaturkosten | Berichte 19 |
 
 ---
 
@@ -231,7 +237,7 @@ erfolgt parallel.
   „Auto-Logout pausiert · Laser-Wartung"; in der App dasselbe nativ (`LaserMaintenanceView`).
 
 **Schritt 2 – Zustandsprüfung je Anbauteil.** Vier Substeps für die vier Anbauteil-Typen
-(Handstück, Laserkopf groß, Laserkopf klein, Skintel). Je Substep: Zustand (4 Stufen),
+(Handstück, Laserkopf groß, Laserkopf klein, Skintel). Je Substep: Zustand (5 Stufen),
 Puls-Zähler (nur Handstück), **Skintel-Tests** (Handflächenwert 0–50, Unterarmwert 0–50 — seit
 20.12.2026 **Pflicht**, sobald ein Skintel montiert ist, in `MaintenanceWizard::validateAnbauteil()`
 und `MaintenanceWizardService::anbauteilErrors()` gleich; Anlass: Bielefeld trug sie nicht ein),
@@ -328,6 +334,71 @@ Sicht mit den Laser-Rechten (`LaserInstituteService`, `LaserInstituteController`
   (`confirm_reserved`).
 - **Etikett am Paket:** `/i/S-00042` führt auf `/hub/laser?paket=S-00042`, auch in der App.
 
+### Prüfungen in der Wartung: Zähler, Nummern, Tausch (seit 27.12.2026)
+
+**Absicht:** Nach einem Teiletausch blieb im Hub oft die alte Seriennummer stehen. Impulse, Historie und
+Ersatzplanung je Teil waren dann falsch, ohne dass es auffiel. Verlässlich sind Zähler und Fotos. Alle Regeln
+stehen im `MaintenanceCheckService`, Web-Assistent und App nutzen dieselben.
+
+- **Beide Zähler sind Pflicht** (Maschine, Handstück). Ausweg: „lässt sich nicht ablesen“ mit Grund.
+- **Unglaubwürdiger Wert:** unter dem letzten Stand oder mehr als `MAX_PULSES_PER_DAY` (15.000) Impulse je Tag
+  seit der letzten Ablesung. Die Grenze liegt zwischen dem höchsten echten Schnitt (8.323 am Tag) und den
+  Tippfehlern (ab 82.000). Die Fachkraft bestätigt oder korrigiert, gesperrt wird nie.
+- **Differenz Maschine − Handstück:** Jeder Schuss zählt auf beiden, die Differenz bleibt also gleich, solange
+  dasselbe Handstück montiert ist. Weicht sie ab, ist eine Antwort Pflicht: „vertippt“, „Handstück getauscht“
+  (führt in den Tausch) oder „stimmt trotzdem“ mit Grund. Die letzte Antwort meldet der Hub dem Büro
+  (Anlass aus Migration `2026_12_27_270000`).
+- **Seriennummern** von Laser und Teilen werden je Wartung bestätigt, in der App mit der Kamera, sonst von Hand.
+- **Bestätigungen hängen am Wert:** `sprungMaschineOk` merkt sich den Zählerstand, `abgleichOk` das Paar
+  „Maschine-Handstück“, `nummern.<teil>` den Text „scan:MHP…“. Ändert sich Zähler oder Teil, gilt die alte Antwort nicht mehr.
+- **Tausch:** Grund aus einer Liste je Teiletyp (`Tauschgrund::forTyp()`) und Etikettfoto des neuen Teils sind
+  Pflicht; das Foto entfällt nach einem Code-Scan.
+- **Neue Nummern** laufen als „Nummer bestätigen“ zum Büro (`SerialReviewService`, Inventar → Laser-Teile). Die Wartung
+  geht weiter. Bei einem Tippfehler übernimmt das richtige Teil Einbauort, Zustand und Lebenslauf des falschen,
+  auch in Protokollen und Inventar.
+- **Zustand in fünf Stufen:** neu ist „Muss getauscht werden“.
+- **Ältere App-Stände** kennen diese Pflichten nicht. Sie gelten nur, wenn der Client `checks >= CLIENT_LEVEL` (2)
+  sendet; das Web verlangt sie immer.
+
+**Fehlercodes** (`Fehlercode`) nennen ihre Bedeutung und das wahrscheinlich betroffene Bauteil; das Formular schlägt es vor.
+
+### Auswertungen und Lebensweg (seit 27.12.2026)
+
+Berichtsseite `/hub/reports/laser` („Laser-Auswertung“, `LaserReportController`, Recht `view_laser`) mit drei
+Registry-Statistiken; Details zu den Karten in [STATISTIK-INVENTAR.md](STATISTIK-INVENTAR.md).
+
+- **Quelle der Ablesungen** ist `LaserHistory` mit austauschbaren `LaserReadingSource`-Klassen, heute nur
+  `MaintenanceReadingSource`. Der Altbestand seit 2022 kommt später als weitere Quelle dazu, ohne dass sich an den
+  Karten etwas ändert.
+- **Impulse je Raum und Monat** (`LaserStatisticsService::getPulses()`): Die Differenz zweier Maschinenzähler
+  verteilt sich gleichmäßig auf die Tage dazwischen und zählt für den Raum, in dem die Maschine an dem Tag stand.
+  „Ø glattt pro Raum“ rechnet immer über alle Institute; der Standortfilter schränkt nur die gezeigten Räume ein.
+  `MachineCounter` lässt unplausible Stände weg und nennt sie in `issues`, statt sie zu verrechnen. Angebrochene
+  Monate tragen `covered_from`/`covered_until`.
+- **Reparaturkosten** (`RepairCostRules`, einzige Stelle der Einordnung): Anbauteile zählen, an der Maschine nur
+  Netzteil/Diodentreiber, Chiller-Modul, Wassertank und Display. STK, Wartung und Verbrauch zählen nie. Ein Ausfall
+  ohne Betrag, Rechnung, Dienstleister und Austausch ist ein **Problem**, keine Reparatur. Dafür trägt
+  `laser_repairs.bauteil` das betroffene Bauteil (`Bauteil`); fehlt es an der Maschine, steht der Vorgang unter
+  „ohne Bauteil“. Nachtragen: `PATCH hub/laser/api/app/repairs/{id}/part`.
+- **Lebensweg je Teil** (`PartJourneyService`, Feld `journey` in Teil-Akte und Inventar-Teil): Einbauten mit Laser,
+  Räumen, Tagen und Impulsen, Zustandswechsel, Reparaturen mit Kosten. Die Impulse kommen aus dem geprüften
+  Maschinenzähler, weil Laserköpfe keinen eigenen haben. `pulses: null` heißt „nicht gemessen“, nicht null.
+- Speichern eines Protokolls leert die Cache-Gruppe `laser` (`LaserStatisticsService::flushCache()`).
+
+### „Noch da?“: Teile ohne Info (seit 27.12.2026)
+
+`PartInfoService` findet lose Teile, zu denen im Institut seit einem Monat oder in der Zentrale seit drei Monaten
+niemand etwas eingetragen hat. Als Info zählt jede Buchung (Wartung, Ein- und Ausbau, Umlagern, Reparatur,
+Erstaufnahme) und „Noch da“ per Tipp, Scan, „Brett prüfen“ oder Inventur (`inventory_sightings`). Eingebaute Teile,
+Teile in Reparatur und unterwegs bleiben außen vor.
+
+- Die Fristen zählen frühestens ab 28.12.2026; die erste Runde der Zentrale verteilt sich auf sechs Wochen.
+- Anzeige: Inventar („Zu erledigen“, `/hub/inventory#ungesehen`) und Laser-Seite des Instituts
+  (`/hub/laser#material`), Aufgabe `missing_info` in der Raum-Sicht. Dazu höchstens **eine Sammelmeldung je Woche**
+  aus `laser:check-reminders`.
+- Endpunkte: `GET|POST hub/inventory/api/no-info` (`keys` aus der Liste oder `codes` vom Scanner, `via`) und
+  `POST hub/laser/api/app/institute/no-info` (nur eigene Teile, Recht `perform_laser_maintenance`).
+
 ### Wartungsprotokoll ansehen (seit 25.11.2026)
 
 Die Wartungsliste zeigte je Wartung nur Datum, KW, Person, Pulses und FLOW; alle weiteren Werte und
@@ -393,12 +464,15 @@ Alle Tabellen mit Prefix `laser_` (bzw. `lasers`). Migrationen: `database/migrat
 | `laser_repairs` | `Repair` | Reparatur-Vorgang (polymorph) |
 | `laser_safety_inspections` | `SafetyInspection` | STK (jährlich) |
 | `laser_authority_notifications` | `AuthorityNotification` | Behördenanzeige |
+| `inventory_sightings` | `InventorySighting` | „Noch da“ je Teil (`subject_type` attachment, component, unit) |
+
+`laser_maintenance_protocols.corrections` (JSON) hält nachträgliche Korrekturen fest: Feld, alter und neuer Wert, Quelle, Zeitpunkt.
 
 **Polymorphe Assets:** `Laser`, `LaserComponent` und `LaserAttachment` sind über eine **Morph-Map** (`LASER` / `KOMPONENTE` / `ANBAUTEIL`, nicht-strikt) in `AppServiceProvider` registriert. Das Trait `App\Models\Laser\Concerns\IsLaserAsset` liefert `acquisition()`, `assetHistories()` und `locationMovements()`.
 
 ### Enums
 
-`app/Enums/Laser/`: `Zustand`, `KomponentenTyp`, `AnbauteilTyp`, `StandortTyp`, `Betriebsstatus`, `AssetTyp`, `EreignisTyp`, `VerbrauchsmaterialTyp`, `Einheit`, `MediaKind`, `Fehlercode`, `FehlerStatus`, `ReparaturStatus`, `ReparaturAusloeser`, `ReparaturErgebnis`, `VersandRichtung`, `STKStatus`. Jedes Enum hat `label()` (Deutsch) und meist `options()` für Dropdowns; Status-Enums zusätzlich `color()` für Badges.
+`app/Enums/Laser/`: `Zustand`, `KomponentenTyp`, `AnbauteilTyp`, `StandortTyp`, `Betriebsstatus`, `AssetTyp`, `EreignisTyp`, `VerbrauchsmaterialTyp`, `Einheit`, `MediaKind`, `Fehlercode`, `FehlerStatus`, `ReparaturStatus`, `ReparaturAusloeser`, `ReparaturErgebnis`, `VersandRichtung`, `STKStatus`, `Tauschgrund`, `Bauteil`. Jedes Enum hat `label()` (Deutsch) und meist `options()` für Dropdowns; Status-Enums zusätzlich `color()` für Badges.
 
 ### Services
 
@@ -416,6 +490,10 @@ Alle Tabellen mit Prefix `laser_` (bzw. `lasers`). Migrationen: `database/migrat
 | `ConsumableService` | Bestandsführung pro Standort, Low-Stock, fällige Wechsel |
 | `LaserDashboardService` | Dashboard-KPIs + Warnlisten |
 | `LaserReportService` | Aggregationen für die 6 Reports |
+| `MaintenanceCheckService` | Zähler- und Nummernprüfung der Wartung |
+| `SerialReviewService` | „Nummer bestätigen“: neue Seriennummern bestätigen oder korrigieren |
+| `LaserStatisticsService`, `History/*` | Impulse je Raum, Fehlercodes; Ablesungen und geprüfter Maschinenzähler |
+| `PartJourneyService`, `RepairCostRules` | Lebensweg je Teil; was als Reparaturkosten zählt |
 
 ### Fehler-Chat (seit 15.11.2026, Entwurf 2 „Chat-Raum mit angehefteter Fehlerkarte“)
 
@@ -466,7 +544,7 @@ bestehende Team-Chat trägt das Gespräch (Fotos, Sprachnachricht, Push mit Dire
 4. **DEFEKT** (Komponente/Anbauteil) → automatischer Reparatur-Vorgang (`AUTO_DEFEKT`, idempotent).
 5. Versand → Laser `IN_REPARATUR` + `AssetHistory(REPARATUR_VERSAND)`.
 6. Rückkehr → `AssetHistory(REPARATUR_RUECKKEHR)`; bei `AUSGETAUSCHT` neue SN, alte `VERSCHROTTUNG`.
-7. Pulses werden nur protokolliert (keine Warnung).
+7. Beide Zähler sind Pflicht oder „nicht ablesbar“ mit Grund; auffällige Werte brauchen eine Antwort, sperren aber nie (seit 27.12.2026).
 8. Verbrauchsmaterial: Warnung bei Unterschreitung Mindestbestand; ein Bestand je Institut (seit 27.12.2026).
 9. Rechnung Pflicht-Upload bei Anschaffung **und** Reparatur-Rückkehr.
 10. **Alle Foto-Kacheln sind Pflicht** (Laser: 8, je montiertes Anbauteil seine 2–4; `MaintenanceWizard::photoRules()`); Fotos werden im Entwurf gesichert; Video nur im Fehler-Modal.
@@ -564,6 +642,15 @@ Protokoll **mit** Zählerstand; Handstück = letzter Wert **desselben** Handstü
 
 **Produktion:** wie jedes einmalige Command über Proxy und lokale Env (Wissen
 `artisan-command-auf-prod-ausfuehren`), immer erst den Trockenlauf.
+
+### Korrektur der Historie (Dezember 2026)
+
+`laser:correct-history` setzt die am 27.12.2026 mit dem Laser-Techniker abgeglichenen Seriennummern und Räume
+richtig, im heutigen Einbau **und** in den Wartungen seit dem Tausch. 35-3150 und 35-3151 waren in der Wartungsliste
+vertauscht: BI.03 ist 35-3151, BS.02 ist 35-3150, Wartungen und Fehler der Räume wandern mit. Der alte Wert bleibt mit
+Quelle in `corrections` und in der Historie. Ohne `--apply` zeigt der Befehl nur die Vorschau; ein zweiter Lauf ändert
+nichts mehr. Danach `laser:align-inventory` (doppelte Artikel, Material-Verknüpfungen) und
+`inventory:fill-part-numbers` (Teilenummern), beide ebenfalls erst als Vorschau.
 
 ### Migration der Altdaten (CSV-Import, seit 29.10.2026 geparkt)
 

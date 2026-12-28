@@ -13,12 +13,13 @@
  "subtitle": "Klickanleitung für den glatttHub — Schritt 3 der Wartung: Handstück, Laserkopf groß, Laserkopf klein und Skintel bewerten und fotografieren",
  "eyebrow": "Laser · Wöchentliche Wartung",
  "footerArea": "Laser",
- "stand": "27.12.2026",
- "version": "1.3",
+ "stand": "28.12.2026",
+ "version": "1.4",
  "notes": [
   "Schritt 3 geht die vier Anbauteile **nacheinander** durch. Je Teil: Zustand wählen, beim Handstück die Impulse, beim Skintel die Tests — und die Fotos.",
   "Fotos je Teil: Handstück **4**, Laserkopf groß **2**, Laserkopf klein **2**, Skintel **3**. Jede Kachel ist Pflicht, solange das Teil montiert ist.",
-  "Fehlt ein Teil oder wird es getauscht, geht das **direkt im Assistenten** — „Montieren“ bzw. „Tauschen“ oben in der Karte. Auch eine neue Seriennummer lässt sich eintippen."
+  "Fehlt ein Teil oder wird es getauscht, geht das **direkt im Assistenten** — „Montieren“ bzw. „Tauschen“ oben in der Karte. Auch eine neue Seriennummer lässt sich eintippen.",
+  "Die **Seriennummer** jedes Teils wird bei jeder Wartung verglichen. So fällt ein Tausch auf, den niemand eingetragen hat."
  ],
  "pages": [
   {
@@ -41,12 +42,12 @@
     {
      "n": 2,
      "title": "Zustand",
-     "text": "**Gut**, **Kleine Risse**, **Große Risse** oder **Defekt**. Ehrlich bewerten — der Wert steht danach am Teil."
+     "text": "**Gut**, **Kleine Risse**, **Große Risse**, **Muss getauscht werden** oder **Geht nicht**. Ehrlich bewerten — der Wert steht danach am Teil."
     },
     {
      "n": 3,
      "title": "Pulses Handstück",
-     "text": "Der Zähler des Handstücks. Auch hier: nicht kleiner als der letzte Wert."
+     "text": "Der Zähler des Handstücks, **Pflicht**. Nicht ablesbar? Häkchen setzen und den Grund eintragen."
     },
     {
      "n": 4,
@@ -56,8 +57,66 @@
    ]
   },
   {
+   "id": "nummer-vergleichen",
+   "h1": "Stimmt die Nummer auf dem Teil?",
+   "sub": "Oben in der Karte steht die Seriennummer, die der Hub kennt. Mit dem Aufdruck auf dem Teil vergleichen.",
+   "card": {
+    "title": "Stimmt die Nummer auf dem Teil?",
+    "text": "Passt oder andere Nummer"
+   },
+   "left": {
+    "shot": "l16b-nummer"
+   },
+   "leftCaption": "Der Vergleich der Seriennummer am Handstück.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Passt",
+     "text": "Die Nummer auf dem Teil ist dieselbe."
+    },
+    {
+     "n": 2,
+     "title": "Andere Nummer",
+     "text": "Öffnet den Tausch: Dann hängt inzwischen ein anderes Teil am Laser."
+    }
+   ],
+   "hint": {
+    "text": "In der **App** liest die Kamera die Nummer („App 5“)."
+   }
+  },
+  {
+   "id": "zaehler-abgleich",
+   "h1": "Maschine und Handstück passen nicht zusammen",
+   "sub": "Jeder Schuss zählt an der Maschine und am Handstück. Ändert sich der Abstand der beiden Zähler, wurde meist das Handstück getauscht.",
+   "card": {
+    "title": "Zähler passen nicht",
+    "text": "Vertippt, getauscht oder begründet"
+   },
+   "left": {
+    "shot": "l16c-abgleich"
+   },
+   "leftCaption": "Rückfrage, wenn sich der Abstand zwischen Maschine und Handstück geändert hat.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Vertippt",
+     "text": "Springt zurück ins Feld. Beide Werte noch einmal ablesen."
+    },
+    {
+     "n": 2,
+     "title": "Handstück getauscht",
+     "text": "Öffnet den Tausch und trägt das neue Handstück ein."
+    },
+    {
+     "n": 3,
+     "title": "Stimmt trotzdem",
+     "text": "Nur mit einer **Begründung**. Das Büro bekommt sie und prüft nach."
+    }
+   ]
+  },
+  {
    "h1": "Defekt gefunden",
-   "sub": "Wird ein Teil als **Defekt** bewertet, weist der Hub sofort darauf hin, was das auslöst.",
+   "sub": "Wird ein Teil als **Geht nicht** bewertet, weist der Hub sofort darauf hin, was das auslöst.",
    "card": {
     "title": "Defekt gefunden",
     "text": "Reparatur wird automatisch angelegt"
@@ -65,7 +124,7 @@
    "left": {
     "shot": "l17-defekt"
    },
-   "leftCaption": "Zustand „Defekt“ gewählt — der Hinweis auf den automatischen Reparatur-Vorgang.",
+   "leftCaption": "Zustand „Geht nicht“ gewählt — der Hinweis auf den automatischen Reparatur-Vorgang.",
    "steps": [
     {
      "n": 1,
@@ -112,7 +171,7 @@
     }
    ],
    "hint": {
-    "text": "Nach dem Tausch sind die Fotos des alten Teils weg und der Zustand ist wieder offen — Zustand und Fotos gelten immer für das Teil, das jetzt am Laser hängt."
+    "text": "**Warum wird getauscht?** Der Grund ist Pflicht, ebenso ein **Foto vom Etikett** des neuen Teils. Eine neue Nummer bestätigt danach das Büro, die Wartung läuft solange normal weiter. Nach dem Tausch gelten Zustand und Fotos für das neue Teil."
    }
   },
   {

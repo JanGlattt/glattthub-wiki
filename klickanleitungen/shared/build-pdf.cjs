@@ -71,7 +71,7 @@ let html = pageShell(`
     ${deck.audienceLabel ? `<div class="cover-audience">${D.esc(deck.audienceLabel)}</div>` : ''}
     ${deck.hinweis ? `<div class="cover-hinweis">${D.esc(deck.hinweis)}</div>` : ''}
     <p class="sub">${D.rich(deck.subtitle)}</p>
-    <div class="cards n${cardPages.length}">${cardPages.map((p, i) =>
+    <div class="cards n${cardPages.length}${cardPages.length > 8 ? (cardPages.length > 20 ? ' is-many is-dense' : ' is-many') : ''}">${cardPages.map((p, i) =>
       `<div class="card"><div class="cnum ${p.accent || ''}">${i + 1}</div>`
       + `<div class="ct">${D.esc(p.card?.title || p.h1)}</div>`
       + `<div class="cd">${D.rich(p.card?.text || p.sub || '')}</div></div>`).join('')}</div>

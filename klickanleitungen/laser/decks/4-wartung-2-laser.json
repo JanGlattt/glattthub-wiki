@@ -13,43 +13,82 @@
  "subtitle": "Klickanleitung für den glatttHub — Schritt 2 der Wartung: Impulse und FLOW erfassen, die acht Pflicht-Fotos des Geräts aufnehmen",
  "eyebrow": "Laser · Wöchentliche Wartung",
  "footerArea": "Laser",
- "stand": "18.09.2026",
- "version": "1.0",
+ "stand": "28.12.2026",
+ "version": "1.1",
  "notes": [
-  "Schritt 2 gehört zum Gerät selbst: **Pulses Maschine**, **FLOW (LMP)** und **acht Fotos** — Systeminfo, drei Filter, Handstückhalterung, Gummiband, Kalibrierungsport, allgemeine Sauberkeit.",
+  "Schritt 2 gehört zum Gerät selbst: **Seriennummer vergleichen**, **Pulses Maschine**, **FLOW (LMP)** und **acht Fotos** — Systeminfo, drei Filter, Handstückhalterung, Gummiband, Kalibrierungsport, allgemeine Sauberkeit.",
+  "**Passt ein Zählerstand nicht, fragt der Hub nach.** Gesperrt wird nie: korrigieren oder bestätigen, dann geht es weiter.",
   "**Jedes Foto ist Pflicht.** Ohne alle acht bleibt „Weiter“ verwehrt."
  ],
  "pages": [
   {
-   "h1": "Impulse, FLOW und Fotos",
-   "sub": "Die beiden Werte vom Display abschreiben, dann die acht Kacheln füllen.",
+   "h1": "Nummer, Impulse, FLOW und Fotos",
+   "sub": "Erst die Seriennummer am Gerät vergleichen, dann die beiden Werte vom Display abschreiben und die acht Kacheln füllen.",
    "card": {
-    "title": "Impulse, FLOW und Fotos",
-    "text": "Zwei Werte, acht Kacheln"
+    "title": "Nummer, Impulse, FLOW, Fotos",
+    "text": "Vergleichen, zwei Werte, acht Kacheln"
    },
    "left": {
     "shot": "l13-laser-schritt"
    },
-   "leftCaption": "Schritt 2 mit leeren Feldern und den acht Foto-Kacheln.",
+   "leftCaption": "Schritt 2 mit der Seriennummer oben, den Werten und den acht Foto-Kacheln.",
    "steps": [
     {
      "n": 1,
-     "title": "Pulses Maschine",
-     "text": "Der Impulszähler des Geräts. Der Hub zeigt den **letzten Wert** darunter — der neue darf nicht kleiner sein."
+     "title": "Seriennummer",
+     "text": "Steht die Nummer auch am Gerät? **„Passt“** tippen. Steht dort eine andere, ist die Wartung des falschen Lasers geöffnet: Fenster schließen und den richtigen öffnen."
     },
     {
      "n": 2,
+     "title": "Pulses Maschine",
+     "text": "Der Impulszähler des Geräts, **Pflicht**. Der letzte Wert steht darunter. Ist das Display kaputt: **„Lässt sich nicht ablesen“** anhaken und den Grund eintragen."
+    },
+    {
+     "n": 3,
      "title": "FLOW (LMP)",
      "text": "Der Durchflusswert aus der Flow Maintenance, so wie das Display ihn zeigt."
     },
     {
-     "n": 3,
+     "n": 4,
      "title": "Foto-Kacheln",
      "text": "Jede Kachel zeigt schwach, was drauf soll. Tippen öffnet die Kamera oder die Dateiauswahl."
     }
    ],
    "hint": {
     "text": "Auf dem Tablet öffnet jede Kachel direkt die **Rückkamera**. Ein scharfes Foto aus der Nähe reicht — keine Kunst, aber lesbar."
+   }
+  },
+  {
+   "id": "zaehler-rueckfrage",
+   "h1": "Der Zählerstand passt nicht",
+   "sub": "Ist der Wert kleiner als beim letzten Mal oder ungewöhnlich hoch, erscheint unter dem Feld eine Rückfrage.",
+   "card": {
+    "title": "Der Zählerstand passt nicht",
+    "text": "Vertippt oder bestätigen"
+   },
+   "left": {
+    "shot": "l13b-zaehler-rueckfrage"
+   },
+   "leftCaption": "Rückfrage zu einem Zählerstand, der unter dem letzten Wert liegt.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Lesen, was auffällt",
+     "text": "Der Hub nennt den letzten Stand und das Datum."
+    },
+    {
+     "n": 2,
+     "title": "Vertippt",
+     "text": "Springt zurück ins Feld. Den Wert noch einmal vom Display abschreiben."
+    },
+    {
+     "n": 3,
+     "title": "Der Wert stimmt",
+     "text": "Bestätigt den Stand, zum Beispiel nach dem Einbau einer anderen Einheit. Danach ist „Weiter“ frei."
+    }
+   ],
+   "hint": {
+    "text": "Am häufigsten ist es ein **Zahlendreher**. Ein Blick auf das Foto „Systeminfo“ hilft beim Vergleichen."
    }
   },
   {

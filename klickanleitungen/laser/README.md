@@ -10,13 +10,13 @@ Wiki `docs/LASER-MODUL.md`. Bis 18.09.2026 war der Laser ein Dokument der Serie 
 | **1 — Dashboard und Geräteliste** | Warn-Kennzahlen, Geräte-Tabelle, Bauteil-Ansicht | Institute |
 | **2 — Ein Gerät im Detail** | Reiter, Komponenten & Anbauteile, Historie, Anschaffung | Institute |
 | **3 — Wartung 1: Flow Maintenance** | Wartungs-Reiter, 5-Minuten-Countdown, Entwurf | Institute |
-| **4 — Wartung 2: Laser prüfen** | Pulses, FLOW (LMP), acht Pflicht-Fotos | Institute |
-| **5 — Wartung 3: Anbauteile** | Handstück, Köpfe, Skintel; Defekt → Reparatur | Institute |
+| **4 — Wartung 2: Laser prüfen** | Seriennummer, Pulses mit Rückfrage, FLOW (LMP), acht Pflicht-Fotos | Institute |
+| **5 — Wartung 3: Anbauteile** | Nummern vergleichen, Handstück, Köpfe, Skintel; Teil tauschen; Defekt → Reparatur | Institute |
 | **6 — Wartung 4: Lager und Abschluss** | Chiller-Fluid, Kommentar, Protokoll | Institute |
 | **7 — Fehler melden** | Fehlercode, Beschreibung, Foto/Video | Institute |
 | **8 — Reparaturen abwickeln** | Anlegen, Versenden, Rückkehr mit Pflicht-Rechnung | Leitung |
 | **9 — STK und Behördenanzeige** | Kontrolle erfassen, Anzeige hinterlegen | Leitung |
-| **10 — Anbauteile im Detail** | Teileseite, Wartungen des Teils, Verlauf | Institute |
+| **10 — Anbauteile im Detail** | Teileseite, Lebensweg, Wartungen des Teils, Verlauf | Institute |
 | **11 — Laser und Teile inventarisieren** | Drei-Schritte-Assistent, Ersatzteil | Leitung |
 | **12 — Stammdaten und Verbrauchsmaterial** | Standorte, Dienstleister, Materialtypen, Bestände | Büro |
 | **13 — Reports** | Sechs Auswertungen | Leitung |

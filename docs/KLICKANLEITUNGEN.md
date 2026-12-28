@@ -499,13 +499,13 @@ Abdeckungsliste im Hub-Repo steht damit auf `fertig`.
 | **Verträge** | 1–8 | Büro | Liste, Detailseite, Ratenplan, Zahlungen buchen, SEPA-Einzug, Laufzeit ändern, Mandat, Importe |
 | **Widerrufe** | 1–5 | Büro | Erfassen, Fallseite, Vertragsänderung im Fernabsatz, Abwicklung, Anwalt und Abschluss |
 | **Forderungen** | 1–6 | Büro | Arbeitsliste, Fallseite, Mahnprozess, Zahlungen, RZV, Eskalation |
-| **Betrieb** | 1–5 | Leitung, Büro, Institute | Institute, Formulare, Services & Körperzonen (Laser seit 18.09.2026 eigene Serie) |
+| **Betrieb** | 1–6 | Leitung, Büro, Institute | Institute, Formulare, Services & Körperzonen, Inventar (Laser seit 18.09.2026 eigene Serie) |
 | **Laser** | 1–13 | Institute, Leitung, Büro | Dashboard, Gerät, Wartung in vier Schritten, Fehler, Reparaturen, STK, Teile, Inventar, Stammdaten, Reports |
 | **Team** | 1–3 | Büro, Institute | Personalübersicht und Hub-Konten, Reisekosten erfassen und freigeben |
 | **Finanzen** | 1–2 | Büro | Schulden, Unternehmensverträge |
 | **System** | 1–2 | Leitung | Report-Mails, Audit |
 | **App** | 1–20 | Institute, Leitung, Büro | Die iPad-/iPhone-App: Anmelden & Face ID, Startseite & Menü, Termine & Terminansicht, Kunden, Laser-Wartung, Bonus-Board, Widgets/Siri/Scanner (1–7), danach je native Seite ein Deck (Verträge bis Unternehmensverträge, 20 = Bonus-Verwaltung, 28.09.2026) — Screenshots aus Snapshot-/UI-Tests des Simulators statt Playwright (seit 23.09.2026) |
-| **Berichte** | 0–16 | Leitung, Büro | Rahmendokument plus je eine Anleitung für die 16 Berichtsseiten |
+| **Berichte** | 0–19 | Leitung, Büro | Rahmendokument plus je eine Anleitung für die Berichtsseiten (18 BWA, 19 Laser-Auswertung seit 28.12.2026) |
 | **Admin** | 1–9 | Administration | Das Verwaltungspanel `/admin`, thematisch gebündelt |
 | **Wissen** | 1–5 | Institut, Büro | Die glatttipedia: nachschlagen und suchen, Seiten schreiben, Prozesse als BPMN-Diagramm, Struktur/Startseite/Redaktion, Kiosk am Institut-iPad (seit 19.10.2026) |
 

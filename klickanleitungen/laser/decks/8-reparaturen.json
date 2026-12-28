@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für den glatttHub — einen Reparatur-Vorgang anlegen, versenden und die Rückkehr mit Rechnung erfassen",
  "eyebrow": "Laser · Reparaturen",
  "footerArea": "Laser",
- "stand": "18.09.2026",
- "version": "1.0",
+ "stand": "28.12.2026",
+ "version": "1.1",
  "notes": [
   "Ein Reparatur-Vorgang entsteht **von Hand** oder **automatisch**, wenn ein Teil in der Wartung als Defekt bewertet wird.",
   "Drei Stationen: **Anlegen** → **Versenden** → **Rückkehr**. Beim Versand eines Lasers wechselt sein Status auf „In Reparatur“, bei der Rückkehr ist die Rechnung Pflicht.",
@@ -69,6 +69,11 @@
     },
     {
      "n": 2,
+     "title": "Bauteil",
+     "text": "Geht es um den Laser selbst: welches Bauteil ist defekt (z. B. Chiller-Modul oder Netzteil)? Davon hängt ab, wo die Kosten in der Auswertung stehen."
+    },
+    {
+     "n": 3,
      "title": "Defektbeschreibung",
      "text": "Was ist kaputt, seit wann, was wurde schon versucht. Der Text geht später mit an den Dienstleister."
     }
@@ -134,7 +139,10 @@
      "title": "Rechnung",
      "text": "PDF oder Foto — Pflicht. Ohne Datei bleibt „Speichern“ gesperrt."
     }
-   ]
+   ],
+   "hint": {
+    "text": "Die Kosten erscheinen im **Lebensweg** des Teils („Laser 10“) und in der **Laser-Auswertung** („Berichte 19“)."
+   }
   }
  ]
 }

@@ -1,270 +1,307 @@
 {
-  "out": "../pdf/App-14-Berichte",
-  "meta": "../meta.json",
-  "shots": "../shots",
-  "series": "App",
-  "of": 31,
-  "audience": "leitung",
-  "footerArea": "App",
-  "stand": "02.11.2026",
-  "version": "1.5",
-  "nr": 14,
-  "title": [
-    "Berichte",
-    "in der App"
-  ],
-  "subtitle": "Klickanleitung für die glatttHub-App — die wichtigsten Kennzahlen aller Berichte und eigenen Dashboards auf einen Blick, nach Standort und Zeitraum",
-  "eyebrow": "App · Berichte",
-  "notes": [
-    "**Berichte** ist der vierte Reiter unten (iPhone) bzw. der Eintrag in der Seitenleiste (iPad). Du siehst nur die Berichte, für die du ein Recht hast — und in jeder Karte nur die Kennzahlen, die du auch im Hub sehen darfst.",
-    "Die Berichtsseiten selbst und die Dashboards öffnen vorerst in ihrer Hub-Fassung im selben Reiter. Die Diagramme dort ziehen nach und nach in die App um."
-  ],
-  "pages": [
+ "out": "../pdf/App-14-Berichte",
+ "meta": "../meta.json",
+ "shots": "../shots",
+ "series": "App",
+ "of": 31,
+ "audience": "leitung",
+ "footerArea": "App",
+ "stand": "28.12.2026",
+ "version": "1.6",
+ "nr": 14,
+ "title": [
+  "Berichte",
+  "in der App"
+ ],
+ "subtitle": "Klickanleitung für die glatttHub-App — die wichtigsten Kennzahlen aller Berichte und eigenen Dashboards auf einen Blick, nach Standort und Zeitraum",
+ "eyebrow": "App · Berichte",
+ "notes": [
+  "**Berichte** ist der vierte Reiter unten (iPhone) bzw. der Eintrag in der Seitenleiste (iPad). Du siehst nur die Berichte, für die du ein Recht hast — und in jeder Karte nur die Kennzahlen, die du auch im Hub sehen darfst.",
+  "Die Berichtsseiten selbst und die Dashboards öffnen vorerst in ihrer Hub-Fassung im selben Reiter. Die Diagramme dort ziehen nach und nach in die App um."
+ ],
+ "pages": [
+  {
+   "h1": "Die Übersicht",
+   "sub": "Oben Standort, Zeitraum und Suche. Darunter deine Dashboards und alle Berichte nach Bereich — jede Karte mit drei Kennzahlen und dem Vergleich zur Vorperiode.",
+   "card": {
+    "title": "Übersicht",
+    "text": "Wie läuft es gerade?"
+   },
+   "left": {
+    "shot": "reports-overview-light"
+   },
+   "leftCaption": "Grüne Pfeile zeigen eine gute, rote eine schlechte Entwicklung, „ggü. VM“ heißt gegenüber dem Vormonat. Bei Forderungen oder Rücklastschriften ist **weniger** gut. Das **ⓘ** im Kartenkopf erklärt die Vergleiche.",
+   "steps": [
     {
-      "h1": "Die Übersicht",
-      "sub": "Oben Standort, Zeitraum und Suche. Darunter deine Dashboards und alle Berichte nach Bereich — jede Karte mit drei Kennzahlen und dem Vergleich zur Vorperiode.",
-      "card": {
-        "title": "Übersicht",
-        "text": "Wie läuft es gerade?"
-      },
-      "left": {
-        "shot": "reports-overview-light"
-      },
-      "leftCaption": "Grüne Pfeile zeigen eine gute, rote eine schlechte Entwicklung, „ggü. VM“ heißt gegenüber dem Vormonat. Bei Forderungen oder Rücklastschriften ist **weniger** gut. Das **ⓘ** im Kartenkopf erklärt die Vergleiche.",
-      "steps": [
-        {
-          "n": 1,
-          "title": "Standort",
-          "text": "Die Pille links wählt das Institut für alle Karten, wie auf der Startseite."
-        },
-        {
-          "n": 2,
-          "title": "Zeitraum",
-          "text": "**Woche**, **Monat** oder **Jahr** — die Kennzahlen wechseln mit. Was dem Zeitraum nicht folgt, trägt eine Marke: **Bestand** oder **lfd. Monat**. Das Diagramm darunter zeigt die letzten sechs Monate."
-        },
-        {
-          "n": 3,
-          "title": "Vergleich verstehen",
-          "text": "Das **ⓘ** rechts im Kopf einer Karte öffnet eine Erklärung je Kennzahl: womit verglichen wird (Vorperiode, Schnitt der letzten 12 Monate, Prognose) und für welchen Zeitraum die Karte gerade rechnet."
-        },
-        {
-          "n": 4,
-          "title": "Suchen",
-          "text": "Findet Berichte auch über ihre Analysen: „MRR“ zeigt die Verkaufsstatistik, „Rücklastschrift“ auch Schulden."
-        },
-        {
-          "n": 5,
-          "title": "Öffnen",
-          "text": "Ein Tipp auf eine Karte öffnet den Bericht oder das Dashboard. Zurück mit Wischen oder einem Tipp auf **Berichte**."
-        }
-      ]
+     "n": 1,
+     "title": "Standort",
+     "text": "Die Pille links wählt das Institut für alle Karten, wie auf der Startseite."
     },
     {
-      "h1": "Laden und Aktualisieren",
-      "sub": "Jede Karte holt ihre Zahlen selbst. Was schon da ist, bleibt stehen — eine langsame Karte hält die anderen nicht auf.",
-      "card": {
-        "title": "Laden",
-        "text": "Karte für Karte"
-      },
-      "left": {
-        "shot": "reports-loading-light"
-      },
-      "leftCaption": "Grau: die Karte lädt zum ersten Mal. Blass: die Karte zeigt noch den alten Stand, die neuen Zahlen kommen gleich.",
-      "steps": [
-        {
-          "n": 1,
-          "title": "Nach unten ziehen",
-          "text": "Lädt alle Karten neu."
-        },
-        {
-          "n": 2,
-          "title": "Langsame Berichte",
-          "text": "Mitarbeiterperformance und HR-Kennzahlen rechnen länger. Danach sind die Zahlen 15 Minuten zwischengespeichert."
-        },
-        {
-          "n": 3,
-          "title": "Ohne Netz",
-          "text": "Die App zeigt den letzten Stand mit Uhrzeit („Kein Netz · Stand …“)."
-        }
-      ]
+     "n": 2,
+     "title": "Zeitraum",
+     "text": "**Woche**, **Monat** oder **Jahr** — die Kennzahlen wechseln mit. Was dem Zeitraum nicht folgt, trägt eine Marke: **Bestand** oder **lfd. Monat**. Das Diagramm darunter zeigt die letzten sechs Monate."
     },
     {
-      "h1": "Eigene Dashboards",
-      "sub": "Deine Dashboards und die mit dir geteilten stehen oben — mit den Kennzahlen, die im Assistenten für die Kurzanzeige gewählt wurden.",
-      "card": {
-        "title": "Dashboards",
-        "text": "Bauen, ansehen, teilen"
-      },
-      "left": {
-        "shot": "reports-overview-light"
-      },
-      "leftCaption": "Auf dem iPhone blätterst du seitlich durch die Dashboards. Geteilte zeigen, von wem sie kommen.",
-      "steps": [
-        {
-          "n": 1,
-          "title": "Neues Dashboard",
-          "text": "Der goldene **+**-Knopf oben rechts öffnet den Assistenten des Hubs — vier Schritte wie im Browser. Mit **Fertig** geht es zurück."
-        },
-        {
-          "n": 2,
-          "title": "Ansehen",
-          "text": "Ein Tipp öffnet das Dashboard mit allen Karten."
-        },
-        {
-          "n": 3,
-          "title": "Ändern und teilen",
-          "text": "Auf der Dashboard-Seite über **Bearbeiten** bzw. **Teilen** — wie im Hub."
-        }
-      ],
-      "hint": {
-        "text": "Den **+**-Knopf sieht nur, wer eigene Dashboards bauen darf.",
-        "kind": "info"
-      }
+     "n": 3,
+     "title": "Vergleich verstehen",
+     "text": "Das **ⓘ** rechts im Kopf einer Karte öffnet eine Erklärung je Kennzahl: womit verglichen wird (Vorperiode, Schnitt der letzten 12 Monate, Prognose) und für welchen Zeitraum die Karte gerade rechnet."
     },
     {
-      "h1": "Dashboard: Links und Notizen",
-      "sub": "Im Eigenen Dashboard stehen oben die Links (Masterplan, Asana) und der Notiz-Verlauf — wie im Hub.",
-      "card": {
-        "title": "Notizen",
-        "text": "Links öffnen, Notiz schreiben"
-      },
-      "left": {
-        "shot": "cockpit-notes-light"
-      },
-      "leftCaption": "Links als Knöpfe, darunter das Notizfeld und die letzten Notizen.",
-      "right": {
-        "shot": "cockpit-note-tile-light"
-      },
-      "rightCaption": "Notiz-Kachel zwischen den Statistiken.",
-      "steps": [
-        {
-          "n": 1,
-          "title": "Link antippen",
-          "text": "Öffnet Masterplan oder Asana-Aufgabe außerhalb der App."
-        },
-        {
-          "n": 2,
-          "title": "Notiz schreiben",
-          "text": "Text eintippen und den Pfeil antippen — alle, die das Dashboard sehen, lesen mit."
-        },
-        {
-          "n": 3,
-          "title": "Löschen",
-          "text": "Eigene Notizen (und als Besitzerin alle) über **⋯ → Notiz löschen**."
-        }
-      ],
-      "hint": {
-        "text": "Links und Notiz-Kacheln legt die Besitzerin im Hub über **Bearbeiten** an.",
-        "kind": "info"
-      }
+     "n": 4,
+     "title": "Suchen",
+     "text": "Findet Berichte auch über ihre Analysen: „MRR“ zeigt die Verkaufsstatistik, „Rücklastschrift“ auch Schulden."
     },
     {
-      "h1": "Nachfass und Bewertungen",
-      "sub": "Die neuen Kennzahlen des Booking-Masterplans — nativ wie im Hub.",
-      "card": {
-        "title": "Masterplan",
-        "text": "Nachfass-Ergebnis, Google-Bewertungen"
-      },
-      "left": {
-        "shot": "cockpit-follow-up-light"
-      },
-      "leftCaption": "Nachfass-Ergebnis: je Institut gestapelt nach Grund, oben die Stufe wählen.",
-      "right": {
-        "shot": "cockpit-google-reviews-light"
-      },
-      "rightCaption": "Google-Bewertungen je Monat mit Ziel je Institut.",
-      "steps": [
-        {
-          "n": 1,
-          "title": "Stufe wählen",
-          "text": "Liste, Kontakt, Link, Gebucht oder Vertrag — die Säulen zeigen, wie weit die Kundinnen gekommen sind."
-        },
-        {
-          "n": 2,
-          "title": "Bewertungen oder Klicks",
-          "text": "Umschalter oben; die Tabelle (Symbol rechts oben) zeigt jeden Monat und jedes Institut."
-        }
-      ]
-    },
-    {
-      "h1": "Termin vorziehen",
-      "sub": "Wie viele Kundinnen ihre lange im Voraus gebuchte Beratung vorgezogen haben — auf „Zukünftige Beratungsgespräche“ und im Cockpit.",
-      "card": {
-        "title": "Vorziehen",
-        "text": "Angebote und Ergebnis"
-      },
-      "left": {
-        "shot": "cockpit-earlier-offers-light"
-      },
-      "leftCaption": "Je Institut gestapelt: vorgezogen, nicht vorgezogen, Kontrollgruppe.",
-      "steps": [
-        {
-          "n": 1,
-          "title": "Tabelle",
-          "text": "Symbol rechts oben: Quote, im Schnitt gewonnene Tage und Show-Rate mit Angebot gegen Kontrollgruppe."
-        }
-      ]
-    },
-    {
-      "h1": "Termine einer Mitarbeiterin",
-      "sub": "Im Behandlungs-Ranking auf die Person tippen.",
-      "card": {
-        "title": "Mitarbeiterperformance",
-        "text": "Termine mit Hub-Zeiten"
-      },
-      "left": {
-        "shot": "staff-treatments-light"
-      },
-      "leftCaption": "Termine einer Mitarbeiterin mit Geplant, Check-in und Beendet.",
-      "steps": [
-        {
-          "n": 1,
-          "title": "Person antippen",
-          "text": "In der Rangliste oder der Tabelle des Behandlungs-Rankings auf den Namen tippen."
-        },
-        {
-          "n": 2,
-          "title": "Neueste oben",
-          "text": "Die Termine des gewählten Zeitraums, der jüngste zuerst."
-        },
-        {
-          "n": 3,
-          "title": "Drei Zeiten",
-          "text": "**Geplant** aus Phorest, **Check-in** = „Termin beginnen“, **Beendet** = „Termin beenden“ im Hub."
-        }
-      ],
-      "hint": {
-        "text": "**„–“ heißt: kein Hub-Eintrag** — der Termin lief ohne Hub oder vor dessen Einführung."
-      }
-    },
-    {
-      "h1": "Auf dem iPad",
-      "sub": "Drei Karten nebeneinander (quer), zwei im Hochformat. Dashboards stehen in derselben Rasterung darüber.",
-      "card": {
-        "title": "iPad",
-        "text": "Alles auf einen Blick"
-      },
-      "left": {
-        "shot": "reports-ipad-light"
-      },
-      "leftCaption": "Standort, Zeitraum und Suche wirken auf alle Karten.",
-      "steps": [
-        {
-          "n": 1,
-          "title": "Standort",
-          "text": "Öffnet ein kleines Fenster direkt an der Pille."
-        },
-        {
-          "n": 2,
-          "title": "Bericht öffnen",
-          "text": "Karte antippen — der Bericht füllt die Fläche neben der Seitenleiste."
-        },
-        {
-          "n": 3,
-          "title": "Zurück",
-          "text": "Wischen vom linken Rand oder **Berichte** in der Seitenleiste."
-        }
-      ]
+     "n": 5,
+     "title": "Öffnen",
+     "text": "Ein Tipp auf eine Karte öffnet den Bericht oder das Dashboard. Zurück mit Wischen oder einem Tipp auf **Berichte**."
     }
-  ]
+   ]
+  },
+  {
+   "h1": "Laden und Aktualisieren",
+   "sub": "Jede Karte holt ihre Zahlen selbst. Was schon da ist, bleibt stehen — eine langsame Karte hält die anderen nicht auf.",
+   "card": {
+    "title": "Laden",
+    "text": "Karte für Karte"
+   },
+   "left": {
+    "shot": "reports-loading-light"
+   },
+   "leftCaption": "Grau: die Karte lädt zum ersten Mal. Blass: die Karte zeigt noch den alten Stand, die neuen Zahlen kommen gleich.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Nach unten ziehen",
+     "text": "Lädt alle Karten neu."
+    },
+    {
+     "n": 2,
+     "title": "Langsame Berichte",
+     "text": "Mitarbeiterperformance und HR-Kennzahlen rechnen länger. Danach sind die Zahlen 15 Minuten zwischengespeichert."
+    },
+    {
+     "n": 3,
+     "title": "Ohne Netz",
+     "text": "Die App zeigt den letzten Stand mit Uhrzeit („Kein Netz · Stand …“)."
+    }
+   ]
+  },
+  {
+   "h1": "Eigene Dashboards",
+   "sub": "Deine Dashboards und die mit dir geteilten stehen oben — mit den Kennzahlen, die im Assistenten für die Kurzanzeige gewählt wurden.",
+   "card": {
+    "title": "Dashboards",
+    "text": "Bauen, ansehen, teilen"
+   },
+   "left": {
+    "shot": "reports-overview-light"
+   },
+   "leftCaption": "Auf dem iPhone blätterst du seitlich durch die Dashboards. Geteilte zeigen, von wem sie kommen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Neues Dashboard",
+     "text": "Der goldene **+**-Knopf oben rechts öffnet den Assistenten des Hubs — vier Schritte wie im Browser. Mit **Fertig** geht es zurück."
+    },
+    {
+     "n": 2,
+     "title": "Ansehen",
+     "text": "Ein Tipp öffnet das Dashboard mit allen Karten."
+    },
+    {
+     "n": 3,
+     "title": "Ändern und teilen",
+     "text": "Auf der Dashboard-Seite über **Bearbeiten** bzw. **Teilen** — wie im Hub."
+    }
+   ],
+   "hint": {
+    "text": "Den **+**-Knopf sieht nur, wer eigene Dashboards bauen darf.",
+    "kind": "info"
+   }
+  },
+  {
+   "h1": "Dashboard: Links und Notizen",
+   "sub": "Im Eigenen Dashboard stehen oben die Links (Masterplan, Asana) und der Notiz-Verlauf — wie im Hub.",
+   "card": {
+    "title": "Notizen",
+    "text": "Links öffnen, Notiz schreiben"
+   },
+   "left": {
+    "shot": "cockpit-notes-light"
+   },
+   "leftCaption": "Links als Knöpfe, darunter das Notizfeld und die letzten Notizen.",
+   "right": {
+    "shot": "cockpit-note-tile-light"
+   },
+   "rightCaption": "Notiz-Kachel zwischen den Statistiken.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Link antippen",
+     "text": "Öffnet Masterplan oder Asana-Aufgabe außerhalb der App."
+    },
+    {
+     "n": 2,
+     "title": "Notiz schreiben",
+     "text": "Text eintippen und den Pfeil antippen — alle, die das Dashboard sehen, lesen mit."
+    },
+    {
+     "n": 3,
+     "title": "Löschen",
+     "text": "Eigene Notizen (und als Besitzerin alle) über **⋯ → Notiz löschen**."
+    }
+   ],
+   "hint": {
+    "text": "Links und Notiz-Kacheln legt die Besitzerin im Hub über **Bearbeiten** an.",
+    "kind": "info"
+   }
+  },
+  {
+   "h1": "Nachfass und Bewertungen",
+   "sub": "Die neuen Kennzahlen des Booking-Masterplans — nativ wie im Hub.",
+   "card": {
+    "title": "Masterplan",
+    "text": "Nachfass-Ergebnis, Google-Bewertungen"
+   },
+   "left": {
+    "shot": "cockpit-follow-up-light"
+   },
+   "leftCaption": "Nachfass-Ergebnis: je Institut gestapelt nach Grund, oben die Stufe wählen.",
+   "right": {
+    "shot": "cockpit-google-reviews-light"
+   },
+   "rightCaption": "Google-Bewertungen je Monat mit Ziel je Institut.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Stufe wählen",
+     "text": "Liste, Kontakt, Link, Gebucht oder Vertrag — die Säulen zeigen, wie weit die Kundinnen gekommen sind."
+    },
+    {
+     "n": 2,
+     "title": "Bewertungen oder Klicks",
+     "text": "Umschalter oben; die Tabelle (Symbol rechts oben) zeigt jeden Monat und jedes Institut."
+    }
+   ]
+  },
+  {
+   "h1": "Termin vorziehen",
+   "sub": "Wie viele Kundinnen ihre lange im Voraus gebuchte Beratung vorgezogen haben — auf „Zukünftige Beratungsgespräche“ und im Cockpit.",
+   "card": {
+    "title": "Vorziehen",
+    "text": "Angebote und Ergebnis"
+   },
+   "left": {
+    "shot": "cockpit-earlier-offers-light"
+   },
+   "leftCaption": "Je Institut gestapelt: vorgezogen, nicht vorgezogen, Kontrollgruppe.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Tabelle",
+     "text": "Symbol rechts oben: Quote, im Schnitt gewonnene Tage und Show-Rate mit Angebot gegen Kontrollgruppe."
+    }
+   ]
+  },
+  {
+   "h1": "Termine einer Mitarbeiterin",
+   "sub": "Im Behandlungs-Ranking auf die Person tippen.",
+   "card": {
+    "title": "Mitarbeiterperformance",
+    "text": "Termine mit Hub-Zeiten"
+   },
+   "left": {
+    "shot": "staff-treatments-light"
+   },
+   "leftCaption": "Termine einer Mitarbeiterin mit Geplant, Check-in und Beendet.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Person antippen",
+     "text": "In der Rangliste oder der Tabelle des Behandlungs-Rankings auf den Namen tippen."
+    },
+    {
+     "n": 2,
+     "title": "Neueste oben",
+     "text": "Die Termine des gewählten Zeitraums, der jüngste zuerst."
+    },
+    {
+     "n": 3,
+     "title": "Drei Zeiten",
+     "text": "**Geplant** aus Phorest, **Check-in** = „Termin beginnen“, **Beendet** = „Termin beenden“ im Hub."
+    }
+   ],
+   "hint": {
+    "text": "**„–“ heißt: kein Hub-Eintrag** — der Termin lief ohne Hub oder vor dessen Einführung."
+   }
+  },
+  {
+   "id": "laser-auswertung",
+   "h1": "Laser-Auswertung",
+   "sub": "Berichte → Betrieb → Laser-Auswertung: Impulse pro Raum, Fehlercodes und Reparaturkosten.",
+   "card": {
+    "title": "Laser-Auswertung",
+    "text": "Impulse, Fehler, Kosten"
+   },
+   "left": {
+    "shot": "laser-report-light"
+   },
+   "leftCaption": "Die erste Karte, Ansicht „Verlauf“. Darunter folgen Fehlercodes und Reparaturkosten.",
+   "right": {
+    "shot": "laser-report-rooms-light"
+   },
+   "rightCaption": "Ansicht „Räume“.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Verlauf oder Räume",
+     "text": "Umschalter in der ersten Karte: alle Monate als Linien oder ein Monat mit allen Räumen."
+    },
+    {
+     "n": 2,
+     "title": "Fehlercode antippen",
+     "text": "Zeigt, an welchen Lasern und wann zuletzt."
+    },
+    {
+     "n": 3,
+     "title": "Nicht verwendet",
+     "text": "Zählerstände, die nicht passen können, rechnet der Hub nicht mit. Antippen klappt sie auf."
+    }
+   ],
+   "hint": {
+    "text": "Was genau zählt, steht in „Berichte 19“."
+   }
+  },
+  {
+   "h1": "Auf dem iPad",
+   "sub": "Drei Karten nebeneinander (quer), zwei im Hochformat. Dashboards stehen in derselben Rasterung darüber.",
+   "card": {
+    "title": "iPad",
+    "text": "Alles auf einen Blick"
+   },
+   "left": {
+    "shot": "reports-ipad-light"
+   },
+   "leftCaption": "Standort, Zeitraum und Suche wirken auf alle Karten.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Standort",
+     "text": "Öffnet ein kleines Fenster direkt an der Pille."
+    },
+    {
+     "n": 2,
+     "title": "Bericht öffnen",
+     "text": "Karte antippen — der Bericht füllt die Fläche neben der Seitenleiste."
+    },
+    {
+     "n": 3,
+     "title": "Zurück",
+     "text": "Wischen vom linken Rand oder **Berichte** in der Seitenleiste."
+    }
+   ]
+  }
+ ]
 }

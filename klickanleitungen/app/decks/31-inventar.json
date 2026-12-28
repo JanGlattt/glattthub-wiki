@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Inventar: Aufgaben, Lager, scannen, Laser-Teile, Sendungen, Regalplan, Listen, Etiketten",
  "eyebrow": "App · Inventar",
  "footerArea": "App",
- "stand": "27.12.2026",
- "version": "2.0",
+ "stand": "28.12.2026",
+ "version": "2.1",
  "notes": [
   "Im Keller wird **mit der App gearbeitet**: Etikett scannen, zwei Tipper, fertig.",
   "Die Startseite zeigt zuerst, **was zu tun ist**. Darunter geht es ins Lager und zu den Abläufen.",
@@ -367,6 +367,39 @@
      "text": "Weiter mit dem nächsten Brett-Etikett."
     }
    ]
+  },
+  {
+   "id": "noch-da",
+   "h1": "„Noch da?“",
+   "sub": "Startseite → Zu erledigen. Teile, zu denen lange niemand etwas eingetragen hat.",
+   "card": {
+    "title": "Noch da?",
+    "text": "Teile ohne Info bestätigen"
+   },
+   "left": {
+    "shot": "inventory-noinfo-light"
+   },
+   "leftCaption": "Drei Teile, die bestätigt werden sollen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Nachsehen",
+     "text": "Ist das Teil am genannten Platz?"
+    },
+    {
+     "n": 2,
+     "title": "Noch da",
+     "text": "Bestätigt es. **„Alle … sind noch da“** bestätigt die ganze Liste."
+    },
+    {
+     "n": 3,
+     "title": "Fehlt es",
+     "text": "Zeile antippen und eintragen, wo das Teil ist."
+    }
+   ],
+   "hint": {
+    "text": "Schneller geht es mit **„Brett prüfen“** im Scanner: Das bestätigt ein ganzes Brett. Im Institut steht dieselbe Liste unter **Laser → Material**."
+   }
   },
   {
    "id": "laser-teile",

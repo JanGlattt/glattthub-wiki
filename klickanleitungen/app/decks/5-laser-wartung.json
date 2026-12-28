@@ -6,8 +6,8 @@
  "of": 31,
  "audience": "institut",
  "footerArea": "App",
- "stand": "27.12.2026",
- "version": "1.5",
+ "stand": "28.12.2026",
+ "version": "1.6",
  "nr": 5,
  "title": [
   "Laser",
@@ -21,7 +21,7 @@
   "Die **Geräteakte** hat dieselben acht Reiter wie der Hub; Reparatur, STK und Behördenanzeige werden dort **nativ** erfasst — mit Rechnung oder Protokoll aus Kamera, Fotos oder Datei.",
   "Jedes **Wartungsprotokoll** lässt sich ansehen: Tippen auf eine Wartung zeigt alle Werte und Fotos, auf Wunsch als PDF.",
   "Die wöchentliche Wartung läuft in der App **nativ**: Kamera direkt an der Kachel, Ziffernblock für Impulse, der Countdown zählt sichtbar mit.",
-  "Es gelten **dieselben Regeln** wie im Hub: Der Server zählt die fünf Minuten, **jede Foto-Kachel ist Pflicht**, Impulse dürfen nicht sinken, Skintel-Tests 0–50.",
+  "Es gelten **dieselben Regeln** wie im Hub: Der Server zählt die fünf Minuten, **jede Foto-Kachel ist Pflicht**, Seriennummern und Zählerstände werden geprüft, Skintel-Tests 0–50.",
   "Der **Entwurf** ist derselbe wie im Hub — im Browser begonnen, in der App fortgesetzt oder umgekehrt."
  ],
  "pages": [
@@ -396,7 +396,7 @@
     {
      "n": 1,
      "title": "Impulse",
-     "text": "**„Pulses Maschine“** antippen — der Ziffernblock erscheint. Der letzte Wert steht darunter; ein kleinerer Wert wird abgelehnt."
+     "text": "**„Pulses Maschine“** antippen — der Ziffernblock erscheint. Der letzte Wert steht darunter. Passt der Wert nicht dazu, **fragt die App nach**."
     },
     {
      "n": 2,
@@ -416,6 +416,128 @@
    ]
   },
   {
+   "id": "nummer-vergleichen",
+   "h1": "Seriennummer mit der Kamera vergleichen",
+   "sub": "Bei jeder Wartung prüfst du, ob der Laser und die vier Teile wirklich die sind, die im Hub stehen.",
+   "card": {
+    "title": "Nummer vergleichen",
+    "text": "Kamera statt abtippen"
+   },
+   "left": {
+    "shot": "laser-scan-same-light"
+   },
+   "leftCaption": "Die gelesene Nummer stimmt überein.",
+   "right": {
+    "shot": "laser-scan-other-light"
+   },
+   "rightCaption": "Auf dem Teil steht eine andere Nummer.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Mit Kamera prüfen",
+     "text": "Das Typenschild in den Rahmen halten. Die App liest die Nummer von selbst."
+    },
+    {
+     "n": 2,
+     "title": "Passt",
+     "text": "Stimmt die Nummer, antippen. Ohne Kamera geht **„Passt“** auch direkt in der Karte."
+    },
+    {
+     "n": 3,
+     "title": "Andere Nummer",
+     "text": "Hängt ein anderes Teil am Laser, die richtige Nummer antippen. Danach öffnet sich der Tausch."
+    }
+   ]
+  },
+  {
+   "id": "zaehler-rueckfrage",
+   "h1": "Der Zählerstand passt nicht",
+   "sub": "Die App rechnet mit und fragt nach, wenn ein Wert nicht stimmen kann. Sie sperrt dich nie aus.",
+   "card": {
+    "title": "Rückfrage zum Zähler",
+    "text": "Vertippt, getauscht oder richtig"
+   },
+   "left": {
+    "shot": "laser-check-machine-light"
+   },
+   "leftCaption": "Der Wert der Maschine ist zu hoch.",
+   "right": {
+    "shot": "laser-check-handpiece-light"
+   },
+   "rightCaption": "Maschine und Handstück passen nicht zusammen.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Vertippt",
+     "text": "Springt zurück ins Feld. Den Wert noch einmal ablesen."
+    },
+    {
+     "n": 2,
+     "title": "Der Wert stimmt",
+     "text": "Bestätigt den Stand, zum Beispiel nach dem Einbau einer anderen Einheit."
+    },
+    {
+     "n": 3,
+     "title": "Handstück getauscht",
+     "text": "Maschine und Handstück zählen immer gleich weit. Tun sie es nicht, wurde meist das Handstück getauscht: antippen und das neue eintragen."
+    },
+    {
+     "n": 4,
+     "title": "Stimmt trotzdem",
+     "text": "Nur mit Begründung. Das Büro bekommt sie."
+    },
+    {
+     "n": 5,
+     "title": "Lässt sich nicht ablesen",
+     "text": "Schalter unter dem Feld, wenn das Display nichts zeigt. Den Grund dazuschreiben."
+    }
+   ]
+  },
+  {
+   "id": "teil-tauschen",
+   "h1": "Teil tauschen",
+   "sub": "In der Karte des Teils „Tauschen“ antippen.",
+   "card": {
+    "title": "Teil tauschen",
+    "text": "Grund, Verbleib, neues Teil"
+   },
+   "left": {
+    "shot": "laser-swap-light"
+   },
+   "leftCaption": "Oben: das ausgebaute Teil.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Ausgebautes Teil",
+     "text": "Zustand und **Grund für den Tausch** wählen."
+    },
+    {
+     "n": 2,
+     "title": "Wohin damit",
+     "text": "Bleibt es im Institut oder nimmst du es mit in die Zentrale?"
+    },
+    {
+     "n": 3,
+     "title": "Neues Teil",
+     "text": "Aus dem Lager wählen, die Nummer mit der Kamera lesen oder eintippen. Vorgemerkte Teile stehen oben."
+    },
+    {
+     "n": 4,
+     "title": "Etikett",
+     "text": "Foto vom Etikett des neuen Teils. Wurde die Nummer mit der Kamera gelesen, entfällt es."
+    },
+    {
+     "n": 5,
+     "title": "Einbauen",
+     "text": "Oben rechts. Zustand und Fotos gelten danach für das neue Teil."
+    }
+   ],
+   "right": {
+    "shot": "laser-swap-new-light"
+   },
+   "rightCaption": "Darunter: das neue Teil und sein Etikett."
+  },
+  {
    "h1": "Schritt 3 und 4: Anbauteile, Lager, Abschluss",
    "sub": "Vier Anbauteile nacheinander — Handstück, Laserkopf groß, Laserkopf klein, Skintel — je Zustand, Impulse bzw. Tests und Fotos. Dann Chiller-Fluid, Lux-Lotion und Kommentar.",
    "card": {
@@ -426,12 +548,12 @@
     {
      "n": 1,
      "title": "Zustand wählen",
-     "text": "Chips **Gut, Kleine Risse, Große Risse, Defekt**. Bei **Defekt** legt die App beim Abschluss automatisch einen Reparatur-Vorgang an."
+     "text": "Chips **Gut, Kleine Risse, Große Risse, Muss getauscht werden, Geht nicht**. Bei **Geht nicht** legt die App beim Abschluss automatisch einen Reparatur-Vorgang an."
     },
     {
      "n": 2,
      "title": "Handstück",
-     "text": "Zusätzlich **„Pulses Handstück“** (nicht unter dem letzten Wert) und vier Fotos: Display, links, rechts, Dioden."
+     "text": "Zusätzlich **„Pulses Handstück“** und vier Fotos: Display, links, rechts, Dioden."
     },
     {
      "n": 3,
@@ -458,6 +580,36 @@
     "text": "**Entwurf:** Jede Änderung wird still gesichert. Schließt du die Ansicht, steht die Wartung in der Liste als **„Entwurf · Schritt N“** und im Hub als „Fortgesetzte Wartung“ — beide öffnen denselben Stand."
    },
    "layout": "text"
+  },
+  {
+   "id": "lebensweg",
+   "h1": "Lebensweg eines Teils",
+   "sub": "Geräteakte → Teile → Teil antippen. Darunter steht seine ganze Geschichte.",
+   "card": {
+    "title": "Lebensweg",
+    "text": "Einbauten, Impulse, Kosten"
+   },
+   "left": {
+    "shot": "laser-journey-light"
+   },
+   "leftCaption": "Einbauten, Zustand und Kosten eines Handstücks.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Einbauten",
+     "text": "Laser, Raum, Tage und Impulse. **„Nicht gemessen“** heißt: Für die Zeit gibt es keine Zählerstände."
+    },
+    {
+     "n": 2,
+     "title": "Zustand",
+     "text": "Wann sich der Zustand geändert hat."
+    },
+    {
+     "n": 3,
+     "title": "Reparaturen und Kosten",
+     "text": "Mit Dienstleister und Betrag."
+    }
+   ]
   }
  ]
 }

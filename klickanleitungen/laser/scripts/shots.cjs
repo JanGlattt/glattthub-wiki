@@ -27,6 +27,11 @@ const GERAET = '/hub/laser/devices/' + LASER;
 const ANBAUTEIL = '/hub/laser/attachments/' + TEIL;
 
 // ── Hilfen ────────────────────────────────────────────────────────────────────────────────
+// Im Fenster bis zum Hinweis unter den Foto-Kacheln scrollen — sonst liegt er unter der Kante
+const zumFotoFehler = ['fn', async (page) => {
+  await page.evaluate(() => [...document.querySelectorAll('.modal-glattt .form-glattt-error')].filter(e => e.offsetParent && /Foto/.test(e.textContent)).pop()?.scrollIntoView({ block: 'end' }));
+  await page.waitForTimeout(500);
+}];
 const reiter = (name) => ['click', 'button.tab-glattt', name, 1200];
 
 /** Livewire-Ereignis auslösen (so öffnen die Knöpfe der Seite ihre Fenster). */
@@ -156,6 +161,32 @@ const setWert = (prop, wert) => ['fn', async (page, L) => {
   const ok = await page.evaluate(([p, v, expr]) => { const w = eval(expr); if (!w) return false; w.$wire.set(p, v); return true; }, [prop, wert, wizardWire]);
   if (!ok) console.log('WIZARD-KOMPONENTE FEHLT (' + prop + ')');
   await L.wait(page, 1200);
+}];
+/** Letzter Zählerstand unter dem sichtbaren Feld + mehr — Maschine und Handstück müssen gleich weit laufen (27.12.2026). */
+const zaehlerPlus = (prop, mehr) => ['fn', async (page, L) => {
+  const letzter = await page.evaluate(() => {
+    const m = [...document.querySelectorAll('.modal-glattt')].find(e => e.offsetParent !== null);
+    const h = m && [...m.querySelectorAll('.form-glattt-hint')].find(e => e.offsetParent !== null && e.innerText.startsWith('Letzter Wert:'));
+    return h ? +h.innerText.replace(/\D/g, '') : null;
+  });
+  if (letzter === null) console.log('LETZTER WERT FEHLT (' + prop + ')');
+  await setWert(prop, String((letzter || 1000000) + mehr))[1](page, L);
+}];
+/** Nummern bestätigen und offene Rückfragen beantworten — sonst lässt „Weiter“ nicht durch. */
+const pruefungenBestaetigen = ['fn', async (page, L) => {
+  for (let i = 0; i < 6; i++) {
+    const was = await page.evaluate(() => {
+      const m = [...document.querySelectorAll('.modal-glattt')].find(e => e.offsetParent !== null);
+      const b = m && [...m.querySelectorAll('.laser-check-glattt button.btn-glattt-primary')].find(e => e.offsetParent !== null);
+      if (!b) return null;
+      const grund = b.closest('.laser-check-glattt').querySelector('input[type=text]');
+      if (grund) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(grund, 'Aufnahme für die Klickanleitung'); grund.dispatchEvent(new Event('input', { bubbles: true })); }
+      b.click(); return b.innerText.trim();
+    });
+    if (!was) return;
+    await L.wait(page, 1800);
+  }
+  console.log('RÜCKFRAGEN NICHT ALLE BEANTWORTET');
 }];
 const naechstesTeil = ['fn', async (page, L) => { await L.clickText(page, '.modal-glattt-footer button', 'Weiter', 3000); }];
 const countdownAbwarten = ['fn', async (page, L) => {
@@ -291,20 +322,37 @@ const PLAN = [
   ] },
   // Laser 4: Wartung Schritt 2
   { name: 'l13-laser-schritt', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, weiter], clip: '.modal-glattt', marks: [
-    { id: 'pulses', kind: 'badge', n: 1, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Pulses Maschine'), at: 'l' },
-    { id: 'flow', kind: 'badge', n: 2, ...L.byText('.modal-glattt .input-glattt-floating-label', 'FLOW (LMP)'), at: 'l' },
+    { id: 'nummer', kind: 'badge', n: 1, sel: '.modal-glattt .laser-check-glattt', at: 'l' },
+    { id: 'pulses', kind: 'badge', n: 2, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Pulses Maschine'), at: 'l' },
+    { id: 'flow', kind: 'badge', n: 3, ...L.byText('.modal-glattt .input-glattt-floating-label', 'FLOW (LMP)'), at: 'l' },
     { id: 'kacheln', kind: 'frame', color: 'teal', sel: '.modal-glattt label[wire\\:target^="photoUploads."]' },
   ] },
-  { name: 'l14-fotos-fehlen', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, weiter], clip: '.modal-glattt', marks: [
+  // Rückfrage zum Zähler (27.12.2026): ein Wert, der in der Zeit nicht erreichbar ist
+  { name: 'l13b-zaehler-rueckfrage', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, zaehlerPlus('pulsesMaschine', 8000000), ['wait', 1200]], clip: '.modal-glattt', marks: [
+    { id: 'text', kind: 'badge', n: 1, sel: '.modal-glattt .laser-check-glattt.is-open', at: 'l' },
+    { id: 'vertippt', kind: 'badge', n: 2, ...L.byText('.modal-glattt .laser-check-glattt button', 'Vertippt'), at: 'l' },
+    { id: 'stimmt', kind: 'badge', n: 3, ...L.byText('.modal-glattt .laser-check-glattt button', 'Der Wert stimmt'), at: 'r' },
+  ] },
+  { name: 'l14-fotos-fehlen', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, weiter, zumFotoFehler], clip: '.modal-glattt', marks: [
     { id: 'rahmen', kind: 'badge', n: 1, sel: '.modal-glattt label[style*="var(--color-danger)"]', at: 'l' },
     { id: 'hinweis', kind: 'badge', n: 2, ...L.byText('.modal-glattt .form-glattt-error', 'Foto'), at: 'l' },
   ] },
-  { name: 'l15-fotos-komplett', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, setWert('pulsesMaschine', '4431200'), setWert('flowLmp', '1,8'), fotosFuellen, bilderGeladen], clip: '.modal-glattt', marks: [
+  { name: 'l15-fotos-komplett', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, zaehlerPlus('pulsesMaschine', 4200), setWert('flowLmp', '1,8'), pruefungenBestaetigen, fotosFuellen, bilderGeladen], clip: '.modal-glattt', marks: [
     { id: 'haken', kind: 'badge', n: 1, sel: '.modal-glattt label[style*="var(--color-success)"]', at: 'l' },
     { id: 'weiter', kind: 'badge', n: 2, ...L.byText('.modal-glattt-footer button', 'Weiter'), at: 'r' },
   ], after: async (page, L) => { await L.clickText(page, '.modal-glattt-footer button', 'Weiter', 3000); } },
   // Laser 5: Wartung Schritt 3 — der Entwurf steht jetzt auf Schritt 3, Handstück
-  { name: 'l16-handstueck', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, setZustand('handstueck', 'GUT'), setWert('pulsesHandstueck', '1431900'), fotosFuellen, bilderGeladen], clip: '.modal-glattt', marks: [
+  { name: 'l16b-nummer', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard], clip: '.modal-glattt', marks: [
+    { id: 'passt', kind: 'badge', n: 1, ...L.byText('.modal-glattt .laser-check-glattt button', 'Passt'), at: 'r' },
+    { id: 'andere', kind: 'badge', n: 2, ...L.byText('.modal-glattt .laser-check-glattt button', 'Andere Nummer'), at: 'l' },
+  ] },
+  // Maschine 4.200 weiter, Handstück nur 200: passt nicht zusammen
+  { name: 'l16c-abgleich', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, zaehlerPlus('pulsesHandstueck', 200), ['wait', 1200]], clip: '.modal-glattt', marks: [
+    { id: 'vertippt', kind: 'badge', n: 1, ...L.byText('.modal-glattt .laser-check-glattt button', 'Vertippt'), at: 'l' },
+    { id: 'getauscht', kind: 'badge', n: 2, ...L.byText('.modal-glattt .laser-check-glattt button', 'Handstück getauscht'), at: 't' },
+    { id: 'trotzdem', kind: 'badge', n: 3, ...L.byText('.modal-glattt .laser-check-glattt button', 'Stimmt trotzdem'), at: 'r' },
+  ] },
+  { name: 'l16-handstueck', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, setZustand('handstueck', 'GUT'), zaehlerPlus('pulsesHandstueck', 4200), pruefungenBestaetigen, fotosFuellen, bilderGeladen], clip: '.modal-glattt', marks: [
     { id: 'balken', kind: 'badge', n: 1, ...L.byText('.modal-wizard-step-title', 'Handstück'), at: 'l' },
     { id: 'zustand', kind: 'badge', n: 2, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Zustand'), at: 'l' },
     { id: 'pulses', kind: 'badge', n: 3, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Pulses Handstück'), at: 'l' },
@@ -323,17 +371,18 @@ const PLAN = [
     { id: 'lager', kind: 'badge', n: 3, sel: '.laser-part-picker-glattt-list', at: 'l' },
     { id: 'neu', kind: 'badge', n: 4, sel: '.laser-part-picker-glattt input[wire\\:model="newSerial"]', at: 'l' },
   ], after: async (page) => { await page.evaluate((expr) => eval(expr)?.$wire.call('closePartPicker'), wizardWire); await page.waitForTimeout(800); } },
-  { name: 'l18-laserkopf-gross', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, setZustand('laserkopf_gross', 'GUT'), fotosFuellen, bilderGeladen], clip: '.modal-glattt', marks: [
+  { name: 'l18-laserkopf-gross', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, setZustand('laserkopf_gross', 'GUT'), pruefungenBestaetigen, fotosFuellen, bilderGeladen], clip: '.modal-glattt', marks: [
     { id: 'zustand', kind: 'badge', n: 1, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Zustand'), at: 'l' },
     { id: 'innen', kind: 'badge', n: 2, sel: '.modal-glattt label[wire\\:target="photoUploads.grosser_kopf_innen"]', at: 'l' },
   ], after: async (page, L) => {
     // Laserkopf groß → klein (Zustand + zwei Fotos) → Skintel
     await L.clickText(page, '.modal-glattt-footer button', 'Weiter', 3000);
     await setZustand('laserkopf_klein', 'GUT')[1](page, L);
+    await pruefungenBestaetigen[1](page, L);
     await fotosFuellen[1](page, L);
     await L.clickText(page, '.modal-glattt-footer button', 'Weiter', 3000);
   } },
-  { name: 'l19-skintel', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, setZustand('skintel', 'GUT'), setWert('testHandflaecheWert', '18'), setWert('testUnterarmWert', '24'), fotosFuellen, bilderGeladen], clip: '.modal-glattt', marks: [
+  { name: 'l19-skintel', url: GERAET, steps: [['loaded'], reiter('Wartungen'), wizard, setZustand('skintel', 'GUT'), setWert('testHandflaecheWert', '18'), setWert('testUnterarmWert', '24'), pruefungenBestaetigen, fotosFuellen, bilderGeladen], clip: '.modal-glattt', marks: [
     { id: 'hand', kind: 'badge', n: 1, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Test Handfläche'), at: 'l' },
     { id: 'arm', kind: 'badge', n: 2, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Test Unterarm'), at: 'l' },
     { id: 'probleme', kind: 'badge', n: 3, ...L.byText('.modal-glattt .toggle-glattt-label', 'Skintel-Probleme'), at: 'l' },
@@ -394,7 +443,8 @@ const PLAN = [
   ] },
   { name: 'l26-reparatur-anlegen', url: GERAET, steps: [['loaded'], reiter('Reparaturen'), ereignis('open-repair-modal')], clip: '.modal-glattt', marks: [
     { id: 'asset', kind: 'badge', n: 1, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Betroffenes Asset'), at: 'l' },
-    { id: 'text', kind: 'badge', n: 2, ...L.byText('.modal-glattt .form-glattt-label', 'Defektbeschreibung'), at: 'l' },
+    { id: 'bauteil', kind: 'badge', n: 2, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Betroffenes Bauteil'), at: 'l' },
+    { id: 'text', kind: 'badge', n: 3, ...L.byText('.modal-glattt .form-glattt-label', 'Defektbeschreibung'), at: 'l' },
   ] },
   { name: 'l27-versenden', url: '/hub/laser/devices/' + LASER_REP, steps: [['loaded'], reiter('Reparaturen'), reparaturVorbereiten('ship')], clip: '.modal-glattt', marks: [
     { id: 'datum', kind: 'badge', n: 1, ...L.byText('.modal-glattt .input-glattt-floating-label', 'Versandt am'), at: 'l' },
@@ -428,6 +478,11 @@ const PLAN = [
     { id: 'reiter', kind: 'badge', n: 1, ...L.byText('button.tab-glattt', 'Übersicht'), at: 'l' },
     { id: 'zustand', kind: 'badge', n: 2, ...L.byText('dt.form-glattt-label', 'Zustand'), at: 'l' },
     { id: 'pulse', kind: 'badge', n: 3, ...L.byText('dt.form-glattt-label', 'Puls-Zähler'), at: 'l' },
+  ] },
+  { name: 'l32b-lebensweg', url: ANBAUTEIL, steps: [['loaded'], reiter('Lebensweg'), ['scroll', '.card-glattt-title', 'Einbauten']], marks: [
+    { id: 'einbauten', kind: 'badge', n: 1, ...L.byText('.card-glattt-title', 'Einbauten'), at: 'l' },
+    { id: 'zustand', kind: 'badge', n: 2, ...L.byText('.card-glattt-title', 'Zustand'), at: 'l' },
+    { id: 'kosten', kind: 'badge', n: 3, ...L.byText('.card-glattt-title', 'Reparaturen'), at: 'l' },
   ] },
   { name: 'l33-anbauteil-wartungen', url: ANBAUTEIL, steps: [['loaded'], reiter('Wartungen')], marks: [
     { id: 'laser', kind: 'badge', n: 1, ...L.byText('th', 'Laser'), at: 't' },

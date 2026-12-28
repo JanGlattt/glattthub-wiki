@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für den glatttHub — die eigene Seite jedes Handstücks, Laserkopfs und Skintels: Stammdaten, Wartungen, Reparaturen, Verlauf",
  "eyebrow": "Laser · Teile",
  "footerArea": "Laser",
- "stand": "18.09.2026",
- "version": "1.0",
+ "stand": "28.12.2026",
+ "version": "1.1",
  "notes": [
   "Jedes Anbauteil und jede Komponente hat eine **eigene Seite** — erreichbar über die Seriennummer in der Bauteil-Ansicht („Laser 1“) oder am Gerät („Laser 2“).",
   "Die Seite bleibt beim Teil, auch wenn es das Gerät oder den Standort wechselt."
@@ -35,7 +35,7 @@
     {
      "n": 1,
      "title": "Reiter",
-     "text": "Übersicht · Wartungen · Reparaturen · Verlauf · Anschaffung — mit der Anzahl der Einträge."
+     "text": "Übersicht · **Lebensweg** · Wartungen · Reparaturen · Verlauf · Anschaffung — mit der Anzahl der Einträge."
     },
     {
      "n": 2,
@@ -46,6 +46,36 @@
      "n": 3,
      "title": "Puls-Zähler",
      "text": "Der zuletzt erfasste Stand — die Basis, wenn Verschleißteile fällig werden."
+    }
+   ]
+  },
+  {
+   "id": "lebensweg",
+   "h1": "Lebensweg",
+   "sub": "Wo das Teil eingebaut war, wie viele Impulse es dort geleistet hat und was es gekostet hat.",
+   "card": {
+    "title": "Lebensweg",
+    "text": "Einbauten, Impulse, Kosten"
+   },
+   "left": {
+    "shot": "l32b-lebensweg"
+   },
+   "leftCaption": "Der Reiter „Lebensweg“ eines Handstücks.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Einbauten",
+     "text": "Je Laser und Raum: von wann bis wann, wie viele Tage und Impulse. **„Nicht gemessen“** heißt, dass es für die Zeit keine Zählerstände gibt."
+    },
+    {
+     "n": 2,
+     "title": "Zustand",
+     "text": "Wann sich der Zustand geändert hat und in welcher Wartung das auffiel."
+    },
+    {
+     "n": 3,
+     "title": "Reparaturen und Kosten",
+     "text": "Alle Reparaturen des Teils mit Dienstleister und Betrag."
     }
    ]
   },

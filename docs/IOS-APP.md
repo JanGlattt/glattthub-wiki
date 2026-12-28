@@ -1662,6 +1662,18 @@ wie im Hub (`KomponentenTyp::parentTyp()`) zur Top-Unit, die Pumpe zur Bottom-Un
   Geräteakte, Reiter Teile, steht „Ersatz auf Lager“ mit Vormerken. Im Wartungsassistenten fragt der
   Teiletausch „Wohin kommt das ausgebaute Teil?“. Der Paket-Link `/hub/laser?paket=S-…` öffnet das
   richtige Institut (`NativeMorePage.parcelCode`, `AppState.laserParcel`).
+- **Prüfungen in der Wartung (seit 27.12.2026):** Seriennummern liest die Kamera vom Etikett, dem Code oder dem
+  Display (Texterkennung auf dem Gerät), der Mensch bestätigt; eine andere Nummer führt in den Tausch. Zählerfragen
+  erscheinen im Schritt selbst. Die App meldet `checks: 2`, ältere Stände bleiben ohne die neuen Pflichten.
+- **Lebensweg** (`LaserPartJourneyCards`): Einbauten, Zustand und Reparaturen in der Teil-Akte des Laser-Moduls
+  und in der Akte des Inventars, eine Ansicht für beide.
+- **„Noch da?“** (`InventoryNoInfoCard`): im Inventar als eigene Liste, im Institut über „Bei euch im Institut“. „Brett
+  prüfen“ meldet gesehene Teile beim Abschluss des Bretts mit (`via: shelf_check`). Der Web-Anker eines Links
+  (`/hub/inventory#ungesehen`, `/hub/laser#material`) öffnet über `AppState.inventoryFocus`/`laserMaterial`
+  dieselbe Liste (`InventoryDetail(webAnchor:)`).
+- **Bauteil am Reparaturfall:** Menü an der Reparatur-Karte und im Blatt „Reparatur anlegen“.
+- **Laser-Auswertung nativ** (`LaserReportCards.swift`, Muster „Wie im Hub“): Impulse, Fehlercodes, Reparaturkosten;
+  als Dashboard-Kacheln auch Verbrauch, Lagerwert und Reichweite. Bilder: `LaserReportSnapshotTests`.
 - **Wartungsprotokoll ansehen (seit 25.11.2026, Entwurf 1 „Protokoll-Blatt“):** Von drei Entwürfen
   (Protokoll-Blatt, Fotos zuerst, Liste und Protokoll nebeneinander — Artefakt „Wartungsprotokoll
   ansehen“) wählte Jan das Blatt. Tippen auf eine Wartung (Geräteakte → Wartungen, Teile-Akte, Kachel
@@ -1687,6 +1699,9 @@ dem Plus/Minus der Lagerliste aus Entwurf 3. Fachlogik und Endpunkte: [INVENTAR.
 - **Listen** (`InventoryListScreen`): Lager, Laser-Teile, Einzelteile, Nachbestellen, liegt falsch, ohne Foto.
   Minus/Plus bucht am Stammplatz; `InventoryQuickStepper` sammelt Tipps zu einer Buchung und bietet
   „Rückgängig“. Entnahmen fragen einmal nach dem Institut und merken es sich („Entnahme für“).
+- **Regalplan „Vor dem Regal“** (27.12.2026, Entwurf 1): Ein Regal füllt den Bildschirm, Brett 1 unten. Wischen oder die
+  kleine Regal-Zeichnung wechselt das Regal, das iPad zeigt zwei nebeneinander. `ScrollViewReader` setzt das Startregal;
+  `scrollPosition(id:)` allein ließ Zeichnung und Regal auseinanderlaufen.
 - **iPad:** Liste links, Akte rechts; Tippen in der Akte schiebt dort weiter.
 - **Teil-Akte** (`InventoryUnitView`): ein Knopf je Vorgang (Umlagern, Vormerken/Freigeben, Losschicken,
   Defekt), Rest unter „Mehr“.
@@ -1914,6 +1929,7 @@ Kiosk-Tageserfassung wird nicht nativ nachgebaut (läuft zu einem festen Datum a
 | Zukünftige/Vergangene Beratungsgespräche, Stornierte und gelöschte Termine, Terminstatistik | nativ | Berichtsseiten „Wie im Hub“, alle 21 Karten nativ (seit 27.09.2026); seit 15.11.2026 Rückblick-Kalender und Verlauf oben auf „Vergangene Beratungsgespräche“ (`ConsultationReviewCards.swift`, Umschalter wie im Web, Tagesliste als Popover/Blatt); seit 24.11.2026 Kennzahl „Vorher weg“ im Kalender, vorher stornierte/verlegte/gelöschte Termine mit Auslöser in der Tagesliste und die Linien-Sätze Ergebnis / Verbleib / Auslöser im Verlauf |
 | Alle 11 weiteren Berichtsseiten (Mitarbeiterperformance bis Office-Teammeeting) | nativ | Berichtsseiten „Wie im Hub“, jede Registry-Karte nativ (seit 27.09.2026) |
 | Ereigniskalender | nativ | Diagramm mit Beratungs-Trichter, verkauften KPZ und Ereignis-Punkten, Zeitleiste nach Monaten, Ereignis ansehen/eintragen/ändern/löschen (seit 14.12.2026); Vorschläge, Kategorien und weitere Kennzahlen im Hub |
+| Laser-Auswertung | nativ | Impulse je Raum, Fehlercodes, Reparaturkosten „Wie im Hub“ (seit 27.12.2026, `view_laser`) |
 | BWA | nativ | Auswertungen des Steuerbüros „Wie im Hub“ (seit 22.12.2026, nur Geschäftsführung): Monat als Seitenfilter, alle sieben Karten nativ, Säulen ab der Nulllinie für negative Ergebnisse |
 | Eigene Dashboards | nativ | Kacheln, KPI-Zeile, Zeitraum wie im Web (seit 27.09.2026); Anlegen im eingebetteten Assistenten, Bearbeiten/Teilen in der Hub-Fassung |
 | Kundenportal (Büro) | nativ | Posteingang mit Kontext (seit 02.10.2026): Aufträge nach Art, Auftrag mit Restbetrag/nächster Rate/Forderungen, Bankverbindung alt → neu, Unterschrift, Prüfpunkte, Übernehmen/Verteilen mit Rückfrage, Ablehnen mit Grund; Erledigt, Konten mit Suche |
@@ -3635,8 +3651,9 @@ Geplant: `ios/glatttHub/` (App), `ios/glatttHubWidgets/` (Extension), `ios/Confi
 
 | Datum | Version | Änderung |
 |---|---|---|
-| 27.12.2026 | (nächster Build) | **Links öffnen immer die native Seite** (Laser-Akten, Berichte, Kundinnen, Etikett-Link, Kaltstart aus Push). **Inventar:** „+“ fragt zuerst „Welcher Artikel?“, „Gibt es schon?“ beim Benennen, Seriennummer wird vorab geprüft und lässt sich im Laser-Modul mit anlegen. Kein TestFlight-Build. |
-| 27.12.2026 | (nächster Build) | **Inventar neu** (Entwurf „Aufgaben zuerst“ mit Plus/Minus), Sendungen, Vormerken, Fehlmengen, Abgleich, Wartungs-Sets, Serien-Scan, Brett prüfen, Seriennummer per Kamera. **Laser:** Material & Sendungen, Ersatz auf Lager, Verbleib des ausgebauten Teils. Kein TestFlight-Build. |
+| 28.12.2026 | 1.9.0 (158) | **Upselling, Laser-Wartung und TestFlight 396–406:** Upselling nach beendetem Termin und ohne Termin aus dem Kundenprofil (Schrittfolge nur durch fehlende Unterlagen), Laser-Auswertung und Lebensweg der Teile nativ, „Noch da?“ für Teile ohne Info, Bauteil bei Fehlern und Reparaturen, Prüfregel Maschine − Handstück. Enthält außerdem alles aus 1.9.0 (157) vom 27.12.2026: Inventar neu, Links öffnen immer die native Seite. |
+| 27.12.2026 | 1.9.0 (157) | **Links öffnen immer die native Seite** (Laser-Akten, Berichte, Kundinnen, Etikett-Link, Kaltstart aus Push). **Inventar:** „+“ fragt zuerst „Welcher Artikel?“, „Gibt es schon?“ beim Benennen, Seriennummer wird vorab geprüft und lässt sich im Laser-Modul mit anlegen. |
+| 27.12.2026 | 1.9.0 (157) | **Inventar neu** (Entwurf „Aufgaben zuerst“ mit Plus/Minus), Sendungen, Vormerken, Fehlmengen, Abgleich, Wartungs-Sets, Serien-Scan, Brett prüfen, Seriennummer per Kamera. **Laser:** Material & Sendungen, Ersatz auf Lager, Verbleib des ausgebauten Teils. |
 | 22.12.2026 | (nächster Build) | **BWA nativ** (Berichtsseite „Wie im Hub“): Monat über das neue Rahmenfeld `page_filters`, sieben Karten mit Sprung „Was auffällt“ → Kosten, eigene Säulen/Balken für negative Ergebnisse. Kein TestFlight-Build. |
 | 25.11.2026 | (nächster Build) | **Laser: Wartungsprotokoll ansehen** (Entwurf 1 „Protokoll-Blatt“): Blatt mit allen Werten und Fotos einer Wartung aus Geräteakte, Teile-Akte, Kachel „letzte Wartung“ und Raum-Sicht; iPad zweispaltig, Foto-Betrachter mit Wischen und Zoom, PDF über Quick Look, Nachbar-Wartungen, Offline-Stand. |
 | 15.11.2026 | (nächster Build) | **Forderungen:** „Vereinbarung nicht eingehalten …“ im Reiter Ratenzahlung (Blatt `ReceivableRzvBreachSheet`, Optionen und Vorbelegung aus `rzv.breach`, `POST …/rzv/{agreement}/resume-dunning` mit `reentry`); Schritt-Blatt der 1. Mahnung mit Schalter „SEPA-Einzüge jetzt pausieren“ (`sepa_pause_option` → `pause_sepa`). Kein TestFlight-Build |

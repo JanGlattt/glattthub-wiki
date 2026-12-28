@@ -127,7 +127,8 @@ Lesen (`view_inventory`): `overview`, `locations`, `locations/{id}`, `items`, `i
 `units/{id}`, `scan`, `movements`, `laser-parts`, `label-formats`, `print-jobs`,
 `items/similar?name=`, `duplicates`, `serial-check?serial=`, `units` (Filter `filter`, `item_id`, `q`),
 `transfers`, `shortages`, `mismatches`, `branch-stocks`, `lasers`, `kits`, `parcels/{S-…}` und die
-Auswertungen `consumption`, `stock-value`, `reach`, `repair-costs`. `items` liefert nur aktive Artikel,
+Auswertungen `consumption`, `stock-value`, `reach`, `repair-costs`; dazu `no-info` („Noch da?“) und
+`serial-reviews` („Nummer bestätigen“, Etikettfoto unter `serial-reviews/{id}/photos/{media}/{thumb|full}`). `items` liefert nur aktive Artikel,
 `items?archived=1` die archivierten.
 
 Schreiben (`manage_inventory`): `POST locations`, `PUT locations/{id}`, `POST items`,
@@ -141,7 +142,7 @@ Schreiben (`manage_inventory`): `POST locations`, `PUT locations/{id}`, `POST it
 Wege und Laser-Teile: `POST transfers/{id}/send|receive|cancel`, `POST units/{id}/to-central`
 (`taken_along`), `POST|DELETE units/{id}/reserve` (`laser_id`, `override`), `POST units/{id}/repair`
 (zusätzlich `manage_laser_repairs`), `POST items/{id}/defective`, `POST shortages/{id}/resolve`,
-`POST mismatches/{unitId}`, `PUT branch-stocks`.
+`POST mismatches/{unitId}`, `PUT branch-stocks`, `POST no-info`, `POST serial-reviews/{attachmentId}`.
 
 Extras: `POST movements/{id}/undo`, `POST bulk`, `POST|PUT|DELETE kits`, `POST kits/{id}/pack`,
 `POST parcels`, `POST parcels/{code}/receive`, `GET parcels/{code}/zpl|pdf`.
@@ -371,7 +372,8 @@ im Institut),
   Etikett-Code und liefert je Artikel `places` (Platz, Menge, `is_home`). Dieselbe Suche speist die
   Gruppe „Inventar“ der globalen Hub-Suche (`GlobalSearchService::searchInventory`).
 - **Regalplan:** `GET map` liefert den Platzbaum, je Knoten `home_items` (was dort hingehört, mit
-  Foto und `quantity_here`). Die Bretter werden von unten nach oben gezeichnet.
+  Foto und `quantity_here`) und `other_items` (liegt dort, gehört aber woanders hin — sonst gälte ein belegtes
+  Brett als leer). Die Bretter werden von unten nach oben gezeichnet.
 - **Etiketten:** Regalschild und Brett-Etikett kommen von der eingelegten Rolle (Format
   `usage = all`); ein eigenes Regalschild-Format (`usage = shelf`) geht vor, wenn eines angelegt
   ist. Am Brett steht, was dorthin **gehört**.
@@ -390,6 +392,18 @@ im Institut),
 | Bestellung | `inventory_orders`, `…_lines` | `orders` (mit `suggestion`), `orders/{id}`, `…/lines/{id}/receive`, `…/close` | Vorschlag = unter Mindestbestand, aufgefüllt auf das Doppelte in ganzen Gebinden; Wareneingang am Stammplatz |
 | Inventur | `inventory_counts`, `…_lines` | `counts`, `counts/{id}`, `…/lines/{id}`, `…/close` | Soll = Bestand beim Start; der Abschluss vergleicht mit dem Bestand **dann** und korrigiert nur gezählte Zeilen; Einzelteile zählt der Lauf nicht |
 
+### Teilenummer und Nachschlagen (seit 27.12.2026)
+
+Artikel tragen `manufacturer_number` (Teilenummer des Herstellers) und `shop_url` (Link zum Nachschlagen). Der
+Shop parts4laser.com ist **nur Nachschlagewerk**, kein Lieferant; der Preis steht höchstens in der Notiz, Shop-Bilder
+werden verlinkt, nie kopiert. `inventory:fill-part-numbers` füllt 14 abgeglichene Artikel, nur leere Felder, Vorschau
+ohne `--apply`. Der Befehl nennt auch die Teile, die jemand am Bild vergleichen muss.
+
+### Lieferung direkt ins Institut (seit 27.12.2026)
+
+Von der Artikelseite geht Material auf zwei Wegen los: „ist unterwegs“ (das Institut bestätigt die Ankunft) oder „ich
+lege es dort ab“ (`inventory_transfers.placed_directly`, Bestand sofort gebucht, nichts zu bestätigen).
+
 ### Statistik „Verbrauch je Institut“
 
 Registry-Statistik `inventar.verbrauch` (`InventoryConsumptionService`, Partial
@@ -407,7 +421,7 @@ Drei weitere Registry-Statistiken im Reiter „Auswertung“, alle aus dem `Inve
 |---|---|---|
 | `inventar.wert` | Bestand × Preis je Kategorie; Artikel ohne Preis werden genannt, nicht geschätzt | `inventory-value` |
 | `inventar.reichweite` | Bestand ÷ Verbrauch der letzten 90 Tage, in Wochen | `inventory-reach` |
-| `inventar.reparaturkosten` | Anzahl und Kosten je Teile-Art im Zeitraum (Tag des Versands); ohne Rechnung zählt der Kostenvoranschlag | `inventory-repair-costs` |
+| `inventar.reparaturkosten` | Anzahl und Kosten je Teile-Art im Zeitraum (Tag des Versands), Einordnung nach `RepairCostRules` (siehe [LASER-MODUL.md](LASER-MODUL.md)); Voranschläge, Ausfälle ohne Beleg und Vorgänge ohne Bauteil stehen getrennt | `inventory-repair-costs` |
 
 Die Reichweite speist auch den Bestellvorschlag je Lieferant. Im Institut zählt nur der Verbrauch der
 eigenen Wartungen (`LaserInstituteService::weeklyUsage()`, Basis mindestens 14 Tage).
@@ -489,4 +503,3 @@ bleibt außen vor, das meldet weiter `laser.low_stock` je Standort.
 - Rollenerkennung und Kleinstetiketten sind am Drucker noch nicht geprüft; die Rolle 18 × 8 mm hat einen
   3-Zoll-Kern und braucht einen Adapter.
 - Seriennummer lesen und „Brett prüfen“ (App) brauchen eine Kamera, der Simulator hat keine.
-- Native Fassung der Statistik-Karten (die App zeigt die Web-Karten).

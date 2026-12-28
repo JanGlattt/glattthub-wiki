@@ -184,7 +184,16 @@ mit `date_from/date_to/branch_id`, Team nur mit `view_glattt_coach_results`, son
 | Verbrauch je Institut | `inventar.verbrauch` | Entnahmen aus dem Bewegungsbuch je Ziel-Institut, gestapelt nach Kategorie, Menge oder Wert; Tabelle mit den häufigsten Artikeln; CSV-Quelle `inventory-consumption`. Die übrige Inventar-Seite (Bestand, Plätze, Listen, Inventur) ist Verwaltung und bewusst keine Kachel. |
 | Lagerwert | `inventar.wert` | Bestand × Preis je Kategorie; Artikel ohne Preis werden genannt; CSV-Quelle `inventory-value`. |
 | Reichweite | `inventar.reichweite` | Bestand ÷ Verbrauch der letzten 90 Tage in Wochen, knappstes zuerst, fester Zeitraum; CSV-Quelle `inventory-reach`. |
-| Reparaturkosten | `inventar.reparaturkosten` | Anzahl und Kosten je Teile-Art, Tag des Versands; ohne Rechnung der Kostenvoranschlag; CSV-Quelle `inventory-repair-costs`. |
+| Reparaturkosten | `inventar.reparaturkosten` | Anzahl und Kosten je Teile-Art, Tag des Versands. Voranschläge, Probleme ohne Beleg und Vorgänge ohne Bauteil getrennt ausgewiesen; steht auch auf der Laser-Auswertung; CSV-Quelle `inventory-repair-costs`. |
+
+### Laser-Auswertung (`/hub/reports/laser`, `view_laser`) — 2 Statistiken (seit 27.12.2026)
+
+| Statistik | Registry-Key | Hinweis |
+|---|---|---|
+| Impulse pro Raum und Monat | `laser.impulse` | Verlauf und Räume, Vergleichslinie „Ø glattt pro Raum“ (immer alle Institute), mindestens zwölf Monate; angebrochene Monate mit gemessenem Zeitraum, unplausible Zählerstände als Liste |
+| Häufigkeit je Fehlercode | `laser.fehlercodes` | Balken je Code, nach Institut gestapelt; Institut = Raum am Fehlertag; Altbestand aus dem ersten Import zählt nicht |
+
+Fachregeln: [LASER-MODUL.md](LASER-MODUL.md), Abschnitt „Auswertungen und Lebensweg“. Alle Karten auch nativ in der App.
 
 ### glattt-KPIs (`view_report_glattt_kpis`) — 2 Statistiken
 

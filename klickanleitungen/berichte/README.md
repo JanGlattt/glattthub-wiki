@@ -24,6 +24,7 @@ Quellen der Serie **Berichte** — ein Rahmendokument plus je eine Anleitung fü
 | **15 — Besucher & Buchungs-Funnel** | `/hub/reports/visitor-funnel` | Leitung |
 | **16 — glattt-Pakete Statistik** | `/hub/reports/client-courses` | Leitung |
 | **18 — BWA** | `/hub/reports/bwa` (nur Geschäftsführung, Screenshots mit erfundenen Zahlen: `scripts/shots-bwa.cjs` fängt die Datenaufrufe ab) | Admin |
+| **19 — Laser-Auswertung** | `/hub/reports/laser` | Leitung |
 
 **Dokument 0 zuerst lesen.** Es erklärt einmal, was auf *jeder* Berichtsseite gleich
 funktioniert — Zeitraum, Standortfilter, die Laschen am Kartenrand (Diagramm ⇄ Tabelle), die
@@ -56,7 +57,7 @@ Lauf den laufenden — dann zeigen die Bilder einen angebrochenen Zeitraum mit h
 beim nächsten Lauf sieht alles anders aus. Ein abgeschlossener Monat mit Daten in **allen**
 Instituten ist die richtige Wahl.
 
-Der Plan steht oben in `scripts/shots.cjs` — **52 Screenshots**, drei bis vier je Bericht; die BWA (Dokument 18) hat ihren eigenen Lauf `scripts/shots-bwa.cjs` mit zehn Screenshots und erfundenen Zahlen.
+Der Plan steht oben in `scripts/shots.cjs` — **56 Screenshots**, drei bis vier je Bericht; die BWA (Dokument 18) hat ihren eigenen Lauf `scripts/shots-bwa.cjs` mit zehn Screenshots und erfundenen Zahlen.
 Einzeln: `node scripts/shots.cjs r14-kosten`.
 
 ### Der Lauf liest nur

@@ -188,7 +188,7 @@ const PLAN = [
     { id: 'bewegungen', kind: 'badge', n: 2, ...L.byText('.cash-modal h4, .cash-modal .cash-section-title', 'Bewegungen'), at: 'l' },
   ] },
   // ── Betrieb 6: Inventar (seit 27.12.2026 Liste und Akte — lokal mit Beispieldaten des Kellers aufgenommen)
-  { name: 'inventar-web-ueberblick-light', url: '/hub/inventory', steps: [['loaded'], ['wait', 1500]], marks: [
+  { name: 'inventar-web-ueberblick-light', url: '/hub/inventory', steps: [['loaded'], ['wait', 1500], ['fn', async (page) => { await page.setViewportSize({ width: 1440, height: 1240 }); await page.waitForTimeout(600); }]], after: async (page) => { await page.setViewportSize({ width: 1440, height: 900 }); }, marks: [
     { id: 'reiter', kind: 'frame', color: 'gold', sel: '.inventory-page .tab-band-glattt, .inventory-tabs' },
     { id: 'suche', kind: 'badge', n: 1, sel: '.inventory-page .search-glattt', at: 'l' },
     { id: 'erledigen', kind: 'badge', n: 2, ...L.byText('.inventory-page .card-glattt-title', 'Zu erledigen'), at: 'l' },
@@ -207,6 +207,27 @@ const PLAN = [
   { name: 'inventar-web-teile-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('parts'); await d.showUnit(d.units.find((u) => u.serial === 'VL3M26011').id); })] },
   { name: 'inventar-web-vormerken-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('parts'); await d.showUnit(d.units.find((u) => u.serial === 'VL3M26011').id); await d.runUnitAction('reserve'); d.act.laserId = d.act.laserId || String(d.lasers[0]?.id || d.lasers[0]?.value || ''); })] },
   { name: 'inventar-web-abgleich-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('parts', 'mismatch'); })] },
+  // Teile ohne Info und neu eingetippte Nummern gibt es lokal nicht: Die Aufnahme setzt Beispielzeilen nur in der Ansicht
+  { name: 'inventar-web-nochda-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => {
+    await d.go('parts', 'noinfo'); const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+    const parts = d.units.filter((u) => u.serial).slice(0, 4);
+    d.noInfo = parts.map((u, i) => ({ key: 'x' + i, unit_id: u.id, title: u.item_name, serial: u.serial, code: u.code, place: ['K · R01 · B3', 'K · R01 · B2', 'Lager Bielefeld', 'Lager Hannover'][i], where: ['K · R01 · B3', 'K · R01 · B2', 'Lager Bielefeld', 'Lager Hannover'][i], last_info_at: day([104, 98, 41, 36][i]), days: [104, 98, 41, 36][i] }));
+    d.tally.no_info = d.noInfo.length; d.dataVersion++;
+  })], marks: [
+    { id: 'teil', kind: 'badge', n: 1, sel: '.inventory-lines .inventory-link', at: 'l' },
+    { id: 'nochda', kind: 'badge', n: 2, ...L.byText('.inventory-lines button', 'Noch da'), at: 'r' },
+  ] },
+  { name: 'inventar-web-nummern-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => {
+    await d.go('parts', 'numbers');
+    const label = (t) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#cfd5dc"/><rect x="18" y="58" width="164" height="84" rx="6" fill="#fff"/><text x="100" y="92" font-family="Helvetica" font-size="17" text-anchor="middle" fill="#333">S/N</text><text x="100" y="122" font-family="Helvetica" font-weight="700" font-size="22" text-anchor="middle" fill="#111">' + t + '</text></svg>');
+    const row = (id, typ, serial, where, by, days, real) => ({ id, typ_label: typ, serial, where, by, since: new Date(Date.now() - days * 864e5).toISOString(), prefixes: ['MHP'], path: '#', photo_thumb: label(real), photo_full: label(real) });
+    d.serialReviews = [row(1, 'Handstück', 'MHPN04022', 'Laser 35-3150 (BI.02)', 'Lena B.', 2, 'MHPN04022'), row(2, 'Handstück', 'MHPM4708', 'Laser 35-1982 (OS.02)', 'Alberto L.', 5, 'MHPM47008')];
+    d.tally.serial_reviews = 2; d.dataVersion++;
+  })], marks: [
+    { id: 'foto', kind: 'badge', n: 1, sel: '.inventory-serial-photo', at: 'l' },
+    { id: 'stimmt', kind: 'badge', n: 2, ...L.byText('.inventory-lines button', 'Nummer stimmt'), at: 'r' },
+    { id: 'korrigieren', kind: 'badge', n: 3, ...L.byText('.inventory-lines button', 'Korrigieren'), at: 'l' },
+  ] },
   { name: 'inventar-web-sendungen-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'transfers'); })] },
   { name: 'inventar-web-nachschub-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'supply'); })] },
   { name: 'inventar-web-fehlmenge-light', url: '/hub/inventory', steps: [['loaded'], inv(async (d) => { await d.go('flows', 'shortages'); })] },

@@ -66,6 +66,10 @@ async function run(PLAN, L, { nur = [], launch = null, before = null } = {}) {
   const { browser, ctx, page } = await (launch || L.launch)();
   await L.login(page, ctx);
   if (before) await before(page, L);
+  // Auto-Abmeldung nach zwei Minuten ohne Eingabe (28.12.2026): lange Läufe auf einer Seite melden Aktivität,
+  // ohne den Mauszeiger zu bewegen — sonst zeigt der Rest des Laufs die Anmeldeseite
+  const wach = setInterval(() => { page.evaluate(() => document.dispatchEvent(new Event('mousemove', { bubbles: true }))).catch(() => {}); }, 20000);
+  wach.unref();
   let letzte = null, fehler = 0;
   for (const p of PLAN) {
     if (nur.length && !nur.includes(p.name)) continue;

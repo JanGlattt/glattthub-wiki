@@ -1,0 +1,143 @@
+{
+ "out": "../pdf/Berichte-19-Laser-Auswertung",
+ "meta": "../meta.json",
+ "shots": "../shots",
+ "series": "Berichte",
+ "nr": 19,
+ "of": 19,
+ "audience": "leitung",
+ "title": [
+  "Laser-",
+  "Auswertung"
+ ],
+ "subtitle": "Klickanleitung für die Berichte im glatttHub — Impulse pro Raum, Häufigkeit der Fehlercodes und Reparaturkosten der Laser",
+ "eyebrow": "Berichte · Laser",
+ "footerArea": "Berichte",
+ "stand": "28.12.2026",
+ "version": "1.0",
+ "notes": [
+  "Der Bericht beantwortet drei Fragen: **Wie stark werden die Räume genutzt? Welche Fehler treten oft auf? Was kosten die Laser an Reparaturen?**",
+  "Grundlage sind die **Zählerstände aus den Wartungen**, die gemeldeten Fehler und die Reparaturen im Laser-Modul.",
+  "Der Bericht liegt unter **Berichte → Laser-Auswertung**. Die einzelnen Karten lassen sich auch ins Eigene Dashboard legen."
+ ],
+ "pages": [
+  {
+   "id": "impulse",
+   "h1": "Impulse pro Raum und Monat",
+   "sub": "Eine Linie je Raum in der Farbe des Instituts, dazu der Schnitt über alle Räume von glattt.",
+   "card": {
+    "title": "Impulse pro Raum und Monat",
+    "text": "Nutzung je Raum"
+   },
+   "left": {
+    "shot": "r19-impulse"
+   },
+   "leftCaption": "Die Karte „Impulse pro Raum und Monat“ mit Diagramm und Tabelle.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Zeitraum",
+     "text": "Oben wählen. Der Standort kommt aus der Seitenleiste."
+    },
+    {
+     "n": 2,
+     "title": "Ø glattt pro Raum",
+     "text": "Die dunkle Linie: der Schnitt aller Räume. Er bleibt gleich, auch wenn nur ein Institut gewählt ist."
+    },
+    {
+     "n": 3,
+     "title": "Hohler Punkt",
+     "text": "Dieser Monat ist nur zum Teil gemessen. Es zählt bis zur letzten Wartung."
+    },
+    {
+     "n": 4,
+     "title": "Zählerstände nicht verwendet",
+     "text": "Passt ein Stand nicht zu den anderen, rechnet der Hub ohne ihn. **„Anzeigen“** nennt Laser und Datum."
+    }
+   ]
+  },
+  {
+   "id": "raeume",
+   "h1": "Räume vergleichen",
+   "sub": "Umschalter „Räume“: ein Monat, alle Räume nebeneinander.",
+   "card": {
+    "title": "Räume vergleichen",
+    "text": "Ein Monat, alle Räume"
+   },
+   "left": {
+    "shot": "r19-raeume"
+   },
+   "leftCaption": "Dieselbe Karte in der Ansicht „Räume“.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Räume",
+     "text": "Stellt die Räume eines Monats als Balken nebeneinander."
+    },
+    {
+     "n": 2,
+     "title": "Einordnen",
+     "text": "Ein niedriger Wert heißt nicht, dass etwas falsch läuft: Öffnungstage und Personal gehören dazu."
+    }
+   ]
+  },
+  {
+   "id": "fehlercodes",
+   "h1": "Häufigkeit je Fehlercode",
+   "sub": "Welche Fehler wie oft gemeldet wurden, aufgeteilt nach Institut.",
+   "card": {
+    "title": "Häufigkeit je Fehlercode",
+    "text": "Was fällt oft aus?"
+   },
+   "left": {
+    "shot": "r19-fehlercodes"
+   },
+   "leftCaption": "Die Karte „Häufigkeit je Fehlercode“.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Balken anklicken",
+     "text": "Zeigt, an welchen Lasern der Fehler auftrat und wann zuletzt."
+    },
+    {
+     "n": 2,
+     "title": "Noch offen",
+     "text": "Steht über dem Diagramm: Diese Fehler warten noch auf eine Lösung."
+    }
+   ],
+   "hint": {
+    "text": "Die Karte ist nur so gut wie die Meldungen: **Jeden Fehler gleich erfassen** („Laser 7“)."
+   }
+  },
+  {
+   "id": "reparaturkosten",
+   "h1": "Reparaturkosten der Laser",
+   "sub": "Kosten je Bauteil. Gezählt werden Anbauteile und die großen Bauteile der Maschine.",
+   "card": {
+    "title": "Reparaturkosten der Laser",
+    "text": "Was kostet welches Bauteil?"
+   },
+   "left": {
+    "shot": "r19-reparaturkosten"
+   },
+   "leftCaption": "Die Karte „Reparaturkosten der Laser“.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Was zählt",
+     "text": "Handstücke, Köpfe, Skintel, Netzteil, Chiller-Modul, Wassertank und Display. **STK, Wartung und Verbrauchsmaterial zählen nicht.**"
+    },
+    {
+     "n": 2,
+     "title": "Ausfall ohne Beleg",
+     "text": "Ein Ausfall ohne Betrag, Rechnung und Dienstleister gilt als Problem, nicht als Reparatur. Er steht unter der Karte."
+    },
+    {
+     "n": 3,
+     "title": "Ohne Bauteil",
+     "text": "Fehlt an einer Reparatur das Bauteil, lässt es sich am Laser unter **Reparaturen** nachtragen."
+    }
+   ]
+  }
+ ]
+}

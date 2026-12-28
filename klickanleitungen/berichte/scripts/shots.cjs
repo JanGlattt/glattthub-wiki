@@ -210,6 +210,20 @@ const PLAN = [
     { id: 'editor', kind: 'frame', color: 'teal', sel: '.wizard-note-editor-glattt' },
   ] },
   { name: 'r16-nutzung', url: '/hub/reports/client-courses', wait: 5000, steps: [['loaded'], ['scrollSel', '.kpi-dashboard', 'start'], ['wait', 800]], clip: '.kpi-dashboard', marks: [] },
+  // ── 19 Laser-Auswertung (28.12.2026)
+  karte('r19-impulse', '/hub/reports/laser', 'Impulse pro Raum und Monat', { marks: [
+    { id: 'schnitt', kind: 'badge', n: 2, sel: '[data-statistic-key="laser.impulse"] .chart-canvas-glattt', at: 'l' },
+    { id: 'hohl', kind: 'badge', n: 3, ...L.byText('[data-statistic-key="laser.impulse"] .form-glattt-hint', 'Monate mit hohlem Punkt'), at: 'l' },
+    { id: 'nicht', kind: 'badge', n: 4, ...L.byText('[data-statistic-key="laser.impulse"] button', 'Anzeigen'), at: 'r' },
+  ] }),
+  karte('r19-raeume', '/hub/reports/laser', 'Impulse pro Raum und Monat', { steps: [['click', '[data-statistic-key="laser.impulse"] .segmented-control-glattt-label', 'Räume', 2500]], marks: [
+    { id: 'raeume', kind: 'badge', n: 1, ...L.byText('[data-statistic-key="laser.impulse"] .segmented-control-glattt-label', 'Räume'), at: 'l' },
+  ] }),
+  karte('r19-fehlercodes', '/hub/reports/laser', 'Häufigkeit je Fehlercode', { marks: [
+    { id: 'balken', kind: 'badge', n: 1, sel: '[data-statistic-key="laser.fehlercodes"] .chart-canvas-glattt', at: 'l' },
+    { id: 'offen', kind: 'badge', n: 2, sel: '[data-statistic-key="laser.fehlercodes"] .form-glattt-hint', at: 'l' },
+  ] }),
+  karte('r19-reparaturkosten', '/hub/reports/laser', 'Reparaturkosten der Laser'),
 ];
 
 // Kartentitel je Bericht nachschärfen: Wer eine Karte umbenennt, trägt hier den neuen Titel ein.
