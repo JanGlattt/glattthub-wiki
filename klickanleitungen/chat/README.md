@@ -22,9 +22,10 @@ node shared/build-web.cjs chat/decks/*.json app/decks/25-chat.json
 
 Die Serie wird **nicht** auf Staging oder Prod aufgenommen: Der Lauf öffnet Räume und Fenster,
 und die Beispielchats sollen nur fiktive Namen zeigen. Vorbereitung in der lokalen MAMP-DB
-(Seed-Skript aus der Sitzung vom 11.10.2026, legt Sarah Kahl, Kim Lang und Nadine Krüger mit
-`use_chat` an, füllt Team Bielefeld, eine Ankündigung mit Lesebestätigung, einen Einzelchat und
-eine Gruppe):
+(`scripts/seed-local.php`, seit 28.12.2026: legt in Team Bielefeld Kundenkarte, Antwort und Umfrage an und in
+„glattt Ankündigungen“ einen Beitrag mit Lesebestätigung; setzt das Heimat-Institut des Testnutzers). Aus dem
+Hub-Verzeichnis `php -d memory_limit=1G artisan tinker <Pfad>/seed-local.php`, danach mit `SEED=weg` davor zurückstellen.
+Fehlt Team Bielefeld, nehmen `c2`–`c4` und `c11` die Beispielgruppe aus `KLICK_RAUM`:
 
 ```bash
 cd klickanleitungen/chat

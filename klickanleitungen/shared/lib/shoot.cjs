@@ -119,6 +119,16 @@ async function launch(opts = {}) {
   return { browser, ctx, page };
 }
 
+/** Lokal liegt das Bild des Standorts nicht vor — dann das glattt-Zeichen statt eines kaputten Bildes. */
+async function fixLogo(page) {
+  await page.evaluate(async () => {
+    const i = document.getElementById('sidebar-logo-branch');
+    if (!i || !i.getAttribute('src') || !i.complete || i.naturalWidth) return;
+    i.src = '/images/glattt-icon.png';
+    await i.decode().catch(() => {});
+  });
+}
+
 async function hideBadge(page) { try { await page.addStyleTag({ content: HIDE_CSS }); } catch (e) {} }
 
 async function login(page, ctx) {
@@ -263,6 +273,7 @@ const META = fs.existsSync('meta.json') ? JSON.parse(fs.readFileSync('meta.json'
 async function shot(page, name, { clip = null, marks = [], noScroll = false } = {}) {
   fs.mkdirSync('shots', { recursive: true });
   await hideBadge(page);
+  await fixLogo(page);
   await mask(page);
   if (!noScroll) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150); }
   // Zweiter Durchlauf: Zellen, die nach dem ersten Maskieren noch nachgeladen wurden
