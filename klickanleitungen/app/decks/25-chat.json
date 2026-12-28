@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institute",
   "footerArea": "App",
-  "stand": "22.10.2026",
-  "version": "1.7",
+  "stand": "28.12.2026",
+  "version": "1.8",
   "nr": 25,
   "title": [
     "Chat in der App"
@@ -53,7 +53,7 @@
     },
     {
       "h1": "Die Unterhaltung",
-      "sub": "Blasen mit Schwänzchen, Haken, Sprachnachricht, Umfrage — die Gesten wie bei jedem Messenger.",
+      "sub": "Blasen mit Schwänzchen, Haken, Sprachnachricht, Umfrage. Kopf und Eingabe schweben über dem Verlauf wie bei WhatsApp.",
       "card": {
         "title": "Unterhaltung",
         "text": "Wischen, Halten, Mikrofon"
@@ -65,26 +65,31 @@
       "steps": [
         {
           "n": 1,
+          "title": "Kopf",
+          "text": "Tipp auf den **Namen** öffnet die Infos mit Medien, Dateien und Links. Rechts stehen im Einzelchat **Video** und **Hörer**, in Gruppen die **Suche**. Im Einzelchat findest du die Suche in den Infos."
+        },
+        {
+          "n": 2,
           "title": "Nach rechts wischen",
           "text": "Auf einer Nachricht = **Antworten** mit Zitat; dabei wächst links das Antwort-Symbol ein. Nach dem Senden springt der Verlauf ans Ende."
         },
         {
-          "n": 2,
+          "n": 3,
           "title": "Halten",
           "text": "Schnell-Reaktionen oben, darunter Antworten, Weiterleiten, Kopieren, Anheften, Nachricht-Info, Bearbeiten, Löschen für alle."
         },
         {
-          "n": 3,
+          "n": 4,
           "title": "Mikrofon halten",
           "text": "Aufnahme läuft, solange du hältst; **Loslassen sendet**, nach oben wischen bricht ab. Die Sprachnachricht sieht aus wie bei WhatsApp: Dreieck zum Abspielen, Welle mit goldenem Punkt, rechts das Profilbild mit Mikrofon — beim Abspielen flippt es zum Tempo **1×, 1,5× oder 2×**."
         },
         {
-          "n": 4,
+          "n": 5,
           "title": "Leiste",
-          "text": "**Kamera** und **GIF** sitzen direkt am Feld, das Mikrofon ganz rechts. Hinter dem **Plus**: Fotos & Videos, Datei, Umfrage, **Kundin/Vertrag/Fall** als Karte."
+          "text": "**Kamera** und **GIF** sitzen im Feld, das Mikrofon ganz rechts. Hinter dem **Plus**: Fotos & Videos, Datei, Umfrage, **Kundin/Vertrag/Fall** als Karte."
         },
         {
-          "n": 5,
+          "n": 6,
           "title": "Ungelesen",
           "text": "Beim Öffnen steht „n ungelesene Nachrichten“ vor der ersten neuen Nachricht. Wer nach oben gescrollt hat, springt mit dem runden **Pfeil** unten rechts ans Ende — die Zahl darauf zählt neue Nachrichten."
         }

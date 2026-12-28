@@ -9,8 +9,8 @@
  "subtitle": "Klickanleitung für die Kundenverwaltung im glatttHub — von der Suche bis zum richtigen Reiter",
  "eyebrow": "Kundenverwaltung · Suche & Profil",
  "footerArea": "Kundenverwaltung",
- "stand": "21.10.2026",
- "version": "1.1",
+ "stand": "28.12.2026",
+ "version": "1.2",
  "notes": [
   "Das Kundenprofil ist die **Akte der Kundin**: Daten, Termine, Pakete, Vertrag, Nachrichten und Unterlagen an einem Ort.",
   "Diese Anleitung ist der **Einstieg der Reihe „Kundenverwaltung 1–6“** — die letzte Seite zeigt, welcher Reiter in welchem Dokument erklärt wird.",
@@ -51,6 +51,48 @@
    ],
    "hint": {
     "text": "**Nichts gefunden?** Zuerst mit **weniger** Buchstaben suchen (nur Nachname), dann über die **Kunden-Nummer** — in beliebiger Schreibweise, auch ohne Nullen. Führt beides nicht zum Ziel, ist die Kundin eventuell archiviert — Schalter einschalten."
+   }
+  },
+  {
+   "id": "kundinnen-filtern",
+   "h1": "Kundinnen filtern",
+   "sub": "Der Knopf „Filter“ neben dem Suchfeld öffnet acht Gruppen, die sich kombinieren lassen.",
+   "card": {
+    "title": "Kundinnen filtern",
+    "text": "Vertrag, Sitzungen, letzter Besuch …"
+   },
+   "left": {
+    "shot": "i6-filterblatt"
+   },
+   "leftCaption": "Das Filterblatt: Der Knopf unten zeigt die Trefferzahl schon beim Auswählen.",
+   "right": {
+    "shot": "i7-filter-marken"
+   },
+   "rightCaption": "Danach stehen die gewählten Filter als Marken über der Liste.",
+   "steps": [
+    {
+     "n": 1,
+     "title": "Auswählen",
+     "text": "**Standort, Vertrag, Sitzungen, letzter Besuch, nächster Termin, Körperzonen im Vertrag, Geschlecht, Alter.** In einer Gruppe reicht eine der gewählten Angaben, alle Gruppen zusammen müssen passen."
+    },
+    {
+     "n": 2,
+     "title": "Anzeigen",
+     "text": "Der Knopf unten nennt die Zahl der Treffer und schließt das Blatt."
+    },
+    {
+     "n": 3,
+     "title": "Filter entfernen",
+     "text": "**✕** an der Marke entfernt einen Filter, **„Zurücksetzen“** im Blatt alle."
+    },
+    {
+     "n": 4,
+     "title": "Suchen im Filter",
+     "text": "Das Suchfeld sucht nur in den gefilterten Kundinnen."
+    }
+   ],
+   "hint": {
+    "text": "**Standort** ist das Institut des laufenden Vertrags, sonst das des letzten Besuchs. **Nächster Termin** schaut vier Monate voraus."
    }
   },
   {

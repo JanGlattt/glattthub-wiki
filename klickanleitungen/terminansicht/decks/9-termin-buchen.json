@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für den glatttHub — Termin direkt aus der Terminübersicht buchen (auch für Neukunden), ideale Zeiten finden, Link weitergeben",
  "eyebrow": "Terminansicht · Buchung",
  "footerArea": "Terminansicht",
- "stand": "02.11.2026",
- "version": "2.0",
+ "stand": "28.12.2026",
+ "version": "2.1",
  "notes": [
   "Gebucht wird **direkt in Phorest** — der Termin steht sofort im Kalender des Instituts.",
   "Der schnellste Weg ist **„Termin buchen“ oben in der Terminübersicht** — auch für Neukunden, dort reicht der Name.",
@@ -48,6 +48,11 @@
      "n": 3,
      "title": "Institut",
      "text": "Steht die Seitenleiste auf **„Alle Standorte“**, wird das Institut hier gewählt — bei Bestandskunden ist es schon **aus der Kundennummer vorbelegt** (BS… → Braunschweig). Ist in der Seitenleiste ein Institut gewählt, steht es fest — **„Ändern“** wählt ein anderes."
+    },
+    {
+     "n": 4,
+     "title": "Direkt aus der Zeitachse",
+     "text": "Ein Klick auf eine **freie Zeit** öffnet dasselbe Blatt mit Raum und Uhrzeit. Reicht die Lücke nicht für die Dauer, rückt die Startzeit etwas nach vorn."
     }
    ],
    "hint": {

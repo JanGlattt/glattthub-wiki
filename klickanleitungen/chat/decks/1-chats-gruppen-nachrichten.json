@@ -13,8 +13,8 @@
   "subtitle": "Klickanleitung für den glatttHub — der interne Chat statt WhatsApp: Chats finden, schreiben, antworten, Fotos und Sprachnachrichten schicken, Umfragen und Hub-Karten, neue Gruppen, Suche und das Seitenpanel",
   "eyebrow": "Chat · Grundlagen",
   "footerArea": "Chat",
-  "stand": "16.10.2026",
-  "version": "1.14",
+  "stand": "28.12.2026",
+  "version": "1.15",
   "notes": [
     "**Chat** findest du in der Seitenleiste direkt unter Kunden — und in der App als eigener Tab. Er ersetzt WhatsApp und Signal für alles Dienstliche: keine privaten Nummern, jede Kollegin ist über ihr Hub-Konto erreichbar.",
     "**Alle glattt** und **Team <Institut>** pflegt der Hub selbst: Neue Kolleginnen sind sofort drin, ausgeschiedene zum Monatswechsel raus. Eigene Gruppen legst du jederzeit an.",
@@ -61,7 +61,7 @@
     },
     {
       "h1": "Eine Unterhaltung",
-      "sub": "Rechts der Verlauf mit Tagestrennern, eigene Nachrichten in Gold, unten das Eingabefeld.",
+      "sub": "Rechts der Verlauf mit Tagestrennern, eigene Nachrichten in Gold. Kopf und Eingabefeld schweben darüber wie bei WhatsApp.",
       "card": {
         "title": "Unterhaltung",
         "text": "Verlauf, Eingabe, Haken"
@@ -69,7 +69,7 @@
       "left": {
         "shot": "c2-unterhaltung"
       },
-      "leftCaption": "**Team Bielefeld**: Blasen mit Namen und Institutskürzel, Uhrzeit und Haken, Reaktionen unter der Blase.",
+      "leftCaption": "**Frühschicht Bielefeld**: Blasen mit Namen und Institutskürzel, Uhrzeit und Haken, Reaktionen unter der Blase.",
       "steps": [
         {
           "n": 1,
@@ -89,7 +89,7 @@
         {
           "n": 4,
           "title": "Kopf",
-          "text": "Name und Mitgliederzahl; „schreibt …“ erscheint, während jemand tippt. Hakt die Verbindung, steht hier in Orange **„Verbinde wieder …“** oder **„Kein Netz · Stand 14:02“** — nichts geht verloren, der Chat holt Verpasstes nach. Die **Lupe** klappt ein Suchfeld an Stelle des Titels auf — Treffer in diesem Chat erscheinen direkt unter dem Kopf, ein Klick springt im Verlauf an die Stelle, ✕ oder Esc schließt. Das **ⓘ** öffnet die Infospalte (Chat 2)."
+          "text": "Name und Mitgliederzahl; „schreibt …“ erscheint, während jemand tippt. Hakt die Verbindung, steht hier in Orange **„Verbinde wieder …“** oder **„Kein Netz · Stand 14:02“** — nichts geht verloren, der Chat holt Verpasstes nach. Die **Lupe** klappt ein Suchfeld an Stelle des Titels auf — Treffer in diesem Chat erscheinen direkt unter dem Kopf, ein Klick springt im Verlauf an die Stelle, ✕ oder Esc schließt. Ein Klick auf den **Namen** oder das **ⓘ** öffnet die Infospalte (Chat 2)."
         }
       ],
       "hint": {

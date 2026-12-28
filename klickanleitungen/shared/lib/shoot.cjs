@@ -96,7 +96,7 @@ async function launch(opts = {}) {
     // Ohne diese Flags verhungert requestAnimationFrame headless (siehe Wiki KLICKANLEITUNGEN.md)
     args: ['--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-features=CalculateNativeWinOcclusion'],
   });
-  const ctx = await browser.newContext({
+  const ctx = await browser.newContext({ serviceWorkers: opts.ohneWorker ? 'block' : 'allow',
     viewport: opts.viewport || VIEWPORT,
     deviceScaleFactor: 2,
     colorScheme: 'light',

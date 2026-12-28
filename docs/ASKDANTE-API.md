@@ -523,6 +523,10 @@ Controller/Job → AskDanteApiService → HTTP (?apiAuthenticationToken=...) →
 - **5xx Fehler:** Automatischer Retry (3 Versuche, 500ms Pause)
 - **4xx Fehler:** Werden geloggt, Response wird zurückgegeben
 - **Logging:** Alle Requests über `Log::debug`, Fehler über `Log::error`
+- **Verbindungsfehler:** Der Zugangsschlüssel steht als Parameter in der Adresse und damit in der Fehlermeldung von cURL.
+  `withoutTokenInErrors()` ersetzt ihn durch „…“ (seit 28.12.2026, `AskDanteTokenMaskTest`).
+- **Ausfall ab 20.12.2026:** aus der Google Cloud nicht erreichbar (Timeout beim Verbindungsaufbau, Prod und Staging), aus
+  anderen Netzen schon. Erste Prüfung bei so einem Bild: Sperrt askDANTE die Adressen der Cloud?
 
 ---
 

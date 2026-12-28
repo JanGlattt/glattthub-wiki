@@ -9,8 +9,8 @@
  "subtitle": "Klickanleitung für die Terminansicht im glatttHub — vom Tagesplan bis zum laufenden Termin",
  "eyebrow": "Terminansicht · Beratungsgespräch",
  "footerArea": "Terminansicht",
- "stand": "09.11.2026",
- "version": "1.10",
+ "stand": "28.12.2026",
+ "version": "1.11",
  "notes": [
   "Gilt für **jedes Beratungsgespräch**: Der Termin wird im Hub gestartet, alle Formulare laufen direkt im Termin.",
   "Bei Problemen oder Fehlermeldungen: **Asana-Task ans Büro** — siehe Dokument „Probleme & Fehlermeldungen“."
@@ -18,39 +18,44 @@
  "pages": [
   {
    "h1": "Termin im Tagesplan finden",
-   "sub": "„Termine“ zeigt alle Termine des Instituts für einen Tag. Beratungsgespräche tragen ein goldenes Stern-Badge.",
+   "sub": "„Termine“ zeigt den Tag deines Instituts als Zeitachse wie in Phorest. Bei „Alle Standorte“ steht dort eine Liste.",
    "card": {
     "title": "Termin finden",
-    "text": "Tagesplan öffnen, Beratungsgespräche filtern, Karte lesen"
+    "text": "Zeitachse oder Liste, Beratungen filtern"
    },
    "left": {
-    "shot": "a2-liste-beratung"
+    "shot": "a2-zeitachse"
    },
    "right": {
-    "shot": "a3-liste-aufgeklappt"
+    "shot": "a3-liste-jetzt"
    },
-   "leftCaption": "Tagesplan mit aktivem Filter „Beratung“ — die Karte zeigt Uhrzeit, Kundin, Raum und Status.",
-   "rightCaption": "Aufgeklappte Karte: Terminnotiz aus Phorest und Details zur Kundin.",
+   "leftCaption": "Die Zeitachse eines Standorts: Räume und Personen nebeneinander, die rote Linie ist die aktuelle Uhrzeit.",
+   "rightCaption": "Die Liste am heutigen Tag: **Vorbei** ist zugeklappt, darunter **Jetzt** und **Als Nächstes**.",
    "steps": [
     {
      "n": 1,
-     "title": "Stern-Badge „Beratung“",
-     "text": "Nur Beratungsgespräche tragen dieses Badge. Mit dem Knopf **„Beratung“** oben rechts werden alle anderen Termine ausgeblendet."
+     "title": "Zeitachse oder Liste",
+     "text": "Der Umschalter ist da, sobald **ein** Standort gewählt ist. Der Hub merkt sich deine Wahl auf diesem Gerät."
     },
     {
      "n": 2,
-     "title": "Status lesen",
-     "text": "**Gebucht** = noch nicht begonnen · **Im Gange** = Termin läuft · **Erledigt** = beendet · **No Show** = Kundin nicht erschienen."
+     "title": "Termin öffnen",
+     "text": "Ein Klick auf den Termin öffnet die Termin-Detailseite. Das Menü **⋯** zeigt Anrufen, WhatsApp, Verlegen und Absagen."
     },
     {
      "n": 3,
-     "title": "Pfeil antippen",
-     "text": "Klappt die Karte auf: Terminnotiz aus Phorest, E-Mail und Telefon der Kundin."
+     "title": "Freie Zeit anklicken",
+     "text": "Öffnet in der Zeitachse **„Termin buchen“** mit Raum und Uhrzeit („Terminansicht 9“)."
     },
     {
      "n": 4,
-     "title": "„Termin öffnen“",
-     "text": "Öffnet die Termin-Detailseite, in der alles Weitere passiert."
+     "title": "Beratungen",
+     "text": "Der Knopf **„Beratung“** oben rechts blendet alle anderen Termine aus. Beratungsgespräche sind **golden**."
+    },
+    {
+     "n": 5,
+     "title": "Kennzahlen",
+     "text": "Die schmale Zeile zeigt Beratungen, Körperzonen und No-Shows. Ein Klick klappt die Einzelheiten auf."
     }
    ],
    "hint": {

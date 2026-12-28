@@ -209,7 +209,8 @@ Suche als eigene Pille rechts), auf iOS 17/18 als klassische Leiste — die App 
 - **Mehr (`MoreSheet`) = Spiegel des mobilen Web-Sheets:** Suchfeld oben (`.searchable`, erst
   `/hub/search?q=` lokal, dann `sources=remote` für Phorest — Treffer ersetzen das Raster), Raster
   in vier Spalten mit den Überschriften Schnellzugriff/Verkauf/…/System (+ Admin Panel), Werkzeug-
-  Kacheln (glatttBert, Rundgang, Anleitung, Standort, Mitteilungen mit Badge, Design, App), Profil-
+  Kacheln (glatttBert, Rundgang, Anleitung, Standort, Design, App), **Mitteilungen als Glocke links oben
+  im Kopf** (`more-notifications`, seit 28.12.2026 — vorher eine Kachel ganz unten), Profil-
   Zeile mit Avatar/Initialen und Abmelden ohne Rückfrage (`POST /logout`, dann **nur die
   Laravel-Cookies** des Hub-Hosts löschen — Google-/IAP-Sitzung bleibt, danach erscheint der
   Hub-Login mit PIN; auf geteilten Geräten (`sharedDevice`) räumt `clearEverything()` auch
@@ -484,6 +485,12 @@ wird daraus `ios` bzw. `macos`, der Gerätename kommt aus `deviceName`. `platfor
 
 Erkennung: User-Agent-Suffix `glatttHub-iOS/<version>` (serverseitig `App\Support\NativeApp::isIos()`),
 `body.ios-app`, `<meta name="glattthub-app" content="ios">`. Bridge nur für den Hub-Host injizieren.
+
+**`ready` zählt nur von Hub-Seiten (seit 28.12.2026, TestFlight 416/417):** `bridge.js` läuft als Nutzerskript in
+jedem Dokument des WebViews, auch in einem PDF oder einer Fehlerseite. Dort fehlt die Hub-Kennung, das Skript meldete
+`loggedIn: false`, und die App nahm Tab-Leiste und Inhalt weg. Jetzt schweigt `reportReady` in Nicht-HTML-Dokumenten, und
+`NativeBridge` wertet „nicht angemeldet“ nur vom Haupt-WebView oder von einer Anmeldeseite (`AuthPages`). Dateien (PDF,
+ZIP, Excel) macht der `WebCoordinator` immer zum Download mit Dateivorschau. Nachweis: `BridgeReadyTests`.
 
 ### Managed App Configuration (MDM → App)
 
@@ -987,6 +994,16 @@ rechts wischen); nach der Rückfrage speichert `POST /phorest/appointment-confir
 die Liste lädt neu. Bild: `AppointmentsSnapshotTests.testRenderConfirmationStates`. Fachregeln:
 [Terminerinnerungen](TERMINERINNERUNGEN.md).
 
+**Zeitachse und kompakte Liste (seit 28.12.2026, Befund 415).** Bei genau einem Standort zeigt der Tab die Zeitachse mit den
+Phorest-Spalten, bei „Alle Standorte“ kompakte Zeilen mit Vorbei, Jetzt und Als Nächstes; die Kennzahlen stehen in einer
+Zeile. Die Regeln stehen in [Terminübersicht](APPOINTMENTS-OVERVIEW.md), Abschnitt „Zeitachse“. In der App:
+
+- `DayScheduleView` rahmt, `DayTimeline.swift` zeichnet Achse, Spalten und freie Zeiten, `AppointmentRow.swift` die Zeile. Quelle ist das Feld
+  `schedule` (im Swift-Modell optional, ältere Hub-Stände liefern es nicht).
+- Langer Druck auf einen Termin zeigt Anrufen, WhatsApp, Verlegen, Absagen; Tipp auf freie Zeit öffnet „Termin buchen“ mit Raum und Zeit.
+- iPad, Liste: Der Tipp zeigt rechts die Kurzinfo, „Termin öffnen“ führt in die Terminansicht.
+- Nachweis: `AppointmentsSnapshotTests`, `TimelineFilterUITests.testTimelineAndBookingIntoFreeTime`.
+
 ### Native Kundenseiten (Tab „Kunden", seit 22.09.2026)
 
 **Für Endanwender:** Der Kunden-Tab ist nativ: Suchfeld (Name, Kunden-Nr., Telefon, E-Mail — wie
@@ -1031,6 +1048,20 @@ neun. Diese Registerkarten öffnen als Web-Seite **im Kunden-Tab mit Zurück** z
 - **Lokaler Prüfstand:** MAMPs php-cgi liefert bei Phorest-lastigen Aufrufen sporadisch
   „incomplete headers" (500) — Cache per `tinker` vorwärmen, dann läuft der UI-Test durch; in CLI
   und auf Staging ist der Endpunkt sauber.
+
+**Filter der Kundenliste (seit 28.12.2026, Befund 422; Web und App).** Der Filter-Knopf neben der Suche öffnet ein Blatt mit acht
+Gruppen: Standort, Vertrag, Sitzungen, letzter Besuch, nächster Termin, Körperzonen im Vertrag, Geschlecht, Alter. Der Knopf am
+Fuß nennt die Trefferzahl live, danach stehen die gewählten Filter als Marken über der Liste. Innerhalb einer Gruppe gilt „oder“, zwischen
+den Gruppen „und“.
+
+- **Eine Beschreibung für beide Oberflächen:** `App\Services\Clients\ClientListFilter` liefert Gruppen, Bezeichnungen, Bedingungen auf
+  `client_statistics` und die Angaben je Zeile. Neue Gruppe = nur dort. Web: `hub/clients/partials/list-filter.blade.php`, App:
+  `ClientFilterSheet.swift`.
+- **Definitionen:** Standort ist das Institut des laufenden Vertrags, sonst des letzten Besuchs. Beim Vertrag steht jede Kundin in genau
+  einer Gruppe. „Alle genutzt“ verlangt kein Restguthaben **und** mindestens sieben Behandlungstage, weil Stornos und Upgrades ein Abo in
+  Phorest auf 0 setzen.
+- **Nächster Termin** kommt aus `upcoming_appointments` (120 Tage voraus, `UpcomingAppointment::HORIZON_DAYS`).
+- Nachweis: `ClientListFilterTest`, `AppClientsTest`, `ClientsSnapshotTests`, `TimelineFilterUITests.testClientFilter`.
 
 ### Native Registerkarten der Kundenakte (seit 28.09.2026)
 
@@ -2816,6 +2847,8 @@ Karten in `glatttHub/Reports/BwaReportCards.swift`, eingehängt in `ReportStatis
   stapelt nur positive Werte. Deshalb eigene Bausteine `BwaMonthBars` (Säulen ab der Nulllinie,
   Vorjahr gestrichelt, Fenster/Zoom/Tipp wie die übrigen Zeit-Diagramme) und `BwaHorizontalBars`.
 - **KPI-Zeile** zeigt immer den neuesten Monat — `WidgetKpiService` kennt keinen Monatsfilter.
+- **Original-PDF:** `ReportPageModel.download()` lädt die Datei über die Web-Sitzung, `BwaCorrectionsCard` zeigt sie
+  mit `.quickLookPreview` (seit 28.12.2026). Nie als Seite in den Tab laden, siehe „Bridge“.
 - **Tests:** `BwaReportSnapshotTests` (hell/dunkel, iPhone und iPad, **nur erfundene Zahlen**;
   Monatsfilter und Route), PHP `BwaReportEndpointsTest::test_app_rahmen_mit_monatsfilter_und_nativen_karten`.
   Offen: UI-Test gegen den lokalen Hub, TestFlight-Build, Deck in der Serie „App“.
@@ -3172,7 +3205,8 @@ Super-Admin einen Schlüssel-Knopf **„Neue PIN"**: vier Kästchen und ein Ziff
   Institut über `AppState.instituteFocus`. Unterseiten per `pushMoreDetail`.
 - **Blatt (iPhone)** ist ein eigenes Overlay mit drei Stufen statt eines System-Sheets — ein Sheet
   läge über der Tab-Leiste und bliebe beim Tab-Wechsel stehen. Inhalt endet 110 pt über dem unteren
-  Rand, weil die schwebende Tab-Leiste darüberliegt.
+  Rand, weil die schwebende Tab-Leiste darüberliegt. Den Zug misst es im **globalen** Koordinatensystem;
+  im eigenen wächst der Maßstab mit dem Blatt mit, und es springt (behoben 28.12.2026).
 - **„Geöffnet“** rechnet in Europe/Berlin aus den Öffnungszeiten (ISO-Wochentag 1–7).
 - **Fallstricke (gefunden beim Bau):** `upcoming-consultations-data` antwortet mit gewähltem Standort
   nur mit `branch_stats` — Buchungsstand und Beratungskalender blieben dann leer, auch in den
@@ -3418,6 +3452,12 @@ wandert in den Mehr-Bereich (Gruppe „Schnellzugriff"). Jan folgte der Empfehlu
   App-Symbol (Mitteilungen + Chat). Kategorie `HUB_CHAT` mit `UNTextInputNotificationAction`
   „Antworten" (derselbe Sende-Endpunkt, `PushManager.actionReply`); im offenen Raum zeigt der
   Delegate kein Banner, sondern lädt nach. `module` = `chat-room-{id}` gruppiert je Raum.
+- **Schwebender Rahmen** (seit 28.12.2026, Befund 419): Kopf und Eingabe sind Glas-Kapseln über dem Verlauf
+  (`ChatGlass.swift`, `chatGlass(in:)`: Glas ab iOS 26, sonst Material, bei „Transparenz reduzieren“ und in Snapshots deckend). Aufbau über
+  `safeAreaInset`, das Ende des Verlaufs wird global gegen die Oberkante der Eingabe gemessen. Tipp auf den Namen öffnet die Infos,
+  dort liegt im Einzelchat auch die Suche; im Kopf stehen Video und Hörer, in Gruppen die Suche. Glas nie an Blasen.
+- **Zurück oder Antworten** (seit 28.12.2026): Die linken 64 pt gehören dem Zurückwischen
+  (`ChatRoomView.backZone`, eigene Geste `leaveSwipe`), „Antworten“ beginnt erst rechts davon. Der Zugweg wird global gemessen.
 - **Snapshot-Fallen**: `List`, `ScrollView` und `Menu` rastern nicht — in
   `appointmentsStaticLayout` zeigen Liste, Verlauf (Overlay am unteren Rand, geclippt) und
   Raum-Infos feste Stapel. Dynamische Blasenbreite braucht `fixedSize(horizontal: false,
@@ -3660,6 +3700,7 @@ Geplant: `ios/glatttHub/` (App), `ios/glatttHubWidgets/` (Extension), `ios/Confi
 
 | Datum | Version | Änderung |
 |---|---|---|
+| 28.12.2026 | 1.9.0 (160) | **TestFlight 416–418, 420, 421, 424:** BWA-PDF als Dateivorschau, Datei- und Fehlerseiten legen die App nicht mehr still, Zurückwischen im Chat, Glocke im Kopf des Menüs, Blätter in halber Höhe mit festem Hintergrund (`hubSheetBackground()`), Institute-Blatt folgt dem Finger. |
 | 28.12.2026 | 1.9.0 (159) | **TestFlight 407–414:** Material auf mehrere Bretter aufteilen, Bauteil-Kacheln beim Erfassen, Lager-Auswahl im Regalplan, Bilder laden zuverlässig, weicher Übergang unter der Kopfleiste auf allen nativen Seiten mit `scrollsUnderSafeArea(.bottom)`. |
 | 28.12.2026 | 1.9.0 (158) | **Upselling, Laser-Wartung und TestFlight 396–406:** Upselling nach beendetem Termin und ohne Termin aus dem Kundenprofil (Schrittfolge nur durch fehlende Unterlagen), Laser-Auswertung und Lebensweg der Teile nativ, „Noch da?“ für Teile ohne Info, Bauteil bei Fehlern und Reparaturen, Prüfregel Maschine − Handstück. Enthält außerdem alles aus 1.9.0 (157) vom 27.12.2026: Inventar neu, Links öffnen immer die native Seite. |
 | 27.12.2026 | 1.9.0 (157) | **Links öffnen immer die native Seite** (Laser-Akten, Berichte, Kundinnen, Etikett-Link, Kaltstart aus Push). **Inventar:** „+“ fragt zuerst „Welcher Artikel?“, „Gibt es schon?“ beim Benennen, Seriennummer wird vorab geprüft und lässt sich im Laser-Modul mit anlegen. |

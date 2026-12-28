@@ -16,7 +16,9 @@ const chat = (fn) => async (page) => {
   }, fn);
   await page.waitForTimeout(1200);
 };
-const openRoom = (key) => chat(`const r = d.rooms.find(x => x.system_key === '${key}' || x.name === '${key}'); if (r) d.openRoom(r.id);`);
+// Fehlt der Raum aus dem Seed, nimmt der Lauf diese Beispielgruppe (28.12.2026)
+const ERSATZ = process.env.KLICK_RAUM || 'Frühschicht Bielefeld';
+const openRoom = (key) => chat(`const r = d.rooms.find(x => x.system_key === '${key}' || x.name === '${key}') || d.rooms.find(x => x.name === '${ERSATZ}'); if (r) d.openRoom(r.id);`);
 
 const PLAN = [
   // ── Chat 1: Liste, Unterhaltung, Nachrichten
@@ -34,7 +36,7 @@ const PLAN = [
   { name: 'c3-plus-menue', url: '/hub/chat', steps: [['loaded'], ['wait', 2000], ['fn', openRoom('team:urLYs9iAs3RUBrYaDZY9ew')], ['fn', async (page) => { await page.click('.chat-composer .chat-cbtn'); await page.waitForTimeout(600); }]], clip: '.chat-convo', marks: [
     { id: 'plus', kind: 'frame', color: 'teal', sel: '.chat-plus-menu' },
   ] },
-  { name: 'c4-antworten', url: '/hub/chat', steps: [['loaded'], ['wait', 2000], ['fn', openRoom('team:urLYs9iAs3RUBrYaDZY9ew')], ['fn', chat(`const m = d.messages.find(x => x.type === 'object'); d.reply(m); const b = document.querySelector('.chat-msg[data-seq="' + m.seq + '"]'); if (b) b.classList.add('tools-open');`)]], clip: '.chat-convo', marks: [
+  { name: 'c4-antworten', url: '/hub/chat', steps: [['loaded'], ['wait', 2000], ['fn', openRoom('team:urLYs9iAs3RUBrYaDZY9ew')], ['fn', chat(`const m = d.messages.find(x => x.type === 'object') || [...d.messages].reverse().find(x => !x.is_mine && x.body); d.reply(m); const b = document.querySelector('.chat-msg[data-seq="' + m.seq + '"]'); if (b) b.classList.add('tools-open');`)]], clip: '.chat-convo', marks: [
     { id: 'werkzeuge', kind: 'badge', n: 1, sel: '.chat-msg.tools-open .chat-msg-tools', at: 'l' },
     { id: 'antwort', kind: 'frame', color: 'teal', sel: '.chat-reply-bar' },
     { id: 'reaktion', kind: 'badge', n: 2, sel: '.chat-reactions', at: 'r' },

@@ -7,13 +7,13 @@
   "audience": "institut",
   "footerArea": "App",
   "stand": "28.12.2026",
-  "version": "1.7",
+  "version": "1.8",
   "nr": 4,
   "title": [
     "Kunden finden und",
     "die Kundenakte"
   ],
-  "subtitle": "Klickanleitung für die glatttHub-App — Kundenliste mit Suche, die native Kundenübersicht mit Karten, die zehn Bereiche der Kundenakte: Kundeninfos, Termine, Pakete, Dokumente, Behandlung, Vertrag, Forderungen, Kundenservice, Nachrichten, Kundenportal",
+  "subtitle": "Klickanleitung für die glatttHub-App — Kundenliste mit Suche und Filter, die native Kundenübersicht mit Karten, die zehn Bereiche der Kundenakte: Kundeninfos, Termine, Pakete, Dokumente, Behandlung, Vertrag, Forderungen, Kundenservice, Nachrichten, Kundenportal",
   "eyebrow": "App · Kunden",
   "notes": [
     "Seit 28.09.2026 sind **alle neun Bereiche** der Kundenseite nativ: Jede Karte der Übersicht öffnet ihren Bereich, die **Reiter-Leiste** oben wechselt seitlich, der Pfeil links führt zurück. Auf dem iPad steht der Bereich rechts neben der Übersicht."
@@ -43,10 +43,52 @@
         },
         {
           "n": 3,
-          "title": "Standort",
-          "text": "Die Liste folgt dem Standortfilter — „Alle Standorte“ zeigt alle Institute."
+          "title": "Filtern",
+          "text": "Der Knopf neben dem Suchfeld öffnet den **Filter** (nächste Seite)."
         }
       ]
+    },
+    {
+      "id": "kundinnen-filtern",
+      "h1": "Kundinnen filtern",
+      "sub": "Acht Gruppen, die sich kombinieren lassen. Der Knopf unten zeigt schon beim Antippen, wie viele Kundinnen übrig bleiben.",
+      "card": {
+        "title": "Filter",
+        "text": "Vertrag, Sitzungen, letzter Besuch …"
+      },
+      "left": {
+        "shot": "clients-filter-sheet-light"
+      },
+      "leftCaption": "Das Filterblatt mit der Trefferzahl am unteren Rand.",
+      "right": {
+        "shot": "clients-filtered-light"
+      },
+      "rightCaption": "Danach stehen die gewählten Filter als Marken über der Liste.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Auswählen",
+          "text": "**Standort, Vertrag, Sitzungen, letzter Besuch, nächster Termin, Körperzonen im Vertrag, Geschlecht, Alter.** In einer Gruppe reicht eine der gewählten Angaben, alle Gruppen zusammen müssen passen."
+        },
+        {
+          "n": 2,
+          "title": "Anzeigen",
+          "text": "Der Knopf unten nennt die Zahl der Treffer und schließt das Blatt."
+        },
+        {
+          "n": 3,
+          "title": "Filter entfernen",
+          "text": "Auf das **✕** an der Marke tippen oder im Blatt alles zurücksetzen."
+        },
+        {
+          "n": 4,
+          "title": "Suchen im Filter",
+          "text": "Das Suchfeld sucht nur in den gefilterten Kundinnen."
+        }
+      ],
+      "hint": {
+        "text": "**Standort** ist das Institut des laufenden Vertrags, sonst das des letzten Besuchs. **Nächster Termin** schaut vier Monate voraus."
+      }
     },
     {
       "h1": "Die Kundenübersicht",

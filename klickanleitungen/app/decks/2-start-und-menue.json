@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institut",
   "footerArea": "App",
-  "stand": "09.12.2026",
-  "version": "1.8",
+  "stand": "28.12.2026",
+  "version": "1.9",
   "nr": 2,
   "title": [
     "Startseite, Menü,",
@@ -292,7 +292,7 @@
         {
           "n": 1,
           "title": "Glocke antippen",
-          "text": "Das Fenster hängt an der Glocke (iPhone: Mehr → Mitteilungen). Jede Meldung trägt ein **Farb-Symbol** nach Anlass, ungelesene sind gold hinterlegt mit Punkt; **dringliche** stehen oben in Rot. Die tägliche Beratungs-Meldung zeigt heute, 7, 14 und 28 Tage als Kacheln."
+          "text": "Das Fenster hängt an der Glocke. Am iPhone sitzt sie im Mehr-Menü **oben links**; ungelesene Meldungen färben sie rot. Jede Meldung trägt ein **Farb-Symbol** nach Anlass, ungelesene sind gold hinterlegt mit Punkt; **dringliche** stehen oben in Rot. Die tägliche Beratungs-Meldung zeigt heute, 7, 14 und 28 Tage als Kacheln."
         },
         {
           "n": 2,

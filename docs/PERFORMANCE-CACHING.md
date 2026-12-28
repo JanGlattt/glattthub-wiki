@@ -199,6 +199,14 @@ $params, TTL, fn () => …, StatisticsCache::recipe($this, __FUNCTION__, [$reque
 - `ReportController::buildCancelledAppointmentsMonthlyFast`: korrelierte `NOT EXISTS`-Subquery durch LEFT-JOIN-Anti-Join ersetzt (Cold-Hit ~2s → ~1s lokal). Die übrigen `whereNotExists`-Stellen (Lazy-Load-Detailendpunkte) sind bewusst unverändert.
 - Neue Indizes (Migration `2026_07_08_100000`): `stats_historic_appointments (deleted, activation_state, appointment_date)`, `client_statistics (distance_to_branch_km)`.
 
+### Deadlocks in der Cache-Tabelle (seit 28.12.2026)
+
+Die Anfragebremse (`throttle:api`) zählt in der Tabelle `cache`. Zwei gleichzeitige Anfragen derselben Person konnten sich
+dort sperren (MySQL 1213), die Antwort war eine 500. Sichtbar wurde das als abgebrochene Formulare auf den iPads.
+`App\Support\DeadlockSafeDatabaseStore` (eingehängt im `AppServiceProvider` als Treiber `database`) wiederholt `add`,
+`many` und `increment`/`decrement` bis zu viermal, außer innerhalb einer offenen Transaktion: Die hat MySQL bereits
+zurückgerollt. Nachweis: `DeadlockSafeDatabaseStoreTest`.
+
 ### Cache-Tabellen-Pruning
 
 Der `database`-Cache-Driver räumt abgelaufene Rows nicht selbst auf. `php artisan cache:prune-expired` löscht sie (Tabellen `cache` + `cache_locks`). Prod: Cloud Scheduler → `POST /api/cron/prune-expired-cache` täglich.

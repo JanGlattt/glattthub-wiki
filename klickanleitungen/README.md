@@ -144,6 +144,11 @@ schlucken, wie es ist.
   Schlüsseldatei, nichts im Repo. `KLICK_IAP=0` schaltet den Header ab (lokal ist er ohnehin
   aus). Läuft der Token-Abruf auf `PERMISSION_DENIED`, fehlt die Rolle oder sie ist noch nicht
   propagiert (einige Minuten nach der Vergabe).
+- **Übersichten mit vielen Kundinnen (Terminliste, Zeitachse, Kundenliste):** `shared/lib/beispielnamen.cjs`
+  tauscht Namen, Kundennummern, Kontaktdaten und Teamnamen schon in den JSON-Antworten gegen Beispiele.
+  Dazu `L.launch({ ohneWorker: true })`: Anfragen aus dem Service Worker laufen sonst am Austausch vorbei
+  und das Bild zeigt echte Namen. Vorbilder: `terminansicht/scripts/reshoot-liste.cjs`,
+  `kundenverwaltung/scripts/reshoot-filter.cjs`.
 - **Prod nur lesend, als Institute-Konto:** `KLICK_PIN=1234` statt E-Mail/Passwort meldet
   das Institute-Konto an (`state.<host>.json` je Umgebung — vor einem Wechsel des Kontos
   löschen, sonst läuft die alte Sitzung weiter). So entstehen Grundlagen, Kundenverwaltung

@@ -557,6 +557,9 @@ Seit 11.10.2026 (Jan): Die Seite `/hub/chat` hat **keinen Seitenkopf** — die C
 (`.chat-shell`) füllt die Höhe bis zum unteren Rand wie die Seitenleiste
 (`100dvh − Layout-Offsets`, Mindesthöhe 30 rem, darunter scrollt die Seite). „Neuer Chat“ ist der
 goldene Stift (`.chat-new-btn`) in der Werkzeugleiste der Liste, die Erklärung das ⓘ daneben.
+**Schwebender Rahmen (Jan, 28.12.2026, beide Designs):** Kopf und Eingabe liegen als Kapseln über dem Verlauf (`.chat-convo-top`,
+`.chat-convo-bottom`), die Nachrichten laufen dahinter durch. `keepBottomPinned()` misst beide Höhen per `ResizeObserver` in
+`--chat-top` und `--chat-bottom`; wer „oben im Bild“ rechnet, zieht `floatTop()` ab. Die Flächen sind fast deckend, kein `backdrop-filter`.
 **Suche im Kopf der Unterhaltung** (`roomSearch` in `chat.js`): Die Lupe ersetzt den Titel durch
 ein Feld, `GET /suche?q=&raum={id}` liefert Treffer nur dieses Raums, die Leiste
 `.chat-inline-search` unter dem Kopf springt per `jumpTo(seq)`; Esc/✕ schließt, Raumwechsel
@@ -711,6 +714,8 @@ Anrufe), `tests/js/chat-call.test.mjs` (Epochen, Spur, Endtexte), `ios/glatttHub
 
 ## Changelog
 
+- **28.12.2026** — Schwebender Rahmen der Unterhaltung in Web und App (Befund 419). Behoben: Die Frist der Lesebestätigung in Ankündigungen war im
+  Web nie zu sehen (`x-if` zeichnet nur ein Wurzelelement).
 - **15.11.2026** — Fehler-Räume (`laser_error`) je Laserfehler mit angehefteter Fehlerkarte in Web und App;
   Raum-Payload trägt `subject`.
 - **22.10.2026 (robuster und glatter)** — Abgleich-Fehler der App behoben und überwacht, Torwächter bei abgelaufener Sitzung, Sticker/GIF mit

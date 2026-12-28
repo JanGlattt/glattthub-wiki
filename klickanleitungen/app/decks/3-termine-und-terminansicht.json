@@ -7,35 +7,35 @@
  "audience": "institut",
  "footerArea": "App",
  "stand": "28.12.2026",
- "version": "1.25",
+ "version": "1.26",
  "nr": 3,
  "title": [
   "Termine und die",
   "Terminansicht"
  ],
- "subtitle": "Klickanleitung für die glatttHub-App — Terminliste und Kalender, den Termin beginnen, Einstellungszettel, Formulare, Aktionscode oder Weihnachtssitzung, Direkt behandeln, Folgetermin und Verlegen",
+ "subtitle": "Klickanleitung für die glatttHub-App — Terminliste und Zeitachse, den Termin beginnen, Einstellungszettel, Formulare, Aktionscode oder Weihnachtssitzung, Direkt behandeln, Folgetermin und Verlegen",
  "eyebrow": "App · Termine",
  "notes": [
-  "Die Terminseite ist nativ: **Liste** mit Kennzahlen und **Kalender**, umschaltbar. Ein Tipp öffnet die **Terminansicht** — auf dem iPad quer als zweispaltige Ansicht über dem Menü.",
+  "Die Terminseite ist nativ: bei **einem Standort** eine **Zeitachse** wie in Phorest, bei **„Alle Standorte“** eine kompakte **Liste**. Ein Tipp öffnet die **Terminansicht** — auf dem iPad quer als zweispaltige Ansicht über dem Menü.",
   "Die Terminansicht macht dasselbe wie im Browser: **Termin beginnen**, Einstellungszettel, Formulare ausfüllen, direkt behandeln, Folgetermin buchen, verlegen, beenden — nur schneller und mit Ziffernblock.",
   "Regel wie im Hub: Ein Termin läuft nur, wenn **„Termin beginnen“** gedrückt wurde. Erst dann sind Zettel und Behandlung frei."
  ],
  "pages": [
   {
-   "h1": "Terminliste und Kalender",
-   "sub": "Die native Terminseite: Kennzahlen oben, darunter die Termine des Tages als Karten; das Segment wechselt zwischen Liste, Beratungen und Kalender.",
+   "h1": "Terminliste und Zeitachse",
+   "sub": "Ist genau ein Standort gewählt, siehst du den Tag als Zeitachse wie in Phorest. Bei „Alle Standorte“ steht hier die kompakte Liste.",
    "card": {
     "title": "Terminseite",
-    "text": "Liste, Beratungen, Kalender, Tag wechseln"
+    "text": "Zeitachse, Liste, Kennzahlen, Tag wechseln"
    },
    "left": {
     "shot": "appointments-list"
    },
-   "leftCaption": "Die Liste auf dem iPhone — Kopf mit Datum und Standort, darunter die Karten mit Zeit, Kundin, Services und Status.",
+   "leftCaption": "Die Liste heute: **Vorbei** ist zugeklappt, dann **Jetzt** und **Als Nächstes**.",
    "right": {
-    "shot": "appointments-calendar"
+    "shot": "appointments-timeline"
    },
-   "rightCaption": "Der **Kalender** zeigt die Räume nebeneinander; ein Tipp auf einen Block öffnet den Termin.",
+   "rightCaption": "Die **Zeitachse**: Räume und Personen nebeneinander wie in Phorest, die rote Linie ist die aktuelle Uhrzeit.",
    "steps": [
     {
      "n": 1,
@@ -44,18 +44,28 @@
     },
     {
      "n": 2,
-     "title": "Segment",
-     "text": "**Alle / Beratungen / Kalender** — Beratungen zeigt nur Beratungsgespräche mit Status."
+     "title": "Liste oder Zeitachse",
+     "text": "Der Umschalter ist da, sobald **ein** Standort gewählt ist. Die App merkt sich deine Wahl."
     },
     {
      "n": 3,
-     "title": "Karte lesen",
-     "text": "Zeit, Kundin, Services, Raum, Status-Kante (grün = bezahlt/erledigt, gold = läuft). **Antippen** öffnet die Terminansicht. Der **WhatsApp-Knopf** auf der Karte (oder die Wisch-Aktion) öffnet den Chat mit der Kundin in der App — siehe „Kunden 4“."
+     "title": "Termin öffnen",
+     "text": "**Antippen** öffnet die Terminansicht. Auf dem iPad zeigt die Liste rechts erst eine Kurzinfo, dort führt **„Termin öffnen“** weiter."
     },
     {
      "n": 4,
-     "title": "Aktualisieren",
-     "text": "Nach unten ziehen. Die Liste merkt sich Tag und Standort."
+     "title": "Mehr zum Termin",
+     "text": "**Lange drücken** zeigt Anrufen, WhatsApp, Verlegen und Absagen."
+    },
+    {
+     "n": 5,
+     "title": "Freie Zeit antippen",
+     "text": "In der Zeitachse öffnet das **„Termin buchen“** mit Raum und Uhrzeit. Reicht die Lücke nicht für die Dauer, rückt die Startzeit etwas nach vorn."
+    },
+    {
+     "n": 6,
+     "title": "Kennzahlen",
+     "text": "Die schmale Zeile zeigt Beratungen, Körperzonen und No-Shows. Ein Tipp klappt die Einzelheiten auf."
     }
    ]
   },
@@ -82,18 +92,18 @@
     },
     {
      "n": 2,
-     "title": "Mitarbeiterin",
-     "text": "Unter dem Timer: Wer behandelt. Antippen ändert die Zuordnung (schreibt nach Phorest). Daneben seit November 2026 **„No Show / Stornieren“**: kurzfristig abgesagt oder nicht gekommen → Absage-Spalte, Stornieren → nur mit Begründung, wenn es weniger als 24 Stunden sind. In der Terminliste geht das auch per Wischen nach links — dort stehen **No Show** und **Verlegen** nebeneinander, und im No-Show-Blatt führt **„Stattdessen umbuchen“** direkt zum Verlegen. Laufende Termine („Im Gange“) lassen sich weder absagen noch verlegen; bei No-Shows steht die Uhrzeit in der Liste in Rot. In der Notiz-Karte der Übersicht lässt sich außerdem jederzeit eine **Notiz zu diesem Termin** hinzufügen, ohne ihn zu beenden."
+     "title": "Mitarbeiterin, Absagen",
+     "text": "Unter dem Timer: Wer behandelt, antippen ändert es. Daneben **„No Show / Stornieren“**: kurzfristig abgesagt oder nicht gekommen → Absage-Spalte; Stornieren unter 24 Stunden nur mit Begründung. In der Liste geht das per Wischen nach links."
     },
     {
      "n": 3,
      "title": "Register",
-     "text": "**Übersicht, Zettel, Formulare, Verlauf** — auf dem iPhone als Reiter oben. Bei einem **Beratungstermin** trägt die Kachel „Einstellungszettel“ das Abzeichen **„Achseln mitbehandelt?“**: Wurden die Achseln direkt mitgemacht, kommen die Werte dort hinein wie bei jeder Behandlung — das Abzeichen wird grün, sobald die Zone erfasst ist."
+     "text": "**Übersicht, Zettel, Formulare, Verlauf** — auf dem iPhone als Reiter oben. In der Notiz-Karte fügst du jederzeit eine **Notiz zu diesem Termin** hinzu. Beim Beratungstermin erinnert **„Achseln mitbehandelt?“** an den Einstellungszettel."
     },
     {
      "n": 4,
      "title": "Termin beenden",
-     "text": "Unten links. Die App prüft, ob alles erfasst ist, fragt nach der Notiz und schließt den Termin als bezahlt (PAID) ab. **Nur bei Ganzkörper:** Nach einem Abschluss kommt vorher die Pflichtfrage **„Wie viel Extrazeit für die erste Sitzung?“**; nach einer Sitzung mit Extrazeit prüft die App gebucht gegen gebraucht (ab **„Termin beginnen“**) und schlägt bei mindestens 15 Minuten Abweichung vor, die Extrazeit für den nächsten Termin zu kürzen — **„Beibehalten“** oder **„Übernehmen“**. **Bei einem Beratungstermin** ohne Vertrag fragt das Notiz-Blatt außerdem das **Ergebnis der Beratung** ab (Neuer Termin, Überlegt noch, Nicht behandelbar, Sonstiges — Pflicht); mit Vertrag erfasst die App „Vertrag abgeschlossen“ selbst (App 27)."
+     "text": "Unten links. Die App prüft, ob alles erfasst ist, fragt nach der Notiz und schließt den Termin als bezahlt ab. **Bei Ganzkörper** fragt sie außerdem nach der Extrazeit, **bei einer Beratung ohne Vertrag** nach dem Ergebnis (Pflicht, App 27)."
     }
    ],
    "hint": {

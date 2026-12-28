@@ -6,8 +6,8 @@
  "of": 31,
  "audience": "institut",
  "footerArea": "App",
- "stand": "02.11.2026",
- "version": "1.9",
+ "stand": "28.12.2026",
+ "version": "1.10",
  "nr": 12,
  "title": [
   "Termin buchen",
@@ -16,7 +16,7 @@
  "subtitle": "Klickanleitung für die glatttHub-App — Bestandskunde oder Neukunde, Institut, Beratung oder Behandlung aus dem Paket, einen der vorgeschlagenen Termine buchen und direkt zum neuen Termin springen",
  "eyebrow": "App · Termine",
  "notes": [
-  "**Termin buchen** öffnest du über das goldene **+** oben in der Terminliste oder über **Termin** in der Kundenübersicht — dann ist die Kundin schon eingetragen. Auf dem iPad mit Tastatur geht es auch mit **⌘N**. Die Seite sehen alle mit dem Recht, Termine zu buchen; **Neukunden** anlegen darf, wer Kunden anlegen darf.",
+  "**Termin buchen** öffnest du über das goldene **+** oben in der Terminliste über einen Tipp auf eine **freie Zeit** in der Zeitachse oder über **Termin** in der Kundenübersicht — dann ist die Kundin schon eingetragen. Auf dem iPad mit Tastatur geht es auch mit **⌘N**. Die Seite sehen alle mit dem Recht, Termine zu buchen; **Neukunden** anlegen darf, wer Kunden anlegen darf.",
   "Folgetermin und Verlegen aus einem laufenden Termin heraus bleiben wie gewohnt in der Terminansicht (App 3). Diese Seite ist für alles andere: die Kundin ruft an, steht am Tresen oder hat gerade keinen Termin."
  ],
  "pages": [

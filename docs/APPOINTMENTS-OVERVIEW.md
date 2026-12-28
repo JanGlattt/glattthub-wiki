@@ -43,8 +43,8 @@ Schritt steht im Nutzerhandbuch.
 > Abschnitt „Native Terminseite".
 
 **Was die Seite leistet.** Die Terminübersicht zeigt die Termine des gewählten Tages — wahlweise
-als Karten-Liste (alle Standorte oder ein Standort) oder, bei gewähltem Standort, als
-Tageskalender mit einer Spalte je Mitarbeiterin und roter „Jetzt"-Linie. Der Standortfilter der
+als Zeitachse mit den Spalten aus Phorest (Standard bei genau einem Standort) oder als Liste, die sich
+heute in Vorbei, Jetzt und Als Nächstes teilt (alle Standorte). Der Standortfilter der
 Seitenleiste gilt für Liste, Kalender und Kennzahlen gleichermaßen. Jede Karte zeigt Uhrzeit,
 Kundin (Link ins Profil), Institut und Mitarbeiterin, Kontakt-Symbole, die aufklappbare
 Behandlungsliste und bei Beratungen die Terminnotiz; ein Klick auf „Termin öffnen" (oder auf
@@ -91,8 +91,8 @@ Bedienung: [Terminansicht 9](https://hilfe.hub.glattt.com/terminansicht/9/).
 | **"Heute"-Button** | Schneller Rücksprung zum heutigen Tag (nur sichtbar, wenn ein anderer Tag gewählt ist) |
 | **Filialfilter** | Termine nach Filiale filtern (Sidebar) — gilt auch für die KPI-Karten |
 | **Beratungs-Filter** | Button um nur Beratungsgespräche anzuzeigen |
-| **Ansichts-Wechsel** | Toggle zwischen Listen- und Kalenderansicht |
-| **Tageskalender** | Spalten pro Mitarbeiter mit Zeitachse (bei ausgewählter Filiale) |
+| **Ansichts-Wechsel** | Umschalter Liste/Zeitachse, je Gerät gemerkt |
+| **Zeitachse** | Räume und Personen wie in Phorest, Tipp auf freie Zeit bucht (bei genau einem Standort) |
 | **Status-Indikator** | Farbcodierte linke Kante zeigt Terminstatus |
 | **No-Show-Erkennung** | Erweiterte Logik inkl. überfälliger Termine und "Absage"-Pseudo-Mitarbeitern |
 | **Beratungs-Badge** | Goldenes Badge kennzeichnet Beratungsgespräche; bei Abschluss inkl. Anzahl der verkauften Körperzonen (z.B. "Beratung · 4 Zonen") |
@@ -107,7 +107,9 @@ Bedienung: [Terminansicht 9](https://hilfe.hub.glattt.com/terminansicht/9/).
 
 ### KPI-Karten (Beratungen des Tages)
 
-Über der Terminliste zeigen drei Karten die wichtigsten Beratungs-Kennzahlen des **ausgewählten Tages** (Standard: heute). Sie reagieren auf den Filialfilter der Sidebar und aktualisieren sich bei jedem Tages- oder Filialwechsel.
+> Seit 28.12.2026 eine schmale Zeile mit Beratungen, Körperzonen und No-Shows; ein Tipp klappt die Unterzeilen aus der Tabelle auf.
+
+Über der Terminliste stehen die wichtigsten Beratungs-Kennzahlen des **ausgewählten Tages** (Standard: heute). Sie reagieren auf den Filialfilter der Sidebar und aktualisieren sich bei jedem Tages- oder Filialwechsel.
 
 | Karte | Wert | Unterzeile |
 |-------|------|------------|
@@ -174,32 +176,28 @@ Kalender navigieren einheitlich auf die eigenständige **Split-View-Terminansich
 kein Overlay/iframe-Modal mehr; der Zurück-Button der Detailseite führt zur Terminübersicht zurück
 (Details: [APPOINTMENT-VIEW.md](APPOINTMENT-VIEW.md)).
 
-#### Kalenderansicht (Tageskalender)
+#### Heute: Vorbei, Jetzt, Als Nächstes (seit 28.12.2026)
 
-Bei Auswahl einer **einzelnen Filiale** erscheint ein View-Toggle (Liste/Kalender; bei "Alle Filialen" nicht sichtbar). Der Kalender zeigt:
+Am heutigen Tag teilt sich die Liste in **Vorbei** (zugeklappt, Zähler am Kopf), **Jetzt** und **Als Nächstes**. An anderen
+Tagen steht die Liste durchgehend. Die Zeilen sind kompakt; auf dem iPhone passt damit etwa das Doppelte auf einen Bildschirm.
 
-- **Eine Spalte pro Mitarbeiter** mit Avatar und Name (jeder Mitarbeiter mit Terminen am Tag)
-- **Zeitachse links** (volle und halbe Stunden, 08:00–20:00 Uhr)
-- **Termine als Blöcke** positioniert nach Uhrzeit
-- **Höhe = Dauer** des Termins (1 Stunde = 60px)
-- **Rote "Jetzt"-Linie** bei heutigem Datum (nur wenn die aktuelle Uhrzeit zwischen 08:00 und 20:00 liegt)
-- **Klick auf Termin** → öffnet die Terminansicht
-- Farben der Blöcke wie die Kartenkanten (siehe [Status-Farben](#status-farben)); Beratungstermine gold mit Rahmen
+#### Zeitachse (Standard bei genau einem Standort, seit 28.12.2026)
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│ Zeit  │  👤 Anna Meyer   │  👤 Max Schmidt  │  👤 Lisa Krug │
-├───────┼──────────────────┼──────────────────┼───────────────┤
-│ 09:00 │ ████████████████ │                  │               │
-│ 09:30 │ ████████████████ │ ███████████████  │               │
-│ 10:00 │                  │ ███████████████  │ ████████████  │
-│ 10:30 │ ████████████████ │                  │ ████████████  │
-│─────────── JETZT ─────────────────────────────────────────  │
-│ 11:00 │ ████████████████ │ ███████████████★ │               │
-│ 11:30 │                  │                  │               │
-└─────────────────────────────────────────────────────────────┘
-  ★ = Beratungsgespräch (gold)
-```
+Ist genau ein Standort gewählt, öffnet die Seite als Zeitachse, weil die Teams diese Sicht aus Phorest kennen
+(Entscheidung Jan, 28.12.2026). Der Umschalter Liste/Zeitachse bleibt; die Wahl merkt sich das Gerät. Bei „Alle Standorte“ gibt es nur
+die Liste.
+
+- **Spalten wie in Phorest:** Raum-Spalten stehen immer da, auch leer; Personen erscheinen nur mit Terminen. Wer Schicht hat, steht als
+  Marke über der Achse. Phorest liefert keine Reihenfolge, sortiert wird nach Raumnummer.
+- **Tipp auf einen Termin** öffnet ihn; Anrufen, WhatsApp, Verlegen und Absagen stehen im Menü des Blocks.
+- **Tipp auf freie Zeit** öffnet „Termin buchen“ mit Raum und Uhrzeit. Reicht die Lücke ab dort nicht für die Dauer, nimmt
+  `fitStart` die späteste passende Startzeit derselben Lücke (JS und Swift gleich halten).
+- **Kein Ziehen:** Verlegt wird über das Buchungsblatt.
+- Rote „Jetzt“-Linie am heutigen Tag.
+
+**Technik:** `GET /phorest/day-columns` (`PhorestController::dayColumns`) liefert Spalten, Schichten und Öffnungszeit aus
+`App\Services\Appointments\DayColumnsService`; die App bekommt dieselben Daten im Feld `schedule` von `GET /api/app/appointments`.
+Gezeichnet wird im Web nur in `public/js/appointments-timeline.js`. Tests: `DayColumnsTest`, `AppAppointmentsTest`.
 
 ### Beratungs-Filter
 
@@ -571,22 +569,28 @@ AND is_active = 1;
 **Mögliche Ursachen:**
 - Keine Filiale ausgewählt (View-Toggle nicht sichtbar)
 - Keine Termine für das gewählte Datum
-- Mitarbeiter-Daten fehlen in der API-Antwort
+- `GET /phorest/day-columns` liefert keine Spalten (Raum in Phorest ohne „BI.01“-Muster angelegt)
 
 **Lösung:**
 - Wähle eine spezifische Filiale (nicht "Alle Filialen")
 - Prüfe ob Termine für den Tag existieren
-- Browser-Konsole auf `staffMap` prüfen
+- Antwort von `/phorest/day-columns` im Netzwerk-Reiter prüfen
 
 #### "Jetzt"-Linie nicht sichtbar
 
 **Ursache:** Die rote Linie erscheint nur, wenn:
 - Das ausgewählte Datum **heute** ist
-- Die aktuelle Uhrzeit zwischen 08:00 und 20:00 liegt
+- Die aktuelle Uhrzeit innerhalb der Achse liegt (Öffnungszeit, erweitert um Termine außerhalb)
 
 ---
 
 ## Changelog
+
+### Dezember 2026
+
+- ✨ **Neu (28.12.2026, TestFlight 415):** Zeitachse mit den Phorest-Spalten als Standard bei genau einem Standort, Buchen per Tipp auf freie Zeit;
+  Liste heute mit Vorbei/Jetzt/Als Nächstes; Kennzahlen als schmale Zeile
+- 🐛 **Fix:** Im Tageskalender von „Termin buchen“ stand die gewählte Zeit golden in jeder Raum-Spalte (`x-show` neben `:style` als Zeichenkette)
 
 ### September 2026
 

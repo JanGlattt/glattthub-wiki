@@ -16,7 +16,7 @@ const HIDE_CSS = '.env-badge{display:none!important}';
 
 async function launch(opts = {}) {
   const browser = await chromium.launch({ headless: opts.headless !== false, args: ['--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--disable-features=CalculateNativeWinOcclusion'] });
-  const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1180, height: 820 }, deviceScaleFactor: 2, colorScheme: 'light', locale: 'de-DE', timezoneId: 'Europe/Berlin', storageState: fs.existsSync('state.json') && !opts.fresh ? 'state.json' : undefined, extraHTTPHeaders: iap.headers(BASE) });
+  const ctx = await browser.newContext({ serviceWorkers: opts.ohneWorker ? 'block' : 'allow', viewport: opts.viewport || { width: 1180, height: 820 }, deviceScaleFactor: 2, colorScheme: 'light', locale: 'de-DE', timezoneId: 'Europe/Berlin', storageState: fs.existsSync('state.json') && !opts.fresh ? 'state.json' : undefined, extraHTTPHeaders: iap.headers(BASE) });
   const page = await ctx.newPage();
   await page.addInitScript(() => { try { localStorage.setItem('glattthub-theme','light'); localStorage.setItem('bertGreetingShown', new Date().toISOString().slice(0,10)); } catch(e){} });
   await page.addInitScript(() => { window.S = () => Alpine.$data(document.querySelector('.apt-detail')); window.F = () => Alpine.$data(document.querySelector('[x-data^="formFill"]')); window.T = () => Alpine.$data(document.querySelector('[x-data^="treatmentSettings"]')); });

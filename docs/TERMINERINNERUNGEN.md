@@ -418,7 +418,7 @@ es wird nichts versendet und kein Link erzeugt.
 ### Datenfluss
 
 ```
-sync:upcoming-appointments (15-min kurz --days=8, nachts 03:10 voll --days=35)
+sync:upcoming-appointments (15-min kurz --days=8, nachts 03:10 voll 120 Tage)
   Phorest → upcoming_appointments (alle Terminarten, Storno-Tracking wie
   upcoming_consultations: activationState/deleted + „verschwunden"-Erkennung,
   begrenzt auf das synchronisierte Datumsfenster)
@@ -589,7 +589,9 @@ Dynamic-URL-Buttons gehen ebenso (`booking_token` / `voucher_token`).
 - **Cloud Scheduler** (Region `europe-west3`, `--max-retry-attempts=3`,
   Ziel `https://hub.glattt.com`, Header `X-Cron-Token`):
     - `/api/cron/sync-upcoming-appointments` alle 15 Min (Minute 4/19/34/49);
-      nächtlich 03:10 zusätzlich mit Body `{"days": 35}`
+      nächtlich 03:10 ein voller Lauf über `UpcomingAppointment::HORIZON_DAYS` = 120 Tage. Der Zeitraum steht seit 28.12.2026 im
+      Code: Der Scheduler schickt seinen Körper als `octet-stream`, Laravel liest ihn nicht, der frühere Wert 35 kam deshalb nie an und
+      es blieb bei 8 Tagen.
     - `/api/cron/dispatch-appointment-reminders` alle 15 Min (Minute 7/22/37/52)
 - Der Selfservice-Link läuft über den **öffentlichen Backend-Service ohne IAP**
   (`/shared/booking/*` ist dort bereits ausgenommen — kein neuer Pfad nötig).
