@@ -13,8 +13,8 @@
   "subtitle": "Klickanleitung für den glatttHub — eigene Kacheln, Kennzahlen, Schnellzugriffe und Neuigkeiten",
   "eyebrow": "Grundlagen · Startseite",
   "footerArea": "Grundlagen",
-  "stand": "09.12.2026",
-  "version": "1.2",
+  "stand": "28.12.2026",
+  "version": "1.3",
   "notes": [
     "Die Startseite ist **persönlich** — jede stellt sie sich so zusammen, wie sie sie braucht.",
     "Was hier steht, sind **Verknüpfungen auf bestehende Auswertungen** — die Zahlen entstehen nicht hier.",
@@ -74,7 +74,7 @@
         {
           "n": 1,
           "title": "Zeitleiste lesen",
-          "text": "Jeder Balken ist ein Beratungsgespräch oder eine Probebehandlung: **türkis** = stattgefunden, türkis umrandet = läuft, weiß = offen, **gold** = No-Show. Das eigene Institut ist türkis umrahmt."
+          "text": "Jeder Balken ist ein Beratungsgespräch: **türkis** = stattgefunden, türkis umrandet = läuft, weiß = offen, **gold** = No-Show. Das eigene Institut ist türkis umrahmt."
         },
         {
           "n": 2,

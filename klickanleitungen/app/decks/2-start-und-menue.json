@@ -7,7 +7,7 @@
   "audience": "institut",
   "footerArea": "App",
   "stand": "28.12.2026",
-  "version": "1.9",
+  "version": "2.0",
   "nr": 2,
   "title": [
     "Startseite, Menü,",
@@ -16,89 +16,126 @@
   "subtitle": "Klickanleitung für die glatttHub-App — die Startseite mit Kennzahlen, die Seitenleiste auf dem iPad, die Tab-Leiste auf dem iPhone, Standort wechseln, suchen, Mitteilungen lesen, abmelden",
   "eyebrow": "App · Start & Menü",
   "notes": [
-    "Die **Startseite** ist nativ: Tagesstreifen, Kennzahlen mit Trend, Beratungsgespräche, Bonus-Stand, Mitteilungen und Schnellzugriff — je nach Rolle unterschiedlich zusammengestellt.",
+    "Die **Startseite** zeigt oben das Foto deines Instituts mit der wichtigsten Zahl oder deinen Zielen, darunter wenige Karten zum **Durchwischen** — je nach Aufgabe in drei Fassungen: Überblick, Leitung, Mitarbeiterin.",
     "Auf dem **iPad** ersetzt eine Seitenleiste das Web-Menü; auf dem **iPhone** gibt es die Tab-Leiste unten mit „Mehr“ für alle übrigen Bereiche.",
     "**Standort, Suche und Mitteilungen** sitzen oben in der Leiste — die Suche öffnet ein Suchfenster über dem Inhalt, wie Spotlight."
   ],
   "pages": [
     {
-      "h1": "Die Startseite",
-      "sub": "Kennzahlen des Tages, Trend zur Vorwoche, Beratungsgespräche, dein Bonus-Stand und der Schnellzugriff — alles auf einen Blick, ziehen zum Aktualisieren.",
+      "h1": "Die Startseite im Überblick",
+      "sub": "Für Büro und Geschäftsführung: der Tag über alle Institute im Kopfbild, darunter Institute, Monatszahlen und die neueste Mitteilung.",
       "card": {
         "title": "Startseite",
-        "text": "Kennzahlen, Beratungen, Bonus, Schnellzugriff"
+        "text": "Überblick über alle Institute"
       },
       "left": {
-        "shot": "cockpit-ipad-land"
+        "shot": "home-ueberblick-hell"
       },
-      "leftCaption": "Die Startseite im iPad-Querformat: Kennzahlen als Raster mit ⓘ, darunter Beratungsgespräche und die Mitteilungen — je Meldung eine Zeile mit Symbol nach Anlass.",
+      "leftCaption": "Startseite im Überblick (Beispieldaten): Kopfbild mit den KPZ des Tages, die Leiste mit den Tageswerten und die Karten zum Durchwischen.",
       "steps": [
         {
           "n": 1,
-          "title": "Kennzahlen lesen",
-          "text": "Jede Kachel zeigt den Wert, den **Trend** (Pfeil und Prozent) und eine kleine Verlaufslinie. Das **ⓘ** neben „Kennzahlen“ erklärt je Kennzahl, womit verglichen wird — Vorperiode, Schnitt der letzten 12 Monate oder Prognose — und für welchen Zeitraum. Antippen einer Kachel öffnet den passenden Bericht."
+          "title": "Standort wählen",
+          "text": "Der Knopf oben im Bild nennt den Standort. Wählst du ein Institut, wechselt das **Foto**, und alle Zahlen gelten für dieses Institut."
         },
         {
           "n": 2,
-          "title": "Beratungsgespräche",
-          "text": "**Heute, Morgen, 7 Tage, bis Monatsende** — die Zahlen kommen aus Phorest, Ø ist der Tagesschnitt."
+          "title": "Tageswerte",
+          "text": "Im Bild stehen die heute verkauften **KPZ** und der Abstand zum üblichen Wochentag. Die Leiste darunter nennt **Verträge, Beratungen** (stattgefunden/geplant)**, No-Shows** und die Beratungen von **morgen**."
         },
         {
           "n": 3,
-          "title": "Schnellzugriff",
-          "text": "Die Kacheln unten: Termine, Kunden, Berichte, Kunde suchen, glatttBert — und **Laser-Wartung**, wenn du Wartungen durchführst („App 5“)."
+          "title": "Karten wischen",
+          "text": "Karten mit **Punkten** haben mehrere Seiten: seitlich wischen oder auf die Punkte tippen. Bei den Instituten sind das Monat und heute."
         },
         {
           "n": 4,
-          "title": "Mitteilungen",
-          "text": "Die letzten fünf Meldungen, je eine Zeile: **Symbol** nach Anlass (Lastschrift, Widerruf, Laser …), Titel · Kurztext, rechts die Uhrzeit; ungelesene tragen einen blauen Ring am Symbol. **Alle ›** öffnet die Mitteilungszentrale."
+          "title": "Monatszahlen",
+          "text": "Durchwischen zeigt **KPZ, geplante Beratungen** (heute, morgen, 7 und 14 Tage)**, No-Show, Konversion** und **KPZ je Beratung**."
         },
         {
           "n": 5,
           "title": "Aktualisieren",
-          "text": "Nach unten ziehen lädt alles neu. Unten steht, von wann der Stand ist."
+          "text": "Nach unten ziehen lädt alles neu. Ganz unten steht, von wann der Stand ist."
         }
       ],
       "hint": {
-        "text": "**Je Rolle anders:** Was auf der Startseite steht, legt das Büro im Admin-Backend fest („App-Startseite je Rolle“). Fehlt dir eine Kachel, frag dort nach."
+        "text": "**Je Rolle anders:** Welche der drei Fassungen du siehst, legt das Büro im Admin-Backend fest („App-Startseite je Rolle“). Zahlen ohne Berechtigung fehlen."
       }
     },
     {
-      "h1": "Startseite für Mitarbeiterin und Leitung",
-      "sub": "Wer einen persönlichen Bonus hat, sieht ihn groß: eine Karte je Ziel mit Level, Serie und Tagesziel. Die Leitung sieht zusätzlich die Zeitdiamanten des Tages und ihr Team aus der Tagesmessung. Kennzahlen-Karussell und KPZ-Chart gibt es für diese Rollen nicht mehr.",
+      "h1": "Startseite für Leitung und Mitarbeiterin",
+      "sub": "Im Kopfbild stehen die Ziele zum Durchwischen. Darunter sieht die Leitung ihr Team, die Mitarbeiterin die nächsten Termine im Institut.",
       "card": {
-        "title": "Bonus zuerst",
-        "text": "Level, Serie, Tagesziel, Team"
+        "title": "Ziele zuerst",
+        "text": "Ziele, Team, nächste Termine"
       },
       "left": {
-        "shot": "cockpit-leitung-light"
+        "shot": "home-leitung-hell"
       },
-      "leftCaption": "Startseite einer Leitung: oben „Zeitdiamanten heute“ mit laufendem No-Show-Bingo, darunter je Ziel eine goldene Bonus-Karte mit Ring, das Team mit laufendem Monat (gold) und Vormonat (grau), unten Laser-Wartung und Laser-Fehler.",
+      "leftCaption": "**Leitung** (Beispieldaten): Leitungsziele, Leitungsbonus, Mein Team, Bewertungen und Konversion.",
+      "right": {
+        "shot": "home-team-hell"
+      },
+      "rightCaption": "**Mitarbeiterin** (Beispieldaten): eigene Ziele, nächste Termine im Institut, Bewertungen.",
       "steps": [
         {
           "n": 1,
-          "title": "Zeitdiamanten heute (Leitung)",
-          "text": "Beratungsgespräche **aller Institute**: je Institut, wie viele stattgefunden haben, offen sind oder ausgefallen sind. Ein No-Show ist ein **Zeitdiamant** („frei bis 14:45“) — Zeit zum Üben. Sind zwei Institute gleichzeitig frei, steht oben **„No-Show-Bingo“** mit der gemeinsamen Zeit; darunter mögliche Fenster am restlichen Tag. Auf dem iPad als Zeitleiste, auf dem iPhone als Liste. Die Karte zeigt nur an; zum Aktualisieren die Seite nach unten ziehen."
+          "title": "Ziele durchwischen",
+          "text": "Seitlich über das Ziel im Bild wischen: je Ziel **Stand, Zielwert und Ring**. Ein Tipp öffnet das Bonus-Board („App 6“)."
         },
         {
           "n": 2,
-          "title": "Bonus-Karte",
-          "text": "Je Ziel eine Karte — auf dem iPhone **wischen**, Punkte darunter zeigen die Position: **Ist / Ziel**, die Stufe (**Bronze ab 100 %, Silber 120 %, Gold 135 %, Diamant 150 %**), was bis zur nächsten Stufe fehlt, die **Serie** (Monate in Folge am Ziel) und das **Tagesziel** — so viel pro verbleibendem Arbeitstag bis 100 %. Ist das Ziel geschafft, ist der Ring geschlossen und die Karte trägt das Abzeichen **„Ziel erreicht“**. Tipp öffnet das Bonus-Board."
+          "title": "Mein Team (Leitung)",
+          "text": "Erste Seite: verkaufte **KPZ** je Mitarbeiterin heute und im Monat. Zweite Seite: **Behandlungen** mit Terminen, Zeit und Auslastung."
         },
         {
           "n": 3,
-          "title": "Nicht mehr erreichbar",
-          "text": "Ab **11 Fehltagen** im Monat gibt es für ein Ziel keinen Bonus mehr — die Karte wird **grau** und steht zuletzt („Nicht mehr erreichbar · Fehltage“). Die übrigen Ziele laufen normal weiter."
+          "title": "Nächste Termine (Mitarbeiterin)",
+          "text": "Die nächsten Termine im **Institut** mit Uhrzeit, Leistung und Raum. Rechts steht bei Beratungen, ob die Kundin zugesagt hat."
         },
         {
           "n": 4,
-          "title": "Team (Leitung)",
-          "text": "Je Mitarbeiterin **Beratungen, Abschlussrate, KPZ je BG und verkaufte KPZ** — obere Zahl laufender Monat, untere Vormonat. Tipp öffnet die Mitarbeiterperformance."
+          "title": "Bewertungen",
+          "text": "Der Monatsschnitt in Sternen; bei der Mitarbeiterin und am iPad dazu die letzte Bewertung."
         },
         {
           "n": 5,
           "title": "Schnellzugriff",
-          "text": "Für Mitarbeiterin und Leitung nur **Laser-Wartung** (gold) und **Laser-Fehler** in einer Reihe. Büro und Admin behalten alle Kacheln. Der Zuschnitt je Rolle steht im Admin unter „App-Startseite je Rolle“."
+          "text": "**Laser-Wartung** („App 5“), Laser-Fehler und Kasse, soweit du dafür freigeschaltet bist."
+        }
+      ]
+    },
+    {
+      "h1": "Die Startseite auf dem iPad",
+      "sub": "Dieselben Inhalte in zwei Spalten: Was du am iPhone durchwischst, steht hier nebeneinander.",
+      "card": {
+        "title": "Startseite iPad",
+        "text": "Zwei Spalten statt Wischen"
+      },
+      "left": {
+        "shot": "home-ueberblick-ipad-hell"
+      },
+      "leftCaption": "Überblick im Querformat (Beispieldaten).",
+      "right": {
+        "shot": "home-leitung-ipad-hell"
+      },
+      "rightCaption": "Leitung im Querformat (Beispieldaten): alle Ziele als Ringe im Bild.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Ziele als Ringe",
+          "text": "Alle Ziele stehen nebeneinander im Kopfbild. Ein **Tipp auf einen Ring** zeigt dieses Ziel groß."
+        },
+        {
+          "n": 2,
+          "title": "Karten öffnen",
+          "text": "Ein Tipp auf eine Karte öffnet den passenden Bericht."
+        },
+        {
+          "n": 3,
+          "title": "Standort",
+          "text": "Der Standort-Knopf sitzt auch hier oben rechts im Bild. Die Auswahl gilt für die ganze App."
         }
       ]
     },

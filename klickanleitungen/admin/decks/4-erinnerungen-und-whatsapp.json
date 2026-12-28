@@ -13,8 +13,8 @@
  "subtitle": "Klickanleitung für das Admin-Panel im glatttHub — Nachrichten an Kundinnen an einer Stelle und die Benachrichtigungen an das Team",
  "eyebrow": "Admin · Nachrichten",
  "footerArea": "Admin-Panel",
- "stand": "15.11.2026",
- "version": "2.0",
+ "stand": "28.12.2026",
+ "version": "2.1",
  "notes": [
   "Hier wird eingestellt, **was der Hub von selbst verschickt** — an Kundinnen, ohne dass jemand tippt.",
   "**Jede Änderung wirkt sofort** auf alle künftigen Nachrichten. Vor dem Einschalten einer neuen Nachricht prüfen, welche bestehenden Termine sie erfasst.",
@@ -103,11 +103,11 @@
     }
    ],
    "hint": {
-    "text": "**Automatischer Storno:** Ist er eingeschaltet, storniert der Hub Probebehandlungen ohne Bestätigung 36 Stunden vorher in Phorest — nur bei Terminen, die seit dem 15.11.2026 gebucht wurden, und nur, wenn die Aufforderung die Kundin erreicht hat."
+    "text": "**Automatischer Storno:** Ist er eingeschaltet, storniert der Hub Beratungsgespräche ohne Bestätigung 36 Stunden vorher in Phorest — nur bei Terminen, die seit dem 15.11.2026 gebucht wurden, und nur, wenn die Aufforderung die Kundin erreicht hat."
    },
    "notes": [
     {
-     "title": "Der Weg zur Probebehandlung",
+     "title": "Der Weg zum Beratungsgespräch",
      "text": "Sofort E-Mail und WhatsApp mit Gutschein, **72 Stunden vorher** die Bitte um Bestätigung, **48 Stunden vorher** die Nachfrage, **36 Stunden vorher** die Frist. Am Vorabend oder Morgen schickt die Leitung eine **persönliche Sprachnachricht** — abgehakt wird sie in der Terminübersicht."
     },
     {

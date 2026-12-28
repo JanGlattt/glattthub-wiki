@@ -8,15 +8,15 @@
  "nr": 14,
  "of": 14,
  "title": [
-  "Vor der Probebehandlung:",
+  "Vor dem Beratungsgespräch:",
   "Zusage und Sprachnachricht"
  ],
  "subtitle": "Klickanleitung für den glatttHub — Zusage der Kundin eintragen und die persönliche Sprachnachricht abhaken, direkt in der Terminübersicht",
  "eyebrow": "Terminansicht · Vor dem Termin",
- "stand": "08.12.2026",
- "version": "1.1",
+ "stand": "28.12.2026",
+ "version": "1.2",
  "notes": [
-  "Vor jeder Probebehandlung zählen zwei Dinge: **Hat die Kundin zugesagt?** und **Hat sie die persönliche Sprachnachricht bekommen?**",
+  "Vor jedem Beratungsgespräch zählen zwei Dinge: **Hat die Kundin zugesagt?** und **Hat sie die persönliche Sprachnachricht bekommen?**",
   "Beides steht an der Terminkarte und lässt sich dort **mit einem Klick abhaken**.",
   "Die Sprachnachricht verschickt nicht der Hub — sie kommt von der Leitung aus WhatsApp. Der Hub führt nur die Liste."
  ],
@@ -31,7 +31,7 @@
    "left": {
     "shot": "v1-uebersicht"
    },
-   "leftCaption": "Die Terminübersicht mit dem Filter „Beratung“: je Probebehandlung zwei Abzeichen.",
+   "leftCaption": "Die Terminübersicht mit dem Filter „Beratung“: je Beratungsgespräch zwei Abzeichen.",
    "steps": [
     {
      "n": 1,
@@ -50,12 +50,12 @@
     },
     {
      "n": 4,
-     "title": "Nur Probebehandlungen",
+     "title": "Nur Beratungsgespräche",
      "text": "Abhaken lassen sich nur gebuchte Beratungen von heute und später. An beendeten Terminen und an vergangenen Tagen bleibt das Abzeichen stehen, aber nur noch zum Nachlesen."
     }
    ],
    "hint": {
-    "text": "**Der Filter „Beratung“** oben rechts zeigt nur die Probebehandlungen — so sieht man auf einen Blick, was noch offen ist."
+    "text": "**Der Filter „Beratung“** oben rechts zeigt nur die Beratungsgespräche — so sieht man auf einen Blick, was noch offen ist."
    }
   },
   {
@@ -111,7 +111,7 @@
   },
   {
    "h1": "Die Tagesliste „Sprachnachrichten“",
-   "sub": "Alle Probebehandlungen des Tages mit dem Gerüst zum Sprechen.",
+   "sub": "Alle Beratungsgespräche des Tages mit dem Gerüst zum Sprechen.",
    "card": {
     "title": "Tagesliste",
     "text": "Gerüst, Reihenfolge, Abhaken"
@@ -163,7 +163,7 @@
   {
    "id": "nachlesen",
    "h1": "Nachsehen, was gesendet wurde",
-   "sub": "An vergangenen Tagen zeigt die Terminübersicht, für welche Probebehandlung die Sprachnachricht abgehakt war.",
+   "sub": "An vergangenen Tagen zeigt die Terminübersicht, für welches Beratungsgespräch die Sprachnachricht abgehakt war.",
    "card": {
     "title": "Nachlesen",
     "text": "Zähler, Abzeichen, Liste"
@@ -180,17 +180,17 @@
     {
      "n": 1,
      "title": "Tag wählen",
-     "text": "Mit den Pfeilen oder über das Datum einen **vergangenen Tag** wählen. Der Filter **„Beratung“** zeigt nur die Probebehandlungen."
+     "text": "Mit den Pfeilen oder über das Datum einen **vergangenen Tag** wählen. Der Filter **„Beratung“** zeigt nur die Beratungsgespräche."
     },
     {
      "n": 2,
      "title": "Zähler lesen",
-     "text": "Am Knopf **„Sprachnachrichten“** steht der Stand des Tages, zum Beispiel **„3 von 6 gesendet“**. **„alle gesendet“** steht dort nur, wenn wirklich jede Probebehandlung abgehakt war."
+     "text": "Am Knopf **„Sprachnachrichten“** steht der Stand des Tages, zum Beispiel **„3 von 6 gesendet“**. **„alle gesendet“** steht dort nur, wenn wirklich jedes Beratungsgespräch abgehakt war."
     },
     {
      "n": 3,
      "title": "Liste öffnen",
-     "text": "Ein Klick auf den Knopf zeigt jede Probebehandlung mit **„✓ Gesendet“** oder **„Nicht abgehakt“** — bei „Alle Standorte“ mit dem Kürzel des Instituts."
+     "text": "Ein Klick auf den Knopf zeigt jedes Beratungsgespräch mit **„✓ Gesendet“** oder **„Nicht abgehakt“** — bei „Alle Standorte“ mit dem Kürzel des Instituts."
     },
     {
      "n": 4,

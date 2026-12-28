@@ -768,7 +768,49 @@ zurück/vor, ⌘R neu laden, ⌘, Einstellungen (⌘K glatttBert kommt vom Hub s
   iPad; Tab-Ziele aus `state.navigation.tabs` (`AppContainer.selectTab`, ohne Tab-Leiste lädt der
   Pfad im aktiven WebView).
 
-### Native Startseite „Cockpit" (seit 22.09.2026)
+### Native Startseite „Kopfbild" (seit 28.12.2026, ab Build 162)
+
+**Für Endanwender:** Der Tab „Start" beginnt mit dem Foto des gewählten Instituts. Darauf stehen die
+wichtigste Zahl des Tages oder die eigenen Ziele, darunter die Tageswerte in einer Leiste. Alles Weitere
+liegt in wenigen Karten, durch die man seitlich wischt. Es gibt drei Fassungen:
+
+| Fassung | Für | Inhalt |
+|---|---|---|
+| Überblick (`overview`) | Geschäftsführung, Büro | KPZ heute über alle Institute, Leiste mit Verträgen, Beratungen, No-Shows und morgen, Institute mit Zielerreichung (Monat und heute), Monatszahlen, neueste Mitteilung; am iPad zusätzlich Bewertungen |
+| Leitung (`lead`) | Institutsleitung | Leitungsziele im Kopfbild, Leitungsbonus, Mein Team (Verkauf und Behandlungen), Bewertungen, Konversion, Schnellzugriff |
+| Mitarbeiterin (`staff`) | Institut | eigene Ziele im Kopfbild, nächste Termine im Institut, Bewertungen, Schnellzugriff |
+
+!!! nutzerhandbuch "Bedienung: App 2 – Startseite, Menü, Standort & Suche"
+    [https://hilfe.hub.glattt.com/app/2/](https://hilfe.hub.glattt.com/app/2/)
+
+**Für Entwickler:**
+
+- **Fassung:** `app_start_layouts.variant` am Rollen-Layout, im Admin unter „App-Startseite je Rolle". Leer
+  entscheidet `AppHomeService::variantFor()`: Team-Abschnitt mit eigenem Institut = Leitung, Bindung an
+  Standorte oder „Nur Laser" = Mitarbeiterin, sonst Überblick. Nie über Rollennamen.
+- **Rahmen und Teile getrennt:** `GET /api/app/start` trägt das Feld `home` (Fassung, Fotos, Ziele, Bonus,
+  Schnellzugriff, Coach). Die Zahlen holt die App parallel über
+  `GET /api/app/start/home/{today|month|team|feedback|next}?branch=`; eine langsame Quelle hält damit nur
+  ihre Karte auf. Fremder Standort = 403, fehlendes Recht = der Block fehlt.
+- **Keine eigenen Definitionen:** Beratungen und No-Shows aus `WidgetDayService`, Quoten aus
+  `ConsultationReviewService`, KPZ aus `Contract::soldZonesSql()`, Ziele von der Bonus-Seite, Bewertungen
+  aus `TipStatisticsService`. Gecacht über `StatisticsCache`, im Wärmplan der Statistiken.
+- **App:** `Start/HomeView.swift` (`HomeContent`, `HomeSections`), `HomeCards.swift` (Bausteine),
+  `HomeModels.swift`, `HomePhoto.swift` (Fotos verkleinert, auf der Platte). iPad ab 620 pt Inhaltsbreite
+  zweispaltig, die wischbaren Seiten stehen dort nebeneinander. Bei Barrierefreiheits-Größen brechen
+  Zeilen um (`HomeRow`). Der letzte Stand liegt im Offline-Stand.
+- **Statuszeile über dem Foto:** Das Foto reicht bis an den oberen Rand. Uhrzeit und Akku setzt
+  `App/StatusBarStyle.swift` dort auf Weiß, weil iOS die Farbe über Fotos nicht verlässlich selbst wählt; auf
+  jeder anderen Seite gilt wieder die Vorgabe des Systems. Neben der iPad-Seitenleiste bleibt die linke
+  untere Ecke gerade.
+- **Wischbare Seiten** bekommen ihren Eintrag übergeben, nie nur die Platznummer: Wird die Liste im laufenden
+  Bildschirm kürzer, stürzt `liste[index]` ab (`testFewerGoalsDoNotCrash`).
+- **Rückfall:** Ohne `home` in der Antwort zeichnet die App das bisherige Cockpit (nächster Abschnitt);
+  ältere App-Fassungen lesen weiterhin `layout.sections`.
+- **Nachweis:** `HomeSnapshotTests` (drei Fassungen, iPhone und iPad, hell und dunkel, große Schrift),
+  `HomeUITests` (Wischen, Punkte, Standortwechsel), `tests/Feature/App/AppHomeTest.php`.
+
+### Native Startseite „Cockpit" (22.09.2026, bis Build 161)
 
 **Für Endanwender:** Der Tab „Start" der App ist nativ: Begrüßung mit Logo und Standort,
 „Heute" (Beratungen, Verkäufe, KPZ, No-Shows), ein wischbares Kennzahlen-Karussell mit Verlauf,
@@ -1000,6 +1042,10 @@ Zeile. Die Regeln stehen in [Terminübersicht](APPOINTMENTS-OVERVIEW.md), Abschn
 
 - `DayScheduleView` rahmt, `DayTimeline.swift` zeichnet Achse, Spalten und freie Zeiten, `AppointmentRow.swift` die Zeile. Quelle ist das Feld
   `schedule` (im Swift-Modell optional, ältere Hub-Stände liefern es nicht).
+- Fest stehen nur Titel, Suche und Datum; Kennzahlen, Filter und der Umschalter „Liste/Zeitachse“ laufen mit (`lead`,
+  ab Build 162). Die Zeitachse springt beim Öffnen auf „jetzt“, diese Zeilen liegen dann darüber.
+- Die Raum-Überschriften folgen dem seitlichen Versatz über `onScrollGeometryChange` (iOS 18+); eine Preference blieb in der
+  klebenden Überschrift des `LazyVStack` stehen und zeigte den falschen Raum. Rückfall für iOS 17: Preference.
 - Langer Druck auf einen Termin zeigt Anrufen, WhatsApp, Verlegen, Absagen; Tipp auf freie Zeit öffnet „Termin buchen“ mit Raum und Zeit.
 - iPad, Liste: Der Tipp zeigt rechts die Kurzinfo, „Termin öffnen“ führt in die Terminansicht.
 - Nachweis: `AppointmentsSnapshotTests`, `TimelineFilterUITests.testTimelineAndBookingIntoFreeTime`.
@@ -1505,6 +1551,13 @@ als Kacheln (Chart breit, Karten schmal, Schnellzugriff als Zeile); im Hochforma
   blendet die Leiste dann aus. Verschachtelte Scroller (Cockpit im GeometryReader, Listen unter
   einer Kopfzeile) bekommen `scrollsUnderSafeArea()` (`HubComponents.swift`): Inhalt läuft unter
   Statusleiste/Home-Indicator durch statt hart am Safe-Area-Rand zu enden.
+- **Weicher Übergang unter dem Seitenkopf (ab Build 162):** `scrollsUnderSafeArea()` blendet den Inhalt auch unter einem
+  eigenen Seitenkopf aus (`SoftEdgeUnderBar` + `TopContentFade`, 28 pt in `HubColor.page`), sobald gescrollt ist —
+  ab iOS 18, davor bleibt die Kante. `fadeLimit` verschiebt den Beginn, wenn über dem Inhalt noch mitlaufende Zeilen
+  stehen. Seiten bauen keinen eigenen Verlauf.
+- **Zeilen als Knopf:** `.buttonStyle(.fullRow)` statt `.plain`, sobald die Zeile leere Fläche hat (`Spacer`) — `.plain`
+  reagiert nur auf Gezeichnetes. In Listen gehört der Zeilenrand mit `listRowInsets(EdgeInsets())` + eigenem Innenabstand
+  dazu. `IosFullRowButtonConventionTest` wacht.
 - **Zahlenfelder:** `.numberPad` zeigt auf dem iPad die volle Tastatur im Ziffern-Layout. Der
   Einstellungszettel nutzt deshalb `NumericKeypadField` — ein `UITextField` mit eigener
   `inputView` (0–9, ⌫, Fertig); für Ganzzahl-Felder nativer Seiten immer diese Komponente.
@@ -3155,6 +3208,31 @@ Mitteilungen, Gerätefreischaltung, Umgebung, Hilfe, Abmelden). Wer das Recht ha
   `Form` (`HubSettingsModifiers`).
 - **Nachweis:** PHP `SettingsPageTest` (Abschnitte je Recht, Umleitungen, Datenendpunkt, Hintergrund-Lauf,
   widerrufene Zugänge, Rate-Limit 180/je Zugang), `SettingsUITests`, `HubSettingsTests`.
+
+### Anrufen: Telefon-App oder Cloud PBX (seit 28.12.2026, Befund 423 — ab Build 162)
+
+Die Institute telefonieren über **Cloud PBX 2.0** der Telekom. iOS bietet diese App nicht als Standard-App
+für Anrufe an, `tel:` landet also immer bei der Telefon-App. Cloud PBX ist aber ein Webex unter
+Telekom-Namen und nimmt dessen Aufruf an: `webextel://login?telephone=01512345678` (am iPhone geprüft,
+Cisco beschreibt ihn unter „Make calls in Webex App“; von der Telekom ist er nicht dokumentiert).
+
+`App/PhoneDialer.swift` ist die **einzige** Stelle, die `tel:`-Adressen baut und öffnet:
+
+- `telURL(_:)` bringt jede Nummer auf `+49…`. Phorest liefert `49151…` ohne Plus, die Teamliste verliert die
+  führende Null, getippt wird `0151 …`. Durchwahlen und Kurzwahlen bleiben unverändert.
+- `open(_:onDial:)` öffnet jede Adresse; nur `tel:` geht den gewählten Weg. Beim ersten Anruf fragt die App
+  „Womit anrufen?“ und merkt sich die Antwort je Gerät (`glattt.dial-method`). Ändern: Einstellungen → Diese
+  App → **Anrufe** (Telefon-App, Cloud PBX, Jedes Mal fragen).
+- Ist Cloud PBX nicht installiert (`canOpenURL`, dafür `LSApplicationQueriesSchemes: [webextel]`), gibt es weder
+  Rückfrage noch Einstellung. Scheitert der Aufruf, wählt die Telefon-App.
+- Cloud PBX bekommt nur Ziffern (`0151…`, Ausland `0043…`), weil ein `+` in Anfrage-Parametern zum Leerzeichen
+  werden kann.
+- Auch `tel:`-Links aus Web-Seiten laufen darüber (`WebCoordinator`). **CarPlay** bleibt bei `tel:` — im Auto darf
+  die App keine andere App öffnen.
+
+`Link(destination:)` mit einer Nummer braucht `.dialsWithChosenApp()`. `IosPhoneDialerConventionTest` bricht bei
+selbst gebauten `tel:`-Adressen. Prüfen im Simulator: Startargument `-glatttProbeCloudPBX`
+(`TimelineFilterUITests/testDialMethodChoice`).
 
 ### Native Ruhezeiten (Einstellungen › Mitteilungen, seit 14.10.2026 — Build 1.4.5 (99))
 

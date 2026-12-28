@@ -7,7 +7,7 @@
   "audience": "institut",
   "footerArea": "App",
   "stand": "28.12.2026",
-  "version": "1.8",
+  "version": "1.9",
   "nr": 4,
   "title": [
     "Kunden finden und",
@@ -130,6 +130,39 @@
       ],
       "hint": {
         "text": "**Kontextmenü:** Lange auf eine Kundin drücken (Liste oder Suche) zeigt **Termine, Pakete, Kunden-Nr. kopieren** — wie das Rechtsklick-Menü der Desktop-App."
+      }
+    },
+    {
+      "id": "anrufen-cloud-pbx",
+      "h1": "Anrufen mit der Cloud PBX",
+      "sub": "Beim ersten Anruf fragt die App einmal, womit du telefonierst, und merkt sich deine Antwort auf diesem Gerät (ab Build 162).",
+      "card": {
+        "title": "Anrufen",
+        "text": "Telefon-App oder Cloud PBX"
+      },
+      "left": {
+        "shot": "dial-method-question"
+      },
+      "leftCaption": "Die Rückfrage beim ersten Anruf. Sie erscheint nur, wenn die Cloud-PBX-App installiert ist.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Anrufen antippen",
+          "text": "In der Kundenliste nach rechts wischen oder den Hörer antippen. Es gilt für jeden Anrufen-Knopf in der App."
+        },
+        {
+          "n": 2,
+          "title": "App wählen",
+          "text": "**Cloud PBX** ruft über die Telefonanlage der Institute an, **Telefon-App** wie bisher über das iPhone selbst."
+        },
+        {
+          "n": 3,
+          "title": "Wahl ändern",
+          "text": "**Mehr → Einstellungen → Anrufe**: Telefon-App, Cloud PBX oder „Jedes Mal fragen“."
+        }
+      ],
+      "hint": {
+        "text": "**Keine Rückfrage?** Dann ist die Cloud-PBX-App nicht installiert, und der Anruf läuft wie bisher über die Telefon-App."
       }
     },
     {
