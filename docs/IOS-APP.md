@@ -3660,7 +3660,7 @@ Geplant: `ios/glatttHub/` (App), `ios/glatttHubWidgets/` (Extension), `ios/Confi
 
 | Datum | Version | Änderung |
 |---|---|---|
-| 28.12.2026 | nächster Build | **TestFlight 407–414:** Material auf mehrere Bretter aufteilen, Bauteil-Kacheln beim Erfassen, Lager-Auswahl im Regalplan, Bilder laden zuverlässig, weicher Übergang unter der Kopfleiste auf allen nativen Seiten mit `scrollsUnderSafeArea(.bottom)`. |
+| 28.12.2026 | 1.9.0 (159) | **TestFlight 407–414:** Material auf mehrere Bretter aufteilen, Bauteil-Kacheln beim Erfassen, Lager-Auswahl im Regalplan, Bilder laden zuverlässig, weicher Übergang unter der Kopfleiste auf allen nativen Seiten mit `scrollsUnderSafeArea(.bottom)`. |
 | 28.12.2026 | 1.9.0 (158) | **Upselling, Laser-Wartung und TestFlight 396–406:** Upselling nach beendetem Termin und ohne Termin aus dem Kundenprofil (Schrittfolge nur durch fehlende Unterlagen), Laser-Auswertung und Lebensweg der Teile nativ, „Noch da?“ für Teile ohne Info, Bauteil bei Fehlern und Reparaturen, Prüfregel Maschine − Handstück. Enthält außerdem alles aus 1.9.0 (157) vom 27.12.2026: Inventar neu, Links öffnen immer die native Seite. |
 | 27.12.2026 | 1.9.0 (157) | **Links öffnen immer die native Seite** (Laser-Akten, Berichte, Kundinnen, Etikett-Link, Kaltstart aus Push). **Inventar:** „+“ fragt zuerst „Welcher Artikel?“, „Gibt es schon?“ beim Benennen, Seriennummer wird vorab geprüft und lässt sich im Laser-Modul mit anlegen. |
 | 27.12.2026 | 1.9.0 (157) | **Inventar neu** (Entwurf „Aufgaben zuerst“ mit Plus/Minus), Sendungen, Vormerken, Fehlmengen, Abgleich, Wartungs-Sets, Serien-Scan, Brett prüfen, Seriennummer per Kamera. **Laser:** Material & Sendungen, Ersatz auf Lager, Verbleib des ausgebauten Teils. |
