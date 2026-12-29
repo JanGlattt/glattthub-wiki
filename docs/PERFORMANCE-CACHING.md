@@ -74,7 +74,10 @@ return StatisticsCache::remember(
   Berechtigung gefiltert) und Standort-Scopes statt nach Nutzer-ID. Wärmer und Refresh-Job rechnen
   im Vertrauensmodus `KpiValueService::trusted()` ohne Nutzer; die Auslieferung prüft die Rechte
   weiterhin selbst (`AppReportsService::allowedKpis`).
-- **Modi je Prozess:** `inline()` rechnet veraltete Einträge sofort (Wärmer), `force()` übergeht
+- **Modi je Prozess:** `inline()` rechnet veraltete Einträge sofort (Wärmer und Refresh-Job — sonst
+  übernähme ein Eintrag, der über einen anderen rechnet, dessen alten Wert), `live()` tut dasselbe
+  innerhalb einer Anfrage und behält bei einem Fehler den alten Wert (Startseite und Tages-Widget der
+  App: sie laden einmal und holen eine spätere Neuberechnung nicht ab), `force()` übergeht
   alles (Aktualisieren-Knopf, `?refresh=1`), `forcing($group, $key)` nur einen Eintrag (Refresh-Job).
   Jeder Job ruft `resetRequestState()` am Anfang und Ende — der Worker-Prozess lebt lange.
 - **Synchrone Queue** (Tests, Konsole ohne Worker): veraltete Einträge werden an Ort und Stelle

@@ -575,7 +575,8 @@ genau die Kennzahlen, die die zuletzt in der App angemeldete Person auch im Hub 
 - **Tagesübersicht** (`WidgetDayService`, `GET /api/app/widgets/today`, Recht `view_appointments`):
   Termine des Tages live aus Phorest (alle sichtbaren Institute oder eines), Beratung = aktiver
   Beratungs-Service, Zustände wie `appointments.js getState()` (Absage-Mitarbeiter = No-Show,
-  gebucht + 30 Min nach Ende = No-Show), Verkäufe/KPZ aus `contracts.signed_at` heute; 10-Min-Cache,
+  gebucht + 30 Min nach Ende = No-Show), Verkäufe/KPZ aus `contracts.signed_at` heute, bei jedem Aufruf
+  frisch; Termine 2 Min im Cache (Gruppe `widgets-day`, Start und Ende einer Sitzung markieren sie),
   Widget-Takt 15 Min. **Kennzahlen-Historie:** `history=1` liefert die letzten 6 Monatswerte je
   Kennzahl (Sparkline; nicht für `report`-Quellen) — 6 zusätzliche Service-Aufrufe, deshalb nur im
   Monats-Zeitraum und gecacht.
@@ -792,6 +793,9 @@ liegt in wenigen Karten, durch die man seitlich wischt. Es gibt drei Fassungen:
   Schnellzugriff, Coach). Die Zahlen holt die App parallel über
   `GET /api/app/start/home/{today|month|team|feedback|next}?branch=`; eine langsame Quelle hält damit nur
   ihre Karte auf. Fremder Standort = 403, fehlendes Recht = der Block fehlt.
+- **Immer der Stand von jetzt:** `today` und `month` laufen in `StatisticsCache::live()`. Veraltetes wird in der
+  Anfrage gerechnet (rund 0,3 s je Institut, 1 s für alle), nicht erst für den nächsten Aufruf. Antwortet Phorest
+  nicht, bleiben die letzten Beratungszahlen stehen, die Verkäufe sind trotzdem aktuell.
 - **Keine eigenen Definitionen:** Beratungen und No-Shows aus `WidgetDayService`, Quoten aus
   `ConsultationReviewService`, KPZ aus `Contract::soldZonesSql()`, Ziele von der Bonus-Seite, Bewertungen
   aus `TipStatisticsService`. Gecacht über `StatisticsCache`, im Wärmplan der Statistiken.
