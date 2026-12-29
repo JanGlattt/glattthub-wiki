@@ -7,7 +7,7 @@
   "audience": "institut",
   "footerArea": "App",
   "stand": "29.12.2026",
-  "version": "2.2",
+  "version": "2.3",
   "nr": 2,
   "title": [
     "Startseite, Menü,",
@@ -73,7 +73,7 @@
       "left": {
         "shot": "home-leitung-hell"
       },
-      "leftCaption": "**Leitung** (Beispieldaten): Leitungsziele, Leitungsbonus, Mein Team, Bewertungen und Konversion.",
+      "leftCaption": "**Leitung** (Beispieldaten): Leitungsziele mit Prognose, darunter Stufe und Betrag des Leitungsbonus, Mein Team, Bewertungen und Konversion.",
       "right": {
         "shot": "home-team-hell"
       },
@@ -82,7 +82,7 @@
         {
           "n": 1,
           "title": "Ziele durchwischen",
-          "text": "Seitlich über das Ziel im Bild wischen: je Ziel **Stand, Zielwert und Ring**. Ein Tipp öffnet das Bonus-Board („App 6“)."
+          "text": "Seitlich über das Ziel im Bild wischen: je Ziel **Stand, Zielwert und Ring**, bei der Leitung auch die **Prognose** bis Monatsende (heller Bogen). Ein Tipp öffnet das Bonus-Board („App 6“)."
         },
         {
           "n": 2,
@@ -125,7 +125,7 @@
         {
           "n": 1,
           "title": "Ziele als Ringe",
-          "text": "Alle Ziele stehen nebeneinander im Kopfbild. Ein **Tipp auf einen Ring** zeigt dieses Ziel groß."
+          "text": "Alle Ziele stehen nebeneinander im Kopfbild. Ein **Tipp auf einen Ring** zeigt dieses Ziel groß. Kleine Ziele stehen als Zahl im Ring (**4/5**), große in Prozent."
         },
         {
           "n": 2,

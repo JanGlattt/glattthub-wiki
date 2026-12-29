@@ -7,7 +7,7 @@
   "audience": "office",
   "footerArea": "App",
   "stand": "29.12.2026",
-  "version": "1.1",
+  "version": "1.2",
   "nr": 10,
   "title": [
     "App-Geräte freischalten",
@@ -105,7 +105,7 @@
       "left": {
         "shot": "app-device-detail-light"
       },
-      "leftCaption": "Unten der rote Knopf **Gerät widerrufen** — mit Rückfrage. Danach bleibt das Gerät grau in der Liste.",
+      "leftCaption": "Unten der rote Knopf **Gerät widerrufen** mit Rückfrage; er bleibt beim Scrollen stehen. Danach bleibt das Gerät grau in der Liste.",
       "steps": [
         {
           "n": 1,

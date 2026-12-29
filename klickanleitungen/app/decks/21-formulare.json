@@ -14,7 +14,7 @@
   "eyebrow": "App · Betrieb",
   "footerArea": "App",
   "stand": "29.12.2026",
-  "version": "1.1",
+  "version": "1.2",
   "notes": [
     "**Formulare** öffnest du über **Mehr → Formulare** (iPhone und iPad). Du brauchst das Recht **Formulare ansehen**; Ausfüllen, Bearbeiten und Einreichungen hängen an denselben Rechten wie am Schreibtisch.",
     "Die Liste und die **Akte** eines Formulars sind in der App nativ. Das **Ausfüllen** und der **Editor** sind dieselben Seiten wie im Hub und öffnen als Blatt mit **Fertig** oben — so gibt es Feldtypen, Regeln und Preise genau einmal.",
@@ -35,7 +35,7 @@
         "shot": "forms-ipad-light"
       },
       "leftCaption": "iPhone: die Liste mit Status-Pille je Formular; ein Tipp öffnet die Akte als Unterseite.",
-      "rightCaption": "iPad: Liste links, Akte rechts — mit **Ausfüllen**, **Bearbeiten** und dem ⋯-Menü.",
+      "rightCaption": "iPad: Liste links, Akte rechts. **Ausfüllen** steht unten, der Stift zum **Bearbeiten** und das ⋯-Menü oben rechts.",
       "steps": [
         {
           "n": 1,
@@ -72,7 +72,7 @@
       "left": {
         "shot": "form-detail-light"
       },
-      "leftCaption": "iPhone: die Akte mit **Ausfüllen**; Bearbeiten gibt es hier nicht, dafür den Hinweis auf iPad und Schreibtisch.",
+      "leftCaption": "iPhone: die Akte mit **Ausfüllen** am unteren Rand; Bearbeiten gibt es hier nicht, dafür den Hinweis auf iPad und Schreibtisch.",
       "steps": [
         {
           "n": 1,

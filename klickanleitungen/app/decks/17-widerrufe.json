@@ -7,7 +7,7 @@
   "audience": "leitung",
   "footerArea": "App",
   "stand": "29.12.2026",
-  "version": "1.2",
+  "version": "1.3",
   "nr": 17,
   "title": [
     "Widerrufe",
@@ -56,7 +56,7 @@
     },
     {
       "h1": "Die Fallakte",
-      "sub": "Kopf mit Status, Frist („Fristgerecht · Tag 3“), Wiedervorlage und Liegezeit; Reiter Überblick, Verlauf, Dokumente, Umsetzung — und Anwalt, sobald ein RA-Vorgang läuft.",
+      "sub": "Oben der Name der Kundin mit der Vertragsnummer, darunter Status, Frist („Fristgerecht · Tag 3“), Wiedervorlage und Liegezeit; Reiter Überblick, Verlauf, Dokumente, Umsetzung — und Anwalt, sobald ein RA-Vorgang läuft.",
       "card": {
         "title": "Fallakte",
         "text": "Grund, Behandlungsstand, Aktionen"
@@ -78,7 +78,7 @@
         {
           "n": 2,
           "title": "Aktionen",
-          "text": "Am Ende des Überblicks: **Abschließen …** (Ergebnis, bei Down-/Upgrade mit Folgevertrag), **An Rechtsanwalt abgeben** bzw. zurück zu Offen, **Fall bearbeiten**."
+          "text": "Unten steht in jedem Reiter dieselbe Leiste: **Abschließen** (Ergebnis, bei Down-/Upgrade mit Folgevertrag), **Notiz**, **An Anwalt** bzw. **Zurück zu „Offen“**. Der Stift oben rechts ändert den Fall, **⋯** öffnet Vertrag, Kundin und Ticket."
         },
         {
           "n": 3,

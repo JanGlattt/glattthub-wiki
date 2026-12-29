@@ -7,7 +7,7 @@
   "audience": "institute",
   "footerArea": "App",
   "stand": "29.12.2026",
-  "version": "1.1",
+  "version": "1.2",
   "nr": 9,
   "title": [
     "Gutscheine am Tresen",
@@ -67,12 +67,12 @@
       "left": {
         "shot": "voucher-detail-light"
       },
-      "leftCaption": "Die Karte: **Restguthaben** mit Balken, Kundin als Link in die Kundenübersicht, darunter die Aktionen.",
+      "leftCaption": "Die Karte: **Restguthaben** mit Balken, Kundin als Link in die Kundenübersicht, unten die Leiste mit **Restwert**, **Gültigkeit** und **Kundin**.",
       "steps": [
         {
           "n": 1,
           "title": "Restwert korrigieren",
-          "text": "Neuen Restwert mit Komma eingeben, zum Beispiel nach einer Kassen-Panne. **Nie mehr als der Originalwert** — die App lässt es nicht zu."
+          "text": "Unten auf **„Restwert“** tippen und den neuen Wert mit Komma eingeben, zum Beispiel nach einer Kassen-Panne. **Nie mehr als der Originalwert** — die App lässt es nicht zu."
         },
         {
           "n": 2,

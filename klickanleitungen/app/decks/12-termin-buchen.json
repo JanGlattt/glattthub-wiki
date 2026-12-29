@@ -7,7 +7,7 @@
  "audience": "institut",
  "footerArea": "App",
  "stand": "29.12.2026",
- "version": "1.11",
+ "version": "1.12",
  "nr": 12,
  "title": [
   "Termin buchen",
@@ -150,12 +150,12 @@
    "left": {
     "shot": "booking-day-calendar-ipad-light"
    },
-   "leftCaption": "Der **Entwurf** (gold) im Raum BI 1; unten **Früher**, **Später**, der Raumknopf und **Zeit übernehmen**. Rot wäre ein Konflikt.",
+   "leftCaption": "Der **Entwurf** (gold) in Raum BI.01, grün gestrichelt die Vorschläge des Hubs; unten **Früher**, **Später**, der Raumknopf und **Zeit übernehmen**. Rot wäre ein Konflikt.",
    "steps": [
     {
      "n": 1,
      "title": "Entwurf setzen",
-     "text": "Eine freie Fläche antippen. Es entsteht ein goldener Block in der Länge des Termins — gebucht ist noch nichts."
+     "text": "Eine freie Fläche oder einen grün gestrichelten Vorschlag antippen. Es entsteht ein goldener Block in der Länge des Termins — gebucht ist noch nichts."
     },
     {
      "n": 2,

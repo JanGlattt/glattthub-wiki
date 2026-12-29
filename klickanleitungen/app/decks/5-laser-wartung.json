@@ -7,7 +7,7 @@
  "audience": "institut",
  "footerArea": "App",
  "stand": "29.12.2026",
- "version": "1.7",
+ "version": "1.8",
  "nr": 5,
  "title": [
   "Laser",
@@ -111,9 +111,9 @@
       "at": "l",
       "pct": {
        "x": 3,
-       "y": 14.2,
+       "y": 94,
        "w": 94,
-       "h": 4.2
+       "h": 5
       }
      },
      {
@@ -122,9 +122,9 @@
       "at": "l",
       "pct": {
        "x": 3,
-       "y": 18.5,
+       "y": 14.2,
        "w": 94,
-       "h": 3.8
+       "h": 3.4
       }
      }
     ]
@@ -149,7 +149,7 @@
     {
      "n": 1,
      "title": "Werkzeugleiste",
-     "text": "**Wartung starten** (oder fortsetzen), **Störung melden**, **Reparatur**, **STK**, **Behörde** — die drei letzten nur mit dem Recht, Reparaturen zu verwalten."
+     "text": "Sie steht fest am unteren Rand: **Wartung** (oder **Fortsetzen**), **Störung**, **Reparatur** und unter **Mehr** STK und Behörde. Reparatur, STK und Behörde sieht nur, wer Reparaturen verwalten darf."
     },
     {
      "n": 2,

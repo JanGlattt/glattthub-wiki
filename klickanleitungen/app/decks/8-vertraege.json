@@ -7,7 +7,7 @@
   "audience": "leitung",
   "footerArea": "App",
   "stand": "29.12.2026",
-  "version": "1.2",
+  "version": "1.3",
   "nr": 8,
   "title": [
     "Verträge nachschlagen",
@@ -87,7 +87,7 @@
         {
           "n": 4,
           "title": "Mehr",
-          "text": "Die drei Punkte oben rechts: Kundin öffnen, Nummer kopieren, **Im Hub bearbeiten** (öffnet die Hub-Seite als Blatt), Vorgänger-/Nachfolgevertrag."
+          "text": "Die drei Punkte oben rechts: Kundin öffnen, Nummer kopieren, Vorgänger-/Nachfolgevertrag. Der **Stift** daneben öffnet den Vertrag zum Bearbeiten als Hub-Blatt."
         }
       ]
     },
@@ -106,7 +106,7 @@
         {
           "n": 1,
           "title": "Zahlung verbuchen",
-          "text": "Überweisung, bar oder Karte eingegangen? Betrag, Datum, Zahlungsweg eintragen — der Hub zieht den Betrag von den **letzten offenen Raten** ab und storniert dafür offene Einzüge."
+          "text": "Überweisung, bar oder Karte eingegangen? Unten auf **„Zahlung“** tippen, Betrag, Datum, Zahlungsweg eintragen — der Hub zieht den Betrag von den **letzten offenen Raten** ab und storniert dafür offene Einzüge."
         },
         {
           "n": 2,
@@ -126,7 +126,7 @@
         {
           "n": 5,
           "title": "Werbe-Bonus anwenden",
-          "text": "Ist eine Werberin hinterlegt und ihr Rabatt (50 €) noch nicht verrechnet, tippst du auf **„Werbe-Bonus anwenden …“**. Das Blatt zeigt **je Rate „bisher → neu“** (Vorschau vom Server). Ein Hinweis nennt, wie viele **bei GoCardless bereits angelegte Einzüge storniert und mit dem neuen Betrag angelegt** werden. **„Anwenden“** fragt noch einmal nach — nie automatisch."
+          "text": "Ist eine Werberin hinterlegt und ihr Rabatt (50 €) noch nicht verrechnet, tippst du unten auf **„Werbe-Bonus“**. Das Blatt zeigt **je Rate „bisher → neu“** (Vorschau vom Server). Ein Hinweis nennt, wie viele **bei GoCardless bereits angelegte Einzüge storniert und mit dem neuen Betrag angelegt** werden. **„Anwenden“** fragt noch einmal nach — nie automatisch."
         }
       ],
       "hint": {
@@ -135,7 +135,7 @@
       "right": {
         "shot": "contract-bonus-light"
       },
-      "rightCaption": "Mit offenem Rabatt der Werberin erscheint **„Werbe-Bonus anwenden …“** über „Zahlung verbuchen“; unten die Karte „Freunde werben“."
+      "rightCaption": "Mit offenem Rabatt der Werberin erscheint unten in der Leiste **„Werbe-Bonus“**; darüber die Karte „Freunde werben“."
     },
     {
       "h1": "Verlauf und E-Mails",

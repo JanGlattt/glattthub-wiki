@@ -7,26 +7,26 @@
   "of": 31,
   "audience": "institut",
   "title": [
-    "Bewertungen & Trinkgeld",
+    "Bewertungen",
     "in der App"
   ],
-  "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Sterne, Bewertungen mit Filter, Trinkgeld, Auszahlung, die Karte auf der Startseite und der Hinweis beim Beenden",
-  "eyebrow": "App · Bewertungen & Trinkgeld",
+  "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Sterne, Bewertungen mit Filter, die Karte auf der Startseite und der Hinweis beim Beenden",
+  "eyebrow": "App · Bewertungen",
   "footerArea": "App",
   "stand": "29.12.2026",
-  "version": "1.5",
+  "version": "1.6",
   "notes": [
-    "Die App zeigt **dieselben Zahlen wie die Web-Seite** (Team → Bewertungen & Trinkgeld) — Sterne, Bewertungen, Trinkgeld, Auszahlung, Kommentare je Recht.",
+    "Die App zeigt **dieselben Zahlen wie die Web-Seite** (Team → Bewertungen): Sterne, Bewertungen und Kommentare je Recht.",
     "Nach unten ziehen lädt neu. Ohne Netz zeigt die Seite den **letzten Stand** mit Uhrzeit.",
     "Die Bilder sind aus dem Simulator mit erfundenen Namen."
   ],
   "pages": [
     {
       "h1": "Rangliste mit deiner Zeile",
-      "sub": "Mehr → Bewertungen & Trinkgeld. Oben die Kennzahlen (Sterne zuerst), dann Sterne | Bewertungen | Trinkgeld | Auszahlung und die Zeitraum-Chips.",
+      "sub": "Mehr → Bewertungen. Oben die Kennzahlen, dann Sterne | Bewertungen und die Zeitraum-Chips.",
       "card": {
-        "title": "Bewertungen & Trinkgeld",
-        "text": "Mehr → Bewertungen & Trinkgeld"
+        "title": "Bewertungen",
+        "text": "Mehr → Bewertungen"
       },
       "left": {
         "shot": "tips-stars-light"
@@ -36,7 +36,7 @@
         {
           "n": 1,
           "title": "Reiter",
-          "text": "**Sterne** sortiert nach Ø Sternen der heutigen Behandlung (Start), **Bewertungen** zeigt jede einzelne Bewertung, **Trinkgeld** sortiert nach Betrag, **Auszahlung** zeigt die Monate."
+          "text": "**Sterne** sortiert nach Ø Sternen der heutigen Behandlung (Start), **Bewertungen** zeigt jede einzelne Bewertung."
         },
         {
           "n": 2,
@@ -85,13 +85,13 @@
         {
           "n": 4,
           "title": "Sterne",
-          "text": "Rechts **Behandlung** und **Ergebnis** als Zahl — grün bei 5, gelb bei 4, rot ab 3 abwärts; ein Trinkgeld steht darunter."
+          "text": "Rechts **Behandlung** und **Ergebnis** als Zahl — grün bei 5, gelb bei 4, rot ab 3 abwärts."
         }
       ]
     },
     {
       "h1": "Person und Kommentare",
-      "sub": "Ein Tipp auf eine Zeile öffnet die Person: Sterne beider Skalen, Trinkgeld, Bewertungen.",
+      "sub": "Ein Tipp auf eine Zeile öffnet die Person: Sterne beider Skalen und ihre Bewertungen.",
       "card": {
         "title": "Person",
         "text": "Zeile antippen"
@@ -99,17 +99,17 @@
       "left": {
         "shot": "tips-person-light"
       },
-      "leftCaption": "Die Person: Platz, Sterne, drei Kacheln und die Bewertungen mit Kommentaren.",
+      "leftCaption": "Die Person: Platz, Sterne und die Bewertungen mit Kommentaren.",
       "steps": [
         {
           "n": 1,
-          "title": "Kacheln",
-          "text": "**Trinkgeld** (geht zu 100 % an dich), **Trinkgelder** (Anzahl, Ø je Trinkgeld) und **Bewertungen** (mit Antwortquote)."
+          "title": "Sterne",
+          "text": "Oben der Ø für **Behandlung** und **Ergebnis**, darunter die Zahl der **Bewertungen** mit Antwortquote."
         },
         {
           "n": 2,
           "title": "Bewertungen",
-          "text": "Je Bewertung Sterne für die Behandlung, Trinkgeld, Kundin, Behandlung und Ergebnis-Sterne. Den **Kommentar** sieht nur, wer das Recht dafür hat — sonst „Kommentar nur mit Freigabe sichtbar“."
+          "text": "Je Bewertung Sterne für die Behandlung, Kundin, Behandlung und Ergebnis-Sterne. Den **Kommentar** sieht nur, wer das Recht dafür hat — sonst „Kommentar nur mit Freigabe sichtbar“."
         },
         {
           "n": 3,
@@ -119,29 +119,24 @@
       ]
     },
     {
-      "h1": "Auszahlung, Startseite und Beenden",
-      "sub": "Das Segment Auszahlung, die Karte „Meine Bewertungen“ auf der Startseite und der Schalter im Beenden-Blatt.",
+      "h1": "Startseite und Beenden",
+      "sub": "Die Karte „Meine Bewertungen“ auf der Startseite und der Hinweis im Beenden-Blatt.",
       "card": {
         "title": "Rundum",
-        "text": "Auszahlung · Startseite · Termin beenden"
+        "text": "Startseite · Termin beenden"
       },
       "left": {
-        "shot": "tips-payouts-light"
+        "shot": "tips-own-light"
       },
-      "leftCaption": "Segment „Auszahlung“: je Monat die Auszahlung in voller Höhe, Anzahl, Gebühr des Unternehmens und der Stand der Auszahlung.",
+      "leftCaption": "Dahinter liegt die Seite mit deinen **eigenen Bewertungen**.",
       "steps": [
         {
           "n": 1,
-          "title": "Auszahlung",
-          "text": "Je Monat die **Auszahlung** groß — das volle Trinkgeld, ohne Abzug —, darunter die Anzahl, die Gebühr des Unternehmens (vorläufig oder endgültig) und ob der Monat schon **ausgezahlt** ist. Antippen klappt die Behandlerinnen auf."
+          "title": "Startseite",
+          "text": "Auf der Startseite steht **„Meine Bewertungen“**: dein Ø diesen Monat, dein Platz und der letzte Kommentar. Antippen öffnet die Seite."
         },
         {
           "n": 2,
-          "title": "Startseite",
-          "text": "Nach „Mein Bonus“ steht **„Meine Bewertungen“**: Trinkgeld diesen Monat mit dem Abstand zum nächsten Platz, Bewertung diesen Monat, dein Platz und der letzte Kommentar. Antippen öffnet die Seite."
-        },
-        {
-          "n": 3,
           "title": "Termin beenden",
           "text": "Im Beenden-Blatt steht unter der Notiz, dass die Kundin ihre **Bewertungs-Nachricht** bekommt — abwählen lässt sie sich nicht. Abmelden kann sich nur die Kundin selbst über den Link in der Nachricht; in der Kundenakte (Reiter Info) siehst du das unter „Nachrichten nach der Behandlung“."
         }

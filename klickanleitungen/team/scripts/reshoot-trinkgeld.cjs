@@ -1,5 +1,5 @@
-/* Aufnahme t4/t4b/t5 (30.10.2026, erweitert 27.11.2026): Seite „Bewertungen & Trinkgeld“ — Kopf mit
-   Kennzahlen (Sterne zuerst), die Karte „Sterne nach Sitzungsnummer“ und die Belegliste der Bewertungen
+/* Aufnahme t4/t4b/t5 (30.10.2026, erweitert 27.11.2026): Seite „Bewertungen“ (seit 29.12.2026 ohne Trinkgeld) — Kopf mit
+   Kennzahlen, die Karte „Sterne nach Sitzungsnummer“ und die Belegliste der Bewertungen
    mit Filter und Sitzungsnummer. Lokal gegen erfundene Beispiel-Bewertungen aufgenommen (Sitzungsnummern
    brauchen dazu bezahlte Behandlungstage derselben Beispiel-Kundinnen in stats_historic_appointments).
    Aufruf: node scripts/reshoot-trinkgeld.cjs */
@@ -10,13 +10,20 @@ const L = require('./lib.cjs');
   await L.login(page, ctx);
   await L.goto(page, '/hub/staff/trinkgeld', 4000);
   await L.wait(page, 2500);
+  // Die Beispiel-Bewertungen liegen im November 2026: letzte drei Monate zeigen
+  await L.clickText(page, '.page-header-glattt-actions .dropdown-glattt-trigger', 'Dieser Monat', 800);
+  await page.evaluate(() => [...document.querySelectorAll('.dropdown-glattt-option')].find(e => e.offsetParent !== null && e.textContent.includes('3 Monate'))?.click());
+  await L.wait(page, 2500);
   // Frisch rechnen lassen — der Statistik-Cache liefert sonst den Stand vor den Beispieldaten
   await L.clickText(page, '.page-header-glattt-actions button', 'Aktualisieren', 6000);
   await L.waitLoaded(page);
   await L.shot(page, 't4-seite-trinkgeld', { marks: [
     { id: 'zeitraum', kind: 'badge', n: 1, sel: '.page-header-glattt-actions .form-glattt-group', at: 'l' },
     { id: 'kpis', kind: 'badge', n: 2, sel: '.kpi-card-featured', at: 'l' },
-    { id: 'umschalter', kind: 'badge', n: 3, sel: '.segmented-control-glattt-sm', at: 'l' },
+    { id: 'rangliste', kind: 'badge', n: 3, fn: () => {
+      const t = [...document.querySelectorAll('.card-glattt-title')].find(e => e.offsetParent !== null && e.textContent.includes('Sterne je Behandlerin'));
+      if (!t) return null; const b = t.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height };
+    }, at: 'l' },
   ]});
 
   // Karte „Sterne nach Sitzungsnummer“ (seit 27.11.2026)

@@ -7,7 +7,7 @@
  "audience": "institut",
  "footerArea": "App",
  "stand": "29.12.2026",
- "version": "1.28",
+ "version": "1.29",
  "nr": 3,
  "title": [
   "Termine und die",
@@ -35,7 +35,7 @@
    "right": {
     "shot": "appointments-timeline"
    },
-   "rightCaption": "Die **Zeitachse**: von links **Absagen, Beratungen, Räume**, dann die Personen. Die rote Linie ist die aktuelle Uhrzeit.",
+   "rightCaption": "Die **Zeitachse**: von links **Absagen, Beratungen, Räume**, dann alle, die Dienst haben, mit ihrer Arbeitszeit unter dem Namen. Die rote Linie ist die aktuelle Uhrzeit.",
    "steps": [
     {
      "n": 1,

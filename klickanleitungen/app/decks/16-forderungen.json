@@ -7,7 +7,7 @@
   "audience": "leitung",
   "footerArea": "App",
   "stand": "29.12.2026",
-  "version": "1.2",
+  "version": "1.3",
   "nr": 16,
   "title": [
     "Forderungen",
@@ -88,7 +88,7 @@
     },
     {
       "h1": "Die Fallakte",
-      "sub": "Kopf mit Kundin, Fall, Vertrag und Einstieg; Marken für Stufe, Weg und SEPA; die Karte Nächster Schritt mit genau einem Knopf; darunter die Reiter Überblick, Ratenzahlung, Gericht und Verlauf.",
+      "sub": "Oben der Name der Kundin mit der Fallnummer, darunter Vertrag und Einstieg; Marken für Stufe, Weg und SEPA; die Karte Nächster Schritt mit genau einem Knopf; darunter die Reiter Überblick, Ratenzahlung, Gericht und Verlauf.",
       "card": {
         "title": "Fallakte",
         "text": "Nächster Schritt, Aufstellung, Verlauf"

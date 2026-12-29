@@ -798,9 +798,17 @@ liegt in wenigen Karten, durch die man seitlich wischt. Es gibt drei Fassungen:
 - **Wochentagsschnitt:** `weekdayAverageFor()` nimmt die letzten acht gleichen Wochentage, immer den ganzen Tag, ohne
   Tage ohne Vertrag. Der Text nennt ihn als Zahl („Dienstagsschnitt: 24“, darüber „3 über dem Dienstagsschnitt (24)“).
 - **Bonuskarte:** `bonus.pct` ist der Weg zum nächsten erreichbaren offenen Ziel, daneben der Rest („noch 15 KPZ bis zum
-  Ziel“). Der Stufenbonus der Leitungen zählt weiter geschaffte Ziele; ohne `pct` zeichnet die App `reached/total`.
+  Ziel“). Ohne `pct` zeichnet die App `reached/total`.
+- **Leitungsbonus:** `bonus.stage` („Stufe 2“) und `bonus.goals` tragen die vier Ziele mit `forecast` („Prognose 207“) und
+  `forecast_pct` (heller Bogen im Ring). Stehen dieselben Ziele schon im Kopfbild (Leitung), zeigt `HomeStageCard` nur die
+  Zeile mit Stufe und Betrag, sonst wischt man in der Karte. Die Prognose ist die des Bonus-Boards, abgerundet.
+- **Text im Ring:** `ring` steht, wo Prozent nichts sagt: ein Schnitt als „2,7“, Ziele bis 30 als „4/5“
+  (`AppHomeService::ringText()`). Fehlt das Feld, zeigt die App Prozent.
 - **Ziehen zum Aktualisieren:** `StretchingBackground` dehnt das Foto nach oben und zeigt ein eigenes Ladezeichen, weil das
   der Liste hinter dem Foto liegt (`testPhotoStretchesWhenPulled`).
+- **iPad-Besonderheiten:** Den Ladebereich beim Aktualisieren meldet SwiftUI am iPad nicht, `ScrollShiftReader` liest die Lage
+  deshalb am Rollbereich ab. Standort- und Mitteilungsfenster der Seitenleiste hängen an `AppState.padPopover`; eine
+  unsichtbare Fläche fängt den Tipp daneben ab und schließt sie.
 - **App:** `Start/HomeView.swift` (`HomeContent`, `HomeSections`), `HomeCards.swift` (Bausteine),
   `HomeModels.swift`, `HomePhoto.swift` (Fotos verkleinert, auf der Platte). iPad ab 620 pt Inhaltsbreite
   zweispaltig, die wischbaren Seiten stehen dort nebeneinander. Bei Barrierefreiheits-Größen brechen
@@ -1051,6 +1059,9 @@ Zeile. Die Regeln stehen in [Terminübersicht](APPOINTMENTS-OVERVIEW.md), Abschn
   `schedule` (im Swift-Modell optional, ältere Hub-Stände liefern es nicht).
 - Fest stehen nur Titel, Suche und Datum; Kennzahlen, Filter und der Umschalter „Liste/Zeitachse“ laufen mit (`lead`,
   ab Build 162). Die Zeitachse springt beim Öffnen auf „jetzt“, diese Zeilen liegen dann darüber.
+- Wer Dienst hat, steht immer als Spalte da, die Arbeitszeit unter dem Namen (Build 165, Befund 472); ohne eigene Termine ist
+  die Spalte schmal (92 pt, `DayTimeline.Column.slim`). Passen alle Spalten auf den Bildschirm, entfällt die Zeile mit den
+  Schichten darüber. Die Web-Zeitachse zeigt die Schichten weiterhin als Chips.
 - Die Raum-Überschriften folgen dem seitlichen Versatz über `onScrollGeometryChange` (iOS 18+); eine Preference blieb in der
   klebenden Überschrift des `LazyVStack` stehen und zeigte den falschen Raum. Rückfall für iOS 17: Preference.
 - Langer Druck auf einen Termin zeigt Anrufen, WhatsApp, Verlegen, Absagen; Tipp auf freie Zeit öffnet „Termin buchen“ mit Raum und Zeit.
@@ -1422,10 +1433,17 @@ Einstellungszettel öffnen in Stufe 1 noch als Web-Blatt über der nativen Seite
   `FollowUpBookingContent.suggestionsCard`). `Booking/BookingDayCalendar.swift`: Modell mit dem
   Endpunkt `POST hub/booking/api/day-calendar` und der Tipp-Logik `pick()` (5-Minuten-Raster,
   harte Grenzen Belegung/Arbeitszeit/Vergangenheit, Lückenwarnung), `BookingDayCalendarView` mit
-  Datum-Chips, Schicht-Chips der Personen, Raum-Spalten (Belegung mit Namen, Pausen, schraffierte
-  Arbeitszeit, gestrichelte ideale Slots, rote Jetzt-Linie) und goldenem Block der gewählten Zeit.
+  Datum-Chips, Schichten der Personen, Raum-Spalten und goldenem Block der gewählten Zeit. **Seit
+  29.12.2026 (TestFlight 473) sieht das Raster aus wie die Zeitachse der Termine** (`DayScheduleView`):
+  92 pt je Stunde, stehende Köpfe „Beratungen“/„Raum BI.02“ mit Arbeitszeit, Schließzeiten als ruhige
+  graue Fläche, Pausen hinter den Terminen, Überschneidungen über `Column.lanes` nebeneinander,
+  Jetzt-Linie hinter den Blöcken. `BookingDayCalendar.shown` lässt Räume weg, die zu und leer sind; die
+  Spaltenbreite richtet sich nach dem Platz. Senkrecht scrollt der äußere, waagerecht ein innerer
+  `ScrollView`; `StickyHeader` und `TracksHorizontalOffset` teilen sich beide Ansichten. `suggestions`
+  nimmt das **Datum**, nicht den Raum: Bis dahin wurde die Raum-ID übergeben, deshalb fehlten die
+  gestrichelten Vorschläge im Tag immer.
   Die Zeit wird zu einem `Slot` (`slot(from:)`) und läuft durch dieselbe Rückfrage wie ein
-  Vorschlag. iPad: breitere Spalten in der rechten Spalte des Slot-Finders. Snapshots
+  Vorschlag. Snapshots
   `booking-day-calendar`/`-ipad` (`BookingDayCalendarSnapshotTests`).
   **Gewählte Zeit = Entwurf (seit 21.10.2026, TestFlight-Rückmeldung):** Antippen einer freien
   Fläche oder eines idealen Slots setzt nur einen Entwurf (`place()`); der goldene Block liegt auf
@@ -1945,17 +1963,24 @@ nicht für My glattt. Bis Build 163 brachte fast jede Seite einen eigenen Kopf, 
 |---|---|
 | `.hubPage("Titel") { Aktionen }` | Hauptseite: großer Titel, schrumpft beim Scrollen. `.detail` = von Anfang an klein in der Mitte |
 | `HubBack`, `container.openLinked(.seite)` | Zurück, auch wenn eine andere Seite die Seite geöffnet hat |
-| `.hubSearch(prompt, text:)` | Apples Suchfeld in der Leiste |
+| `.hubPage(name, .detail, subtitle: nummer)` | Akte: Name immer im Titel, Vertrags- oder Kundennummer klein darunter |
+| `.hubSearch(prompt, text:)` | Apples Suchfeld in der Leiste, klappt beim Runterscrollen ein |
 | `.hubStickyBar {}` | Zeile, die stehen bleibt. Nur bei den Terminen (Datum) |
 | `.hubButton(.primary / .secondary / .destructive)` | Gold für die eine Hauptaktion, Glas für den Rest, Rot für Löschen und Stornieren |
 | `.hubChip(selected:)`, `HubStrip` | Filter-Chips und ihre wischbare Reihe |
 | `BranchMenu`, `BranchBadge` | Standortwahl oben rechts; Kürzel weiß auf der Institutsfarbe in allen Listen |
 | `HubStats` | Kennzahlen als Raster, nie am Rand abgeschnitten |
+| `.hubBottomBar {}`, `HubActionBar`, `HubBarButton`, `HubBarMenu` | Aktionsleiste am unteren Rand, der Inhalt läuft unscharf darunter durch |
 
 **Warum so:**
 
 - Rechts stehen höchstens **zwei** Knöpfe. Mit dreien lässt iOS 26 den kleinen Titel links stehen.
 - Filter und Kennzahlen scrollen weg, damit oben nur Titel, Knöpfe und Suche bleiben.
+- Den Titel schaltet `hubPage` nach der Scrollposition selbst um: Apples eigenes Schrumpfen blieb nach schnellem Wischen
+  auf vielen Seiten aus.
+- **Aktionen einer Akte stehen überall an derselben Stelle:** Schritte am Vorgang unten (höchstens drei, der Rest unter
+  „Mehr“), Stammdaten per Stift oben rechts, Öffnen, Kopieren und Löschen im Menü daneben, Anrufen und WhatsApp unter dem
+  Namen der Kundin.
 - Unter iOS 17 und 18 gibt es kein Glas, dort zeichnen dieselben Bausteine normale Apple-Knöpfe.
 - Startseite: Das Foto bleibt. „Start“ erscheint erst beim Scrollen in der Mitte.
 - Eigene Knöpfe bleiben nur, wo Apple nichts Passendes hat: PIN-Feld, Ziffernblöcke der Kasse, Anrufbildschirm,
@@ -2049,7 +2074,7 @@ Kiosk-Tageserfassung wird nicht nativ nachgebaut (läuft zu einem festen Datum a
 | App-Geräte | nativ | Liste mit Suche, Chips, Kennzahlen, offene Codes und Geräte nach Institut; Code ausstellen in drei Schritten mit QR und Teilen-Blatt (AirDrop), Code zurückziehen, Gerät widerrufen im Steckbrief; iPad-Split, Ausstellen als Popover (seit 26.09.2026); Einlösen bleibt `EnrollmentSheet` |
 | Personal + Lohnmonat | nativ | Personen aus dem askDANTE-Abbild mit Hub-Profilbild und Zeile „Was ansteht“ (seit 25.10.2026), Akte (Überblick, Vergütung, Zeit, Konto, Vorsorge — betriebliche Altersvorsorge mit Blatt „Stand ändern“ für das Büro, seit 25.10.2026), Hub-Konto anlegen in fünf Schritten, Lohnmonat mit Abschluss, TXT-Übergabe und Brief an die Steuerberatung, Lohnarten (seit 27.09.2026); Teamliste- und Lohnliste-Import bleiben Web (Datei-Upload im Büro), Checklisten Eintritt/Austritt vorerst ausgeblendet |
 | Institute | nativ | Karte zuerst (seit 27.09.2026): Nadeln in Hub-Farbe, Blatt mit Liste/Institut, Unterseiten Kennzahlen, Team, Verwaltung |
-| Bewertungen & Trinkgeld | nativ | Rangliste mit meiner Zeile (seit 29.09.2026; seit 30.10.2026 Sterne zuerst + Reiter Bewertungen mit Filter, Kundin antippen → Akte): Kennzahlen, Segment Sterne/Bewertungen/Trinkgeld/Auszahlung, Zeitraum-Chips, Person als Blatt (iPad daneben), Kommentare nur mit Recht; Startseiten-Karte „Meine Bewertungen“, Beenden-Schalter, Kunden-Sperre; seit 27.11.2026 Sitzungsnummer je Bewertung und Karte „Sterne nach Sitzungsnummer“ im Reiter Sterne |
+| Bewertungen | nativ | Seit 29.12.2026 ohne Trinkgeld (`show_tips`). Rangliste mit meiner Zeile (seit 29.09.2026; seit 30.10.2026 Sterne zuerst + Reiter Bewertungen mit Filter, Kundin antippen → Akte): Kennzahlen, Segment Sterne/Bewertungen/Trinkgeld/Auszahlung, Zeitraum-Chips, Person als Blatt (iPad daneben), Kommentare nur mit Recht; Startseiten-Karte „Meine Bewertungen“, Beenden-Schalter, Kunden-Sperre; seit 27.11.2026 Sitzungsnummer je Bewertung und Karte „Sterne nach Sitzungsnummer“ im Reiter Sterne |
 | Überlegt noch | nativ | Anrufliste (seit 17.10.2026, Welle 2 seit 18.10.2026: Termin verpasst, Reiter Reaktivierung mit Sammelversand; seit 14.12.2026 „Alle anschreiben“ und „Nachfassen per WhatsApp“): Reiter Offen/Link/Erledigt, Akte mit Link per WhatsApp, Termin buchen, Nicht erreicht, Ergebnis-Blatt nach dem Anruf; iPad Liste + Akte |
 | Wissen (glatttipedia) | nativ | Leseansicht „Wie im Hub“ (seit 19.10.2026): Umschalter Institut · Büro · Leitung, Kapitelliste, Suche, Fließtext mit Sprungliste, Pflichtseite bestätigen, Hilfreich/Veraltet, Lightbox; iPad Seitenleiste · Text · Inhaltsverzeichnis. Seit 24.11.2026 Anleitungen, Tool-Seiten mit Zusatzfilter und Tool-Verzeichnis. Redaktion und Kiosk bleiben Web |
 | Zufriedenheit | nativ | Drei Stapel (seit 27.09.2026): Folgeaufgaben mit Anrufen/Termin buchen, Kandidatinnen mit Senden (Rückfrage, Kanal-Hinweis) und Überspringen, Verlauf mit Chips, Detailkarte; Standort-Einstellungen bleiben im Admin |
@@ -2099,7 +2124,8 @@ Drücken auf einen Vertrag zeigt Zahlungen, Verlauf, Kundin und Kopieren der Num
 - **Endpunkte — dieselben wie das Web** über `HubSession.json()` (Web-Sitzung): `GET /hub/contracts/list/data`
   (Filter `status`, `mandate_status=pending`, neu `bounced=1`, `search`, `branch_id`, Sortierung Unterschrift,
   50 je Seite, `with_clients=0`) + zweite Runde `GET /hub/contracts/clients?ids=` für Kundennamen —
-  exakt wie `contractsList()` im Blade; `GET /hub/contracts/{id}/data` liefert seit 25.09.2026 zusätzlich
+  exakt wie `contractsList()` im Blade; `GET /hub/contracts/{id}/data` liefert seit 29.12.2026 die `contract_number`
+  (für die Titelleiste) und seit 25.09.2026 zusätzlich
   `summary` (`App\Services\Contracts\ContractSummary` — dieselbe Rechnung wie die Summary-Sidebar, die das
   Blade jetzt ebenfalls nutzt), `history` (alle Änderungen mit Label/Farbe/Nutzerin und seit 25.09.2026
   `summary` — ein deutscher Satz je Änderung aus `App\Services\ContractChangeSummary`, denselben zeigt die
@@ -2823,7 +2849,7 @@ Kandidatinnen. Auf dem iPad stehen die drei Stapel nebeneinander.
 
 ### Native Trinkgeld (Mehr-Seite, seit 29.09.2026)
 
-**Für Endanwender:** „Bewertungen & Trinkgeld“ (Team; bis 30.10.2026 „Trinkgeld“) zeigt oben vier
+**Für Endanwender:** „Bewertungen“ (Team; bis 29.12.2026 „Bewertungen & Trinkgeld“) zeigt oben vier
 Kennzahlen — seit 30.10.2026 Sterne zuerst (Ø Behandlung, Ø Ergebnis, Bewertungen, Trinkgeld) —,
 darunter das Segment **Sterne | Bewertungen | Trinkgeld | Auszahlung** (Start: Sterne) und
 Zeitraum-Chips (Monat, letzter Monat, 3 Monate, Jahr). Die **Rangliste** nennt je Behandlerin
@@ -2842,7 +2868,7 @@ Nachricht senden“ (nur dieses Mal / dauerhaft) bzw. „Diesmal trotzdem senden
 (Reiter Info) trägt die Sperre „Nachrichten nach der Behandlung“ — ohne dieses Recht nur zum Aufheben
 (`team_can_change`).
 
-!!! nutzerhandbuch "Bedienung: App 22 – Bewertungen & Trinkgeld in der App"
+!!! nutzerhandbuch "Bedienung: App 22 – Bewertungen in der App"
     [https://hilfe.hub.glattt.com/app/22/](https://hilfe.hub.glattt.com/app/22/)
 
 **Für Entwickler:**
@@ -3825,6 +3851,7 @@ Geplant: `ios/glatttHub/` (App), `ios/glatttHubWidgets/` (Extension), `ios/Confi
 
 | Datum | Version | Änderung |
 |---|---|---|
+| 29.12.2026 | 1.9.0 (165) | **TestFlight 454–473:** Aktionen jeder Akte an derselben Stelle (Leiste unten, Stift und ⋯ oben), Name und Nummer im Titel, Titel und Suche schrumpfen auch nach schnellem Wischen, Startfoto dehnt sich ohne Streifen (iPhone und iPad), Fenster der iPad-Leiste schließen beim Tipp daneben, Bewertungen ohne Trinkgeld, Widerruf-Verlauf lesbar, Uhrzeiten beim Verlegen einzeilig, Personen im Dienst als Spalte der Zeitachse, Tageskalender beim Buchen im Look der Zeitachse. **Start:** Ziele des Leitungsbonus mit Prognose, Stufe und Betrag in einer Zeile, Prozent nur bei großen Zielen. **Laser:** Verlauf nennt Bauteil und Werte in Klartext. |
 | 29.12.2026 | 1.9.0 (164) | **Apples Titelleiste und Knöpfe auf allen Seiten** (TestFlight 439, 440, 443, 447, 448, 450), Zeitachse in fester Reihenfolge (441), Verlegen-Blatt füllt sich schrittweise (442), Kundenchat und Tickets im Look des Team-Chats (444, 445, 453), Fragetext in Dokumenten (446), Gutschein-Bestand (449), Widerrufe-Karte im Bonus (451), eigene Bewertungen lesbar (452). |
 | 28.12.2026 | 1.9.0 (160) | **TestFlight 416–418, 420, 421, 424:** BWA-PDF als Dateivorschau, Datei- und Fehlerseiten legen die App nicht mehr still, Zurückwischen im Chat, Glocke im Kopf des Menüs, Blätter in halber Höhe mit festem Hintergrund (`hubSheetBackground()`), Institute-Blatt folgt dem Finger. |
 | 28.12.2026 | 1.9.0 (159) | **TestFlight 407–414:** Material auf mehrere Bretter aufteilen, Bauteil-Kacheln beim Erfassen, Lager-Auswahl im Regalplan, Bilder laden zuverlässig, weicher Übergang unter der Kopfleiste auf allen nativen Seiten mit `scrollsUnderSafeArea(.bottom)`. |

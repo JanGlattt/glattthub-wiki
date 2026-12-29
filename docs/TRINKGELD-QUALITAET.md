@@ -10,9 +10,16 @@ Mollie-Gebühr trägt das Unternehmen (Entscheidung Jan, 10.10.2026: ein Abzug d
 Trinkgeld ist rechtlich nicht erlaubt). Diese Seite beschreibt **Fachregeln, Ablauf, Datenmodell, Rechte und
 Fallstricke**; die Bedienung Schritt für Schritt steht im Nutzerhandbuch.
 
-!!! nutzerhandbuch "Bedienung: Team 5 – Bewertungen und Trinkgeld"
+!!! note "Trinkgeld im Hub zurzeit ausgeblendet (29.12.2026)"
+    Seite, Karten, Kennzahlen und Exporte zeigen nur die Bewertungen, die Seite heißt „Bewertungen“. Das Trinkgeld-Angebot
+    an die Kundin, die Zahlung und der Lohnmonat laufen unverändert weiter. Einzige Weiche ist
+    `App\Support\TipVisibility` (`TIPS_VISIBLE`, Standard aus): Sie filtert `StatisticRegistry`, `KpiRegistry`,
+    `ReportExportService` und Dashboards und liefert `show_tips` an Web und App. Neue Trinkgeld-Anzeigen gehen immer
+    über diese Klasse.
+
+!!! nutzerhandbuch "Bedienung: Team 5 – Bewertungen"
     [https://hilfe.hub.glattt.com/team/5/](https://hilfe.hub.glattt.com/team/5/) — Seite
-    „Bewertungen & Trinkgeld", Ranking, Bewertungsliste mit Filter, Auszahlung (Stand 30.10.2026).
+    „Bewertungen“, Ranking, Bewertungsliste mit Filter (Stand 29.12.2026).
 
     Angrenzend: „Terminansicht" (Nachricht beim Beenden aussetzen), „Kundenverwaltung"
     (Sperre im Kundenprofil), Serie „App" (native Seite und Startseiten-Karte).
@@ -49,7 +56,7 @@ Fallstricke**; die Bedienung Schritt für Schritt steht im Nutzerhandbuch.
   Dann steht im Beenden-Dialog (Web und App) wieder „Diesmal keine Nachricht senden“ (nur dieses
   Mal / dauerhaft) bzw. bei gesperrter Kundin „Diesmal trotzdem senden“, und im Kundenprofil
   (Reiter *Info*, „Nachrichten nach der Behandlung“) lässt sich die Nachricht je Kundin sperren.
-- **Seite „Bewertungen & Trinkgeld"** (Team → Bewertungen & Trinkgeld; bis 30.10.2026 „Trinkgeld"):
+- **Seite „Bewertungen"** (Team → Bewertungen; bis 29.12.2026 „Bewertungen & Trinkgeld", Trinkgeld-Teile nur mit `TIPS_VISIBLE`):
   **Sterne zuerst**, weil bisher fast nur Sterne und kaum Trinkgeld kommen (Jan, 30.10.2026) —
   Kennzahlen, Ranking und Verlauf zeigen standardmäßig die Sterne und lassen sich auf Trinkgeld
   umschalten. Darunter die **einzelnen Bewertungen** als kompakte Zeilen mit Filter (Alle · Mit
@@ -475,6 +482,7 @@ automatische Nachricht nach jeder Behandlung (Booking-Masterplan, Entscheidungen
 
 | Datum | Änderung |
 |---|---|
+| 29.12.2026 | Trinkgeld im Hub und in der App ausgeblendet (`TipVisibility`, `TIPS_VISIBLE`), Seite heißt „Bewertungen“; Angebot an die Kundin und Lohnmonat unverändert |
 | 27.11.2026 | Sitzungsnummer an jeder Bewertung (`session_number`, „Intim, Brust, Bauch · 7. Sitzung“) und Statistik „Sterne nach Sitzungsnummer“ (`personal.rating-by-session`, Endpunkt `…/sitzungen`, CSV `rating-by-session`), Web und App; Zählung im `TreatmentSessionCounter` |
 | 30.10.2026 | Seite heißt „Bewertungen & Trinkgeld“, Sterne zuerst (KPIs, Ranking und Verlauf mit Umschalter Sterne/Trinkgeld), Bewertungen als kompakte Zeilen mit Filter Alle/Kommentar/Kritik/Behandlerin und Link zur Kundenakte, Behandlung in Kurzform, Auszahlungen nach unten; Fix: die drei Karten blieben seit 29.09. leer (`shared is not defined`); App: Reiter „Bewertungen“ mit Filter und Kundin antippen |
 | 29.10.2026 | Nachricht nach der Behandlung nicht mehr abwählbar: Schalter „Team darf abwählen“ je Standort (Standard aus); ohne ihn keine Abwahl beim Beenden, keine Sperre im Kundenprofil, alte Team-Sperren wirken nicht, nur die Abmeldung der Kundin zählt |
