@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institut",
   "footerArea": "App",
-  "stand": "28.12.2026",
-  "version": "2.0",
+  "stand": "29.12.2026",
+  "version": "2.1",
   "nr": 2,
   "title": [
     "Startseite, Menü,",
@@ -41,7 +41,7 @@
         {
           "n": 2,
           "title": "Tageswerte",
-          "text": "Im Bild stehen die heute verkauften **KPZ** und der Abstand zum üblichen Wochentag. Die Leiste darunter nennt **Verträge, Beratungen** (stattgefunden/geplant)**, No-Shows** und die Beratungen von **morgen**."
+          "text": "Im Bild stehen die heute verkauften **KPZ** und der **Schnitt dieses Wochentags** (ganzer Tag, letzte acht Wochen). Die Leiste darunter nennt **Verträge, Beratungen** (stattgefunden/geplant)**, No-Shows** und die Beratungen von **morgen**."
         },
         {
           "n": 3,

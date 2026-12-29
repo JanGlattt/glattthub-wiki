@@ -6,8 +6,8 @@
  "of": 31,
  "audience": "institut",
  "footerArea": "App",
- "stand": "28.12.2026",
- "version": "1.26",
+ "stand": "29.12.2026",
+ "version": "1.27",
  "nr": 3,
  "title": [
   "Termine und die",
@@ -65,7 +65,7 @@
     {
      "n": 6,
      "title": "Kennzahlen",
-     "text": "Die schmale Zeile zeigt Beratungen, Körperzonen und No-Shows. Ein Tipp klappt die Einzelheiten auf."
+     "text": "Die schmale Zeile zeigt Beratungen, Körperzonen und No-Shows. Ein Tipp klappt die Einzelheiten auf. Die **verkauften Zonen** eines Beratungsgesprächs stehen groß rechts in der Zeile."
     }
    ]
   },

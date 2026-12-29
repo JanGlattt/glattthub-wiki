@@ -795,6 +795,12 @@ liegt in wenigen Karten, durch die man seitlich wischt. Es gibt drei Fassungen:
 - **Keine eigenen Definitionen:** Beratungen und No-Shows aus `WidgetDayService`, Quoten aus
   `ConsultationReviewService`, KPZ aus `Contract::soldZonesSql()`, Ziele von der Bonus-Seite, Bewertungen
   aus `TipStatisticsService`. Gecacht über `StatisticsCache`, im Wärmplan der Statistiken.
+- **Wochentagsschnitt:** `weekdayAverageFor()` nimmt die letzten acht gleichen Wochentage, immer den ganzen Tag, ohne
+  Tage ohne Vertrag. Der Text nennt ihn als Zahl („Dienstagsschnitt: 24“, darüber „3 über dem Dienstagsschnitt (24)“).
+- **Bonuskarte:** `bonus.pct` ist der Weg zum nächsten erreichbaren offenen Ziel, daneben der Rest („noch 15 KPZ bis zum
+  Ziel“). Der Stufenbonus der Leitungen zählt weiter geschaffte Ziele; ohne `pct` zeichnet die App `reached/total`.
+- **Ziehen zum Aktualisieren:** `StretchingBackground` dehnt das Foto nach oben und zeigt ein eigenes Ladezeichen, weil das
+  der Liste hinter dem Foto liegt (`testPhotoStretchesWhenPulled`).
 - **App:** `Start/HomeView.swift` (`HomeContent`, `HomeSections`), `HomeCards.swift` (Bausteine),
   `HomeModels.swift`, `HomePhoto.swift` (Fotos verkleinert, auf der Platte). iPad ab 620 pt Inhaltsbreite
   zweispaltig, die wischbaren Seiten stehen dort nebeneinander. Bei Barrierefreiheits-Größen brechen
@@ -909,7 +915,8 @@ Aktualisieren durch Ziehen. Regeln und Fallstricke: `START-PAGE.md`, Abschnitt
   (Route `hub.app-shell`: Hub-Layout ohne Kacheln — Sitzung, Bridge `ready`, Push, Standort-Sync laufen
   darüber) und hängt **hinter** dem Tab-Inhalt (`attachShell`); nach vorn kommt es ausschließlich, wenn
   eine Anmeldung ansteht (`needsLogin` oder „weder bereit noch ladend" — IAP/Google, Hub-Login, nach dem
-  Abmelden). **Entscheidend:** Der Ladeschirm (`RootView`) endet auf Hub-Seiten erst mit dem `ready` der
+  Abmelden). Als Ziel wird die Hülle nie geöffnet (`AppConfig.isShell`): Lief die Sitzung
+  auf einer nativen Seite ab, erschien sie sonst nach der Anmeldung leer unter „Mehr“. **Entscheidend:** Der Ladeschirm (`RootView`) endet auf Hub-Seiten erst mit dem `ready` der
   Bridge, nicht mit WebKits `didFinish` (auf fremden Hosts gibt es keine Bridge, dort mit `didFinish`;
   Sicherheitsnetz 8 s). Genau in der Lücke zwischen `didFinish` und `ready` war vorher die Web-Seite
   zu sehen — erst die Web-Startseite, dann die Hülle. Sichtbarkeit hängt damit an **einem** Zustand,
@@ -1047,6 +1054,9 @@ Zeile. Die Regeln stehen in [Terminübersicht](APPOINTMENTS-OVERVIEW.md), Abschn
 - Die Raum-Überschriften folgen dem seitlichen Versatz über `onScrollGeometryChange` (iOS 18+); eine Preference blieb in der
   klebenden Überschrift des `LazyVStack` stehen und zeigte den falschen Raum. Rückfall für iOS 17: Preference.
 - Langer Druck auf einen Termin zeigt Anrufen, WhatsApp, Verlegen, Absagen; Tipp auf freie Zeit öffnet „Termin buchen“ mit Raum und Zeit.
+- Verkaufte Zonen eines Beratungsgesprächs stehen groß rechts in der Zeile (`AppointmentStyle.sold`; 0 nur nach einem beendeten
+  Gespräch) und als Marke im Block der Zeitachse. In der Ansicht „Beratungen“ entfällt die Terminart, und die Kennzahlen-Zeile
+  beginnt mit den Zonen.
 - iPad, Liste: Der Tipp zeigt rechts die Kurzinfo, „Termin öffnen“ führt in die Terminansicht.
 - Nachweis: `AppointmentsSnapshotTests`, `TimelineFilterUITests.testTimelineAndBookingIntoFreeTime`.
 
