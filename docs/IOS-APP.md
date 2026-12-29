@@ -1969,7 +1969,7 @@ nicht für My glattt. Bis Build 163 brachte fast jede Seite einen eigenen Kopf, 
 | `HubBack`, `container.openLinked(.seite)` | Zurück, auch wenn eine andere Seite die Seite geöffnet hat |
 | `.hubPage(name, .detail, subtitle: nummer)` | Akte: Name immer im Titel, Vertrags- oder Kundennummer klein darunter |
 | `.hubSearch(prompt, text:)` | Apples Suchfeld in der Leiste, klappt beim Runterscrollen ein |
-| `.hubStickyBar {}` | Zeile, die stehen bleibt. Nur bei den Terminen (Datum) |
+| `.hubStickyBar {}` | Zeile, die stehen bleibt: Datumszeile der Termine, Registerleiste einer Akte |
 | `.hubButton(.primary / .secondary / .destructive)` | Gold für die eine Hauptaktion, Glas für den Rest, Rot für Löschen und Stornieren |
 | `.hubChip(selected:)`, `HubStrip` | Filter-Chips und ihre wischbare Reihe |
 | `BranchMenu`, `BranchBadge` | Standortwahl oben rechts; Kürzel weiß auf der Institutsfarbe in allen Listen |
@@ -1982,6 +1982,10 @@ nicht für My glattt. Bis Build 163 brachte fast jede Seite einen eigenen Kopf, 
 - Filter und Kennzahlen scrollen weg, damit oben nur Titel, Knöpfe und Suche bleiben.
 - Den Titel schaltet `hubPage` nach der Scrollposition selbst um: Apples eigenes Schrumpfen blieb nach schnellem Wischen
   auf vielen Seiten aus.
+- `PageScrollTracker` entscheidet, wann der Titel wechselt: nur bei stehendem oberen Rand und mit Abstand zwischen Ein (16 pt)
+  und Aus (2 pt). Während iOS das Suchfeld öffnet, schwankt der Abstand, ohne dass jemand scrollt.
+- `hubStickyBar` nutzt `safeAreaInset`. Mit `safeAreaBar` zitterte die Datumszeile, weil deren Höhe dem Suchfeld ein Bild
+  hinterherhinkte.
 - **Aktionen einer Akte stehen überall an derselben Stelle:** Schritte am Vorgang unten (höchstens drei, der Rest unter
   „Mehr“), Stammdaten per Stift oben rechts, Öffnen, Kopieren und Löschen im Menü daneben, Anrufen und WhatsApp unter dem
   Namen der Kundin.
