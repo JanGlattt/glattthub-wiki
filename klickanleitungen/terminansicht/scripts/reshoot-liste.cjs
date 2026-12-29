@@ -1,11 +1,15 @@
 /* a2 Zeitachse eines Standorts und a3 Liste mit „Jetzt“ (28.12.2026). Nur lesen, am besten am Nachmittag
-   eines Werktags; Namen kommen aus shared/lib/beispielnamen.cjs. KLICK_APT/KLICK_DATE beliebig.          */
+   eines Werktags; Namen kommen aus shared/lib/beispielnamen.cjs. KLICK_APT/KLICK_DATE beliebig.
+   KLICK_JETZT='2026-12-28T16:54:00' stellt die Uhr des Browsers, KLICK_NUR=a2 lässt die Liste aus.       */
 const L = require('./lib.cjs');
 const ORT = process.env.KLICK_ORT || 'Hannover';   // Standort mit laufenden Terminen
 (async () => {
   const { browser, ctx, page } = await L.launch({ fresh: true, ohneWorker: true, viewport: { width: 1440, height: 900 } });
   await require('../../shared/lib/beispielnamen.cjs')(page);
+  // Die Begrüßung von glatttBert liegt sonst über der Zeitachse
+  await page.addInitScript((tag) => { try { localStorage.setItem('bertGreetingShown', tag); } catch (e) {} }, (process.env.KLICK_JETZT || new Date().toISOString()).slice(0, 10));
   await L.login(page, ctx);
+  if (process.env.KLICK_JETZT) await page.clock.install({ time: new Date(process.env.KLICK_JETZT) });
   const idle = () => page.waitForFunction(() => window.aptPage && !aptPage.isLoading && aptPage.staffDataLoaded && aptPage.dayColumns !== undefined && aptPage.contractStats, null, { timeout: 45000 }).then(() => page.waitForTimeout(700));
   await L.goto(page, '/hub/appointments', 500); await idle();
   await page.evaluate((ort) => { const id = [...aptPage.branchInfo.values()].find(b => b.name.includes(ort)).id; localStorage.setItem('selectedBranch', id); window.dispatchEvent(new CustomEvent('branchChanged', { detail: { branchId: id } })); }, ORT);
@@ -21,8 +25,10 @@ const ORT = process.env.KLICK_ORT || 'Hannover';   // Standort mit laufenden Ter
     { id: 'beratung', kind: 'badge', n: 4, sel: '#filter-consultation', at: 'l' },
     { id: 'zahlen', kind: 'badge', n: 5, sel: '#appointments-kpi-line', at: 'l' },
   ] });
+  if (process.env.KLICK_NUR !== 'a2') {
   await page.evaluate(() => document.querySelector('[data-view=list]').click()); await page.waitForTimeout(700);
   await L.shot(page, 'a3-liste-jetzt');
+  }
   await page.evaluate(() => localStorage.removeItem('selectedBranch'));
   await browser.close();
 })().catch(e => { console.log('FEHLER', e.message.slice(0, 400)); process.exit(1); });

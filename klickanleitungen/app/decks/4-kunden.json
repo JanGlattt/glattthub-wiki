@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institut",
   "footerArea": "App",
-  "stand": "28.12.2026",
-  "version": "1.9",
+  "stand": "29.12.2026",
+  "version": "1.10",
   "nr": 4,
   "title": [
     "Kunden finden und",
@@ -44,7 +44,7 @@
         {
           "n": 3,
           "title": "Filtern",
-          "text": "Der Knopf neben dem Suchfeld öffnet den **Filter** (nächste Seite)."
+          "text": "Der Knopf **oben rechts** öffnet den **Filter** (nächste Seite). Die Zahl daran sagt, wie viele Filter gesetzt sind."
         }
       ]
     },

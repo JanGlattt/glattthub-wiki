@@ -8,9 +8,12 @@
    Aufruf:  await require('../../shared/lib/beispielnamen.cjs')(page);   vor dem ersten goto            */
 const V = 'Anna Lena Mia Carla Jule Nora Ida Lara Pia Svea Marie Clara Emma Greta Hanna Jana Kira Lotte Maja Romy Tilda Vera Wiebke Zoe'.split(' ');
 const N = 'Sommer Winter Berger Falk Lindner Brandt Keller Vogt Seidel Hartwig Lorenz Busch Heller Ritter Engel Kern Pohl Reimer Stark Thiele'.split(' ');
-const TEAM = 'Sarah Mira Lena Aylin Jasmin Nele Paula Rieke'.split(' ');
+const TEAM = 'Sarah Mira Lena Aylin Jasmin Nele Paula Rieke Alina Bianca Dana Esra Fenja Julia Katrin Luisa'.split(' ');
 module.exports = async (page) => {
   const seen = new Map();
+  // Eigener Zähler fürs Team: zusammen mit den Kundinnen gezählt, hießen zwei Kolleginnen gleich
+  const team = new Map();
+  const teamName = (id) => { if (!team.has(id)) team.set(id, team.size); return TEAM[team.get(id) % TEAM.length]; };
   const nr = (id) => { if (!seen.has(id)) seen.set(id, seen.size); return seen.get(id); };
   const first = (id) => V[nr('c' + id) % V.length];
   const last = (id) => N[(nr('c' + id) * 7 + 3) % N.length];
@@ -33,7 +36,7 @@ module.exports = async (page) => {
       else if (/^(all)?notes?$/i.test(k)) o[k] = Array.isArray(o[k]) ? [] : null;
     }
     const staff = o.staffId || o.staff_id;
-    if (staff) for (const k of ['staffName', 'name']) if (typeof o[k] === 'string' && !room(o[k])) o[k] = TEAM[nr('s' + staff) % TEAM.length];
+    if (staff) for (const k of ['staffName', 'name']) if (typeof o[k] === 'string' && !room(o[k])) o[k] = teamName(staff);
     if (staff && o.initials) o.initials = String(o.name).slice(0, 2).toUpperCase();
     Object.values(o).forEach(walk);
   };

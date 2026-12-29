@@ -6,8 +6,8 @@
  "of": 31,
  "audience": "leitung",
  "footerArea": "App",
- "stand": "28.12.2026",
- "version": "1.6",
+ "stand": "29.12.2026",
+ "version": "1.7",
  "nr": 14,
  "title": [
   "Berichte",
@@ -22,7 +22,7 @@
  "pages": [
   {
    "h1": "Die Übersicht",
-   "sub": "Oben Standort, Zeitraum und Suche. Darunter deine Dashboards und alle Berichte nach Bereich — jede Karte mit drei Kennzahlen und dem Vergleich zur Vorperiode.",
+   "sub": "Oben rechts der Standort, darunter Zeitraum und Suche. Dann deine Dashboards und alle Berichte nach Bereich — jede Karte mit drei Kennzahlen und dem Vergleich zur Vorperiode.",
    "card": {
     "title": "Übersicht",
     "text": "Wie läuft es gerade?"
@@ -35,7 +35,7 @@
     {
      "n": 1,
      "title": "Standort",
-     "text": "Die Pille links wählt das Institut für alle Karten, wie auf der Startseite."
+     "text": "Der Knopf oben rechts wählt das Institut für alle Karten, wie auf der Startseite."
     },
     {
      "n": 2,
@@ -289,7 +289,7 @@
     {
      "n": 1,
      "title": "Standort",
-     "text": "Öffnet ein kleines Fenster direkt an der Pille."
+     "text": "Öffnet ein kleines Menü direkt am Knopf oben rechts."
     },
     {
      "n": 2,

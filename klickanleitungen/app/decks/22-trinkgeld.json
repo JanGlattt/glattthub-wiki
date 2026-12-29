@@ -13,8 +13,8 @@
   "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Sterne, Bewertungen mit Filter, Trinkgeld, Auszahlung, die Karte auf der Startseite und der Hinweis beim Beenden",
   "eyebrow": "App · Bewertungen & Trinkgeld",
   "footerArea": "App",
-  "stand": "27.11.2026",
-  "version": "1.4",
+  "stand": "29.12.2026",
+  "version": "1.5",
   "notes": [
     "Die App zeigt **dieselben Zahlen wie die Web-Seite** (Team → Bewertungen & Trinkgeld) — Sterne, Bewertungen, Trinkgeld, Auszahlung, Kommentare je Recht.",
     "Nach unten ziehen lädt neu. Ohne Netz zeigt die Seite den **letzten Stand** mit Uhrzeit.",
@@ -57,7 +57,7 @@
     },
     {
       "h1": "Die einzelnen Bewertungen",
-      "sub": "Der Reiter Bewertungen zeigt jede Bewertung als Karte — Kritik rot markiert. Ein Tipp öffnet die Kundin.",
+      "sub": "Der Reiter Bewertungen zeigt jede Bewertung als Karte — Kritik rot markiert. **Deine eigenen Bewertungen** liest du immer mit Kommentar; die der Kolleginnen nur mit dem Recht dafür. Ein Tipp öffnet die Kundin.",
       "card": {
         "title": "Bewertungen",
         "text": "Reiter Bewertungen"

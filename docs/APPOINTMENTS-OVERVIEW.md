@@ -188,7 +188,8 @@ Ist genau ein Standort gewählt, öffnet die Seite als Zeitachse, weil die Teams
 die Liste.
 
 - **Spalten wie in Phorest:** Raum-Spalten stehen immer da, auch leer; Personen erscheinen nur mit Terminen. Wer Schicht hat, steht als
-  Marke über der Achse. Phorest liefert keine Reihenfolge, sortiert wird nach Raumnummer.
+  Marke über der Achse. Feste Reihenfolge (Jan, 29.12.2026): Absagen, Beratungen, Räume nach Nummer, dann Mitarbeiterinnen. Phorest
+  liefert keine.
 - **Tipp auf einen Termin** öffnet ihn; Anrufen, WhatsApp, Verlegen und Absagen stehen im Menü des Blocks.
 - **Tipp auf freie Zeit** öffnet „Termin buchen“ mit Raum und Uhrzeit. Reicht die Lücke ab dort nicht für die Dauer, nimmt
   `fitStart` die späteste passende Startzeit derselben Lücke (JS und Swift gleich halten).
@@ -588,6 +589,7 @@ AND is_active = 1;
 
 ### Dezember 2026
 
+- **29.12.2026 (TestFlight 441):** Spalten der Zeitachse in fester Reihenfolge, im Hub und in der App.
 - ✨ **Neu (28.12.2026, TestFlight 415):** Zeitachse mit den Phorest-Spalten als Standard bei genau einem Standort, Buchen per Tipp auf freie Zeit;
   Liste heute mit Vorbei/Jetzt/Als Nächstes; Kennzahlen als schmale Zeile
 - 🐛 **Fix:** Im Tageskalender von „Termin buchen“ stand die gewählte Zeit golden in jeder Raum-Spalte (`x-show` neben `:style` als Zeichenkette)

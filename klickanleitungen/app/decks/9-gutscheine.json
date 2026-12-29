@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institute",
   "footerArea": "App",
-  "stand": "26.09.2026",
-  "version": "1.0",
+  "stand": "29.12.2026",
+  "version": "1.1",
   "nr": 9,
   "title": [
     "Gutscheine am Tresen",
@@ -21,8 +21,8 @@
   ],
   "pages": [
     {
-      "h1": "Gutschein finden",
-      "sub": "Großes Suchfeld, darunter der Scanner. Acht Ziffern sind eine Seriennummer, alles andere sucht die Kundin (Name oder Kunden-Nr.) und zeigt ihre Gutscheine.",
+      "h1": "Gutscheine ansehen und finden",
+      "sub": "Unter Suche und Scanner stehen die vorhandenen Gutscheine, die neuesten zuerst. Acht Ziffern in der Suche sind eine Seriennummer, alles andere sucht die Kundin.",
       "card": {
         "title": "Suche",
         "text": "Nummer, Scan oder Kundin"
@@ -40,7 +40,7 @@
         {
           "n": 2,
           "title": "Karte scannen",
-          "text": "Der goldene Knopf öffnet die Kamera. Ein Code mit der Nummer wird sofort gesucht; ist keine Nummer im Code, sagt die App das und du tippst sie ein."
+          "text": "**„Karte scannen“** öffnet die Kamera. Ein Code mit der Nummer wird sofort gesucht; ist keine Nummer im Code, sagt die App das und du tippst sie ein."
         },
         {
           "n": 3,
@@ -50,7 +50,7 @@
         {
           "n": 4,
           "title": "Status",
-          "text": "**Aktiv** (grün), **Läuft bald ab** (orange, unter 90 Tagen), **Aufgebraucht** (grau), **Abgelaufen** (rot)."
+          "text": "**Aktiv** (grün), **Läuft bald ab** (orange, unter 90 Tagen), **Aufgebraucht** (grau), **Abgelaufen** (rot). Über der Liste grenzt die Auswahl nach Status ein; der Standort steht oben rechts."
         }
       ],
       "hint": {
@@ -97,7 +97,7 @@
     },
     {
       "h1": "Neuer Gutschein und Guthaben der Kundin",
-      "sub": "Unter der Suche steht „Neuer Gutschein“: Institut, Wert, gewürfelte Seriennummer, optional Kundin, Gültigkeit und Notiz. In der Kundenübersicht zeigt die Karte „Guthaben“ alle Gutscheine der Kundin.",
+      "sub": "Das goldene **+** oben rechts öffnet „Neuer Gutschein“: Institut, Wert, gewürfelte Seriennummer, optional Kundin, Gültigkeit und Notiz. In der Kundenübersicht zeigt die Karte „Guthaben“ alle Gutscheine der Kundin.",
       "card": {
         "title": "Anlegen",
         "text": "Und das Guthaben im Kundenkontext"
@@ -105,7 +105,7 @@
       "left": {
         "shot": "vouchers-start-light"
       },
-      "leftCaption": "Die Startansicht ohne Suche: **Zuletzt geöffnet** und der Eintrag **Neuer Gutschein**.",
+      "leftCaption": "Die Startansicht ohne Suche: **Zuletzt geöffnet**, darunter die vorhandenen Gutscheine, oben rechts das **+**.",
       "steps": [
         {
           "n": 1,

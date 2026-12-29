@@ -9,8 +9,8 @@
  "subtitle": "Klickanleitung für die Terminansicht im glatttHub — vom Tagesplan bis zum laufenden Termin",
  "eyebrow": "Terminansicht · Beratungsgespräch",
  "footerArea": "Terminansicht",
- "stand": "28.12.2026",
- "version": "1.11",
+ "stand": "29.12.2026",
+ "version": "1.12",
  "notes": [
   "Gilt für **jedes Beratungsgespräch**: Der Termin wird im Hub gestartet, alle Formulare laufen direkt im Termin.",
   "Bei Problemen oder Fehlermeldungen: **Asana-Task ans Büro** — siehe Dokument „Probleme & Fehlermeldungen“."
@@ -29,7 +29,7 @@
    "right": {
     "shot": "a3-liste-jetzt"
    },
-   "leftCaption": "Die Zeitachse eines Standorts: Räume und Personen nebeneinander, die rote Linie ist die aktuelle Uhrzeit.",
+   "leftCaption": "Die Zeitachse eines Standorts, von links: Absagen, Beratungen, Räume, Personen. Die rote Linie ist die aktuelle Uhrzeit.",
    "rightCaption": "Die Liste am heutigen Tag: **Vorbei** ist zugeklappt, darunter **Jetzt** und **Als Nächstes**.",
    "steps": [
     {

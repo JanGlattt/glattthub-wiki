@@ -7,7 +7,7 @@
   "audience": "institut",
   "footerArea": "App",
   "stand": "29.12.2026",
-  "version": "2.1",
+  "version": "2.2",
   "nr": 2,
   "title": [
     "Startseite, Menü,",
@@ -217,7 +217,7 @@
         {
           "n": 1,
           "title": "Knopf antippen",
-          "text": "Oben links in der Leiste steht der aktuelle Standort — antippen öffnet die Liste."
+          "text": "In der Seitenleiste oben links antippen. Auf **Start, Termine, Berichte** und **Gutscheine** geht es auch direkt über den Knopf **oben rechts**."
         },
         {
           "n": 2,
@@ -233,7 +233,7 @@
       "notes": [
         {
           "title": "iPhone",
-          "text": "Dort steht der Standort im **Mehr**-Menü ganz oben; die Auswahl funktioniert genauso."
+          "text": "Auf den Seiten steht der Standort **oben rechts** als Menü, zusätzlich im **Mehr**-Menü ganz oben. Die Auswahl funktioniert genauso."
         }
       ]
     },

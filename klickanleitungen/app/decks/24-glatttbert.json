@@ -13,8 +13,8 @@
   "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — den Assistenten öffnen, fragen, Antworten mit Quellen und Karten nutzen, Verlauf pflegen",
   "eyebrow": "App · glatttBert",
   "footerArea": "App",
-  "stand": "08.10.2026",
-  "version": "1.0",
+  "stand": "29.12.2026",
+  "version": "1.1",
   "notes": [
     "glatttBert kennt **dieselben Unterhaltungen wie im Web-Hub** — was du am Rechner gefragt hast, findest du in der App im Verlauf.",
     "Antworten mit Zahlen nennen ihre **Quelle** — die Karte darunter öffnet den Bericht oder die Kundin direkt in der App.",
@@ -106,17 +106,17 @@
       "left": {
         "shot": "bert-ipad-light"
       },
-      "leftCaption": "Auf dem iPad steht der Verlauf links neben der Unterhaltung; auf dem iPhone öffnet ihn das Uhr-Symbol oben links.",
+      "leftCaption": "Auf dem iPad steht der Verlauf links neben der Unterhaltung; auf dem iPhone öffnet ihn das Uhr-Symbol oben rechts.",
       "steps": [
         {
           "n": 1,
           "title": "Verlauf öffnen",
-          "text": "iPhone: Uhr-Symbol oben links zeigt Angepinnt, Heute, Gestern, Diese Woche, Älter. iPad: die Spalte links."
+          "text": "iPhone: Uhr-Symbol oben rechts zeigt Angepinnt, Heute, Gestern, Diese Woche, Älter. iPad: die Spalte links."
         },
         {
           "n": 2,
           "title": "Neue Unterhaltung",
-          "text": "Das **+** oben beginnt neu — die alte bleibt im Verlauf."
+          "text": "Der **Stift** oben rechts beginnt neu — die alte bleibt im Verlauf."
         },
         {
           "n": 3,

@@ -1935,6 +1935,36 @@ zeigt der Rahmen „Die Beratung konnte nicht geladen werden.“ mit „Erneut l
 Status laut `.github/app-abdeckung.json`: die Decks-Seite ist `geplant`, der Presenter ist bewusst
 eingebettet (Formular-Engine im iframe). Technik: Wiki `BEGLEITETE-BERATUNG.md`.
 
+### Titelleiste und Knöpfe: nur Apple (seit 29.12.2026, ab Build 164)
+
+**Entscheidung Jan, 29.12.2026 (Referenz: Inventar):** Auf jeder Seite schrumpft die Überschrift beim Runterscrollen in die
+Mitte und liegt auf Apples unscharfem Hintergrund; Knöpfe, Chips, Suche und Zurück kommen von Apple. Gilt für die Hub-App,
+nicht für My glattt. Bis Build 163 brachte fast jede Seite einen eigenen Kopf, eigene Suchfelder und eigene Kapseln mit.
+
+| Baustein (`Start/HubPage.swift`) | Wofür |
+|---|---|
+| `.hubPage("Titel") { Aktionen }` | Hauptseite: großer Titel, schrumpft beim Scrollen. `.detail` = von Anfang an klein in der Mitte |
+| `HubBack`, `container.openLinked(.seite)` | Zurück, auch wenn eine andere Seite die Seite geöffnet hat |
+| `.hubSearch(prompt, text:)` | Apples Suchfeld in der Leiste |
+| `.hubStickyBar {}` | Zeile, die stehen bleibt. Nur bei den Terminen (Datum) |
+| `.hubButton(.primary / .secondary / .destructive)` | Gold für die eine Hauptaktion, Glas für den Rest, Rot für Löschen und Stornieren |
+| `.hubChip(selected:)`, `HubStrip` | Filter-Chips und ihre wischbare Reihe |
+| `BranchMenu`, `BranchBadge` | Standortwahl oben rechts; Kürzel weiß auf der Institutsfarbe in allen Listen |
+| `HubStats` | Kennzahlen als Raster, nie am Rand abgeschnitten |
+
+**Warum so:**
+
+- Rechts stehen höchstens **zwei** Knöpfe. Mit dreien lässt iOS 26 den kleinen Titel links stehen.
+- Filter und Kennzahlen scrollen weg, damit oben nur Titel, Knöpfe und Suche bleiben.
+- Unter iOS 17 und 18 gibt es kein Glas, dort zeichnen dieselben Bausteine normale Apple-Knöpfe.
+- Startseite: Das Foto bleibt. „Start“ erscheint erst beim Scrollen in der Mitte.
+- Eigene Knöpfe bleiben nur, wo Apple nichts Passendes hat: PIN-Feld, Ziffernblöcke der Kasse, Anrufbildschirm,
+  Körpergrafik, Blöcke der Zeitachse, Zeilen der iPad-Seitenleiste.
+
+**Abgesichert:** `tests/Unit/IosNativeControlsConventionTest.php` (Titel, Zurück, Suche, gezeichnete Knöpfe, jede Mehr-Seite
+mit `hubPage`; Ausnahmen mit Grund) und der Klicktest `PageChromeUITests`, der jede Seite öffnet, hochwischt und den Titel in
+der Leiste erwartet. Anleitung zum Bauen: `.github/instructions/ios.instructions.md`, Abschnitt 3b.
+
 ### Jede neue Seite auch nativ — Bauplan (seit 25.09.2026)
 
 **Entscheidung Jan, 25.09.2026:** Jede **neue Hub-Seite** wird **auch nativ für iPhone und iPad**
@@ -2111,8 +2141,8 @@ Drücken auf einen Vertrag zeigt Zahlungen, Verlauf, Kundin und Kopieren der Num
 
 ### Native Gutscheine (Mehr-Seite, seit 26.09.2026 — Nachzug 2)
 
-**Für Endanwender:** „Gutscheine" ist in der App nativ und beginnt mit der Suche, nicht mit
-einer Liste: Seriennummer eintippen (acht Ziffern, auch mit Leerzeichen), **Karte scannen**
+**Für Endanwender:** „Gutscheine" ist in der App nativ: oben die Suche, darunter seit 29.12.2026 die
+vorhandenen Gutscheine, neueste zuerst, mit den Filtern Aktiv, Aufgebraucht, Abgelaufen und Alle. Seriennummer eintippen (acht Ziffern, auch mit Leerzeichen), **Karte scannen**
 oder Kundin bzw. Kunden-Nr. suchen — Treffer erscheinen als Gutscheinkarten mit Restguthaben,
 Originalwert, Gültigkeit und Status (Aktiv, Aufgebraucht, Abgelaufen, „Läuft bald ab" bei unter
 90 Tagen). Die Gutscheinkarte zeigt Restwert groß, Kundin, „zuletzt bebucht" und Notiz; drei
@@ -2129,8 +2159,8 @@ bucht weiterhin die Kasse in Phorest. Auf dem iPad steht die Suche links, die Ka
 **Für Entwickler:**
 
 - **Entscheidung (Jan, 26.09.2026, aus drei Entwürfen):** Entwurf 1 „Tresen-Suche" plus die
-  Karte „Guthaben" aus Entwurf 3 und die Status-Chips aus Entwurf 2 auf den Treffern; **kein
-  Bestand** in der App (der Web-Seite bleibt das Laden aller Gutscheine). Entwürfe:
+  Karte „Guthaben" aus Entwurf 3 und die Status-Chips aus Entwurf 2 auf den Treffern. Der Bestand kam
+  am 29.12.2026 dazu (TestFlight 449). Entwürfe:
   https://claude.ai/artifact/TVE696eftAjZRAR9om21io
 - **Endpunkte:** neu `GET /hub/vouchers/search?q=` und `GET /hub/vouchers/{voucherId}/data`
   (`VoucherController`, Recht `view_vouchers`, JSON über die Web-Sitzung) —
@@ -2145,6 +2175,10 @@ bucht weiterhin die Kasse in Phorest. Auf dem iPad steht die Suche links, die Ka
   `create_vouchers`). Die Kundenübersicht (`/api/app/clients/{id}`) liefert `vouchers`
   (`count`, `active_count`, `remaining_cents`, bis zu fünf `items`) und `can_view_vouchers`.
   Tests `AppVouchersTest`, `AppClientsTest`.
+- **Bestandsliste (29.12.2026):** `GET /hub/vouchers/list?status=active|used|expired|all&branch_id=&page=` (Recht
+  `view_vouchers`), 50 je Seite, dazu `counts` je Status. `AppVoucherService::list()` hält alle Gutscheine zehn Minuten im
+  Cache und rechnet danach im Hintergrund neu; Anlegen und Ändern über den Hub leeren ihn (`forgetList()`). Liefert
+  Phorest nichts, antwortet der Endpunkt mit 503 statt mit einer leeren Liste.
 - **App:** `Vouchers/VouchersView.swift` (Seite + `VouchersContent` für Snapshots, iPad-Split),
   `VoucherDetailView.swift` (Karte, drei Blätter, `VoucherClientPicker` über die Kundensuche
   der App), `NewVoucherSheet.swift`, `VouchersViewModel.swift` (Suche entprellt, „Zuletzt" im
@@ -2797,7 +2831,7 @@ Platz, Initialen oder Foto, Sterne-Zeile und Betrag mit Trend zum Vorzeitraum �
 ist gold hervorgehoben; wer nur sich sehen darf, sieht seinen Platz im Verhältnis zum Team. Ein
 Tipp öffnet die **Person** (Sterne beider Skalen, Trinkgeld, Bewertungen mit Kommentaren — nur
 mit Recht). Der Reiter **Bewertungen** listet jede Bewertung als Karte (Kundin, Datum, Behandlerin,
-Behandlung in Kurzform, Lob-/Problem-Karten, Kommentar, rechts beide Sterne in Ampelfarbe; Kritik
+Behandlung in Kurzform, Lob-/Problem-Karten, Kommentar (die eigenen liest jede Behandlerin, die der Kolleginnen nur mit Recht), rechts beide Sterne in Ampelfarbe; Kritik
 mit rotem Rand) mit den Filtern Alle · Mit Kommentar · Kritik — ein Tipp öffnet die Kundenakte; hinter den Zonen steht seit 27.11.2026 die Sitzungsnummer („Beine · 7. Sitzung“). Im Reiter **Sterne** zeigt unter der Rangliste die Karte **„Sterne nach Sitzungsnummer“**, wie die Kundinnen je nach Anzahl ihrer Sitzungen bewerten (Säulen nach 1–5 Sternen, Linie Ø, Diagramm oder Tabelle). **Auszahlung** listet je Monat brutto, Gebühr (vorläufig oder endgültig), netto und ob
 der Monat über den Lohnmonat ausgezahlt ist. Auf dem iPad stehen Liste und Person nebeneinander.
 Die **Startseite** zeigt nach „Mein Bonus“ die Karte „Meine Bewertungen“ (Trinkgeld diesen Monat
@@ -2813,6 +2847,9 @@ Nachricht senden“ (nur dieses Mal / dauerhaft) bzw. „Diesmal trotzdem senden
 
 **Für Entwickler:**
 
+- **Eigene Kommentare (29.12.2026, TestFlight 452):** `TipStatisticsService::ratings()` liefert den Text der eigenen
+  Bewertungen immer mit; `view_tip_comments` braucht nur, wer fremde lesen will. Je Eintrag sagt `can_read_comment`, ob der
+  Text fehlt oder nur nicht gezeigt wird. Gilt in Web und App.
 - **Sitzungsnummer und „Sterne nach Sitzungsnummer“ (27.11.2026):** `TipsRatingRow.sessionNumber`
   (`session_number`, optional) → `serviceLine`. Die Karte lädt `GET /hub/staff/trinkgeld/sitzungen`
   in `TipsModel.load()` als eigenen Versuch (`try?` — ein Hub-Stand ohne den Endpunkt lässt die
@@ -3788,6 +3825,7 @@ Geplant: `ios/glatttHub/` (App), `ios/glatttHubWidgets/` (Extension), `ios/Confi
 
 | Datum | Version | Änderung |
 |---|---|---|
+| 29.12.2026 | 1.9.0 (164) | **Apples Titelleiste und Knöpfe auf allen Seiten** (TestFlight 439, 440, 443, 447, 448, 450), Zeitachse in fester Reihenfolge (441), Verlegen-Blatt füllt sich schrittweise (442), Kundenchat und Tickets im Look des Team-Chats (444, 445, 453), Fragetext in Dokumenten (446), Gutschein-Bestand (449), Widerrufe-Karte im Bonus (451), eigene Bewertungen lesbar (452). |
 | 28.12.2026 | 1.9.0 (160) | **TestFlight 416–418, 420, 421, 424:** BWA-PDF als Dateivorschau, Datei- und Fehlerseiten legen die App nicht mehr still, Zurückwischen im Chat, Glocke im Kopf des Menüs, Blätter in halber Höhe mit festem Hintergrund (`hubSheetBackground()`), Institute-Blatt folgt dem Finger. |
 | 28.12.2026 | 1.9.0 (159) | **TestFlight 407–414:** Material auf mehrere Bretter aufteilen, Bauteil-Kacheln beim Erfassen, Lager-Auswahl im Regalplan, Bilder laden zuverlässig, weicher Übergang unter der Kopfleiste auf allen nativen Seiten mit `scrollsUnderSafeArea(.bottom)`. |
 | 28.12.2026 | 1.9.0 (158) | **Upselling, Laser-Wartung und TestFlight 396–406:** Upselling nach beendetem Termin und ohne Termin aus dem Kundenprofil (Schrittfolge nur durch fehlende Unterlagen), Laser-Auswertung und Lebensweg der Teile nativ, „Noch da?“ für Teile ohne Info, Bauteil bei Fehlern und Reparaturen, Prüfregel Maschine − Handstück. Enthält außerdem alles aus 1.9.0 (157) vom 27.12.2026: Inventar neu, Links öffnen immer die native Seite. |

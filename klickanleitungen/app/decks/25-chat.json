@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institute",
   "footerArea": "App",
-  "stand": "28.12.2026",
-  "version": "1.8",
+  "stand": "29.12.2026",
+  "version": "1.9",
   "nr": 25,
   "title": [
     "Chat in der App"
@@ -34,7 +34,7 @@
         {
           "n": 1,
           "title": "Kopf",
-          "text": "Lupe = Nachrichten suchen, Glocke = Chat-Einstellungen (Ruhezeiten, Push-Vorschau), Stift = neuer Chat. Der Punkt daneben zeigt, ob die Echtzeit-Verbindung steht."
+          "text": "Der **Stift** oben rechts beginnt einen neuen Chat. Unter **⋯** daneben liegen **Nachrichten suchen** und **Chat-Einstellungen** (Ruhezeiten, Push-Vorschau). Fehlt die Echtzeit-Verbindung, steht über der Liste „Verbinde wieder …“."
         },
         {
           "n": 2,

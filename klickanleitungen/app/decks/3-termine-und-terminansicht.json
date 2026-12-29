@@ -7,7 +7,7 @@
  "audience": "institut",
  "footerArea": "App",
  "stand": "29.12.2026",
- "version": "1.27",
+ "version": "1.28",
  "nr": 3,
  "title": [
   "Termine und die",
@@ -23,7 +23,7 @@
  "pages": [
   {
    "h1": "Terminliste und Zeitachse",
-   "sub": "Ist genau ein Standort gewählt, siehst du den Tag als Zeitachse wie in Phorest. Bei „Alle Standorte“ steht hier die kompakte Liste.",
+   "sub": "Ist genau ein Standort gewählt, siehst du den Tag als Zeitachse wie in Phorest. Bei „Alle Standorte“ steht hier die kompakte Liste. Der Standort steht oben rechts, der Tag bleibt beim Scrollen stehen.",
    "card": {
     "title": "Terminseite",
     "text": "Zeitachse, Liste, Kennzahlen, Tag wechseln"
@@ -35,7 +35,7 @@
    "right": {
     "shot": "appointments-timeline"
    },
-   "rightCaption": "Die **Zeitachse**: Räume und Personen nebeneinander wie in Phorest, die rote Linie ist die aktuelle Uhrzeit.",
+   "rightCaption": "Die **Zeitachse**: von links **Absagen, Beratungen, Räume**, dann die Personen. Die rote Linie ist die aktuelle Uhrzeit.",
    "steps": [
     {
      "n": 1,
