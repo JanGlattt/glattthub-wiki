@@ -252,8 +252,8 @@ Suche als eigene Pille rechts), auf iOS 17/18 als klassische Leiste — die App 
   (`setTabBarHidden`, iOS 18+).
 - **Native Login-Seite (`LoginView`, seit 22.09.2026 — Entwurf „Schlüssel", Entscheidung Jan):**
   Meldet bridge.js `/login` ohne Anmeldung (oder nach dem Abmelden), zeigt die App eine
-  **ganzseitige native Anmeldung** über der Web-Login-Seite der Hülle: Verlauf wie Ladeschirm
-  (nahtlos Launch → Laden → Login), Logo, „Willkommen zurück" — mit Vornamen, sobald das Gerät
+  **ganzseitige native Anmeldung** über der Web-Login-Seite der Hülle: heller bzw. dunkler Verlauf,
+  Logo (dort landet nach dem Start die Marke der Animation), „Willkommen zurück" — mit Vornamen, sobald das Gerät
   verknüpft ist (`DeviceCredential.meta`) —, vier Punkte, **eigener Ziffernblock** (`NumberPad`,
   3 × 4 runde Tasten mit Buchstaben, unten links Face ID falls eingerichtet, rechts Löschen;
   keine Systemtastatur, nichts schiebt hoch), Absenden bei der vierten Ziffer, falsche PIN →
@@ -261,7 +261,7 @@ Suche als eigene Pille rechts), auf iOS 17/18 als klassische Leiste — die App 
   (422 → `errors.pin`, 429 → Wartehinweis). **Zweitweg E-Mail** als Sheet (`EmailLoginSheet`,
   Fortify `POST /login` JSON, `remember`; 2FA ist im Hub aus). Face-ID-Angebot nach der ersten
   Anmeldung als Sheet (`BiometryOfferSheet`). Nach dem Login übernimmt `finishLogin()` den
-  Ladeschirm (`isLoading = true`, Phase „Hub wird geladen") bis `ready` → Cockpit — genau einmal,
+  Ladeschirm (`isLoading = true`, kurze Startanimation) bis `ready` → Cockpit — genau einmal,
   auch nach Face ID (die Anmeldeseite ruft ihn über `finish()`, der Container nicht mehr selbst).
   **Die Anmeldeseite hat keine eigene Überblendung** (`transition(.identity)`, seit 29.09.2026,
   Befund 170): Sie kommt und geht immer unter dem Ladeschirm, der weich ausblendet. Mit einer
@@ -286,13 +286,11 @@ Suche als eigene Pille rechts), auf iOS 17/18 als klassische Leiste — die App 
   (`loadStartOrPending()` im Container-Init), erste Antwort nach 1,85 s, Hub bereit nach 2,13 s — die
   Zeit ist Netz + Cloud Run (Staging skaliert auf null, die erste Anfrage nach Ruhe trifft eine kalte
   Instanz). App-seitig bleibt nichts zu holen; Logs `Start: …` (Kategorie `web`/`bridge`) zeigen die
-  Schritte. Launch-Screen zeigt Hub-Farbe + Logo an derselben Stelle wie der Ladeschirm.
+  Schritte. Der Launch-Screen zeigt nur die Farbe `LaunchNight`, aus der der Himmel der Startanimation kommt.
 - **App-Switcher & Sperre:** Inhalt bleibt sichtbar; bei aktiver Face-ID-Sperre liegt nur ein Unschärfe-Schleier (`.ultraThinMaterial`) mit Entsperr-Knopf darüber.
-- **Ladeschirm (`LoadingView`):** animiert (pulsierender Logo-Ring, drei laufende Gold-Punkte); Beim Start und nach dem Abmelden liegt ein Schirm im Look der
-  Login-Seite (Verlauf, Logo, Spinner) über dem WebView, bis die erste Seite fertig ist
-  (`didFinish`, `ready` oder Ladefehler → `isLoading = false`) — sonst bleibt der Bildschirm
-  schwarz, solange Google/IAP laden. Launch-Screen und WebView-Hintergrund nutzen die Farbe
-  `HubBackground` (hell `#f8fafc`, dunkel `#1e293b`) statt Schwarz/Weiß.
+- **Bis die erste Seite fertig ist**, liegt die Startanimation über dem WebView (`didFinish`, `ready` oder
+  Ladefehler → `isLoading = false`) — sonst bliebe der Bildschirm schwarz, solange Google/IAP laden. Siehe
+  [Startanimation „Himmel 2"](#startanimation-himmel-2-seit-30122026-ab-build-167).
 - **Safe-Area kommt von der App, nicht von WebKit:** Mit `contentInsetAdjustmentBehavior = .never`
   (nötig, damit der Hub bis unter die Statusleiste zeichnet) liefert WebKit `env(safe-area-inset-*)`
   = 0 (gemessen 20.09.2026: nativ 62/83 pt). `theme_glattt.css` verwendet deshalb ausschließlich
@@ -395,13 +393,11 @@ eingebunden; das Web-Modal in `layouts/hub.blade.php` ist in der App ohnehin aus
   `UIApplication.openNotificationSettingsURLString` (direkt zur Mitteilungs-Seite der App).
 - **Hinweis-Karte** `PushOffCard` oben in `NotificationsView` (Mehr-Blatt, iPad-Popover),
   für jede Rolle, solange Push aus ist.
-- **Erinnerung** `PushReminderSheet` nach der Anmeldung (`remindPushIfDue()` in
-  `loadNavigation`): höchstens alle 7 Tage (`PushReminder.lastShown` in `UserDefaults`,
-  gesetzt erst in `onAppear` — verwirft SwiftUI das Blatt wegen eines anderen offenen
-  Blatts, kommt es beim nächsten Laden wieder), nie auf geteilten Geräten
-  (`managed.sharedDevice`) und im Kiosk, nie vor oder über der Einführung.
-- Tests: `NotificationsSnapshotTests` (`testPushReminderIsDue`, Snapshots Karte und
-  Blatt iPhone/iPad hell/dunkel).
+- **Erinnerung** nach der Anmeldung: seit 30.12.2026 `ReminderSheet`, zusammen mit der Bitte um ein
+  Profilbild (Abschnitt „Neuigkeiten und Erinnerung“). Für die Mitteilungen gilt weiter: höchstens alle
+  7 Tage je Gerät (`PushReminder.lastShown`, gesetzt erst in `onAppear`), nie auf geteilten Geräten
+  (`managed.sharedDevice`), im Kiosk oder vor der Einführung.
+- Tests: `NotificationsSnapshotTests` (`testPushReminderIsDue`, Snapshot der Karte), `NoticeSnapshotTests`.
 
 **Lehre für jede weitere Gerätefunktion:** Ein Weg, den nur eine versteckte Web-Seite
 anbietet, wird in der App nicht benutzt. Was die App können soll, muss sie selbst tun
@@ -769,6 +765,53 @@ zurück/vor, ⌘R neu laden, ⌘, Einstellungen (⌘K glatttBert kommt vom Hub s
   iPad; Tab-Ziele aus `state.navigation.tabs` (`AppContainer.selectTab`, ohne Tab-Leiste lädt der
   Pfad im aktiven WebView).
 
+### Startanimation „Himmel 2" (seit 30.12.2026, ab Build 167)
+
+Entscheidung Jan, 30.12.2026, nach drei Entwürfen und einer zweiten Runde: Die Marke geht als Sonne auf, fliegt auf
+das Schild des Instituts, dort geht das Licht an, und das Foto wird ohne Schnitt zum Kopfbild der Startseite. Der
+Anlass war ein Fehler des alten Ladeschirms: Er blendete schon aus, während seine Einblendung noch lief.
+
+| Wann | Fassung | Einblendung | Ausgang |
+|---|---|---|---|
+| App neu gestartet | lang, mit Foto, Gruß und Schild | 3,1 s | Foto → Kopfbild, 1,05 s |
+| Rückkehr, bei der der Hub neu lädt | kurz | 0,5 s | Himmel → Foto → Kopfbild, 0,95 s |
+| Nach PIN, Face ID oder E-Mail | aus der Marke der Anmeldeseite wächst der Himmel | 0,75 s | wie kurz |
+| Über eine Mitteilung gestartet | kurz, unter der Marke steht, was sich öffnet | 0,6 s | Himmel zieht sich nach oben zurück, 0,6 s |
+| Abmelden | Himmel deckt ab dem ersten Bild | 0,35 s | Marke findet ihren Platz auf der Anmeldeseite, 0,55 s |
+| App läuft, alles bereit | keine | | |
+| „Bewegung reduzieren" | Marke steht | 0,35 s | nur ausblenden |
+
+Braucht der Hub länger, bleibt das letzte Bild stehen: Glanz über dem Schild und nach gut einer Sekunde „Deine Zahlen
+kommen gleich.". Tageszeiten: Morgen, Tag, Abend und vom 1. bis 5. Januar Neujahr mit Feuerwerk (`SkyMood`); der Gruß
+nutzt dieselben Stunden wie `AppStartService::greeting`.
+
+**Aufbau** (`ios/glatttHub/Launch/`):
+
+- `SkyPose.swift`: reine Funktion „was ist wann wo" (`SkyStage.pose(t:hold:exit:)`), ohne Ansicht. Daran hängen
+  die Tests (`LaunchTests`): Der Ausgang beginnt genau dort, wo die Einblendung endet; die Marke springt nie; am Ende
+  liegt das Foto deckungsgleich auf dem Kopfbild.
+- `SkyStageView.swift`: tastet diese Funktion ab und übergibt die Werte als Bahnen an **Core Animation**. Der Ablauf
+  läuft beim System weiter, auch wenn die App beim Start WebView, Tabs und Startseite baut.
+- `LaunchDirector.swift` (`container.launch`): wählt Fassung und Ausgang. `RootView` meldet nur, ob der Hub noch gebraucht
+  wird. **Der Ausgang beginnt, wenn beides stimmt: Der Hub steht, und Core Animation hat das Ende der Einblendung
+  gemeldet.** Zeigt sich während der langen Fassung, dass eine Anmeldung ansteht, wird vor dem Foto (1,35 s) nahtlos
+  umgelenkt. Das Ziel einer Mitteilung liest `SceneDelegate.scene(_:willConnectTo:)` schon vor dem ersten Bild
+  (`LaunchDirector.cue`); der Rückruf der Mitteilung käme auf einem beschäftigten Gerät erst, wenn das Foto schon läuft.
+  Vor dem Ausgang wartet die Regie, bis Kopfbild oder Anmeldemarke zweimal dieselben Maße haben (iPad-Seitenleiste).
+- Ziele auf dem Bildschirm messen `launchAnchor(…)` (Kopfbild, Gruß, Leiste, Marke der Anmeldeseite) nur, solange die
+  Animation läuft. Die Kennzahlen-Leiste (`HomeStatStrip`) fährt, aus denselben Daten gezeichnet, auf der Fotokante mit, die Karten kommen über `launchRise(n)`.
+- Foto, Vorname und Schildlage vom letzten Mal stehen in `UserDefaults` (`launch.memory`), damit der Neustart nicht auf den
+  Hub wartet; beim Abmelden werden sie verworfen.
+
+**Schild auf dem Foto:** `GET /api/app/start` liefert neben `home.images` auch `home.signs` (Mitte, Größe, Drehung, Schriftzug
+als Anteile des Bildes). Die Werte sind von Hand vermessen und stehen in `App\Support\InstituteSign`, Schlüssel ist der
+Dateiname des Fotos. **Wer im Institut-Modul ein neues Foto hochlädt, sollte dort einen Eintrag ergänzen;** ohne ihn löst
+sich die Marke in Licht auf, statt auf dem Schild zu landen.
+
+**Prüfen:** Bilder je Zeitpunkt mit `LaunchTests.testRenderLaunch` (`TEST_RUNNER_LAUNCH_PHOTO_DIR` für echte Institutsfotos),
+der ganze Ablauf mit `LaunchAnimationUITests` und Bildschirmvideo. UI-Tests bekommen die kurze Fassung (`-glatttSkipOnboarding`);
+`-glatttLongLaunch` holt die lange zurück.
+
 ### Native Startseite „Kopfbild" (seit 28.12.2026, ab Build 162)
 
 **Für Endanwender:** Der Tab „Start" beginnt mit dem Foto des gewählten Instituts. Darauf stehen die
@@ -942,27 +985,10 @@ Aktualisieren durch Ziehen. Regeln und Fallstricke: `START-PAGE.md`, Abschnitt
   Web-Startseite mit Sidebar). glatttBert vom Cockpit aus wechselt auf den ersten Web-Tab und öffnet
   dort (`bridge.onReady` holt die wartende Schnellaktion nach). Zweiter Tipp auf einen nativen Tab →
   `onReselectNative` (Start: `state.startScrollToTop`). Kein Cockpit im Kiosk-Modus.
-- **Ladeschirm seit 29.09.2026 (Jan, Entwurf „Logo nachgezeichnet" + Durchflug, drei Entwürfe als
-  Artefakt):** Die Marke steht **ohne Kachel** direkt auf dem Verlauf und wird nachgezeichnet —
-  `LogoMark` ist der SVG-Pfad aus `public/images/glattt_Alle.svg` als `Shape` (`SVGPathParser`, Tests
-  `LogoMarkTests`), `TracedLogo` zeichnet die Kontur per `trim` (0,1–1,5 s), füllt (1,4–1,9 s) und
-  schiebt die „Hub"-Plakette ein (1,7–2,2 s). Bei `ready` fliegt der Schirm durch die Öffnung der
-  Marke ins Cockpit: `FlyThroughModifier` als Removal-Transition in `RootView` (Skalierung ×35 um
-  `LoadingView.flyAnchor(in:)`, dabei durchsichtig; 0,85 s), bei „Bewegung reduzieren" nur ausblenden.
-  Der Launch-Screen zeigt seither nur die Hintergrundfarbe (kein `UIImageName`), damit die Marke
-  nicht erst steht und dann neu gezeichnet wird. Snapshots `loading-trace-*`/`loading-ready-*`
-  (`LoginSnapshotTests`).
-- **Ladeschirm & Skeleton (22.09., Balken weiterhin gültig):** `LoadingView` zeigt einen schmalen
-  Gold-Balken, der den Ladephasen folgt (`AppState.loadingPhase`: `connecting` beim Start,
-  `signingIn`/`loadingHub` bei der ersten Antwort je nach Host, `finishing` bei `didFinish`, `ready`
-  durch die Bridge) — mit Lauflicht und Phasentext; er bleibt bis `ready` und geht dann weich
-  (Opacity + leichtes Zoom, 0,45 s) ins Cockpit über. Das Lauflicht zieht über die **ganze Spur**
-  (Kapsel beschneidet), nicht nur über den gefüllten Teil — so stand es bis 29.09.2026 bei 18 %
-  Fortschritt als „Glühen ganz links" (Befund 169); `LoadingBar(shimmerPhase:)` erlaubt eine feste
-  Position, `LoadingBarTests` misst Pixel rechts vom gefüllten Teil. Das Cockpit zeigt vor den Daten ein Skeleton:
-  `View.skeleton(_:)` (redacted + grau + `Shimmer`-Lauflicht, `SkeletonBlock` für Charts/Listen), vor
-  dem ersten Rahmen die Standardseite als Platzhalter. Beide respektieren „Bewegung reduzieren".
-  Snapshot `cockpit-skeleton.png` im `CockpitSnapshotTests`.
+- **Skeleton der Startseite:** Vor den Daten steht ein Platzhalter: `View.skeleton(_:)` (redacted + grau +
+  `Shimmer`-Lauflicht, `SkeletonBlock` für Charts/Listen), vor dem ersten Rahmen die Standardseite. Er
+  respektiert „Bewegung reduzieren". Der Ladeschirm davor ist seit Build 167 die
+  [Startanimation](#startanimation-himmel-2-seit-30122026-ab-build-167).
 - **Schrift:** Lato (Hausschrift) liegt als `Lato-Regular.ttf`/`Lato-Bold.ttf` unter
   `ios/glatttHub/Resources/Fonts` (`UIAppFonts` in `project.yml`, dieselben Dateien wie
   `public/fonts`); native Ansichten nutzen `HubFont` (Rollen wie `title`, `number`, `caption`,
@@ -3732,6 +3758,47 @@ Kennungen, Sätze). CarPlay-Vorlagen lassen sich nicht als Snapshot rendern; die
 lässt sich in `AppShortcutsProvider` erst ab iOS 17.4 bedingt registrieren — bei Mindestversion 17.0 nicht
 möglich. „Navigiere zu glattt Hannover“ kann Apple Karten ohnehin selbst.
 
+### Neuigkeiten und Erinnerung (seit 30.12.2026, Jan)
+
+!!! nutzerhandbuch "Bedienung: App 2 – Startseite, Menü, Standort & Suche"
+    [hilfe.hub.glattt.com/app/2/](https://hilfe.hub.glattt.com/app/2/)
+
+**Absicht:** Nach einem Update zeigt die App einmal, was neu ist. Dasselbe Blatt trägt auch einen Gruß,
+etwa zu Neujahr. Es hängt an der Person und nicht am Gerät: Wer es am iPhone gesehen hat, sieht es am
+iPad nicht noch einmal. Fehlen Profilbild oder Mitteilungen, bittet die App höchstens einmal pro Woche
+darum.
+
+**Pflege:** Admin → System → **App-Neuigkeiten** (`AppAnnouncementResource`, Recht `manage_news`). Titel
+und Texte kennen `{vorname}`. Zeitraum, ab App-Version, Institute und Rollen grenzen ein; ein einzelner
+Punkt kann an ein Recht gebunden sein (Inventar sieht nur, wer es öffnen darf). „In meiner App ansehen“
+merkt eine Vorschau für das eigene Konto vor, sie zählt nicht als gesehen. „Allen erneut zeigen“ löscht
+die Gesehen-Einträge.
+
+| Teil | Ort |
+|---|---|
+| Regeln | `App\Services\App\AppNoticeService` |
+| Tabellen | `app_announcements`, `app_announcement_reads` (je Person), `users.profile_photo_reminded_at` |
+| Endpunkte | `GET /api/app/notices?version=`, `GET …/history`, `POST …/{id}/seen`, `POST …/photo-reminder` |
+| App | `Notices/AppNoticeCenter.swift` (wann), `NoticeSheet.swift`, `ReminderSheet.swift` |
+
+**Regeln:**
+
+- Die neueste ungesehene Neuigkeit kommt, ältere derselben Art gelten damit als gesehen. Neue Konten
+  bekommen keine Neuerungen von vor ihrem Anlegen.
+- `AppNoticeCenter.isCalm` hängt nur am Zustand: angemeldet, geladen, nicht gesperrt, keine Einführung,
+  kein wartendes Ziel aus einer Mitteilung, keine laufende Behandlung (`autoLogout.isHeld`). Zusätzlich
+  darf kein anderes Blatt offen sein. Gefragt wird höchstens einmal pro Minute.
+- Nie zwei Blätter hintereinander: Nach einer Neuigkeit ist zwölf Stunden Ruhe.
+- Kommt „gesehen“ ohne Netz nicht beim Hub an, merkt sich das Gerät die Nummer und reicht sie nach,
+  statt das Blatt noch einmal zu zeigen.
+- `ReminderSheet` zeigt nur, was fehlt. Fehlt beides, sind es zwei gleich große Teile; golden ist dann nur
+  „Foto aufnehmen“. Fehlt nur die Mitteilung, führt sie das Blatt an.
+- Der Wochenabstand für das Bild liegt am Konto (Hub), der für Mitteilungen am Gerät.
+- Zum Nachlesen: Einstellungen → Hilfe → **Was ist neu** (nur Neuerungen, keine Grüße).
+
+**Prüfstand:** `-glatttSkipOnboarding` unterdrückt die Blätter in Klicktests, `-glatttShowNotices` holt sie
+zurück. Tests: `AppNoticeTest` (Hub), `NoticeSnapshotTests`, `NoticeUITests`.
+
 ### Auto-Abmeldung in der App (seit 11.10.2026, Build 90)
 
 **Absicht (Jan, 11.10.2026):** Die Auto-Abmeldung je Konto (`users.auto_logout_timeout`, meist
@@ -3840,8 +3907,8 @@ lokalen Hub, weil das iPhone nur per WLAN-Tunnel an Xcode hängt und Logs dort r
    XCUITest blockiert bis ~5 s nach Start, die frühen Frames fehlen dort.)
 4. `testTabsAfterColdStart` prüft danach Termine → Kunden → Start.
 
-Erwartete Bildfolge: Launch-Screen → Ladeschirm (Phasen) → beim Ausblenden liegt das
-**Cockpit-Skelett** dahinter → Cockpit. Nie ein Hub-Kopf, nie glatttBert, nie die Hülle.
+Erwartete Bildfolge: Launch-Screen (Nachtblau) → Himmel mit Marke → Institut, Licht an → das Foto wird zum
+Kopfbild, darunter kommen die Karten. Nie ein Hub-Kopf, nie glatttBert, nie die Hülle.
 Projektwissen: `.github/knowledge/ios-kaltstart-nie-aus-timing.md`.
 
 ### Relevante Dateien
@@ -3859,6 +3926,7 @@ Geplant: `ios/glatttHub/` (App), `ios/glatttHubWidgets/` (Extension), `ios/Confi
 
 | Datum | Version | Änderung |
 |---|---|---|
+| 30.12.2026 | 1.9.0 (167) | **Startanimation „Himmel 2“** (lang beim Neustart, kurz bei Rückkehr und Anmeldung, mit Ziel bei Mitteilungen, Neujahrsfassung vom 1. bis 5. Januar; der Hub grüßt dann mit „Frohes neues Jahr“). **Neuigkeiten** nach dem Update, je Person einmal, aus dem Admin gesteuert. **Erinnerung** höchstens einmal je Woche an Profilbild und Mitteilungen. **TestFlight 476, 477:** Terminliste ohne „Fertig“, gleiche Zahlen in Kacheln und Diagramm der zukünftigen Beratungsgespräche. |
 | 29.12.2026 | 1.9.0 (165) | **TestFlight 454–473:** Aktionen jeder Akte an derselben Stelle (Leiste unten, Stift und ⋯ oben), Name und Nummer im Titel, Titel und Suche schrumpfen auch nach schnellem Wischen, Startfoto dehnt sich ohne Streifen (iPhone und iPad), Fenster der iPad-Leiste schließen beim Tipp daneben, Bewertungen ohne Trinkgeld, Widerruf-Verlauf lesbar, Uhrzeiten beim Verlegen einzeilig, Personen im Dienst als Spalte der Zeitachse, Tageskalender beim Buchen im Look der Zeitachse. **Start:** Ziele des Leitungsbonus mit Prognose, Stufe und Betrag in einer Zeile, Prozent nur bei großen Zielen. **Laser:** Verlauf nennt Bauteil und Werte in Klartext. |
 | 29.12.2026 | 1.9.0 (164) | **Apples Titelleiste und Knöpfe auf allen Seiten** (TestFlight 439, 440, 443, 447, 448, 450), Zeitachse in fester Reihenfolge (441), Verlegen-Blatt füllt sich schrittweise (442), Kundenchat und Tickets im Look des Team-Chats (444, 445, 453), Fragetext in Dokumenten (446), Gutschein-Bestand (449), Widerrufe-Karte im Bonus (451), eigene Bewertungen lesbar (452). |
 | 28.12.2026 | 1.9.0 (160) | **TestFlight 416–418, 420, 421, 424:** BWA-PDF als Dateivorschau, Datei- und Fehlerseiten legen die App nicht mehr still, Zurückwischen im Chat, Glocke im Kopf des Menüs, Blätter in halber Höhe mit festem Hintergrund (`hubSheetBackground()`), Institute-Blatt folgt dem Finger. |

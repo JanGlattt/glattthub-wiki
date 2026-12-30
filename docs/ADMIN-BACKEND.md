@@ -218,6 +218,11 @@ nach jedem Seitenwechsel erneut — Listener nur hinter einem Wächter registrie
 (`window.__glattt…`) oder `data-navigate-once` setzen (Akkordeon). Auf neue Seiten
 reagieren über `livewire:navigated`, nicht `DOMContentLoaded`.
 
+### App-Neuigkeiten (30.12.2026)
+
+System → **App-Neuigkeiten** steuert das Blatt, das die iOS-App nach einem Update oder als Gruß einmal je Person
+zeigt. Regeln und Endpunkte: [iOS-App, „Neuigkeiten und Erinnerung“](IOS-APP.md).
+
 ### Fallstricke
 
 - **`DisableBladeIconComponents`** steht in der Middleware des Panels: In

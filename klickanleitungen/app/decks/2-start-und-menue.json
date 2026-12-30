@@ -6,8 +6,8 @@
   "of": 31,
   "audience": "institut",
   "footerArea": "App",
-  "stand": "29.12.2026",
-  "version": "2.3",
+  "stand": "30.12.2026",
+  "version": "2.4",
   "nr": 2,
   "title": [
     "Startseite, Menü,",
@@ -346,6 +346,44 @@
         {
           "title": "iPhone",
           "text": "Tab-Leiste unten: **Start, Termine, Kunden, Berichte, Mehr**. Unter Mehr liegen Standort, Suche, Mitteilungen und alle Gruppen; ein langer Druck auf das App-Symbol zeigt Schnellaktionen (Termine, Suche, Mitteilungen, glatttBert)."
+        }
+      ]
+    },
+    {
+      "h1": "Neuigkeiten und Erinnerung",
+      "sub": "Nach einem Update zeigt die App dir einmal, was neu ist. Fehlen Profilbild oder Mitteilungen, erinnert sie dich höchstens einmal pro Woche.",
+      "card": {
+        "title": "Neuigkeiten",
+        "text": "Was ist neu, Bild und Mitteilungen"
+      },
+      "left": {
+        "shot": "notice-neujahr-phone-light"
+      },
+      "leftCaption": "Die Neuigkeiten (Beispieldaten) kommen je Person **einmal**, egal auf welchem Gerät.",
+      "right": {
+        "shot": "reminder-beides-phone-light"
+      },
+      "rightCaption": "Die Erinnerung zeigt nur, was dir fehlt.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Neuigkeiten lesen",
+          "text": "Der Knopf unten schließt das Blatt. Nachlesen kannst du sie unter **Einstellungen**, Abschnitt **Hilfe**, **Was ist neu**."
+        },
+        {
+          "n": 2,
+          "title": "Bild hinzufügen",
+          "text": "**Foto aufnehmen** oder **Aus der Galerie**, Ausschnitt wählen, fertig. Dein Team sieht das Bild sofort im Chat."
+        },
+        {
+          "n": 3,
+          "title": "Mitteilungen einschalten",
+          "text": "Tippe auf **Mitteilungen einschalten** und bestätige Apples Frage. Hast du sie früher abgelehnt, öffnen sich die iOS-Einstellungen."
+        },
+        {
+          "n": 4,
+          "title": "Später",
+          "text": "**Nächste Woche erinnern** schließt das Blatt für sieben Tage."
         }
       ]
     }

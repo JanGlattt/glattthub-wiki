@@ -57,6 +57,11 @@ Personalisierbar über `components/kpi-dashboard` (Drag & Drop, storageKey `upco
 Auswahl im Browser gespeichert): Heute, Nächste 3/7/14/28 Tage, Bis Monatsende, Ø Auslastung
 (28 Tage) und Freie Slots (28 Tage).
 
+Die Kacheln der App, der Widgets und der Bildschirme kommen aus `upcomingConsultationsKpi()`. Der Endpunkt
+fragt Phorest nicht selbst, sondern leitet seine Werte aus dem Cache-Eintrag von `upcomingConsultationsData()`
+ab. Abgesagte Termine zählen nirgends mit. `avg_3_days` ist die **Summe** des 3-Tage-Fensters im
+Zwölf-Wochen-Schnitt, kein Tageswert.
+
 ### Karten der Seite
 
 Alle Analyse-Karten sind zweiseitig: **Diagramm als Standard-Ansicht, Tabelle als Lasche** hinter dem Register am rechten Kartenrand (mobil: Segmented Control oben rechts).
