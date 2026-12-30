@@ -103,8 +103,9 @@ bekommt man ihn nicht.
 - `cloudbuild(-staging).yaml` kennt keinen eigenen Reverb-Schritt mehr; der Worker-Schritt trägt
   `--allow-unauthenticated --ingress internal-and-cloud-load-balancing --timeout 3600 --concurrency 1000`.
   `/entrypoint-reverb.sh` bleibt im Image als Rückweg für einen getrennten Dienst (siehe Rollback).
-- Beim Deploy laufen kurz alte und neue Revision parallel; bis die alten Verbindungen neu
-  verbinden, greift die 10-s-Abfrage. Ein Worker-Deploy trennt damit auch die WebSockets — genau wie
+- Beim Deploy laufen alte und neue Revision parallel; Nachrichten gehen nur an die neue. Die alte
+  beendet nach drei Minuten ihr Reverb, damit sich die Geräte neu verbinden (Staffelstab, siehe
+  [Queue-Worker](QUEUE-WORKER.md)); bis dahin greift die 10-s-Abfrage. Ein Worker-Deploy trennt damit auch die WebSockets — genau wie
   vorher ein Reverb-Deploy, nur dass es jetzt derselbe Moment ist.
 - Am Load Balancer: eigene Serverless-NEG + Backend-Service **ohne IAP**. Für Serverless-NEGs
   lässt sich am Backend-Service kein Zeitlimit setzen — für WebSockets gilt das

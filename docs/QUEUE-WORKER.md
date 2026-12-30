@@ -25,6 +25,34 @@ Push-Benachrichtigungen, Superchat-Webhooks und andere Hintergrund-Aufgaben werd
 
 `cloudbuild.yaml` / `cloudbuild-staging.yaml` enthalten einen Worker-Deploy-Step, der **nur ausgeführt wird, wenn der Service bereits existiert** — damit der Service nie ohne Env-Vars/Secrets entsteht.
 
+### Ablösung nach einem Deploy (Staffelstab)
+
+Reverb läuft im selben Container, und offene WebSockets halten die alte Instanz nach einem Deploy bis zum
+Request-Timeout (3600 s) am Leben. Bis zum 30.12.2026 arbeitete sie so lange mit altem Code Jobs ab, im Schnitt
+47 Minuten je Deploy. Seitdem gilt:
+
+1. **Staffelstab** (`App\Support\WorkerLease`): Nur die Instanz der neuesten Revision nimmt Jobs an. Inhaberin,
+   Startzeit und Lebenszeichen stehen im Datenbank-Cache unter `worker:lease`. Die alte Instanz pausiert binnen
+   Sekunden (`Queue::looping` gibt `false` zurück) und macht laufende Jobs fertig. Fehlt das Lebenszeichen der
+   Inhaberin 120 Sekunden, übernimmt die wartende Instanz wieder.
+2. **Auslaufen** (`App\Support\WorkerDrain`, Befehl `worker:lease`): Nach drei Minuten beendet die alte Instanz ihr
+   Reverb über `supervisorctl`, sofern kein Job mehr läuft und Cloud Run ihr keinen Traffic mehr gibt
+   (`trafficStatuses` der Run-API). Die Geräte verbinden sich mit der neuen Revision, ohne offene Verbindung
+   schaltet Cloud Run die Instanz ab. Gibt die Run-API keine Auskunft, bleibt Reverb an.
+3. **`retry_after`:** `queue-stats` liest über die Verbindung `stats` (`config/queue.php`, 1600 s, über dem
+   Job-Timeout von 1500 s). Mit den üblichen 90 s griff im Doppelbetrieb ein zweiter Worker nach dem laufenden
+   Wärm-Lauf und scheiterte mit „attempted too many times“. Nach einem harten Abbruch ruht der betroffene Plan
+   dafür bis zu 25 Minuten.
+
+Eingeschaltet wird das nur im Worker-Entrypoint (`WORKER_LEASE_ENABLED`, `WORKER_INSTANCE_ID`,
+`WORKER_STARTED_AT`). Jede neue Dauerschleife im Worker muss `WorkerLease::active()` fragen, so wie `portal:outbox`.
+
+**Zurückstellen von Hand:** Wer den Traffic auf eine ältere Revision legt, bekommt dort erst Jobs verarbeitet, wenn
+die neuere Instanz beendet ist. Ein Revert-Deploy hat das Problem nicht.
+
+**Prüfen:** Zeilen mit `[Staffelstab]` im Worker-Log zeigen Übernahme, Abgabe und das Ende von Reverb;
+`DONE`-Zeilen dürfen danach nur noch von der neuen Revision kommen.
+
 ### Ersteinrichtung (einmalig, pro Umgebung)
 
 Der Worker braucht dieselben Env-Vars, Secrets und die Cloud-SQL-Anbindung wie der Web-Service. Einmalig manuell anlegen (Beispiel Staging):
@@ -62,6 +90,8 @@ In der `jobs`-Tabelle können Alt-Jobs liegen, die nie verarbeitet wurden. Vor d
 ### Relevante Dateien
 
 - `Dockerfile` — `/entrypoint-worker.sh`
-- `docker/supervisord-worker.conf`, `docker/worker-health.php`
+- `docker/supervisord-worker.conf`
+- `app/Support/WorkerLease.php`, `app/Support/WorkerDrain.php`, `app/Console/Commands/WorkerLeaseCommand.php`, `config/worker.php`
+- `tests/Unit/WorkerLeaseTest.php`
 - `cloudbuild.yaml`, `cloudbuild-staging.yaml` — bedingte Worker-Deploy-Steps
 - `app/Http/Controllers/CronController.php::processQueue` — alter Pfad (Fallback)
