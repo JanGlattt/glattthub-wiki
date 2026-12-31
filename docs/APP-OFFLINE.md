@@ -313,6 +313,27 @@ Einreihen umstellen, Startseite und Kundenakte aus dem Gerätespeicher (nach dem
 - **`response_body`** wird ab 60.000 Zeichen gekürzt abgelegt; Verweise (`@ref`) auf Felder großer
   Antworten funktionieren dann nur für `id`.
 
+### Upselling im nativen Formular
+
+Das Upselling-Blatt (`UpsellingSheet.swift`) braucht weiter Netz — Grundlagen und Angebot rechnet nur der Hub
+(`hub/upselling/context`, `/quote`). Die Unterlagen danach füllt die App seit 1.9.1 nativ aus; fällt das Netz
+dazwischen aus, wird die Einreichung wie jede andere eingereiht.
+
+- **Auswahl:** `FormUpselling` (in `FormSubmitRequest.swift`) liest dasselbe JSON wie `?upselling=` im Web
+  (`UpsellingModel.signPayload`): Weg, ersetzter Vertrag, Zonen, Paket, Laufzeit, Rabatt.
+- **Vorbelegung** wie `upsellApplyPrefill`/`upsellApplyPrice` in `form-fill.js`: `FormFillModel.applyUpselling`
+  setzt die Zonen und die Antworten, die das passende Preisfeld sichtbar machen (Laufzeit bis 1 = Einmalzahlung);
+  `FormPriceState.applyUpselling` wählt nach jedem Laden der Preise Paket und Rabatt — notfalls in einer anderen
+  Preisliste. Zonen und Paket kommen nie aus einem alten Entwurf. Ein Rabatt, der nicht wählbar ist, wird nicht
+  gesetzt. Mit geht `upselling[mode]` und bei „Ersetzen“ `upselling[contract_id]`; der Hub rechnet nach.
+- **Terminansicht:** `AppointmentDetailModel.startForm` gibt die Auswahl nur dem Behandlungsvertrag mit.
+- **Kundenprofil (ohne Termin):** `GET hub/upselling/unterlagen` antwortet der App mit JSON
+  (`forms[{id,name,is_contract,is_sepa}]`, `selection`) statt weiterzuleiten. `UpsellingSigningModel` führt durch
+  die Schritte, das SEPA-Mandat entfällt nach einem Vertrag mit Einmalzahlung (`nextIndex`). Kann die App eines
+  der Formulare nicht, läuft die ganze Schrittfolge wie bisher eingebettet im Web.
+- **Lücke:** Zwischen den Schritten gibt es im Kundenprofil-Weg kein „PDF ansehen“ / „per E-Mail senden“ wie im
+  Ergebnis-Blatt der Terminansicht.
+
 ### Seite „Offline-Eingänge“ (Betrieb → Offline-Eingänge)
 
 Arbeitsliste für alles, was der Hub beim Nachspielen nicht annehmen konnte (Entwurf 1 „Arbeitsliste und
@@ -349,6 +370,7 @@ Standort-Bindung), `ios/glatttHubTests/OfflineInboxSnapshotTests.swift`.
 
 ## Changelog
 
+- **31.12.2026** — Upselling nativ: Vorbelegung im Vertrag, Schrittfolge aus dem Kundenprofil.
 - **31.12.2026** — Seite „Offline-Eingänge“ (Web beide Designs, nativ, Recht, Mitteilung).
 - **31.12.2026** — Fundament am Hub: Eingangsbuch, Kataloge, Erfassungsnachweis, Erfassungszeit,
   Live-Schutz, Sammelabruf. Migration `2026_12_31_100000_create_offline_submissions_table`.
