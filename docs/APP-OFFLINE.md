@@ -219,6 +219,18 @@ Tests: `ios/glatttHubTests/OfflineOutboxTests.swift`.
   Qualitätskontrolle, Extrazeit.
 - Der Plan (`OfflinePrefetchPlan`) muss zu den Aufrufen der Seiten passen: Was dort fehlt, ist ohne Netz
   leer. `OfflineReadCacheTests` hält die Schlüssel beider Seiten zusammen.
+- **Kundenakte der Tageskundinnen:** Nach den Terminen holt der Vorlader je Kundin von heute und morgen
+  (jede einmal) die Lese-Wege ihrer Registerkarten — `OfflinePrefetchPlan.clientRequests`: Stammdaten,
+  Abos, Termine, Extrazeit, Verträge, Forderungen, Altverträge, Bewertungs-Abwahl; Formulare und
+  Behandlungen stehen schon bei den Terminen. Die Übersicht (`GET /api/app/clients/{id}`) läuft über den
+  Geräte-Zugang und liegt als Seiten-Stand. Aufgefrischt wird nach 4 Stunden. Die Registerkarten lesen über
+  `container.offline.json`, sichern also auch jede Kundin, die man mit Netz geöffnet hat. Nachrichten,
+  Anfragen und Kundenportal brauchen Netz; geschrieben wird in der Akte weiter nur live.
+- **Seiten-Stände** (`OfflineCoordinator.keep` / `kept`, Dateien `keep-u<Person>-…` im `OfflineVault`):
+  Startseite je Standort, Kundenübersicht und erste Seite der Kundenliste. Der ältere `OfflineStore` wird
+  beim Abmelden geleert; greift bei einem Ausfall die Auto-Abmeldung, kommen diese Seiten nach der
+  Anmeldung mit PIN aus dem Gerätespeicher (36 Stunden, je Person). Die Startseite lädt ohne Netz nicht
+  erst in die Zeitlimits, wenn ein Stand steht.
 - Nicht vorgeladen: Kassenstand der Kundin und die Prüfung „begleitete Beratung möglich?“ — ohne Netz
   zeigt die Terminansicht dort nichts an.
 - Prüfstand: `LaunchFlashUITests.testOfflineAppointmentFromPrefetch`.
@@ -299,7 +311,7 @@ beide an.
 Tests: `FormFillLogicTests` (Regeln gegen die Web-Engine), `FormFillSnapshotTests` (beide Darstellungen, iPhone und iPad).
 
 Noch nicht gebaut: Upselling und Umschlag-Aktion nativ, Nachtragen, Laser-Wartung und Kasse aufs
-Einreihen umstellen, Startseite und Kundenakte aus dem Gerätespeicher (nach dem Abmelden ohne Netz bis dahin leer).
+Einreihen umstellen.
 
 ### Fallstricke
 
