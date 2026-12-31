@@ -1,9 +1,10 @@
 # App offline (ab 1.9.1)
 
-!!! warning "Stand 31.12.2026: Fundament am Hub gebaut, App noch nicht"
+!!! warning "Stand 31.12.2026: Fundament am Hub und in der App gebaut, Seiten noch nicht umgestellt"
     Am Hub stehen Eingangsbuch, Schutz gegen doppeltes Senden, Erfassungszeit und der Sammelabruf
-    zum Vorladen. Die App nutzt davon noch nichts — Warteschlange, Vorladen, PIN ohne Netz, native
-    Formulare und die Seite „Offline-Eingänge“ folgen. Nichts davon ist ausgeliefert.
+    zum Vorladen. In der App stehen Netzstatus, Warteschlange und die Leiste „Kein Netz“; noch keine
+    Seite schreibt darüber. Vorladen, PIN ohne Netz, native Formulare und die Seite „Offline-Eingänge“
+    folgen. Nichts davon ist ausgeliefert.
 
 ## Für Endanwender
 
@@ -149,6 +150,42 @@ angemeldeten Person. Die Tagesliste selbst kommt weiter über `GET /api/app/appo
 
 Fast jeder Lese-Weg der Terminansicht fragt Phorest live. Wie oft die App auffrischt, ist deshalb eine
 Lastfrage und wird mit der App-Seite gemessen und festgelegt.
+
+### In der App
+
+Alles unter `ios/glatttHub/Offline/`:
+
+| Baustein | Datei | Aufgabe |
+|---|---|---|
+| Gerätespeicher | `OfflineVault.swift` | Verschlüsselter Ordner `Application Support/offline-vault` (`completeFileProtection`, nicht im Backup). **Überlebt das Abmelden** — anders als `OfflineStore`. |
+| Katalog und Nachweise | `OfflineCatalog.swift` | Antwort von `/offline/grant`: nachreichbare Wege (Muster mit `{platzhalter}`) und der Erfassungsnachweis je Person |
+| Netzstatus | `NetworkMonitor.swift` | `NWPathMonitor` plus „Hub antwortet nicht“; `isOnline`, `offlineSince`, `onReconnect` |
+| Warteschlange | `OfflineOutbox.swift` | Einträge mit Methode, Pfad, Body, Dateien, Erfasserin, Nachweis; sendet in Erfassungsreihenfolge, stoppt beim ersten Verbindungsfehler |
+| Koordinator | `OfflineCoordinator.swift` | `write(...)`: live mit Kennung, sonst einreihen; `flush()`, `resume()`, `refreshGrant()` |
+| Leiste | `OfflineBar.swift` | Entwurf 1 „Leiste oben“: hängt über `OfflineBarInset` an **jeder** `.hubPage(…)`, Liste als Blatt bzw. Popover |
+| Übertragung | `HubSession` (Erweiterung am Dateiende) | `liveWrite` (Sitzung + `X-Client-Uuid`), `send` (ohne Sitzung, nur Gerätegeheimnis) |
+
+**Regeln**
+
+- Eine Seite schreibt über `container.offline.write(method, path, body:, subject:)` und wertet
+  `WriteOutcome` aus: `.done` (live), `.queued` (liegt sicher in der Warteschlange — die Seite zeigt
+  „wird übertragen“ und macht weiter), `.failed` (der Hub hat abgelehnt, Meldung zeigen),
+  `.unavailable` (dieser Weg braucht Netz).
+- Eingereiht wird nur, was im Katalog steht **und** wofür die angemeldete Person einen gültigen
+  Nachweis hat. Den holt `refreshGrant()` nach jeder geladenen Navigation.
+- Die Warteschlange gehört dem **Gerät**. `AppContainer.logout()` fasst sie nicht an; gesendet wird
+  bei Rückkehr der Verbindung, beim Wechsel in den Vordergrund und alle 20 Sekunden, solange etwas
+  wartet — auch ohne Anmeldung.
+- 401/419/502/503/504 auf einen Live-Aufruf gelten als „nachreichen“, jede andere Antwort ist fachlich
+  und geht an die Seite zurück.
+- Vom Hub **abgelehnt** (`rejected`, `attention`) heißt: Der Hub hat die Eingabe, sie ist aus der
+  Schlange, die Erfasserin sieht den Grund in der Liste. **Nicht angenommen** (403/422 am Eingang)
+  heißt: Sie bleibt auf dem Gerät liegen und wird nicht erneut gesendet.
+
+Tests: `ios/glatttHubTests/OfflineOutboxTests.swift`.
+
+Noch nicht gebaut: Umstellung der Seiten auf `write(...)`, Vorladen und Lesen aus dem Gerätespeicher,
+PIN ohne Netz, Start ohne Netz, native Formulare.
 
 ### Fallstricke
 
