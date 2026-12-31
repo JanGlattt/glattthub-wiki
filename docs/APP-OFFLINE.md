@@ -313,13 +313,42 @@ Einreihen umstellen, Startseite und Kundenakte aus dem Gerätespeicher (nach dem
 - **`response_body`** wird ab 60.000 Zeichen gekürzt abgelegt; Verweise (`@ref`) auf Felder großer
   Antworten funktionieren dann nur für `id`.
 
+### Seite „Offline-Eingänge“ (Betrieb → Offline-Eingänge)
+
+Arbeitsliste für alles, was der Hub beim Nachspielen nicht annehmen konnte (Entwurf 1 „Arbeitsliste und
+Akte“, Jan 31.12.2026). Web in beiden Designs und nativ unter „Mehr“.
+
+| Baustein | Datei |
+|---|---|
+| Seite, Daten, Schritte | `app/Http/Controllers/Hub/OfflineSubmissionsController.php` (`/hub/offline-submissions`, `/data?stack=`, `/{id}`, `/{id}/retry`, `/{id}/discard`) |
+| Aufbereitung | `app/Services/Offline/OfflineInboxPresenter.php` — Zeile, Akte, Formularfelder mit ihrer Bezeichnung, Unterschriften getrennt |
+| Web | `resources/views/hub/offline-submissions/index.blade.php`, `public/js/offline-submissions.js` |
+| App | `ios/glatttHub/OfflineInbox/OfflineInboxModel.swift`, `OfflineInboxView.swift` (`NativeMorePage.offlineInbox`) |
+| Recht | `manage_offline_submissions` (Migration `2026_12_31_110000_add_offline_submissions_permission`) |
+| Mitteilung | Anlass `offline_submissions.needs_decision`, ausgelöst in `OfflineSubmissionService::classify()` bei „abgelehnt“ und „übertragen mit Hinweis“ |
+
+- **Drei Stapel:** *Abgelehnt* (`rejected`, `attention`, `failed`), *Wartet* (`received`, `waiting`),
+  *Übertragen* (`applied`, `discarded` der letzten 14 Tage). Gezeigt werden nur nachgereichte Eingaben
+  (`channel = deferred`), nie die Live-Einträge des Doppel-Schutzes.
+- **Schritte in der Akte:** „Erneut versuchen“ spielt die Eingabe noch einmal nach; „Von Hand erledigt“ und
+  „Verwerfen“ schließen sie ohne Ausführung (`resolution` `manual` / `discarded`) und geben die wartenden
+  Eingaben desselben Termins frei; „Hinweis gesehen“ (`acknowledged`) quittiert eine übertragene Eingabe mit
+  Hinweis, etwa einen Vertrag, den der Hub nach der Einreichung nicht anlegen konnte.
+- **Standort-Bindung:** Wer an Institute gebunden ist (`allowed_branch_ids`), sieht und bearbeitet nur deren
+  Eingänge; fremde Akten antworten mit 404.
+- **Fallstricke:** Die Dialog-Methode im Web heißt `openDetail()`, nie `open()` (fehlt die Komponente, wäre
+  das `window.open`). Die App zeichnet die Unterschrift aus dem SVG der Einreichung selbst nach
+  (`OfflineSignatureImage.parse`), weil UIKit kein SVG rastert; fremde Formate zeigen „Unterschrift liegt vor“.
+
 ### Tests
 
 `tests/Feature/OfflineSubmissionTest.php` (Nachreichen, Nachweis, Reihenfolge, Rechte, Sammelabruf,
 Live-Schutz), `tests/Feature/OfflineActionCatalogTest.php` (Kataloge zeigen auf echte Routen mit
-Zugriffsprüfung, Erfassungszeit).
+Zugriffsprüfung, Erfassungszeit), `tests/Feature/OfflineInboxTest.php` (Stapel, Akte, Schritte, Recht,
+Standort-Bindung), `ios/glatttHubTests/OfflineInboxSnapshotTests.swift`.
 
 ## Changelog
 
+- **31.12.2026** — Seite „Offline-Eingänge“ (Web beide Designs, nativ, Recht, Mitteilung).
 - **31.12.2026** — Fundament am Hub: Eingangsbuch, Kataloge, Erfassungsnachweis, Erfassungszeit,
   Live-Schutz, Sammelabruf. Migration `2026_12_31_100000_create_offline_submissions_table`.
