@@ -327,7 +327,7 @@ Akte“, Jan 31.12.2026). Web in beiden Designs und nativ unter „Mehr“.
 | Recht | `manage_offline_submissions` (Migration `2026_12_31_110000_add_offline_submissions_permission`) |
 | Mitteilung | Anlass `offline_submissions.needs_decision`, ausgelöst in `OfflineSubmissionService::classify()` bei „abgelehnt“ und „übertragen mit Hinweis“ |
 
-- **Drei Stapel:** *Abgelehnt* (`rejected`, `attention`, `failed`), *Wartet* (`received`, `waiting`),
+- **Drei Stapel:** *Abgelehnt* (`rejected`, `attention`), *Wartet* (`received`, `waiting`, `failed`),
   *Übertragen* (`applied`, `discarded` der letzten 14 Tage). Gezeigt werden nur nachgereichte Eingaben
   (`channel = deferred`), nie die Live-Einträge des Doppel-Schutzes.
 - **Schritte in der Akte:** „Erneut versuchen“ spielt die Eingabe noch einmal nach; „Von Hand erledigt“ und
