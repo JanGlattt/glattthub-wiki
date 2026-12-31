@@ -160,6 +160,42 @@ Tests: `GuidedConsultationFlexPriceTest`.
   Logo, Körperkarte aus `body_graphic`).
 - iPad: Knopf in der nativen Terminansicht, Raumauswahl als Popover, Presenter eingebettet.
 
+### Ohne Fernseher: Folien auf dem iPad (App 1.9.1)
+
+Entscheidungen Jan, 31.12.2026: Entwurf 1 „Wie heute“ (Leitfaden links, Folie groß statt Fernseher-Vorschau,
+Knopf „Nur Folie“), in der Raumauswahl **immer wählbar** („Ohne Fernseher“), Ergebnisse werden **nachgereicht**,
+Bilder **und Videos** des Decks werden vorgeladen.
+
+- **Ein Weg mit und ohne Netz.** In diesem Modus hält nicht der Hub den Zustand, sondern das Gerät
+  (`ios/glatttHub/Guided/GuidedLocalSession.swift`, Gegenstück zu `apply()`). Es gibt keine Sitzung am Hub,
+  kein `rev`, keinen Fernseher. Aus dem Zustand baut die App denselben Stand wie `tvPayload()` und zeichnet
+  damit **die Folien der Apple-TV-App** (`ios/glatttHubTV/Consultation`, im iOS-Ziel mitgebaut) — eine Quelle
+  für Fernseher und iPad.
+- **Paket** `GET hub/beratung/begleitet/paket?branch_id=` (`GuidedConsultationDeviceService::bundle`): Deck
+  (eingefroren wie beim Start), Phasen, Zonennamen, Körperkarte, Logo, Kundenstimmen, Vorher/Nachher, Medien je
+  Folie, `calculator_config` und `offers` — die Paketempfehlung für **jede Zonenzahl und Laufzeit** vorgerechnet
+  (dieselbe Methode `packageOffer()`). Mit `appointment_id` kommt die Gast-Karte dazu. Steht im
+  `OfflineReadCatalog`; die App lädt es je Standort mit dem Tages-Vorladen.
+- **Medien** legt `GuidedMediaStore` im Gerätespeicher ab und tauscht die Adressen im Paket gegen lokale
+  Dateien. Schlüssel ist Host + Pfad ohne Abfrage (der Hub signiert Medien-Adressen täglich neu). Hub-Adressen
+  lädt die Sitzung (Gerätenachweis), fremde Hosts bekommen den Nachweis nie zu sehen.
+- **Nachtrag** `POST hub/beratung/begleitet/nachtrag` (`import`): Folien, Zustand, Zeit je Folie, Ergebnis und
+  Notiz. Der Hub legt die Sitzung ohne Bildschirm an und schließt sie über `end()` mit der Zeit vom Gerät ab —
+  Ergebnis, Beratungsprotokoll und Auswertung wie am Fernseher. Dieselbe Kennung zweimal = dieselbe Sitzung.
+  Steht als `guided.import` im `OfflineActionCatalog`, geht ohne Netz also in die Warteschlange der App.
+- **Formular-Folien** zeigen das native Formular; gewünschte Zonen, Zahlungsart und empfohlenes Paket sind
+  vorbelegt (`FormUpselling.guided`, an den Hub geht dafür nichts Zusätzliches). Nach dem Absenden geht es
+  automatisch weiter.
+- **Rasierer-Rechner** rechnet am Gerät (`GuidedShavingCalculator`, Port des PHP-Rechners; 24 Paritätsfälle
+  im App-Test). Beim Nachtrag rechnet der Hub aus den Eingaben neu.
+- **Unterbrechung:** Der Stand liegt nach jedem Befehl im Gerätespeicher; „Termin“ schließt nur den
+  Präsentator, ein erneuter Start setzt dieselbe Beratung fort (bis 6 Stunden).
+- **Grenzen:** Flexible Preislisten zeigen am iPad nur die Vorbelegung (der Regler braucht den Hub). Die
+  Ersttermin-Folie bucht nicht — gebucht wird danach in der Terminansicht. Kein Verdunkeln, kein
+  Formular-Spiegel. Zonen wählt man über Chips, nicht in der Grafik.
+- Tests: `GuidedConsultationDeviceTest` (Hub), `GuidedLocalSessionTests`, `GuidedShavingCalculatorTests`,
+  `GuidedPresenterSnapshotTests` (App).
+
 ### Etappe 2 (30.09.2026)
 
 | Folientyp | Inhalt | Presenter | Payload |
@@ -209,6 +245,8 @@ Tests: `GuidedConsultationFlexPriceTest`.
 - Native Seite der Beratungs-Decks, Klickanleitung, Freigabe an die Rollen.
 
 ## Changelog
+
+- **31.12.2026** — Ohne Fernseher: Folien auf dem iPad, Paket und Nachtrag am Hub (App 1.9.1).
 
 | Datum | Änderung |
 | --- | --- |

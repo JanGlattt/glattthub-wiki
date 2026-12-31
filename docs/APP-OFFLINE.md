@@ -16,7 +16,8 @@ annehmen kann (etwa ein Vertrag mit inzwischen geändertem Preis), landet bei B�
 Seite „Offline-Eingänge“.
 
 Was ohne Netz nicht geht: freie Zeiten suchen, buchen, verlegen, absagen, Zusatz-Service, „Direkt
-behandeln“, Gutscheine, Umschlag-Aktion, Fernseher-Folien der begleiteten Beratung.
+behandeln“, Gutscheine, Umschlag-Aktion. Die begleitete Beratung läuft ohne Netz **ohne Fernseher**: Die Folien
+stehen dann auf dem iPad, die Beratung wird später übertragen (siehe `BEGLEITETE-BERATUNG.md`, „Ohne Fernseher“).
 
 Eine Klickanleitung gibt es erst, wenn die App-Seite gebaut ist (Serie **App**).
 
@@ -399,6 +400,9 @@ Zugriffsprüfung, Erfassungszeit), `tests/Feature/OfflineInboxTest.php` (Stapel,
 Standort-Bindung), `ios/glatttHubTests/OfflineInboxSnapshotTests.swift`.
 
 ## Changelog
+
+- **31.12.2026** — Begleitete Beratung ohne Fernseher: Folien auf dem iPad, Deck und Medien vorgeladen,
+  Nachtrag über die Warteschlange.
 
 - **31.12.2026** — Ausfüllen aus der Formular-Akte unter „Mehr“ nativ.
 - **31.12.2026** — Umschlag-Aktion nativ im Formular.
