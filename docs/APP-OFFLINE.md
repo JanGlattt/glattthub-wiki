@@ -334,6 +334,21 @@ dazwischen aus, wird die Einreichung wie jede andere eingereiht.
 - **Lücke:** Zwischen den Schritten gibt es im Kundenprofil-Weg kein „PDF ansehen“ / „per E-Mail senden“ wie im
   Ergebnis-Blatt der Terminansicht.
 
+### Umschlag-Aktion im nativen Formular
+
+Formulare mit dem Schalter `settings.promo_envelope.enabled` (die Kundeninformation) zeigen oben die drei
+Umschläge — `ios/glatttHub/Forms/Fill/FormEnvelope.swift`, Nachbau von `public/js/components/promo-envelope.js`
+über dieselben Endpunkte (`GET api/forms/promo-envelope`, `POST …/draw`). Ob die Kundin ziehen darf, entscheidet
+allein `PromoEnvelopeService::status()`; hat sie schon einen Code, steht er als kurze Zeile da.
+
+- Der Stand lädt im Hintergrund, das Formular wartet nicht darauf (die Kampagne kommt von der Website).
+- **Ohne Netz gibt es keinen Umschlag** — Stand und Ziehung brauchen Hub und Website; die Karte bleibt weg und
+  erscheint beim nächsten Öffnen mit Netz. Eingereiht wird die Ziehung bewusst nicht: Die Kundin soll ihren
+  Gewinn sehen.
+- Nur die Absage des Hubs (422) trägt einen Text für die Kundin; bei 401, 5xx oder ohne Antwort steht die
+  eigene Meldung da, nie „Unauthenticated.“.
+- In „Schritt für Schritt“ steht die Karte nur auf dem ersten Schritt; im Upselling-Vertrag nie.
+
 ### Seite „Offline-Eingänge“ (Betrieb → Offline-Eingänge)
 
 Arbeitsliste für alles, was der Hub beim Nachspielen nicht annehmen konnte (Entwurf 1 „Arbeitsliste und
@@ -370,6 +385,7 @@ Standort-Bindung), `ios/glatttHubTests/OfflineInboxSnapshotTests.swift`.
 
 ## Changelog
 
+- **31.12.2026** — Umschlag-Aktion nativ im Formular.
 - **31.12.2026** — Upselling nativ: Vorbelegung im Vertrag, Schrittfolge aus dem Kundenprofil.
 - **31.12.2026** — Seite „Offline-Eingänge“ (Web beide Designs, nativ, Recht, Mitteilung).
 - **31.12.2026** — Fundament am Hub: Eingangsbuch, Kataloge, Erfassungsnachweis, Erfassungszeit,
