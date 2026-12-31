@@ -273,9 +273,18 @@ beide an.
   Dateien multipart. Listen und Ja/Nein als JSON-Text, versteckte Felder gehen mit, Überschriften nicht.
 - **Ohne Netz:** Formular und Kontext kommen aus dem Vorlade-Stand, die Einreichung samt Unterschrift liegt in der
   Warteschlange; die Terminansicht führt das Formular als erledigt.
-- **Abweichungen vom Web (noch offen):** keine Rückfrage zum Übernehmen geänderter Kundendaten nach Phorest, keine
-  Adresssuche, Rechtsdokumente im Dialog-Modus stehen eingeklappt im Formular, Körperzonen ohne Grafik, keine
-  Entwürfe, keine Umschlag-Aktion.
+- **Absende-Reihenfolge wie im Web:** Rechtsdokumente im Dialog-Modus (eins nach dem anderen, Haken erst nach dem
+  Scrollen bis zum Ende) → Prüfung → Rückfrage „Kundendaten geändert“ (nur in diesem Formular oder in Phorest
+  übernehmen, `PUT phorest/client/{id}`, ohne Netz eingereiht) → senden. Danach Entwurf löschen und geänderte
+  Einwilligungen an Phorest zurückgeben.
+- **Adresssuche** über `api/forms/address-search` (ab drei Zeichen, 300 ms), füllt die Zielfelder; ohne Netz bleibt
+  es ein Textfeld mit Hinweis.
+- **Entwurf:** „Entwurf speichern“ in der Fußleiste, Laden beim Öffnen; ohne Unterschrift und Dateien. Ohne Netz
+  eingereiht, der gesicherte Stand wird sofort nachgezogen (`storeCached`).
+- **Körperzonen:** Körpergrafik (`BodyZoneCatalog`, dieselben Bilder und Klickflächen wie im Einstellungszettel)
+  über der Liste nach Körperregion.
+- **Abweichungen vom Web (noch offen):** keine Umschlag-Aktion im Formularkopf. Dialog-Dokumente zählen in der
+  Fußleiste nicht als fehlend.
 
 Tests: `FormFillLogicTests` (Regeln gegen die Web-Engine), `FormFillSnapshotTests` (beide Darstellungen, iPhone und iPad).
 
