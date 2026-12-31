@@ -349,6 +349,21 @@ allein `PromoEnvelopeService::status()`; hat sie schon einen Code, steht er als 
   eigene Meldung da, nie „Unauthenticated.“.
 - In „Schritt für Schritt“ steht die Karte nur auf dem ersten Schritt; im Upselling-Vertrag nie.
 
+### Ausfüllen ohne Termin (Formulare unter „Mehr“)
+
+„Ausfüllen“ in der Formular-Akte öffnet `FormStandaloneFillView` (`ios/glatttHub/Forms/FormStandaloneFill.swift`)
+statt der Web-Seite `/hub/forms/fill/{id}`:
+
+- **Zeile über dem Formular:** Institut (Vorgabe: der in der App gewählte Standort) und „Kundin zuordnen“
+  (Suche über `hub/clients/search`, wie im Web). Mit Zuordnung lädt das Formular neu und füllt ihre Daten vor —
+  schon Eingetragenes geht dabei wie im Web verloren; ein Institutswechsel behält die Eingaben und lädt nur die
+  Preise neu (`FormFillModel.changeBranch`).
+- **Nach dem Absenden:** Ergebnis-Seite mit „PDF ansehen“ (wenn das Formular PDFs erlaubt) und „Fertig“; ohne
+  Netz steht dort, dass die Einreichung übertragen wird, sobald wieder Netz da ist.
+- **Rückfall:** Kann die App eine Feldart nicht, öffnet dieselbe Zuordnung die Web-Fassung (`webPath`).
+- **Weiter Web:** der Editor und die Ansicht einer einzelnen Einreichung. „Per E-Mail senden“ fehlt auf der
+  Ergebnis-Seite.
+
 ### Seite „Offline-Eingänge“ (Betrieb → Offline-Eingänge)
 
 Arbeitsliste für alles, was der Hub beim Nachspielen nicht annehmen konnte (Entwurf 1 „Arbeitsliste und
@@ -385,6 +400,7 @@ Standort-Bindung), `ios/glatttHubTests/OfflineInboxSnapshotTests.swift`.
 
 ## Changelog
 
+- **31.12.2026** — Ausfüllen aus der Formular-Akte unter „Mehr“ nativ.
 - **31.12.2026** — Umschlag-Aktion nativ im Formular.
 - **31.12.2026** — Upselling nativ: Vorbelegung im Vertrag, Schrittfolge aus dem Kundenprofil.
 - **31.12.2026** — Seite „Offline-Eingänge“ (Web beide Designs, nativ, Recht, Mitteilung).
