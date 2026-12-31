@@ -246,8 +246,41 @@ Tests: `ios/glatttHubTests/OfflineOutboxTests.swift`.
     Der lokale Hub hängt an der echten Phorest-API. Für die Strecke Warteschlange → Hub gibt es den Schalter
     `-glatttProbeOutbox` (Befund zu einem erfundenen Termin, `LaunchFlashUITests.testOutboxReachesTheHub`).
 
-Noch nicht gebaut: native Formulare, Nachtragen, Laser-Wartung und Kasse aufs Einreihen umstellen, Startseite und
-Kundenakte aus dem Gerätespeicher (nach dem Abmelden ohne Netz sind sie bis dahin leer).
+**Native Formulare** (`ios/glatttHub/Forms/Fill/`)
+
+Die App füllt Formulare nativ aus, online wie offline (Jan, 31.12.2026); der Editor bleibt Web. Die Dateien bilden
+die Web-Engine (`public/js/components/form-fill.js`) nach — derselbe Endpunkt `POST api/forms/{id}/submit` nimmt
+beide an.
+
+| Datei | Inhalt |
+|---|---|
+| `FormDefinition.swift` | Formular und Felder aus `GET api/forms/{id}` (tolerant gelesen), Schritte aus Überschriften, `layout` |
+| `FormValue.swift` | Wertformen und Sichtbarkeit (`show_conditions`) |
+| `FormText.swift` | Platzhalter `{{…}}`, Vorbelegung (`prefill_key`), Mini-Markdown |
+| `FormRules.swift` | Pflicht, E-Mail, Datum (`date_constraints`), IBAN/BIC, Ja/Nein, Mitunterzeichner, Körperzonen |
+| `FormSubmitRequest.swift` | Absende-Format, Unterschrift als SVG-Data-URL, Rabattrechnung fester Pakete |
+| `FormFillModel.swift` | Laden, Zustand, Prüfen, Absenden über `offline.write` |
+| `FormFieldViews.swift`, `FormFillView.swift` | Feldarten, Unterschriftsfläche, „Eine Seite“ und „Schritt für Schritt“ |
+
+- **Darstellung je Formular:** `forms.settings.app_layout` = `page` (Standard) oder `steps`, einstellbar im Editor
+  (Reiter Zuordnung). Jede Überschrift beginnt einen Schritt; unter zwei Schritten gilt immer „Eine Seite“.
+- **Nativ oder Web:** `FormFillModel.isNative(form)` — alle Feldarten bekannt und nativ gebaut. Sonst öffnet die
+  Terminansicht die Web-Fassung (`EmbeddedFormView`). Stand 31.12.2026 trifft das Formulare mit **Preisfeld**
+  (Behandlungsvertrag) und Upselling; sie brauchen damit weiter Netz.
+- **Neue Feldart im Web** = Fall in `FormFieldDef.Kind`, `FormRules`, `FormFieldViews` und Eintrag in
+  `FormFillModel.nativeKinds`. Bis dahin fällt das Formular in der App auf die Web-Fassung zurück.
+- **Absenden:** Body verschachtelt (`{"fields": {"<field_name>": "…"}, "client_id": …}`), ohne Dateien als JSON, mit
+  Dateien multipart. Listen und Ja/Nein als JSON-Text, versteckte Felder gehen mit, Überschriften nicht.
+- **Ohne Netz:** Formular und Kontext kommen aus dem Vorlade-Stand, die Einreichung samt Unterschrift liegt in der
+  Warteschlange; die Terminansicht führt das Formular als erledigt.
+- **Abweichungen vom Web (noch offen):** keine Rückfrage zum Übernehmen geänderter Kundendaten nach Phorest, keine
+  Adresssuche, Rechtsdokumente im Dialog-Modus stehen eingeklappt im Formular, Körperzonen ohne Grafik, keine
+  Entwürfe, keine Umschlag-Aktion.
+
+Tests: `FormFillLogicTests` (Regeln gegen die Web-Engine), `FormFillSnapshotTests` (beide Darstellungen, iPhone und iPad).
+
+Noch nicht gebaut: Preisfeld nativ (damit Vertrag und SEPA ohne Netz), Nachtragen, Laser-Wartung und Kasse aufs
+Einreihen umstellen, Startseite und Kundenakte aus dem Gerätespeicher (nach dem Abmelden ohne Netz bis dahin leer).
 
 ### Fallstricke
 
