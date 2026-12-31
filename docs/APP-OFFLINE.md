@@ -138,6 +138,10 @@ aktuelle Zeit. Umgestellt sind die Stellen, an denen der Moment fachlich oder re
 Bewusst **nicht** umgestellt: `start_date` und `first_payment_date` des Vertrags (erster des
 Folgemonats ab Übertragung) — eine Lastschrift lässt sich nicht rückwirkend anlegen.
 
+Die App schickt die Erfassungszeit in **UTC**. Der Hub rechnet sie in Ortszeit um, bevor er etwas speichert
+(`CapturedTime::during`, `AppOfflineController::store`, `IdempotentClientWrite`) — Eloquent formatiert nur und
+rechnet nicht um, 16:53 Uhr stand sonst als 15:53 in der Datenbank.
+
 !!! warning "Nie `Carbon::setTestNow()` dafür"
     Das verstellte auch Protokolle, Caches und Fristen des Hubs für die Dauer der Anfrage.
 
@@ -218,8 +222,32 @@ Tests: `ios/glatttHubTests/OfflineOutboxTests.swift`.
   zeigt die Terminansicht dort nichts an.
 - Prüfstand: `LaunchFlashUITests.testOfflineAppointmentFromPrefetch`.
 
-Noch nicht gebaut: Umstellung der Seiten auf `write(...)`, native Formulare, Startseite und Kundenakte aus
-dem Gerätespeicher (nach dem Abmelden ohne Netz sind sie bis dahin leer).
+**Schreiben in der Terminansicht**
+
+- An den Schreibstellen steht `container.offline.send(method, pfad, body:, subject:)` statt `session.json`.
+  Live liefert es die Antwort des Hubs; ohne Netz `["success": true, "_queued": "<Kennung>"]` — die Seite macht
+  weiter wie nach einem Erfolg, hat aber keine Server-Daten. Eine Ablehnung kommt wie gewohnt als `HubError.http`.
+- Umgestellt: Termin beginnen, Check-in, Nicht kassiert, Notiz, Einstellungszettel (auch „zusammen behandelt“),
+  Gesichtskarte, Qualitätskontrolle, Extrazeit, Termin beenden.
+- **Fotos** gehen über `offline.upload(...)`. Wartet der Zettel bzw. Befund selbst noch, steht im Pfad ein Verweis
+  (`OfflineCoordinator.ref(kennung, "data.0.id")` bzw. `"data.id"`); das Feld `appointment_id` sorgt am Hub für die
+  Reihenfolge je Termin. Ein Pfad mit Verweis geht nie live raus, immer über die Warteschlange.
+- **Gesicherten Stand nachziehen** (`patchCached`): Nach einer eingereihten Eingabe ändert die Seite auch den
+  gesicherten Lese-Stand (Sitzung läuft, Sitzung beendet, Werte des Zettels, Befunde). Sonst zeigte die Seite beim
+  erneuten Öffnen ohne Netz den Stand von vor dem Ausfall, obwohl die Eingabe in der Warteschlange liegt.
+- **Beenden ohne Netz** sendet `settings_confirmed: true`: Die Rückfrage „Zettel fehlt“ kann der Hub ohne Netz
+  nicht stellen. Pflicht-Gesichtskarte und Beratungsergebnis prüft er weiter beim Nachspielen — fehlt eins, landet
+  das Beenden als abgelehnt auf der Seite „Offline-Eingänge“.
+- **Marken:** Die Terminansicht zeigt „N Eingaben werden übertragen“, der Einstellungszettel Pfeile statt Haken
+  an Zonen, deren Werte nur auf dem Gerät liegen.
+- Weiter nur mit Netz: Übergabe an „Direkt behandeln“, Buchen, Verlegen, Absagen, Zusatz-Service, Fotos löschen.
+
+!!! danger "Im Prüfstand nie an echten Terminen schreiben"
+    Der lokale Hub hängt an der echten Phorest-API. Für die Strecke Warteschlange → Hub gibt es den Schalter
+    `-glatttProbeOutbox` (Befund zu einem erfundenen Termin, `LaunchFlashUITests.testOutboxReachesTheHub`).
+
+Noch nicht gebaut: native Formulare, Nachtragen, Laser-Wartung und Kasse aufs Einreihen umstellen, Startseite und
+Kundenakte aus dem Gerätespeicher (nach dem Abmelden ohne Netz sind sie bis dahin leer).
 
 ### Fallstricke
 
