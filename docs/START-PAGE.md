@@ -29,6 +29,11 @@ und beliebig viele **Statistik-Kacheln** — dieselbe Karte wie auf der Berichts
 inklusive Diagramm, Tabellen-Register und Info-Panel. Es gibt keine gesonderten
 „Startseiten-Diagramme".
 
+**Im neuen Design: Kopfbild wie in der App.** Wer im Profil das neue Design eingeschaltet hat,
+sieht oben das Foto des Instituts mit Begrüßung, der Zahl des Tages und den eigenen Zielen —
+je nach Rolle als Überblick über alle Institute, als Leitung mit Team oder als Mitarbeiterin mit
+den nächsten Terminen. Darunter folgen wie bisher die eigenen Karten.
+
 **Zeitdiamanten heute (nur Leitung).** Unter dem Tagesüberblick sehen Leitungen die
 Beratungsgespräche **aller Institute** auf einer Zeitleiste. Ein No-Show ist ein
 „Zeitdiamant" — gewonnene Zeit zum Üben mit dem Team; haben zwei Institute gleichzeitig
@@ -554,12 +559,72 @@ parallel eine noch offene Beratung haben.
 - Positionen in der Zeitleiste sind CSS-Variablen (`--from`/`--len` in Prozent der Achse)
   per `:style`; das Layout steht im Theme. Achse 8–20 Uhr, weitet sich auf volle Stunden.
 
+### Kopfbild im neuen Design (seit 31.12.2026)
+
+Im neuen Hub-Design („Design 2“) ersetzt das **Kopfbild** die Begrüßung und den Tagesüberblick
+(Entwurf A, Entscheidung Jan 31.12.2026): die Startseite der App für den Desktop. Das alte Design
+bleibt unverändert und zeigt weiter `_overview`.
+
+**Eine Quelle für App und Desktop.** Der Rahmen kommt aus `AppHomeService::frame()` — über
+`AppStartService::homeFrameFor()` derselbe wie im Feld `home` von `GET /api/app/start`. Damit gilt
+auch dieselbe **Fassung je Rolle** (`AppHomeService::variantFor()`, Admin-Eintrag in
+`app_start_layouts.variant`, sonst ohne Rollennamen abgeleitet):
+
+| Fassung | Kopf | Links | Rechts |
+|---|---|---|---|
+| `overview` | KPZ heute mit Wochentagsschnitt | Institute (Monat, Ziel, Prognose, heute), Quoten der Beratungen | Bonuskarte, Monat mit Prognose, geplante Beratungen, Bewertungen |
+| `lead` | KPZ heute, alle Ziele als Ringe im Foto | Team (Verkauf, Behandlungen), nächste Termine | Bonus-Zeile, Aktionen, Coach, Monat, Beratungen, Bewertungen |
+| `staff` | erstes eigenes Ziel, alle Ziele als Ringe | nächste Termine des Instituts, eigene Bewertungen | Aktionen, Coach |
+
+`StartPageController::homeFrame()` ergänzt nur, was das Web braucht: Adressen statt App-Aktionen
+(`cash`, `laser`, `laser-error`), Begrüßung, erlaubte Institute, das Bild „Alle Standorte“
+(`public/images/start-alle.jpg`). Die **Zahlen** holt die Seite in Teilen über dieselben Endpunkte
+wie die App — `GET /api/app/start/home/{today|month|team|feedback|next}?branch=` (Web-Sitzung);
+es gibt keinen zweiten Endpunkt und keine zweite Rechenstelle. Liefert ein Teil `data: null`
+(Recht fehlt, nichts zu zeigen), fehlt der Block.
+
+| Baustein | Datei |
+|---|---|
+| Foto, Begrüßung, große Zahl, Ziele, Zahlen-Leiste | `hub/start/_home-head-v2.blade.php` |
+| Feste Blöcke links / rechts je Fassung | `hub/start/_home-main-v2.blade.php`, `_home-aside-v2.blade.php` |
+| Einzelne Blöcke | `hub/start/home/_institutes`, `_team`, `_next`, `_month`, `_planned`, `_rates`, `_feedback`, `_bonus`, `_actions`, `_state` (Laden/Fehler) |
+| Zustand | `startHomeState()` in `public/js/start.js`, als Feld `home` des Rahmens `startPage()` |
+| Styles | Block „Kopfbild“ in `V2-SEITE: STARTSEITE` (`theme_glattt_design2.css`), Klassen `.start-home-*`, Layout `.start-v2-home-layout` |
+
+**Regeln und Fallstricke:**
+
+- **Standort:** Der Filter der Seitenleiste gilt (`statFilters.branch_id`). Ohne Auswahl sehen
+  Leitung und Mitarbeiterin ihr Institut (`frame.branch_id`), der Überblick alle. Wechselt der
+  Standort, werden die Teile geleert — sonst stünden die Zahlen des vorigen Instituts unter dem
+  neuen Namen.
+- **`home` ist ein Feld von `startPage()`, keine eigene `x-data`-Komponente.** Kopf, linke und rechte
+  Spalte lesen denselben Stand, und `x-ref="grid"` bleibt am Rahmen (eine verschachtelte Komponente
+  hätte den Anker für Sortieren und Karten-Tausch verschluckt).
+- **Eigene Karten bleiben** unter den festen Blöcken (links Arbeit, rechts Persönliches) samt
+  „Anpassen“, Zeitdiamanten und Bingo-Band (Entscheidung Jan, 31.12.2026). Die Typen aus
+  `StartPageConfig::HOME_COVERED_TYPES` werden im neuen Design nicht gezeigt und nicht angeboten:
+  `bonus` und `tips` stehen fest im Kopfbild, `olympiad` (glatttolympia) entfällt dort wie in der
+  App. Die gespeicherte Belegung bleibt unverändert. Mit einer Coach-Karte entfällt die Coach-Zeile.
+- **Der Standort im Foto ist eine Anzeige**, kein Umschalter — gewechselt wird in der Seitenleiste.
+- **Die Leitung sieht am Desktop zusätzlich die nächsten Termine** (Teil `next`), die App nicht.
+- **Ziele stehen alle nebeneinander** statt zum Wischen; die goldene Karte zeigt im Überblick die
+  Ziele des Leitungsbonus, sonst eine Zeile.
+- **Foto:** Institutsbild aus dem Institut-Modul, sonst „Alle Standorte“; lädt ein Bild nicht,
+  greift der Rückfall (`imageFailed()`). Unten links bleibt die Ecke gerade — dort schließt die
+  Seitenleiste an.
+- **Quoten aus Summen:** No-Show-Rate, Konversion und KPZ pro BG rechnet `rates()` aus
+  `booked`/`shown`/`contracts`/`kpz` des Monats, nie als Mittel.
+- **Kosten:** Der Rahmen kostet 23 feste Abfragen (lokal 10 ms), die Seite warm 44; die Teile
+  laufen über den Statistik-Cache wie in der App.
+
 ### Tests
 
 | Datei | Prüft |
 |---|---|
 | `tests/Feature/TimeDiamondServiceTest.php` | 10-Minuten-Regel, Hub-Start, Absage-Spalte, Bingo, mögliche Fenster, ausgeblendete Institute und Stornos, Recht, keine Kundendaten in der Antwort, Karte nur mit Recht |
 | `tests/Feature/StartPageTest.php` | Raster im ersten HTML, Platzhalter statt Spinner, sanftes Neuladen, Statistik-Kacheln über die Registry, Rechte-Filterung, Rollen-Voreinstellung, Layout-Speichern ohne Verlust der Feineinstellung |
+| `tests/Feature/StartPageDesignV2Test.php` | Neues Design: Spalten nach Kartentyp, Bingo-Band, Kopfbild mit der Fassung der App (Überblick, Leitung), Bonus/Bewertungen nicht doppelt als Karte, altes Design unverändert |
+| `tests/Feature/App/AppHomeTest.php` | Rahmen und Teile der Kopfbild-Startseite (dieselben Endpunkte wie die App) |
 | `tests/Feature/StartPageOverviewServiceTest.php` | Zustands-Gruppierung, Stornos/gelöschte, Tagesgrenze, Standortfilter, Beratungs-Erkennung, Rechte, Mitteilungs-Zähler |
 
 > **Nicht auf `@assets`-Ausgabe testen.** Livewire spielt jeden `@assets`-Block
