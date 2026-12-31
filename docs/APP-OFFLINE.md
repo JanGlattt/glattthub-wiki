@@ -163,6 +163,7 @@ Alles unter `ios/glatttHub/Offline/`:
 | Warteschlange | `OfflineOutbox.swift` | Einträge mit Methode, Pfad, Body, Dateien, Erfasserin, Nachweis; sendet in Erfassungsreihenfolge, stoppt beim ersten Verbindungsfehler |
 | Koordinator | `OfflineCoordinator.swift` | `write(...)`: live mit Kennung, sonst einreihen; `flush()`, `resume()`, `refreshGrant()` |
 | Leiste | `OfflineBar.swift` | Entwurf 1 „Leiste oben“: hängt über `OfflineBarInset` an **jeder** `.hubPage(…)`, Liste als Blatt bzw. Popover |
+| PIN ohne Netz | `OfflinePin.swift` | Prüfwert der PIN (PBKDF2) im Schlüsselbund, entsteht bei der Online-Anmeldung; gilt nur mit gültigem Erfassungsnachweis; fünf Fehlversuche sperren fünf Minuten |
 | Übertragung | `HubSession` (Erweiterung am Dateiende) | `liveWrite` (Sitzung + `X-Client-Uuid`), `send` (ohne Sitzung, nur Gerätegeheimnis) |
 
 **Regeln**
@@ -184,8 +185,21 @@ Alles unter `ios/glatttHub/Offline/`:
 
 Tests: `ios/glatttHubTests/OfflineOutboxTests.swift`.
 
-Noch nicht gebaut: Umstellung der Seiten auf `write(...)`, Vorladen und Lesen aus dem Gerätespeicher,
-PIN ohne Netz, Start ohne Netz, native Formulare.
+**Start und Anmeldung ohne Netz**
+
+- `enterOfflineShell()` lädt die gesicherte Navigation selbst und setzt `isReady`. Bis 1.9.0 wartete sie auf
+  `loadNavigation`, die erst bei `isReady` lädt — der Start ohne Netz endete immer auf dem Fehlerbild.
+- Ist niemand angemeldet und kann sich hier jemand ohne Netz anmelden (`canLoginOffline`), erscheint die
+  PIN-Seite statt des Fehlerbilds. Die Anmeldung setzt `offlineSession`; es gibt dann **keine Web-Sitzung**,
+  `checkSession()` lässt das stehen. Kommt das Netz zurück, meldet `reconnectShell()` still am Hub an und lädt
+  die Hülle.
+- Das Menü der Person liegt dafür zusätzlich im Gerätespeicher (`navigation-u<id>`), weil `OfflineStore` beim
+  Abmelden geleert wird.
+- Prüfschalter `-glatttOffline` gilt auch für Hülle und Anmeldung. Prüfstände:
+  `LaunchFlashUITests.testOfflineFallback` und `testOfflinePinLogin` (Schema „glatttHub UI“).
+
+Noch nicht gebaut: Umstellung der Seiten auf `write(...)`, Vorladen und Lesen aus dem Gerätespeicher
+(nach dem Abmelden ohne Netz sind die Seiten bis dahin leer), native Formulare.
 
 ### Fallstricke
 
