@@ -163,6 +163,8 @@ Alles unter `ios/glatttHub/Offline/`:
 | Warteschlange | `OfflineOutbox.swift` | Einträge mit Methode, Pfad, Body, Dateien, Erfasserin, Nachweis; sendet in Erfassungsreihenfolge, stoppt beim ersten Verbindungsfehler |
 | Koordinator | `OfflineCoordinator.swift` | `write(...)`: live mit Kennung, sonst einreihen; `flush()`, `resume()`, `refreshGrant()` |
 | Leiste | `OfflineBar.swift` | Entwurf 1 „Leiste oben“: hängt über `OfflineBarInset` an **jeder** `.hubPage(…)`, Liste als Blatt bzw. Popover |
+| Lese-Speicher | `OfflineReadCache.swift` | Antworten der echten Endpunkte je Person (`cache/u<id>/`), Schlüssel = Pfad + sortierte Abfrage, 36 Stunden gültig, überlebt das Abmelden |
+| Vorlade-Plan | `OfflinePrefetcher.swift` | Welche Lese-Wege je Termin, je Standort und je Formular vorab geholt werden |
 | PIN ohne Netz | `OfflinePin.swift` | Prüfwert der PIN (PBKDF2) im Schlüsselbund, entsteht bei der Online-Anmeldung; gilt nur mit gültigem Erfassungsnachweis; fünf Fehlversuche sperren fünf Minuten |
 | Übertragung | `HubSession` (Erweiterung am Dateiende) | `liveWrite` (Sitzung + `X-Client-Uuid`), `send` (ohne Sitzung, nur Gerätegeheimnis) |
 
@@ -198,8 +200,26 @@ Tests: `ios/glatttHubTests/OfflineOutboxTests.swift`.
 - Prüfschalter `-glatttOffline` gilt auch für Hülle und Anmeldung. Prüfstände:
   `LaunchFlashUITests.testOfflineFallback` und `testOfflinePinLogin` (Schema „glatttHub UI“).
 
-Noch nicht gebaut: Umstellung der Seiten auf `write(...)`, Vorladen und Lesen aus dem Gerätespeicher
-(nach dem Abmelden ohne Netz sind die Seiten bis dahin leer), native Formulare.
+**Vorladen und Lesen ohne Netz**
+
+- Auslöser: Die Terminseite hat die Tagesliste von **heute** geladen → `startPrefetch(today:branch:)`.
+  Der Vorlader holt die Liste von morgen selbst, sichert beide im Gerätespeicher und arbeitet die Termine
+  der Reihe nach ab (was als Nächstes ansteht zuerst), ein Sammelabruf je Termin.
+- Takt: höchstens alle 15 Minuten ein Lauf; ein Stand von heute wird nach 30 Minuten aufgefrischt, einer
+  von morgen nach 4 Stunden, Formulare und Zusatz-Services nach 2 Stunden. Lokal gemessen: etwa
+  4 Sekunden je Termin am Hub, weil fast jeder Weg Phorest live fragt. Die Last in Prod ist nicht gemessen.
+- Seiten lesen über `container.offline.json("GET", pfad, query:)` — gleiche Signatur wie `session.json`.
+  Mit Netz live (und gesichert), ohne Netz aus dem Gerätespeicher; ein HTTP-Fehler (403, 404) wird nie
+  durch einen alten Stand überdeckt. Umgestellt: Terminansicht, Einstellungszettel, Gesichtskarte,
+  Qualitätskontrolle, Extrazeit.
+- Der Plan (`OfflinePrefetchPlan`) muss zu den Aufrufen der Seiten passen: Was dort fehlt, ist ohne Netz
+  leer. `OfflineReadCacheTests` hält die Schlüssel beider Seiten zusammen.
+- Nicht vorgeladen: Kassenstand der Kundin und die Prüfung „begleitete Beratung möglich?“ — ohne Netz
+  zeigt die Terminansicht dort nichts an.
+- Prüfstand: `LaunchFlashUITests.testOfflineAppointmentFromPrefetch`.
+
+Noch nicht gebaut: Umstellung der Seiten auf `write(...)`, native Formulare, Startseite und Kundenakte aus
+dem Gerätespeicher (nach dem Abmelden ohne Netz sind sie bis dahin leer).
 
 ### Fallstricke
 
