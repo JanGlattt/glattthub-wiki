@@ -1,0 +1,175 @@
+# App offline (ab 1.9.1)
+
+!!! warning "Stand 31.12.2026: Fundament am Hub gebaut, App noch nicht"
+    Am Hub stehen Eingangsbuch, Schutz gegen doppeltes Senden, Erfassungszeit und der Sammelabruf
+    zum Vorladen. Die App nutzt davon noch nichts — Warteschlange, Vorladen, PIN ohne Netz, native
+    Formulare und die Seite „Offline-Eingänge“ folgen. Nichts davon ist ausgeliefert.
+
+## Für Endanwender
+
+Fällt im Institut mitten am Tag das WLAN oder der Hub aus, soll die App weiterarbeiten: Termin
+beginnen, Einstellungszettel und Qualitätskontrolle erfassen, Formulare ausfüllen und unterschreiben,
+Termin beenden. Die Eingaben liegen so lange auf dem iPad und werden übertragen, sobald die Verbindung
+zurück ist — auch wenn die Kollegin, die sie erfasst hat, dann schon abgemeldet ist. Was der Hub nicht
+annehmen kann (etwa ein Vertrag mit inzwischen geändertem Preis), landet bei Büro und Leitung auf der
+Seite „Offline-Eingänge“.
+
+Was ohne Netz nicht geht: freie Zeiten suchen, buchen, verlegen, absagen, Zusatz-Service, „Direkt
+behandeln“, Gutscheine, Umschlag-Aktion, Fernseher-Folien der begleiteten Beratung.
+
+Eine Klickanleitung gibt es erst, wenn die App-Seite gebaut ist (Serie **App**).
+
+## Für Entwickler
+
+### Entscheidungen
+
+Getroffen von Jan am 31.12.2026, vollständig im Projektwissen
+`offline-app-1-9-1-entscheidungen`: Ausfall mitten am Tag (kein ganzer Tag ohne Netz), PIN wird ohne
+Netz auf dem Gerät geprüft, Vertrag offline unterschreiben und später anlegen, „Termin beenden“
+nachreichen, Formulare in der App nativ (immer), das Gerät überträgt im Namen der Erfasserin,
+Vorladen für heute und morgen.
+
+### Grundidee: dieselben Wege, später
+
+Es gibt **keine zweite Fassung** der Schreib- und Lese-Wege. Die App reiht ohne Netz genau die Anfrage
+ein, die sie live geschickt hätte (Methode, Pfad, Body), und der Hub spielt sie später durch
+**denselben Controller** nach. Validierung, Rechte und Fachlogik existieren damit einmal. Beim Lesen
+genauso: Die App lädt vorab die Antworten der Endpunkte, die ihre Seiten ohnehin abrufen.
+
+| Baustein | Datei | Aufgabe |
+|---|---|---|
+| Katalog der Eingaben | `app/Services/Offline/OfflineActionCatalog.php` | Welche Schreibwege nachreichbar sind (Methode + URI-Muster, Bezeichnung, Reihenfolge-Schlüssel) |
+| Lese-Katalog | `app/Services/Offline/OfflineReadCatalog.php` | Welche GET-Wege die App vorab laden darf |
+| Nachspielen | `app/Services/Offline/OfflineReplayDispatcher.php` | Führt eine gespeicherte Anfrage als eine bestimmte Person aus |
+| Eingangsbuch | `app/Services/Offline/OfflineSubmissionService.php`, Modell `OfflineSubmission`, Tabelle `offline_submissions` | Annehmen, genau einmal ausführen, Stand festhalten |
+| Erfassungsnachweis | `app/Services/Offline/OfflineCaptureGrant.php` | Belegt Person + Gerät + Zeitfenster |
+| Erfassungszeit | `app/Support/CapturedTime.php` | „Jetzt“ der Erfassung statt der Übertragung |
+| Live-Schutz | `app/Http/Middleware/IdempotentClientWrite.php` | Dieselbe Kennung live zweimal → gespeicherte Antwort |
+| Endpunkte | `app/Http/Controllers/App/AppOfflineController.php`, `routes/app.php` | siehe unten |
+
+### Endpunkte
+
+| Endpunkt | Anmeldung | Zweck |
+|---|---|---|
+| `GET /api/app/offline/grant` | Sitzung + Gerät | Erfassungsnachweis für diese Person auf diesem Gerät, Serverzeit, Katalog der Eingaben |
+| `POST /api/app/offline/prefetch` | Sitzung | Bis zu 40 Lese-Wege in einer Anfrage, je Weg `status` + `body`; nach 20 s kommt der Rest als `pending` zurück |
+| `POST /api/app/offline/submissions` | **nur Gerät** (`X-Hub-Device`) | Eine nachgereichte Eingabe: `client_uuid`, `method`, `path`, `payload`, `captured_at`, `grant`, optional `files[<feld>]` (dann `payload` als JSON-Text) |
+| `POST /api/app/offline/status` | nur Gerät | Stand früherer Eingaben dieses Geräts (`client_uuids[]`); stößt nebenbei offene erneut an |
+
+Die Antwort auf `submissions` bedeutet bei `success: true`: **Der Hub hat die Eingabe sicher.** Das
+Gerät darf sie aus der Warteschlange nehmen. Ob sie fachlich durchging, steht in `submission.status`.
+
+### Wer darf im Namen von wem übertragen?
+
+Nachgereicht wird ohne Sitzung — sonst lägen Eingaben auf einem geteilten iPad, bis dieselbe Kollegin
+sich wieder anmeldet. Zwei Nachweise ersetzen die Sitzung:
+
+1. **Gerätegeheimnis** (`X-Hub-Device`, Gerätevertrauen): Die Anfrage kommt von einem freigeschalteten,
+   nicht entzogenen Gerät.
+2. **Erfassungsnachweis**: Bei jeder Online-Anmeldung holt die App einen signierten Nachweis
+   (`v1.<user>.<gerät>.<von>.<bis>.<hmac>`, gültig 7 Tage) und hängt ihn an jede Eingabe. Der Hub
+   prüft Signatur, Gerät und dass `captured_at` im Fenster liegt (10 Minuten Toleranz für Geräteuhren).
+
+Ein Gerät kann damit nur für Personen übertragen, die dort wirklich angemeldet waren, und nur für den
+Zeitraum danach. Die Rechte der Person werden beim Nachspielen **zum Zeitpunkt der Übertragung**
+geprüft; ein inzwischen archiviertes Konto oder ein entzogenes Recht führt zur Ablehnung mit Grund.
+
+### Was beim Nachspielen läuft und was nicht
+
+Der Dispatcher löst die Route auf, setzt die Person als angemeldet und führt den Controller aus.
+Von den Middlewares der Route laufen nur die, die über den Zugriff entscheiden
+(`OfflineReplayDispatcher::ACCESS_MIDDLEWARE`): `can:`-Rechte, `check.hub`, `check.admin`,
+Missbrauchs-Sperren, Standort-Bindung. Session, CSRF, Anfragebremse, PIN-Bestätigung und die
+Gerätebindung der Sitzung entfallen — sie hängen an einer Browser-Sitzung.
+
+!!! danger "Eine Route ohne eigene Zugriffsprüfung gehört nicht in einen Katalog"
+    Beim Nachspielen gibt es kein `auth` als Rückfallebene. `OfflineActionCatalogTest` bricht, wenn
+    ein Katalog-Eintrag auf eine Route ohne `can:` bzw. `check.hub` zeigt oder die Route nicht mehr
+    existiert.
+
+### Stände einer Eingabe
+
+| Stand | Bedeutung | Wer handelt |
+|---|---|---|
+| `received` | angekommen, noch nicht ausgeführt | Hub |
+| `waiting` | eine frühere Eingabe zum selben Termin ist noch offen oder abgelehnt | Hub, sobald die frühere erledigt ist |
+| `applied` | ausgeführt | — |
+| `attention` | ausgeführt, aber mit Hinweis (Formular gespeichert, Vertrag nicht angelegt: `contract_error`) | Büro/Leitung |
+| `rejected` | fachlich abgelehnt (4xx) oder nach 8 technischen Versuchen | Büro/Leitung |
+| `failed` | technisch gescheitert (5xx, 423, 429) | Hub versucht erneut (`RetryOfflineSubmissionJob`, 1/2/4 … 60 Minuten) |
+| `discarded` | verworfen | — |
+
+**Reihenfolge:** Eingaben mit gleichem `sequence_key` (`appointment:<id>` bzw. `client:<id>`) laufen
+in Erfassungsreihenfolge. Eine abgelehnte hält die späteren auf — sonst stünde auf der Seite eine
+Ablehnung und darunter fünf Folgefehler. Wird sie verworfen oder gelingt sie beim erneuten Versuch,
+laufen die wartenden nach.
+
+**Verweise:** Braucht eine Eingabe eine ID, die erst eine frühere erzeugt (Foto zum gerade
+gespeicherten Einstellungszettel), schreibt die App `@ref(<client_uuid>:<pfad.in.der.antwort>)` in Pfad
+oder Body. Aufgelöst wird beim Ausführen aus der gespeicherten Antwort der früheren Eingabe.
+
+### Schutz gegen doppeltes Senden — auch live
+
+Die App schickt jede Eingabe mit `X-Client-Uuid`, live wie nachgereicht. `IdempotentClientWrite`
+(an `web` und `api` angehängt) hält den Erfolg im selben Eingangsbuch fest (`channel = live`) und
+antwortet auf eine Wiederholung mit der gespeicherten Antwort (`X-Client-Uuid-Replayed: 1`). Eine
+abgelehnte Live-Eingabe (422) hinterlässt keinen Eintrag: Die Mitarbeiterin korrigiert und sendet
+dieselbe Kennung erneut. Browser und ältere App-Builds senden keine Kennung und merken nichts.
+
+Mit `X-Captured-At` darf die App live die Erfassungszeit mitgeben (höchstens 4 Stunden zurück) — für
+Eingaben, die sie nach einem kurzen Aussetzer selbst noch über die Sitzung nachsendet.
+
+### Erfassungszeit
+
+`CapturedTime::now()` liefert während einer nachgereichten Eingabe den Moment am Gerät, sonst die
+aktuelle Zeit. Umgestellt sind die Stellen, an denen der Moment fachlich oder rechtlich zählt:
+
+| Stelle | Datei |
+|---|---|
+| Sitzungsstart und -ende (`created_at`) | `AppointmentSessionLog` (creating-Hook) |
+| `submitted_at` der Einreichung (+ `received_at`) | `FormController::submit` |
+| `accepted_at` von Einwilligungen und Rechtsdokumenten, **gültige Fassung am Erfassungstag** | `FormField::buildLegalDocumentSnapshot`, `buildConsentSnapshot` |
+| Datumsregeln „heute oder später“ | `FormController::validateDateConstraints` |
+| Datum in der Vertragsnummer, `signed_at`, `mandate_signed_at` | `ContractCreationService` |
+| Zeitstempel der Terminnotiz | `PhorestController::appendAppointmentNote` |
+| genutzte Minuten der Extrazeit-Prüfung | `ExtraTimeDecisionService::review` |
+
+Bewusst **nicht** umgestellt: `start_date` und `first_payment_date` des Vertrags (erster des
+Folgemonats ab Übertragung) — eine Lastschrift lässt sich nicht rückwirkend anlegen.
+
+!!! warning "Nie `Carbon::setTestNow()` dafür"
+    Das verstellte auch Protokolle, Caches und Fristen des Hubs für die Dauer der Anfrage.
+
+### Vorladen
+
+Die App baut die Pfade selbst — so, wie ihre Seiten sie live abrufen — und holt sie über
+`/api/app/offline/prefetch` für die Termine von heute und morgen. Der Hub kennt kein eigenes
+„Tagespaket“: Jede Antwort ist die des echten Endpunkts, mit den Rechten und der Standort-Bindung der
+angemeldeten Person. Die Tagesliste selbst kommt weiter über `GET /api/app/appointments` (Gerätetoken).
+
+Fast jeder Lese-Weg der Terminansicht fragt Phorest live. Wie oft die App auffrischt, ist deshalb eine
+Lastfrage und wird mit der App-Seite gemessen und festgelegt.
+
+### Fallstricke
+
+- **Neuer Schreibweg der App** = Eintrag im `OfflineActionCatalog`, sonst lässt er sich nicht
+  einreihen. Wege, die Phorest live brauchen oder nicht wiederholbar sind (buchen, verlegen, absagen),
+  gehören nicht hinein.
+- **Dateien** liegen bis zur Ausführung unter `offline-submissions/<uuid>/` im Standard-Speicher und
+  werden für das Nachspielen lokal bereitgestellt. Nach der Übertragung oder dem Verwerfen löscht der
+  Hub sie; bei abgelehnten Eingaben bleiben sie für den erneuten Versuch liegen.
+- **Queue in Tests** läuft synchron: Eine technisch gescheiterte Eingabe durchläuft dort sofort alle
+  Versuche und endet als `rejected`.
+- **`response_body`** wird ab 60.000 Zeichen gekürzt abgelegt; Verweise (`@ref`) auf Felder großer
+  Antworten funktionieren dann nur für `id`.
+
+### Tests
+
+`tests/Feature/OfflineSubmissionTest.php` (Nachreichen, Nachweis, Reihenfolge, Rechte, Sammelabruf,
+Live-Schutz), `tests/Feature/OfflineActionCatalogTest.php` (Kataloge zeigen auf echte Routen mit
+Zugriffsprüfung, Erfassungszeit).
+
+## Changelog
+
+- **31.12.2026** — Fundament am Hub: Eingangsbuch, Kataloge, Erfassungsnachweis, Erfassungszeit,
+  Live-Schutz, Sammelabruf. Migration `2026_12_31_100000_create_offline_submissions_table`.
