@@ -260,13 +260,21 @@ beide an.
 | `FormRules.swift` | Pflicht, E-Mail, Datum (`date_constraints`), IBAN/BIC, Ja/Nein, Mitunterzeichner, Körperzonen |
 | `FormSubmitRequest.swift` | Absende-Format, Unterschrift als SVG-Data-URL, Rabattrechnung fester Pakete |
 | `FormFillModel.swift` | Laden, Zustand, Prüfen, Absenden über `offline.write` |
+| `FormPriceState.swift`, `FormPriceField.swift` | Preisfeld: Preisliste, Paket, Rabatt, Gutscheine, Freunde werben, Summe |
 | `FormFieldViews.swift`, `FormFillView.swift` | Feldarten, Unterschriftsfläche, „Eine Seite“ und „Schritt für Schritt“ |
 
 - **Darstellung je Formular:** `forms.settings.app_layout` = `page` (Standard) oder `steps`, einstellbar im Editor
   (Reiter Zuordnung). Jede Überschrift beginnt einen Schritt; unter zwei Schritten gilt immer „Eine Seite“.
 - **Nativ oder Web:** `FormFillModel.isNative(form)` — alle Feldarten bekannt und nativ gebaut. Sonst öffnet die
-  Terminansicht die Web-Fassung (`EmbeddedFormView`). Stand 31.12.2026 trifft das Formulare mit **Preisfeld**
-  (Behandlungsvertrag) und Upselling; sie brauchen damit weiter Netz.
+  Terminansicht die Web-Fassung (`EmbeddedFormView`). Stand 31.12.2026 trifft das nur noch **Upselling** aus der
+  Terminansicht; es braucht damit weiter Netz.
+- **Preisfeld** (`FormPriceState`, `FormPriceField`): Preise aus der Preistabelle
+  `GET hub/contracts/price-table?branch_id=` — das Ergebnis von „calculate-price“ für alle Zonenzahlen in einem
+  Abruf, je Standort vorgeladen. Feste Pakete rechnet die App (`FormPriceMath`, Spiegel von `PriceDiscount`),
+  flexible nur der Hub (`flex-quote`; ohne Netz gilt das Standardangebot). Derselbe JSON-Wert steht in **jedem**
+  Preisfeld, auch im versteckten — der Hub liest für Aktionsrabatt und Upselling das erste. Die Zahlungsart folgt
+  aus dem sichtbaren Feld (`total_only` = Einmalzahlung). Aktionsrabatt aus `api/forms/promo-suggestion`
+  (vorgeladen) ist vorgewählt. Gutscheine und „Freunde werben“ gehen nur mit Netz.
 - **Neue Feldart im Web** = Fall in `FormFieldDef.Kind`, `FormRules`, `FormFieldViews` und Eintrag in
   `FormFillModel.nativeKinds`. Bis dahin fällt das Formular in der App auf die Web-Fassung zurück.
 - **Absenden:** Body verschachtelt (`{"fields": {"<field_name>": "…"}, "client_id": …}`), ohne Dateien als JSON, mit
@@ -283,12 +291,13 @@ beide an.
   eingereiht, der gesicherte Stand wird sofort nachgezogen (`storeCached`).
 - **Körperzonen:** Körpergrafik (`BodyZoneCatalog`, dieselben Bilder und Klickflächen wie im Einstellungszettel)
   über der Liste nach Körperregion.
-- **Abweichungen vom Web (noch offen):** keine Umschlag-Aktion im Formularkopf. Dialog-Dokumente zählen in der
-  Fußleiste nicht als fehlend.
+- **Abweichungen vom Web (noch offen):** Upselling und die Umschlag-Aktion im Formularkopf sind nicht nativ.
+  Dialog-Dokumente zählen in der Fußleiste nicht als fehlend. Beim Umschalten der Zahlungsart zieht der
+  Preiswert mit (im Web bleibt er stehen).
 
 Tests: `FormFillLogicTests` (Regeln gegen die Web-Engine), `FormFillSnapshotTests` (beide Darstellungen, iPhone und iPad).
 
-Noch nicht gebaut: Preisfeld nativ (damit Vertrag und SEPA ohne Netz), Nachtragen, Laser-Wartung und Kasse aufs
+Noch nicht gebaut: Upselling und Umschlag-Aktion nativ, Nachtragen, Laser-Wartung und Kasse aufs
 Einreihen umstellen, Startseite und Kundenakte aus dem Gerätespeicher (nach dem Abmelden ohne Netz bis dahin leer).
 
 ### Fallstricke
