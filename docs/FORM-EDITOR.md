@@ -131,7 +131,7 @@ einzelnen Feld.
 | `yes_no` | Ja/Nein-Frage (z.B. Anamnese „Medizinische Vorgeschichte"): langer, formatierbarer Fragetext (`**fett**`, `__unterstrichen__`, `*kursiv*`, `- `-Aufzählungen, `{{platzhalter}}`) mit Ja/Nein-Auswahl darunter. Die laufende Nummer (`1.`, `2.`, …) ergibt sich automatisch aus der Reihenfolge der Ja/Nein-Felder im Formular. Optional je Frage zuschaltbar: **Zusatzangabe bei „Ja"** (Freitext, Beschriftung konfigurierbar, auf Wunsch Pflicht — serverseitig erzwungen, bei „Nein" wird eine zurückgebliebene Zusatzangabe verworfen). „Pflichtfeld" entscheidet, ob die Frage beantwortet werden muss. Die Einreichung speichert einen Nachweis-Snapshot (`answer`, `details`, `question` = damals angezeigter Fragetext) — Tests: `tests/Feature/YesNoFieldTest.php` | Auswahl |
 | `file_upload` | Datei-Upload | Spezial |
 | `body_zones` | Körperzonen-Auswahl (Partial) | Spezial |
-| `signature` | Unterschriftenfeld (Touch/Maus) | Spezial |
+| `signature` | Unterschriftenfeld (Maus, Finger, Stift) — siehe „Unterschriftenfeld: Tinte auf Papier“ | Spezial |
 | `contract_price` | Vertragspreis (readonly) | Spezial |
 | `legal_document` | Zentral verwaltetes Rechtsdokument (AGB & Co.) mit Bestätigungs-Checkbox und Versions-Nachweis — siehe [LEGAL-DOCUMENTS.md](LEGAL-DOCUMENTS.md) | Spezial |
 
@@ -294,6 +294,45 @@ PDF neu. Erinnerung: `POST /api/forms/submissions/{id}/cosigner/remind` (Recht
 `fill_forms`, nutzt den zuletzt erfolgreichen Kanal). Mail
 `App\Mail\Forms\CosignerRequestMail` (Vorlage `emails.forms.form-link`, Sie-Anrede,
 gemeinsames Layout `emails.sepa.layout`). Tests: `tests/Feature/CosignerFormTest.php`.
+
+### ✍️ Unterschriftenfeld: Tinte auf Papier (seit 01.01.2027)
+
+**Für Endanwender:** Unterschrieben wird auf einem hellen Blatt mit Schreiblinie — im Web und in der
+App, im hellen wie im dunklen Design. Der Strich verhält sich wie Tinte: schnell geschrieben wird er
+dünner, langsam kräftiger, mit einem Stift (Apple Pencil) folgt er dem Druck. „Rückgängig“ nimmt den
+letzten Strich zurück. In der App öffnet der Knopf oben rechts das Blatt über den ganzen Bildschirm;
+am iPhone liegt es dort quer, das Gerät wird wie ein Klemmbrett gedreht.
+
+**Für Entwickler:**
+
+- **Eine Rechnung, zwei Fassungen:** `SignatureInk` in `public/js/components/signature-pad.js` und
+  in `ios/glatttHub/Forms/Fill/SignatureInk.swift` — dieselben Werte (Strichstärke 1,1 bis 3,4,
+  Tempo-Maß 1.800 je Sekunde, Glättung 0,7, An- und Abstrich). Wer eine Seite ändert, ändert die andere.
+- **Gezeichnet wird, was gespeichert wird:** Aus den Messpunkten (Ort, Zeit, Druck) entsteht eine
+  geglättete Mittellinie mit Strichstärke je Punkt, daraus der Umriss als geschlossene Vielecke (Band
+  mit runden Enden, Kreis an scharfen Ecken). Alle Vielecke laufen in derselben Richtung um, damit
+  die Füllung (nonzero) an Kreuzungen keine Löcher bekommt — `SignatureInkTests` prüft das.
+- **SVG-Format (`data-ink="2"`):** je Strich ein `<path d="…Q…Z" fill="currentColor" data-c="M… L…">`.
+  `d` ist die Tintenfläche, `data-c` die Mittellinie. Die Mittellinie lesen der Fernseher der
+  begleiteten Beratung (`mirrorSignature()` in `form-fill.js`) und die App-Seite „Offline-Eingänge“
+  (`OfflineSignatureImage.parse`), die nur Linien zeichnen. Ältere Unterschriften (Linien mit
+  `stroke`) bleiben gültig und werden überall weiter angezeigt.
+- **PDF:** dompdf zeichnet die gefüllten Pfade; `currentColor` wird wie bisher ersetzt.
+- **Web:** Pointer-Events mit allen Zwischenpunkten (`getCoalescedEvents`) und der Vorhersage des
+  Browsers (`getPredictedEvents`, nur gezeichnet, nie gespeichert); Stift-Druck aus `pressure`;
+  ein Finger kurz nach dem Stift gilt als Handballen. Ändert sich die Breite, wird die Unterschrift
+  eingepasst statt abgeschnitten. Farben über `--signature-paper` / `--signature-ink` am
+  `.signature-pad-container`. Formular zurücksetzen leert das Feld über das Ereignis
+  `signature-clear` am Canvas.
+- **App:** `SignatureInkView` (UIKit) nimmt die Berührungen direkt mit `coalescedTouches` und
+  `predictedTouches`, Druck und Neigung des Pencils; der laufende Strich liegt in einer eigenen
+  Vektor-Ebene. Ein eigener Gesten-Erkenner hält Scrollen und das Herunterziehen eines Blatts fest,
+  solange geschrieben wird. Die Striche liegen im `FormFillModel` (`signatureDrawings`) und überstehen
+  Schrittwechsel und das große Blatt. Auf einer anders großen Fläche wird die Unterschrift nur
+  eingepasst gezeigt und erst umgerechnet, wenn dort weitergeschrieben wird.
+- **Prüfstand:** `-glatttProbeSignature` zeigt das Feld in einer scrollbaren Seite ohne Anmeldung;
+  `SignatureUITests` schreibt mit echten Berührungen und prüft, dass die Seite nicht mitscrollt.
+- **Nicht umgestellt:** die Unterschrift im Kundenportal (`portal-signature.js`, SEPA-Mandat).
 
 ### 📄 PDF-Export
 - Ausgefüllte Formulare als PDF exportieren

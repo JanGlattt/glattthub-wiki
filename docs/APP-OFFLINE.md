@@ -310,8 +310,37 @@ beide an.
 
 Tests: `FormFillLogicTests` (Regeln gegen die Web-Engine), `FormFillSnapshotTests` (beide Darstellungen, iPhone und iPad).
 
-Noch nicht gebaut: Upselling und Umschlag-Aktion nativ, Nachtragen, Laser-Wartung und Kasse aufs
-Einreihen umstellen.
+#### Papierzettel nachtragen, Kasse, Laser-Wartung, Wissen (seit 01.01.2027)
+
+- **Papierzettel nachtragen** (`TreatmentBackfillModel`): Sitzungsliste und Verlauf lesen über
+  `offline.json` (vorgeladen mit den Terminen: `hub/treatment-settings/client/{id}/sessions`), „Sichern“
+  geht über `offline.write` (`treatment.backfill`). Ohne Netz stellt die App die Rückfrage „schon
+  erfasst?“ selbst aus den bekannten Zonen der Sitzung und vermerkt den Nachtrag im gesicherten Stand
+  (`patchCached`), damit die Sitzung beim erneuten Öffnen nicht wieder als offen dasteht. Löschen und
+  Korrigieren bleiben live.
+- **Kasse** (`CashModel`): Der Monat liegt als Seiten-Stand auf dem Gerät (`keep`), der heutige Tag
+  wird beim Öffnen der Seite über `offline.json` bereitgelegt (`hub/kasse/tag`). Bewegungen
+  (`cash.movement`, auch mit Belegfoto) und der Abschluss (`cash.close`) werden ohne Netz eingereiht;
+  Standort und Tag stehen im Body, der Hub rechnet wie live. Im Kassenbuch steht die Uhrzeit des
+  Geräts (`CapturedTime` in `CashClosingService`). Eine eingereihte Bewegung erscheint sofort im
+  Kassenbuch des Tages, lässt sich aber erst nach der Übertragung zurücknehmen. Lehnt der Hub den
+  Abschluss ab (Tag schon abgeschlossen, Differenz ohne Erklärung), steht er bei den Offline-Eingängen.
+- **Laser-Wartung** (`LaserMaintenanceModel`): Räume als Seiten-Stand, der Assistent je Gerät des
+  Standorts wird beim Öffnen der Laser-Seite bereitgelegt (`hub/laser/api/maintenance/{laserId}`,
+  höchstens alle vier Stunden). Ohne Netz zählt das Gerät den Countdown selbst; Start und Ende
+  (`laser.maintenance.countdown`, `…countdown.done`), Fotos (`…photo`) und der Abschluss
+  (`…complete`) werden in Erfassungsreihenfolge je Laser eingereiht. Der Hub rechnet den Countdown beim
+  Nachspielen mit den Zeiten des Geräts (`CapturedTime` in `MaintenanceWizardService`), das Protokoll
+  trägt den Tag der Wartung. **Die Prüfung der Schritte entfällt ohne Netz** — geprüft wird die ganze
+  Wartung beim Übertragen. Lehnt der Hub ab (Rückfrage zu einem Zählerstand, fehlende Angabe), bleibt
+  die Wartung mit allen Angaben und Fotos als Entwurf am Hub offen und steht bei den Offline-Eingängen.
+  Felder und Schritt liegen solange am Gerät (`LaserMaintenanceLocal`); kommt das Netz mitten in der
+  Wartung zurück, sendet die App erst die Warteschlange und schreibt die Felder dann in den Entwurf.
+  Teile tauschen, Verwerfen und die Fehlermeldung brauchen weiter Netz.
+- **Wissen** (`WissenModel`): Baum und Seiten lesen über `offline.json`; das Vorladen holt einmal am
+  Tag den Baum und jede Seite daraus (in Stapeln zu 30, nach den Terminen und Kundenakten). Ohne Netz
+  sucht die Suche nur in den Seitentiteln, Bilder und Videos der Seiten fehlen, „Gelesen“ und
+  Rückmeldungen brauchen Netz.
 
 ### Fallstricke
 
@@ -412,6 +441,9 @@ Zugriffsprüfung, Erfassungszeit), `tests/Feature/OfflineInboxTest.php` (Stapel,
 Standort-Bindung), `ios/glatttHubTests/OfflineInboxSnapshotTests.swift`.
 
 ## Changelog
+
+- **01.01.2027** — Papierzettel nachtragen, Kasse (Bewegungen, Abschluss), Laser-Wartung und Wissen
+  ohne Netz. Keine Migration.
 
 - **31.12.2026** — Begleitete Beratung ohne Fernseher: Folien auf dem iPad, Deck und Medien vorgeladen,
   Nachtrag über die Warteschlange.
