@@ -1,0 +1,175 @@
+{
+  "out": "../pdf/App-32-Ohne-Netz-arbeiten",
+  "meta": "../meta.json",
+  "shots": "../shots",
+  "series": "App",
+  "of": 33,
+  "footerArea": "App",
+  "stand": "01.01.2027",
+  "version": "1.0",
+  "nr": 32,
+  "audience": "institut",
+  "title": [
+    "Ohne Netz",
+    "arbeiten"
+  ],
+  "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — was geht, wenn WLAN oder Hub ausfallen, und was mit deinen Eingaben passiert",
+  "eyebrow": "App · Ohne Netz",
+  "notes": [
+    "Ab **App 1.9.1**. Fällt mitten am Tag das WLAN oder der Hub aus, arbeitest du **in der App weiter** — du musst nichts umstellen.",
+    "Deine Eingaben liegen so lange **sicher auf dem Gerät** und gehen von selbst an den Hub, sobald die Verbindung zurück ist. Auch dann, wenn du dich inzwischen **abgemeldet** hast.",
+    "Die Bilder sind aus dem Simulator mit erfundenen Namen."
+  ],
+  "pages": [
+    {
+      "h1": "Die Leiste „Kein Netz“",
+      "sub": "Sobald die Verbindung weg ist, steht unter dem Titel jeder Seite eine Leiste. Sie sagt dir, dass du weiterarbeiten kannst und wie viele Eingaben warten.",
+      "card": {
+        "title": "Kein Netz",
+        "text": "Leiste unter dem Titel antippen"
+      },
+      "left": {
+        "shot": "offline-bar-ipad"
+      },
+      "leftCaption": "Ein Tipp auf die Leiste öffnet die Liste „Übertragung“: seit wann kein Netz ist, was vorgeladen wurde und welche Eingaben warten.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Kein Netz · du kannst weiterarbeiten",
+          "text": "Die Verbindung ist weg, es wartet noch nichts. Arbeite **ganz normal weiter**."
+        },
+        {
+          "n": 2,
+          "title": "Kein Netz · 2 Eingaben warten",
+          "text": "So viele Eingaben liegen auf dem Gerät. In der Liste steht jede mit Uhrzeit und **wartet**."
+        },
+        {
+          "n": 3,
+          "title": "Eingaben werden übertragen",
+          "text": "Das Netz ist zurück, die App sendet **von selbst**. „Jetzt versuchen“ brauchst du nur, wenn du nicht warten willst."
+        },
+        {
+          "n": 4,
+          "title": "… braucht einen Blick",
+          "text": "Der Hub konnte eine Eingabe **nicht annehmen**. Sie liegt jetzt bei Leitung und Büro unter **Offline-Eingänge** (App 33) — du musst nichts noch einmal eintippen."
+        }
+      ],
+      "hint": {
+        "text": "**Gerät nicht ausschalten und die App nicht löschen**, solange Eingaben warten. Abmelden ist in Ordnung."
+      }
+    },
+    {
+      "h1": "Das geht ohne Netz",
+      "sub": "Die App lädt morgens und im Lauf des Tages die Termine von **heute und morgen** samt Kundenakte, Formularen und Preisen auf das Gerät. Damit läuft der Termin auch ohne Verbindung.",
+      "card": {
+        "title": "Weiterarbeiten",
+        "text": "Termin, Zettel, Formular, Kasse, Wartung"
+      },
+      "left": {
+        "shot": "offline-bar-empty-ipad"
+      },
+      "leftCaption": "In der Liste steht, wie viele Termine vorgeladen sind und von wann der Stand ist.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Im Termin",
+          "text": "**Termin beginnen**, **Einstellungszettel**, **Qualitätskontrolle**, **Formulare** mit Unterschrift (auch der Behandlungsvertrag) und **Termin beenden**."
+        },
+        {
+          "n": 2,
+          "title": "Kundin",
+          "text": "Kundenliste und die **Kundenakte** der Kundinnen von heute und morgen zum Lesen; **Papierzettel nachtragen** geht auch."
+        },
+        {
+          "n": 3,
+          "title": "Kasse und Laser",
+          "text": "**Bewegungen** und der **Kassenabschluss**; die **Laser-Wartung** mit Countdown und Fotos. Im Kassenbuch steht die Uhrzeit, zu der du es eingetragen hast."
+        },
+        {
+          "n": 4,
+          "title": "Nachlesen",
+          "text": "Startseite mit dem letzten Stand und die **glatttipedia** — die Suche findet ohne Netz nur Seitentitel."
+        }
+      ],
+      "hint": {
+        "kind": "warn",
+        "text": "**Das braucht Netz:** freie Zeiten suchen, buchen, verlegen, absagen, Direkt behandeln, Zusatz-Service, Gutscheine, Umschlag-Aktion, Nachrichten an die Kundin und Laser-Teile tauschen. Die App sagt es dir an der Stelle."
+      }
+    },
+    {
+      "h1": "Formular und Unterschrift",
+      "sub": "Formulare füllst du in der App jetzt immer direkt aus — mit und ohne Netz gleich. Ohne Netz steht nach dem Absenden dabei, dass die Einreichung übertragen wird.",
+      "card": {
+        "title": "Formular",
+        "text": "Ausfüllen, unterschreiben, Absenden"
+      },
+      "left": {
+        "shot": "form-page-iphone-light"
+      },
+      "right": {
+        "shot": "signature-large-ipad"
+      },
+      "leftCaption": "Das Formular als eine lange Seite. Unten steht, wie viele Pflichtangaben noch fehlen.",
+      "rightCaption": "Das große Blatt zum Unterschreiben — am iPhone liegt es quer.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Ausfüllen",
+          "text": "Wie gewohnt von oben nach unten. Die Fußleiste zeigt, was noch fehlt; das Symbol daneben sichert einen **Entwurf** auf dem Gerät."
+        },
+        {
+          "n": 2,
+          "title": "Unterschreiben",
+          "text": "Mit Finger oder **Apple Pencil** auf dem hellen Blatt. Der Pfeil im Feld öffnet das **große Blatt**. **Rückgängig** nimmt den letzten Strich zurück, **Löschen** alles."
+        },
+        {
+          "n": 3,
+          "title": "Absenden",
+          "text": "Ohne Netz liegt die Einreichung auf dem Gerät. Der **Vertrag entsteht**, sobald sie beim Hub ankommt — mit dem Datum der Unterschrift."
+        },
+        {
+          "n": 4,
+          "title": "Wenn der Hub ablehnt",
+          "text": "Etwa bei einer ungültigen IBAN: Die Unterschrift und alle Angaben bleiben erhalten, Leitung oder Büro klären den Fall unter **Offline-Eingänge**."
+        }
+      ],
+      "hint": {
+        "text": "Ohne Netz schlägt die **Adresssuche** nichts vor — Straße, Postleitzahl und Ort dann von Hand eintragen."
+      }
+    },
+    {
+      "h1": "Anmelden ohne Netz",
+      "layout": "text",
+      "sub": "Meldet dich die App während eines Ausfalls ab, kommst du mit deiner PIN wieder hinein.",
+      "card": {
+        "title": "PIN",
+        "text": "wie immer eintippen"
+      },
+      "steps": [
+        {
+          "n": 1,
+          "title": "PIN eintippen",
+          "text": "Die App prüft die PIN **auf dem Gerät**. Das geht für alle, die sich auf diesem Gerät in den letzten **7 Tagen mit Netz** angemeldet haben."
+        },
+        {
+          "n": 2,
+          "title": "Fünf Fehlversuche",
+          "text": "Danach ist die Anmeldung ohne Netz für **fünf Minuten** gesperrt."
+        },
+        {
+          "n": 3,
+          "title": "Neu auf diesem Gerät?",
+          "text": "Dann brauchst du für die erste Anmeldung eine Verbindung — nimm solange ein Gerät, an dem du schon angemeldet warst."
+        },
+        {
+          "n": 4,
+          "title": "Netz ist zurück",
+          "text": "Die Leiste verschwindet, sobald alles übertragen ist. Du musst nichts bestätigen."
+        }
+      ],
+      "hint": {
+        "text": "Vorgeladen sind nur die Termine von **heute und morgen**. Was danach liegt, siehst du erst wieder mit Netz."
+      }
+    }
+  ]
+}

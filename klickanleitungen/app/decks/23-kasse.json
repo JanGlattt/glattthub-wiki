@@ -4,7 +4,7 @@
   "shots": "../shots",
   "series": "App",
   "nr": 23,
-  "of": 31,
+  "of": 33,
   "audience": "institut",
   "title": [
     "Kasse",
@@ -13,12 +13,13 @@
   "subtitle": "Klickanleitung für die glatttHub-App auf iPhone und iPad — Kassenabschluss: zählen, mit Phorest abgleichen, Tresor und Bankeinzahlung",
   "eyebrow": "App · Kasse",
   "footerArea": "App",
-  "stand": "29.12.2026",
-  "version": "1.2",
+  "stand": "01.01.2027",
+  "version": "1.3",
   "notes": [
     "Die App zeigt **dieselben Abschlüsse wie die Web-Seite** (Betrieb → Kasse) — was du hier speicherst, sieht das Büro sofort.",
     "**Genau zählen, genau eintragen** — auch wenn ein Fehler drin ist. Wechselgeld-Cents und Trinkgeld gehören **nie** in die Kasse.",
-    "Die Bilder sind aus dem Simulator mit erfundenen Zahlen."
+    "Die Bilder sind aus dem Simulator mit erfundenen Zahlen.",
+    "**Kein Netz?** Bewegungen und der Abschluss gehen trotzdem: Die App sichert sie und überträgt sie, sobald die Verbindung zurück ist (App 32). Eine so gesicherte Bewegung lässt sich erst nach der Übertragung zurücknehmen."
   ],
   "pages": [
     {

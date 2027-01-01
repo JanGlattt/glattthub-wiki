@@ -1,0 +1,99 @@
+{
+  "out": "../pdf/App-33-Offline-Eingaenge",
+  "meta": "../meta.json",
+  "shots": "../shots",
+  "series": "App",
+  "of": 33,
+  "footerArea": "App",
+  "stand": "01.01.2027",
+  "version": "1.0",
+  "nr": 33,
+  "audience": "leitung",
+  "title": [
+    "Offline-Eingänge",
+    "in der App"
+  ],
+  "subtitle": "Klickanleitung für die glatttHub-App und den Hub — Eingaben klären, die ohne Netz erfasst wurden und die der Hub nicht annehmen konnte",
+  "eyebrow": "App · Betrieb",
+  "notes": [
+    "**Offline-Eingänge** findest du unter **Betrieb → Offline-Eingänge** (Hub) und **Mehr → Offline-Eingänge** (App). Du brauchst das Recht **Offline-Eingänge**.",
+    "Hier landet nur, was der Hub **nicht annehmen konnte**. Alles andere läuft von selbst durch; du bekommst eine **Mitteilung**, wenn etwas zu klären ist.",
+    "Seite und App zeigen dasselbe. Die Bilder sind aus dem Simulator mit erfundenen Namen."
+  ],
+  "pages": [
+    {
+      "h1": "Die Arbeitsliste",
+      "sub": "Drei Stapel: **Abgelehnt** ist deine Arbeit, **Wartet** und **Übertragen** sind zum Nachsehen.",
+      "card": {
+        "title": "Offline-Eingänge",
+        "text": "Mehr → Offline-Eingänge"
+      },
+      "left": {
+        "shot": "offline-inbox-list-light"
+      },
+      "leftCaption": "Je Eingabe: Institut, Kundin, was es war, der Grund in Rot und wer es wann auf welchem Gerät erfasst hat.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Abgelehnt",
+          "text": "Der Hub hat die Eingabe geprüft und **nicht angenommen** — der Grund steht in Rot. **Prüfen** (orange) heißt: gespeichert, aber mit Hinweis, etwa ein Formular ohne angelegten Vertrag."
+        },
+        {
+          "n": 2,
+          "title": "Wartet",
+          "text": "Eingaben, die auf eine frühere zum **selben Termin** warten. Sie laufen von selbst, sobald du die frühere entschieden hast."
+        },
+        {
+          "n": 3,
+          "title": "Übertragen",
+          "text": "Was heute ohne Zutun durchgelaufen ist — zum Nachsehen, wenn jemand fragt, ob etwas angekommen ist."
+        }
+      ],
+      "hint": {
+        "text": "**Von oben nach unten arbeiten:** Eine abgelehnte Eingabe hält alle späteren zum selben Termin auf."
+      }
+    },
+    {
+      "h1": "Die Akte einer Eingabe",
+      "sub": "Ein Tipp öffnet, was die Kollegin erfasst hat: Grund, Zeiten, Inhalt und die Unterschrift.",
+      "card": {
+        "title": "Entscheiden",
+        "text": "Erneut versuchen, Von Hand erledigt, Verwerfen"
+      },
+      "left": {
+        "shot": "offline-inbox-file-light"
+      },
+      "right": {
+        "shot": "offline-inbox-ipad-light"
+      },
+      "leftCaption": "iPhone: Grund oben, darunter Erfassung, Inhalt und Unterschrift.",
+      "rightCaption": "iPad: Liste links, Akte rechts.",
+      "steps": [
+        {
+          "n": 1,
+          "title": "Grund lesen",
+          "text": "Oben steht, woran es lag — etwa „Die IBAN ist ungültig“ oder „Der Termin wurde in Phorest inzwischen verlegt“."
+        },
+        {
+          "n": 2,
+          "title": "Erneut versuchen",
+          "text": "Wenn die Ursache **behoben** ist (Termin wieder da, Preis korrigiert). Der Hub spielt die Eingabe unverändert noch einmal ein."
+        },
+        {
+          "n": 3,
+          "title": "Von Hand erledigt",
+          "text": "Wenn du es **selbst im Hub nachgetragen** hast, etwa den Vertrag mit der richtigen IBAN. Die Eingabe bleibt als Beleg stehen."
+        },
+        {
+          "n": 4,
+          "title": "Verwerfen",
+          "text": "Wenn die Eingabe **nicht mehr gebraucht** wird. Die wartenden Eingaben zum selben Termin laufen danach weiter."
+        }
+      ],
+      "hint": {
+        "kind": "warn",
+        "text": "**Ein Vertrag mit Unterschrift wird nie still verworfen.** Erst mit der Kundin klären (IBAN, Preis), dann von Hand anlegen und „Von Hand erledigt“ wählen."
+      }
+    }
+  ]
+}

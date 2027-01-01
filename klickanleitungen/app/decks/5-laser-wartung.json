@@ -3,11 +3,11 @@
  "meta": "../meta.json",
  "shots": "../shots",
  "series": "App",
- "of": 31,
+ "of": 33,
  "audience": "institut",
  "footerArea": "App",
- "stand": "29.12.2026",
- "version": "1.8",
+ "stand": "01.01.2027",
+ "version": "1.9",
  "nr": 5,
  "title": [
   "Laser",
@@ -22,7 +22,8 @@
   "Jedes **Wartungsprotokoll** lässt sich ansehen: Tippen auf eine Wartung zeigt alle Werte und Fotos, auf Wunsch als PDF.",
   "Die wöchentliche Wartung läuft in der App **nativ**: Kamera direkt an der Kachel, Ziffernblock für Impulse, der Countdown zählt sichtbar mit.",
   "Es gelten **dieselben Regeln** wie im Hub: Der Server zählt die fünf Minuten, **jede Foto-Kachel ist Pflicht**, Seriennummern und Zählerstände werden geprüft, Skintel-Tests 0–50.",
-  "Der **Entwurf** ist derselbe wie im Hub — im Browser begonnen, in der App fortgesetzt oder umgekehrt."
+  "Der **Entwurf** ist derselbe wie im Hub — im Browser begonnen, in der App fortgesetzt oder umgekehrt.",
+  "**Kein Netz?** Die Wartung läuft weiter: Das Gerät zählt den Countdown selbst und überträgt Fotos und Abschluss später (App 32). Die Rückfragen zu den Angaben kommen dann erst beim Übertragen; **Teile tauschen** braucht Netz."
  ],
  "pages": [
   {

@@ -4,7 +4,7 @@
   "shots": "../shots",
   "series": "App",
   "nr": 21,
-  "of": 31,
+  "of": 33,
   "audience": "buero",
   "title": [
     "Formulare",
@@ -13,11 +13,11 @@
   "subtitle": "Klickanleitung für die glatttHub-App — Formulare finden, die Akte lesen, ein Formular mit einer Kundin ausfüllen und am iPad bearbeiten",
   "eyebrow": "App · Betrieb",
   "footerArea": "App",
-  "stand": "29.12.2026",
-  "version": "1.2",
+  "stand": "01.01.2027",
+  "version": "1.3",
   "notes": [
     "**Formulare** öffnest du über **Mehr → Formulare** (iPhone und iPad). Du brauchst das Recht **Formulare ansehen**; Ausfüllen, Bearbeiten und Einreichungen hängen an denselben Rechten wie am Schreibtisch.",
-    "Die Liste und die **Akte** eines Formulars sind in der App nativ. Das **Ausfüllen** und der **Editor** sind dieselben Seiten wie im Hub und öffnen als Blatt mit **Fertig** oben — so gibt es Feldtypen, Regeln und Preise genau einmal.",
+    "Die Liste, die **Akte** und seit App 1.9.1 auch das **Ausfüllen** sind in der App nativ — das Ausfüllen geht damit auch **ohne Netz** (App 32). Nur der **Editor** ist dieselbe Seite wie im Hub und öffnet als Blatt mit **Fertig** oben.",
     "Der **Editor** ist nur am iPad erreichbar. Am iPhone zeigt die Akte den Hinweis „Bearbeiten am iPad oder am Schreibtisch“."
   ],
   "pages": [
@@ -59,15 +59,15 @@
         }
       ],
       "hint": {
-        "text": "**Kein Netz?** Die Liste zeigt den letzten Stand mit Uhrzeit. Ausfüllen und Bearbeiten brauchen eine Verbindung."
+        "text": "**Kein Netz?** Die Liste zeigt den letzten Stand mit Uhrzeit, Ausfüllen geht weiter. Nur das Bearbeiten im Editor braucht eine Verbindung."
       }
     },
     {
       "h1": "Ausfüllen und Bearbeiten",
-      "sub": "Beides öffnet aus der Akte als Blatt: das Ausfüllen mit einer Kundin auf iPhone und iPad, der Editor nur am iPad. Oben rechts schließt **Fertig** das Blatt, danach lädt die Akte neu.",
+      "sub": "Beides öffnet aus der Akte: das Ausfüllen mit einer Kundin auf iPhone und iPad, der Editor nur am iPad.",
       "card": {
         "title": "Ausfüllen, Bearbeiten",
-        "text": "Blatt mit Fertig, Fußleiste, Editor am iPad"
+        "text": "Kundin zuordnen, Fußleiste, Unterschrift, Editor am iPad"
       },
       "left": {
         "shot": "form-detail-light"
@@ -77,12 +77,12 @@
         {
           "n": 1,
           "title": "Ausfüllen",
-          "text": "Öffnet das Formular ohne Termin — zuerst die Kundin über die Suche zuordnen, dann ausfüllen wie in der Terminansicht. Unten bleibt die **Fußleiste** stehen: „3 Pflichtangaben fehlen · Zur Stelle“ springt zur nächsten offenen Angabe; „Alle Pflichtangaben vorhanden“ heißt: absenden."
+          "text": "Öffnet das Formular ohne Termin — oben das **Institut** wählen und die **Kundin zuordnen** (Suche), dann ausfüllen wie in der Terminansicht. Unten bleibt die **Fußleiste** stehen: Sie zeigt, wie viele Pflichtangaben fehlen, und sichert einen **Entwurf**. Nach dem Absenden: **PDF ansehen** und **Fertig**."
         },
         {
           "n": 2,
           "title": "Unterschrift",
-          "text": "Die Kundin unterschreibt mit dem Finger oder dem **Apple Pencil**. Während der Stift zeichnet, wird der aufgelegte Handballen ignoriert. **Löschen** setzt das Feld zurück."
+          "text": "Die Kundin unterschreibt mit dem Finger oder dem **Apple Pencil** auf einem hellen Blatt — der Strich wird wie Tinte dünner und kräftiger, die Seite scrollt dabei nicht mit. Der Pfeil im Feld öffnet das **große Blatt** (am iPhone quer). **Rückgängig** nimmt den letzten Strich zurück, **Löschen** alles."
         },
         {
           "n": 3,
@@ -98,7 +98,11 @@
       "hint": {
         "kind": "warn",
         "text": "**Entwürfe** lassen sich nicht ausfüllen — erst im Editor auf **Veröffentlicht** stellen."
-      }
+      },
+      "right": {
+        "shot": "signature-large-ipad"
+      },
+      "rightCaption": "Das große Blatt zum Unterschreiben: helles Papier mit Schreiblinie, oben **Rückgängig**, **Löschen** und **Fertig**."
     }
   ]
 }

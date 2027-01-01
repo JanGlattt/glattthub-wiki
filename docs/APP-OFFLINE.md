@@ -1,10 +1,8 @@
 # App offline (ab 1.9.1)
 
-!!! warning "Stand 31.12.2026: Fundament am Hub und in der App gebaut, Seiten noch nicht umgestellt"
-    Am Hub stehen Eingangsbuch, Schutz gegen doppeltes Senden, Erfassungszeit und der Sammelabruf
-    zum Vorladen. In der App stehen Netzstatus, Warteschlange und die Leiste „Kein Netz“; noch keine
-    Seite schreibt darüber. Vorladen, PIN ohne Netz, native Formulare und die Seite „Offline-Eingänge“
-    folgen. Nichts davon ist ausgeliefert.
+!!! warning "Stand 01.01.2027: gebaut, noch nicht ausgeliefert"
+    Hub und App sind umgestellt (Zweig `feature/app-offline`). Ein Durchlauf auf Staging und der
+    Test am echten Gerät stehen aus; App 1.9.1 ist noch nicht bei TestFlight.
 
 ## Für Endanwender
 
@@ -19,7 +17,11 @@ Was ohne Netz nicht geht: freie Zeiten suchen, buchen, verlegen, absagen, Zusatz
 behandeln“, Gutscheine, Umschlag-Aktion. Die begleitete Beratung läuft ohne Netz **ohne Fernseher**: Die Folien
 stehen dann auf dem iPad, die Beratung wird später übertragen (siehe `BEGLEITETE-BERATUNG.md`, „Ohne Fernseher“).
 
-Eine Klickanleitung gibt es erst, wenn die App-Seite gebaut ist (Serie **App**).
+!!! nutzerhandbuch "Bedienung: App 32 – Ohne Netz arbeiten"
+    <https://hilfe.hub.glattt.com/app/32/>
+
+!!! nutzerhandbuch "Bedienung: App 33 – Offline-Eingänge in der App"
+    <https://hilfe.hub.glattt.com/app/33/>
 
 ## Für Entwickler
 

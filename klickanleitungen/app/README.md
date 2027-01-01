@@ -1,6 +1,6 @@
 # Klickanleitungen App — Quellen
 
-Quellen der Serie **App 1–31** (die glatttHub-App auf iPad und iPhone). Standard und
+Quellen der Serie **App 1–33** (die glatttHub-App auf iPad und iPhone). Standard und
 Deck-Format: `klickanleitungen/README.md` und Wiki `docs/KLICKANLEITUNGEN.md`; die Technik der
 App steht im Wiki `IOS-APP.md`.
 
@@ -32,6 +32,8 @@ App steht im Wiki `IOS-APP.md`.
 
 | **28 — Die glatttipedia in der App** | Umschalter Institut · Büro · Leitung, Kapitelliste, Suche, Seite als Fließtext mit Chips und Sprungliste, Prozesse als Schrittfolge, Lightbox, Pflichtseite bestätigen, Hilfreich/Veraltet, iPad mit Seitenleiste · Text · Inhaltsverzeichnis (seit 19.10.2026, Bilder aus WissenSnapshotTests) |
 | **30 — glattt Coach in der App** | Startseite „Plan zuerst“ (Wochenstand, Zuweisungen, Modul, Üben/Prüfung, Video-Schalter, Kundentypen), Gesprächsraum im Vollbild mit Video-Kundin, Zuhören auf dem Gerät, Halten/Stumm/Tippen, Souffleur, Ergebnis mit Score, Feier-Karte und Transkript, Zuweisungen verwalten (Leitung/Büro), Verlauf, iPad dreispaltig (v1.1, 01.11.2026, Bilder aus CoachSnapshotTests) |
+| **32 — Ohne Netz arbeiten** | Leiste „Kein Netz“ mit Liste „Übertragung“, was ohne Netz geht und was nicht, Formular und Unterschrift (großes Blatt), Anmelden mit PIN ohne Netz (seit App 1.9.1, 01.01.2027; Bilder aus `LaunchFlashUITests`, `SignatureUITests` und `FormFillSnapshotTests`) |
+| **33 — Offline-Eingänge in der App** | Arbeitsliste mit drei Stapeln, Akte mit Grund, Erfassung, Inhalt und Unterschrift, Erneut versuchen / Von Hand erledigt / Verwerfen, iPad-Split — für Leitung und Büro (seit 01.01.2027, Bilder aus `OfflineInboxSnapshotTests`) |
 | **29 — Mein Profil in der App** | Kopfkarte mit Foto und Zugangsstatus, PIN ändern in drei Schritten, Sitzungen und App-Geräte, Admin-Zugang (Passkey, Passwort), iPad zwei Spalten (seit 25.10.2026, Bilder aus ProfileSnapshotTests) |
 Die ersten sieben, 9 (Gutscheine) und 12 (Termin buchen) richten sich an **die Institute**; 6 (Management-Sicht) zusätzlich an Leitung und Büro, 8 (Verträge), 10 (App-Geräte), 16 (Forderungen), 17 (Widerrufe), 18 (Zufriedenheit), 19 (Unternehmensverträge) und 20 (Bonus-Verwaltung) an Leitung und Büro.
 
