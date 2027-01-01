@@ -344,6 +344,16 @@ Tests: `FormFillLogicTests` (Regeln gegen die Web-Engine), `FormFillSnapshotTest
   sucht die Suche nur in den Seitentiteln, Bilder und Videos der Seiten fehlen, „Gelesen“ und
   Rückmeldungen brauchen Netz.
 
+**Wissen: nur Geändertes holen.** Der Baum nennt je Seite `updated` (jüngeres aus `updated_at` und
+`published_at`). Beim Vorladen bestätigt die App unveränderte Kopien nur (`OfflineReadCache.renew`, der Inhalt
+behält sein Abrufdatum in `content_at`) und holt, was neu oder geändert ist — spätestens nach sieben Tagen jede
+Seite, weil eingebundene Inhalte (Klickanleitungen, Personen) sich ohne die Seite ändern. Gemessen am 01.01.2027
+lokal: 316 Seiten kosten den Hub sonst rund 44 Sekunden und 2.600 Abfragen je Gerät und Tag.
+
+**Kasse: zwei Schlüssel für den Monatsstand.** Ohne gewählten Standort sucht sich der Hub einen aus; der Stand
+liegt deshalb unter dem Schlüssel des Standorts **und** unter dem der Anfrage (`cash-auto-…`). Sonst fände ein
+Start ohne Netz ihn nicht (Befund aus `LaunchFlashUITests.testOfflineCashMovement`, 01.01.2027).
+
 ### Fallstricke
 
 - **Neuer Schreibweg der App** = Eintrag im `OfflineActionCatalog`, sonst lässt er sich nicht
@@ -443,6 +453,8 @@ Zugriffsprüfung, Erfassungszeit), `tests/Feature/OfflineInboxTest.php` (Stapel,
 Standort-Bindung), `ios/glatttHubTests/OfflineInboxSnapshotTests.swift`.
 
 ## Changelog
+
+- **01.01.2027** — Kasse findet ihren Stand ohne gewählten Standort; Wissen lädt nur geänderte Seiten vor; Klickanleitungen App 32 und 33.
 
 - **01.01.2027** — Papierzettel nachtragen, Kasse (Bewegungen, Abschluss), Laser-Wartung und Wissen
   ohne Netz. Keine Migration.
