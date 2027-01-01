@@ -1,8 +1,7 @@
 # App offline (ab 1.9.1)
 
-!!! warning "Stand 01.01.2027: gebaut, noch nicht ausgeliefert"
-    Hub und App sind umgestellt (Zweig `feature/app-offline`). Ein Durchlauf auf Staging und der
-    Test am echten Gerät stehen aus; App 1.9.1 ist noch nicht bei TestFlight.
+!!! info "Stand 01.01.2027: Hub-Teil auf Prod, App 1.9.1 (168) bei TestFlight"
+    Der Test am echten Gerät steht aus (Unterschrift mit Apple Pencil, Termin ohne WLAN).
 
 ## Für Endanwender
 
@@ -335,7 +334,7 @@ Tests: `FormFillLogicTests` (Regeln gegen die Web-Engine), `FormFillSnapshotTest
   Nachspielen mit den Zeiten des Geräts (`CapturedTime` in `MaintenanceWizardService`), das Protokoll
   trägt den Tag der Wartung. **Die Prüfung der Schritte entfällt ohne Netz** — geprüft wird die ganze
   Wartung beim Übertragen. Lehnt der Hub ab (Rückfrage zu einem Zählerstand, fehlende Angabe), bleibt
-  die Wartung mit allen Angaben und Fotos als Entwurf am Hub offen und steht bei den Offline-Eingängen.
+  die Wartung mit allen Angaben und Fotos als Entwurf am Hub offen und steht bei den Offline-Eingängen. So entschieden von Jan am 01.01.2027 (statt die Wartung ohne Netz zu sperren).
   Felder und Schritt liegen solange am Gerät (`LaserMaintenanceLocal`); kommt das Netz mitten in der
   Wartung zurück, sendet die App erst die Warteschlange und schreibt die Felder dann in den Entwurf.
   Teile tauschen, Verwerfen und die Fehlermeldung brauchen weiter Netz.
